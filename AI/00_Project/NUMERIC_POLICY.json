@@ -1,0 +1,31 @@
+{
+    "numericSchema":  1,
+    "representation":  "ReducedBigIntegerRational",
+    "canonicalZero":  {
+                          "numerator":  "0",
+                          "denominator":  "1"
+                      },
+    "amountAllowsNegative":  false,
+    "discardSmallProduction":  false,
+    "arithmeticTolerance":  "0",
+    "maxCanonicalDigits":  4096,
+    "maxIntermediateDigits":  8193,
+    "maxInputCharacters":  8194,
+    "maxScientificExponent":  4095,
+    "maxPowerExponent":  2147483647,
+    "maxPrimitiveOperations":  1024,
+    "display":  {
+                    "maxCharacters":  4,
+                    "maxDecimalPlaces":  2,
+                    "rounding":  "Truncate",
+                    "trimTrailingFractionZeros":  true,
+                    "positiveBelowPointZeroOne":  "\u003c.01",
+                    "initialSuffixes":  [
+                                            "K",
+                                            "M",
+                                            "B"
+                                        ],
+                    "alphabetAfterB":  "abcdefghijklmnopqrstuvwxyz"
+                },
+    "implementationStatus":  "policy-tests-verified"
+}

@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-26",
+  "task": "FourDigitIdentifierPolicy",
+  "identifierPolicySchema": 3,
+  "status": "complete",
+  "format": "<registered-category-prefix>-<four-digit-number>",
+  "numberMinimum": "0001",
+  "numberMaximum": "9999",
+  "numberReuseAllowed": false,
+  "identifier": {
+    "exitCode": 0,
+    "cases": 204,
+    "passed": 204,
+    "expectedErrorCases": 138,
+    "inputPreservationChecks": 204,
+    "featureRegistryEntries": 30
+  },
+  "mutations": [
+    {
+      "name": "accept-0000",
+      "exitCode": 1,
+      "failedCases": 5
+    },
+    {
+      "name": "accept-three-digits",
+      "exitCode": 1,
+      "failedCases": 10
+    },
+    {
+      "name": "accept-five-digits",
+      "exitCode": 1,
+      "failedCases": 10
+    },
+    {
+      "name": "omit-game-key",
+      "exitCode": 1,
+      "failedCases": 5
+    }
+  ],
+  "regression": {
+    "rules": {
+      "exitCode": 0,
+      "documents": 8,
+      "sections": 85,
+      "links": 63
+    },
+    "architecture": {
+      "exitCode": 0,
+      "systems": 10,
+      "plannedAssemblies": 8,
+      "primaryFeatures": 30,
+      "sections": 130
+    }
+  },
+  "commands": [
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-IdentifierPolicy.ps1",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-RuleDocuments.ps1",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-Architecture.ps1"
+  ],
+  "scope": {
+    "hostReferenceOnly": true,
+    "productContentPresent": false,
+    "allocatorImplemented": false,
+    "unityExecuted": false,
+    "buildExecuted": false,
+    "unityTestRunnerExecuted": false,
+    "sceneOperationsExecuted": false,
+    "actualSaveMigrationExecuted": false,
+    "manualWorkRequired": false
+  },
+  "limits": [
+    "Number allocation, retired-number history and concurrent issuance remain later authoring-tool implementation.",
+    "Profile1/Profile2 task evidence remains historical.",
+    "Six existing unresolved legacy GUID findings remain outside this change.",
+    "Phase01 Steps07-09 remain pending."
+  ],
+  "staticChecks": {
+    "markdownFiles": 115,
+    "relativeLinks": 672,
+    "taskTemplateHeadings": 13,
+    "changedFilesChecked": 11,
+    "uniqueTestNames": 204,
+    "powerShellParseErrors": 0
+  }
+}

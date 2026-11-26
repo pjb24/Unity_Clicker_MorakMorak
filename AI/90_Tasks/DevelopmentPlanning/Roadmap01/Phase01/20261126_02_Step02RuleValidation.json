@@ -1,0 +1,27 @@
+{
+    "Date":  "20261126",
+    "Command":  "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-RuleDocuments.ps1",
+    "ExitCode":  0,
+    "ActualDocuments":  {
+                            "RequiredDocuments":  8,
+                            "CheckedSections":  85,
+                            "CheckedLinks":  54,
+                            "Errors":  [
+
+                                       ],
+                            "Limitations":  [
+                                                "Checks document structure and local links, not semantic consistency.",
+                                                "Does not execute Unity, Test Runner, a build, or Scene operations."
+                                            ]
+                        },
+    "InvalidFixtureExitCode":  1,
+    "DetectedFixtureErrorKinds":  [
+                                      "Missing document",
+                                      "Missing section",
+                                      "Duplicate section",
+                                      "Broken link",
+                                      "Template instructions remain"
+                                  ],
+    "SemanticReview":  "Manual document review by Codex; see Step 2 task record",
+    "UnityExecution":  "Not performed"
+}

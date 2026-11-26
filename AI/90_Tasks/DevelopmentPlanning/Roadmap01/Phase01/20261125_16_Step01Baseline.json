@@ -1,0 +1,80 @@
+{
+    "DirectPackages":  52,
+    "LockedPackages":  65,
+    "MatchedCachePackages":  65,
+    "AssetInventory":  [
+                           {
+                               "Extension":  ".asset",
+                               "Count":  4
+                           },
+                           {
+                               "Extension":  ".inputactions",
+                               "Count":  1
+                           },
+                           {
+                               "Extension":  ".unity",
+                               "Count":  2
+                           },
+                           {
+                               "Extension":  ".scenetemplate",
+                               "Count":  1
+                           }
+                       ],
+    "ProjectScripts":  0,
+    "ProjectAssemblies":  0,
+    "ProjectPrefabs":  0,
+    "NonSceneMetaCount":  8,
+    "ReferenceSourceCount":  27,
+    "References":  {
+                       "Local":  9,
+                       "Builtin":  16,
+                       "Unresolved":  6,
+                       "Package":  173
+                   },
+    "InputMaps":  [
+                      {
+                          "Map":  "Player",
+                          "Actions":  [
+                                          "Move",
+                                          "Look",
+                                          "Attack",
+                                          "Interact",
+                                          "Crouch",
+                                          "Jump",
+                                          "Previous",
+                                          "Next",
+                                          "Sprint"
+                                      ],
+                          "Bindings":  35
+                      },
+                      {
+                          "Map":  "UI",
+                          "Actions":  [
+                                          "Navigate",
+                                          "Submit",
+                                          "Cancel",
+                                          "Point",
+                                          "Click",
+                                          "RightClick",
+                                          "MiddleClick",
+                                          "ScrollWheel",
+                                          "TrackedDevicePosition",
+                                          "TrackedDeviceOrientation"
+                                      ],
+                          "Bindings":  38
+                      }
+                  ],
+    "Errors":  [
+                   "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: e5c6678ed2aaa91408dd3df699057aae",
+                   "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 03cfc4915c15d504a9ed85ecc404e607",
+                   "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 53a11f4ebaebf4049b3638ef78dc9664",
+                   "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 8f96cd657dc40064aa21efcc7e50a2e7",
+                   "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 57d7c4c16e2765b47a4d2069b311bffe",
+                   "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 24ec0e140fb444a44ab96ee80844e18e"
+               ],
+    "Limitations":  [
+                        "No scene content, scene metadata, scene template, or build scene list was inspected.",
+                        "GUID resolution proves identifier existence, not fileID/type compatibility or runtime rendering.",
+                        "Build, compilation, Test Runner, SDK executables, and device discovery were not executed."
+                    ]
+}

@@ -1,0 +1,86 @@
+{
+    "schemaVersion":  1,
+    "date":  "2026-11-26",
+    "task":  "Roadmap01.Phase01.Step09",
+    "status":  "ReviewPreparedAwaitingStep08Evidence",
+    "phase01Complete":  false,
+    "step08Complete":  false,
+    "step09Complete":  false,
+    "reviewSubstepsCompleted":  [
+                                    "9-1",
+                                    "9-2",
+                                    "9-3",
+                                    "9-4",
+                                    "9-5"
+                                ],
+    "pendingSubsteps":  [
+                            "8-8 remaining mutation/restore evidence",
+                            "8-9 result review",
+                            "9-6 final reassessment"
+                        ],
+    "userReportedBaseline":  {
+                                 "source":  "User message in this conversation; recorded in Step08 task",
+                                 "unityCompilation":  "Success",
+                                 "unexpectedCompilationErrorsOrWarnings":  false,
+                                 "executed":  389,
+                                 "passed":  389,
+                                 "unexpectedTestErrorsOrWarnings":  false,
+                                 "discovered":  null,
+                                 "skipped":  null,
+                                 "xmlProvided":  false
+                             },
+    "currentStaticObservation":  {
+                                     "sourceFingerprintCount":  18,
+                                     "sourceFingerprintMismatches":  [
+
+                                                                     ],
+                                     "mutationBackupActive":  false,
+                                     "xmlCandidatesFound":  [
+
+                                                            ],
+                                     "xmlSearchScope":  "Workspace root and Assets filename inventory; .utmp, TestResults, Library root and test/result-named Library directories. Package cache/artifacts/Scenes excluded.",
+                                     "doesNotProvePriorMutationExecution":  true
+                                 },
+    "unverified":  {
+                       "mutationFailureResults":  null,
+                       "restoredFullSuiteResults":  null,
+                       "resultXmlPaths":  [
+
+                                          ],
+                       "separateDiscoveredAndSkippedCounts":  null
+                   },
+    "existingFindings":  {
+                             "count":  6,
+                             "registry":  "Tools/Validation/KnownFindings.json",
+                             "followupDefined":  true,
+                             "notAClaimOfResolution":  true
+                         },
+    "handoffDefined":  true,
+    "phase02Started":  false,
+    "restrictions":  {
+                         "unityExecutedByAI":  false,
+                         "unityTestRunnerExecutedByAI":  false,
+                         "buildExecutedByAI":  false,
+                         "sceneContentOrMetadataInspectedByAI":  false,
+                         "productSourcesChangedByAI":  false
+                     },
+    "validationCommand":  "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-Validation.ps1 -OutputPath AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261126_14_Step09StaticValidation.json",
+    "projectEditorVersion":  "6000.3.5f2",
+    "validationSummary":  {
+                              "CSharpStaticErrors":  0,
+                              "ReviewedSubsteps":  5,
+                              "ExitCode":  1,
+                              "RelativeLinks":  745,
+                              "TaskTemplateSections":  13,
+                              "ToolSelfTestsPassed":  40,
+                              "KnownFindings":  6,
+                              "NewFindings":  0,
+                              "Status":  "KnownFindingsOnly",
+                              "CSharpSources":  18,
+                              "MarkdownFiles":  119,
+                              "ToolSelfTests":  40,
+                              "FinalReassessmentPending":  true,
+                              "Checks":  9,
+                              "ActualAssemblies":  7
+                          }
+}

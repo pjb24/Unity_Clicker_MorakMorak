@@ -70,9 +70,11 @@
 
 # 관련 System
 
-없음. 구체적인 시스템 책임은 아직 정의하지 않았다.
+- [FeatureAvailability](../02_Systems/FeatureAvailability.md): 주 담당 책임. 조합·협력 책임은 해당 System과 Architecture를 따른다.
 
 # 제약 사항
+
+기능의 영구 featureId와 기존 문서명의 대응은 [식별자 프로필](../00_Project/IDENTIFIER_POLICY.json)을 따른다. 정의·저장 호환 및 Off 데이터 보존은 [식별자 정책](../00_Project/IDENTIFIER_POLICY.md)을 따른다. 등록된 기능도 미구현이면 실제 사용 가능으로 판정하지 않는다.
 
 플레이 도중 설정 변경 지원 여부, 설정 저장 형식 및 각 기능의 기본 체크값은 미정이다. 상태 재판정이 진행 중인 게임에 즉시 적용되는지 여부는 아직 확정하지 않는다.
 

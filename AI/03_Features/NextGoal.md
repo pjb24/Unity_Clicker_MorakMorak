@@ -33,7 +33,7 @@
 
 # 관련 System
 
-없음. 구체적인 시스템 분리는 미정이다.
+- [StatisticsQuery](../02_Systems/StatisticsQuery.md): 주 담당 책임. 조합·협력 책임은 해당 System과 Architecture를 따른다.
 
 # 제약 사항
 

@@ -1,0 +1,41 @@
+{
+    "Date":  "20261126",
+    "Command":  "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-TimePolicy.ps1",
+    "ExitCode":  0,
+    "ReferenceModel":  {
+                           "TimeSchema":  1,
+                           "Cases":  89,
+                           "Passed":  89,
+                           "ExpectedErrorCases":  28,
+                           "InputPreservationChecks":  89,
+                           "Failed":  0,
+                           "Failures":  [
+
+                                        ],
+                           "HostElapsedMilliseconds":  437,
+                           "Scope":  "Fixed-input .NET/PowerShell reference model; no real sleeping, Unity, lifecycle callback or device verification."
+                       },
+    "Mutations":  [
+                      {
+                          "Name":  "TruncateCounterDelta",
+                          "ExitCode":  1,
+                          "FailedCases":  4,
+                          "RequiredFailureDetected":  "mono-fraction-preserved"
+                      },
+                      {
+                          "Name":  "ExpireAfterBoundary",
+                          "ExitCode":  1,
+                          "FailedCases":  3,
+                          "RequiredFailureDetected":  "timer-at-end"
+                      },
+                      {
+                          "Name":  "ConsumeFailedInterval",
+                          "ExitCode":  1,
+                          "FailedCases":  1,
+                          "RequiredFailureDetected":  "ledger-failure-preserves"
+                      }
+                  ],
+    "StaticUnityReferenceRoot":  "C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.5f2\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api",
+    "StopwatchAndUtcApiSymbolsExist":  true,
+    "Scope":  "Reference metadata and host model only; no Unity build, Test Runner, Scene or device execution."
+}

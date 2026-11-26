@@ -1,0 +1,26 @@
+{
+    "timeSchema":  1,
+    "durationRepresentation":  "ExactNonNegativeRationalSeconds",
+    "monotonicSourceCandidate":  "Stopwatch.GetTimestamp/Frequency",
+    "requireVerifiedMonotonicSource":  true,
+    "utcSource":  "DateTimeOffset.UtcNow.UtcDateTime.Ticks",
+    "utcTicksPerSecond":  "10000000",
+    "utcTickMinimum":  "0",
+    "utcTickMaximum":  "3155378975999999999",
+    "counterMinimum":  "-9223372036854775808",
+    "counterMaximum":  "9223372036854775807",
+    "maxSegmentsPerBatch":  128,
+    "clockDomains":  [
+                         "ActivePlay",
+                         "Simulation"
+                     ],
+    "rollback":  "ZeroWithClockRollbackDiagnosticAndReanchor",
+    "sameTimeOrder":  [
+                          "Expire",
+                          "Production",
+                          "Input"
+                      ],
+    "discardUnprocessedElapsed":  false,
+    "offlineRewardCapSeconds":  null,
+    "implementationStatus":  "policy-tests-verified"
+}

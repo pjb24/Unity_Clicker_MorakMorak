@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-26",
+  "task": "Roadmap01.Phase01.Step06",
+  "status": "complete-design-and-host-verification",
+  "environment": {
+    "os": "Windows",
+    "host": "Windows PowerShell",
+    "unityExecuted": false,
+    "unityTestRunnerExecuted": false,
+    "buildExecuted": false,
+    "sceneOperationsExecuted": false,
+    "powerShellVersion": "5.1.26100.9818"
+  },
+  "commands": [
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-IdentifierPolicy.ps1",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-RuleDocuments.ps1",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-Architecture.ps1",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-NumericPolicy.ps1",
+    "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-TimePolicy.ps1"
+  ],
+  "identifier": {
+    "exitCode": 0,
+    "cases": 132,
+    "passed": 132,
+    "expectedErrors": 105,
+    "inputPreservationChecks": 132,
+    "featureRegistryEntries": 30,
+    "productContentStatus": "Not present; design fixtures only"
+  },
+  "mutations": [
+    {
+      "mutation": "omit-game-key",
+      "exitCode": 1,
+      "failedCases": 5
+    },
+    {
+      "mutation": "allow-uppercase",
+      "exitCode": 1,
+      "failedCases": 5
+    },
+    {
+      "mutation": "skip-content-reference",
+      "exitCode": 1,
+      "failedCases": 2
+    }
+  ],
+  "regression": {
+    "rules": {
+      "exitCode": 0,
+      "requiredDocuments": 8,
+      "checkedSections": 85,
+      "checkedLinks": 63
+    },
+    "architecture": {
+      "exitCode": 0,
+      "systems": 10,
+      "plannedAssemblies": 8,
+      "primaryFeatures": 30,
+      "templateSections": 130
+    },
+    "numeric": {
+      "exitCode": 0,
+      "cases": 88,
+      "passed": 88
+    },
+    "time": {
+      "exitCode": 0,
+      "cases": 89,
+      "passed": 89
+    }
+  },
+  "limits": [
+    "Host reference models are not product NUnit or Unity compile verification.",
+    "No actual product definitions, theme registry, filesystem save, payload migration or durable receipt implementation exists.",
+    "Existing six unresolved legacy GUID findings remain outside this change; see Step01 task."
+  ],
+  "manualWorkRequiredForThisStep": false,
+  "nextStep": 7,
+  "phase01Complete": false,
+  "staticChecks": {
+    "markdownFiles": 113,
+    "relativeLinks": 645,
+    "taskTemplateHeadings": 13,
+    "completedStepSixRows": 7,
+    "newFilesWhitespaceChecked": 6,
+    "powerShellParseErrors": 0
+  }
+}

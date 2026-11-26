@@ -1,0 +1,245 @@
+{
+    "identifierPolicySchema":  3,
+    "implementationStatus":  "policy-tests-verified",
+    "contentKinds":  [
+                         "resource",
+                         "automation",
+                         "upgrade",
+                         "item",
+                         "achievement",
+                         "condition",
+                         "milestone",
+                         "reward",
+                         "effect"
+                     ],
+    "definitionSchema":  1,
+    "saveSchema":  1,
+    "numericSchema":  1,
+    "timeSchema":  1,
+    "comparison":  "Ordinal",
+    "silentNormalization":  false,
+    "saveKeyPattern":  "saves/\u003cgameId\u003e/\u003cslotId\u003e/progress.json",
+    "featureRegistry":  [
+                            {
+                                "id":  "feature-0001",
+                                "documentName":  "FeatureConfiguration"
+                            },
+                            {
+                                "id":  "feature-0002",
+                                "documentName":  "AutoPurchase"
+                            },
+                            {
+                                "id":  "feature-0003",
+                                "documentName":  "OfflineProduction"
+                            },
+                            {
+                                "id":  "feature-0004",
+                                "documentName":  "Prestige"
+                            },
+                            {
+                                "id":  "feature-0005",
+                                "documentName":  "Resource"
+                            },
+                            {
+                                "id":  "feature-0006",
+                                "documentName":  "TapResource"
+                            },
+                            {
+                                "id":  "feature-0007",
+                                "documentName":  "AutomaticProduction"
+                            },
+                            {
+                                "id":  "feature-0008",
+                                "documentName":  "AutomationPurchase"
+                            },
+                            {
+                                "id":  "feature-0009",
+                                "documentName":  "TapUpgrade"
+                            },
+                            {
+                                "id":  "feature-0010",
+                                "documentName":  "ProductionUpgrade"
+                            },
+                            {
+                                "id":  "feature-0011",
+                                "documentName":  "AutomationCooldownUpgrade"
+                            },
+                            {
+                                "id":  "feature-0012",
+                                "documentName":  "CriticalTap"
+                            },
+                            {
+                                "id":  "feature-0013",
+                                "documentName":  "CriticalTapUpgrade"
+                            },
+                            {
+                                "id":  "feature-0014",
+                                "documentName":  "CriticalTapBonus"
+                            },
+                            {
+                                "id":  "feature-0015",
+                                "documentName":  "TapCombo"
+                            },
+                            {
+                                "id":  "feature-0016",
+                                "documentName":  "MilestoneBonus"
+                            },
+                            {
+                                "id":  "feature-0017",
+                                "documentName":  "ProductionBoost"
+                            },
+                            {
+                                "id":  "feature-0018",
+                                "documentName":  "ProductionReward"
+                            },
+                            {
+                                "id":  "feature-0019",
+                                "documentName":  "CooldownReward"
+                            },
+                            {
+                                "id":  "feature-0020",
+                                "documentName":  "PurchaseLimit"
+                            },
+                            {
+                                "id":  "feature-0021",
+                                "documentName":  "Inventory"
+                            },
+                            {
+                                "id":  "feature-0022",
+                                "documentName":  "ProductionBoostItem"
+                            },
+                            {
+                                "id":  "feature-0023",
+                                "documentName":  "InstantResourceItem"
+                            },
+                            {
+                                "id":  "feature-0024",
+                                "documentName":  "BulkPurchase"
+                            },
+                            {
+                                "id":  "feature-0025",
+                                "documentName":  "Achievements"
+                            },
+                            {
+                                "id":  "feature-0026",
+                                "documentName":  "ConditionalUnlock"
+                            },
+                            {
+                                "id":  "feature-0027",
+                                "documentName":  "Conditions"
+                            },
+                            {
+                                "id":  "feature-0028",
+                                "documentName":  "GrowthStatistics"
+                            },
+                            {
+                                "id":  "feature-0029",
+                                "documentName":  "NextGoal"
+                            },
+                            {
+                                "id":  "feature-0030",
+                                "documentName":  "LocalSave"
+                            }
+                        ],
+    "themeIds":  [
+                     "theme-0001",
+                     "theme-0002"
+                 ],
+    "themeRegistryStatus":  "design-examples-only",
+    "gameRegistryStatus":  "product-registry-not-created",
+    "identifierPattern":  "\\A(?\u003cprefix\u003e[a-z]+(?:-[a-z]+)*)-(?\u003cnumber\u003e[0-9]{4})\\z",
+    "identifierMaxLength":  96,
+    "numberDigits":  4,
+    "numberMinimum":  1,
+    "numberMaximum":  9999,
+    "reuseDeletedNumbers":  false,
+    "allocationStatus":  "contract-only; allocator not implemented",
+    "categories":  [
+                       {
+                           "prefix":  "game",
+                           "identifierKind":  "game"
+                       },
+                       {
+                           "prefix":  "feature",
+                           "identifierKind":  "feature"
+                       },
+                       {
+                           "prefix":  "theme",
+                           "identifierKind":  "theme"
+                       },
+                       {
+                           "prefix":  "slot",
+                           "identifierKind":  "slot"
+                       },
+                       {
+                           "prefix":  "resource",
+                           "identifierKind":  "content",
+                           "contentKind":  "resource"
+                       },
+                       {
+                           "prefix":  "automation",
+                           "identifierKind":  "content",
+                           "contentKind":  "automation"
+                       },
+                       {
+                           "prefix":  "upgrade",
+                           "identifierKind":  "content",
+                           "contentKind":  "upgrade"
+                       },
+                       {
+                           "prefix":  "item",
+                           "identifierKind":  "content",
+                           "contentKind":  "item"
+                       },
+                       {
+                           "prefix":  "achievement",
+                           "identifierKind":  "content",
+                           "contentKind":  "achievement"
+                       },
+                       {
+                           "prefix":  "condition",
+                           "identifierKind":  "content",
+                           "contentKind":  "condition"
+                       },
+                       {
+                           "prefix":  "milestone",
+                           "identifierKind":  "content",
+                           "contentKind":  "milestone"
+                       },
+                       {
+                           "prefix":  "reward",
+                           "identifierKind":  "content",
+                           "contentKind":  "reward"
+                       },
+                       {
+                           "prefix":  "effect",
+                           "identifierKind":  "content",
+                           "contentKind":  "effect"
+                       },
+                       {
+                           "prefix":  "upgrade-tap",
+                           "identifierKind":  "content",
+                           "contentKind":  "upgrade"
+                       },
+                       {
+                           "prefix":  "upgrade-production",
+                           "identifierKind":  "content",
+                           "contentKind":  "upgrade"
+                       },
+                       {
+                           "prefix":  "upgrade-automation-cooldown",
+                           "identifierKind":  "content",
+                           "contentKind":  "upgrade"
+                       },
+                       {
+                           "prefix":  "item-production-boost",
+                           "identifierKind":  "content",
+                           "contentKind":  "item"
+                       },
+                       {
+                           "prefix":  "item-instant-resource",
+                           "identifierKind":  "content",
+                           "contentKind":  "item"
+                       }
+                   ]
+}

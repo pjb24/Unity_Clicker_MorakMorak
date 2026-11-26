@@ -1,0 +1,1189 @@
+{
+  "timeSchema": 1,
+  "description": "Fixed samples and independent expected rational durations; no wall-clock sleeps or Unity execution.",
+  "cases": [
+    {
+      "id": "mono-zero",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "10",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "10",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "expected": "0/1"
+    },
+    {
+      "id": "mono-one-second",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "10",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "1010",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "expected": "1/1"
+    },
+    {
+      "id": "mono-fraction-preserved",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "0",
+        "frequency": "3",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "1",
+        "frequency": "3",
+        "epoch": "e1"
+      },
+      "expected": "1/3"
+    },
+    {
+      "id": "mono-nanosecond",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "0",
+        "frequency": "1000000000",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "1",
+        "frequency": "1000000000",
+        "epoch": "e1"
+      },
+      "expected": "1/1000000000"
+    },
+    {
+      "id": "mono-negative-origin",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "-2",
+        "frequency": "2",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "-1",
+        "frequency": "2",
+        "epoch": "e1"
+      },
+      "expected": "1/2"
+    },
+    {
+      "id": "mono-int64-subtraction-safe",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "-9223372036854775808",
+        "frequency": "1",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "9223372036854775807",
+        "frequency": "1",
+        "epoch": "e1"
+      },
+      "expected": "18446744073709551615/1"
+    },
+    {
+      "id": "mono-regression",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "5",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "4",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "error": "CounterRegression"
+    },
+    {
+      "id": "mono-epoch",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "0",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "1",
+        "frequency": "1000",
+        "epoch": "e2"
+      },
+      "error": "ClockDomainMismatch"
+    },
+    {
+      "id": "mono-frequency-change",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "0",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "1",
+        "frequency": "2000",
+        "epoch": "e1"
+      },
+      "error": "FrequencyChanged"
+    },
+    {
+      "id": "mono-zero-frequency",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "0",
+        "frequency": "0",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "1",
+        "frequency": "0",
+        "epoch": "e1"
+      },
+      "error": "InvalidFrequency"
+    },
+    {
+      "id": "mono-negative-frequency",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "0",
+        "frequency": "-1",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "1",
+        "frequency": "-1",
+        "epoch": "e1"
+      },
+      "error": "InvalidFrequency"
+    },
+    {
+      "id": "mono-counter-overflow",
+      "op": "Monotonic",
+      "previous": {
+        "counter": "0",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "current": {
+        "counter": "9223372036854775808",
+        "frequency": "1000",
+        "epoch": "e1"
+      },
+      "error": "CounterOutOfRange"
+    },
+    {
+      "id": "utc-one-tick",
+      "op": "UtcGap",
+      "previous": "621355968000000000",
+      "current": "621355968000000001",
+      "expected": "Accepted:1/10000000"
+    },
+    {
+      "id": "utc-equal",
+      "op": "UtcGap",
+      "previous": "621355968000000000",
+      "current": "621355968000000000",
+      "expected": "Accepted:0/1"
+    },
+    {
+      "id": "utc-rollback",
+      "op": "UtcGap",
+      "previous": "621355968000000000",
+      "current": "621355967999999999",
+      "expected": "ClockRollback:0/1"
+    },
+    {
+      "id": "utc-large-no-clamp",
+      "op": "UtcGap",
+      "previous": "621355968000000000",
+      "current": "621356256000000000",
+      "expected": "Accepted:28800/1"
+    },
+    {
+      "id": "utc-entire-range",
+      "op": "UtcGap",
+      "previous": "0",
+      "current": "3155378975999999999",
+      "expected": "Accepted:3155378975999999999/10000000"
+    },
+    {
+      "id": "utc-overflow",
+      "op": "UtcGap",
+      "previous": "0",
+      "current": "3155378976000000000",
+      "error": "TimestampOutOfRange"
+    },
+    {
+      "id": "utc-negative",
+      "op": "UtcGap",
+      "previous": "0",
+      "current": "-1",
+      "error": "TimestampOutOfRange"
+    },
+    {
+      "id": "utc-text-offset",
+      "op": "UtcText",
+      "text": "2026-11-26T09:00:00+09:00",
+      "expected": "639312480000000000"
+    },
+    {
+      "id": "utc-text-z",
+      "op": "UtcText",
+      "text": "2026-11-26T00:00:00Z",
+      "expected": "639312480000000000"
+    },
+    {
+      "id": "utc-text-fraction",
+      "op": "UtcText",
+      "text": "2026-11-26T00:00:00.0000001Z",
+      "expected": "639312480000000001"
+    },
+    {
+      "id": "utc-text-dst-offset",
+      "op": "UtcText",
+      "text": "2026-11-01T01:30:00-04:00",
+      "expected": "639291078000000000"
+    },
+    {
+      "id": "utc-text-dst-z",
+      "op": "UtcText",
+      "text": "2026-11-01T05:30:00Z",
+      "expected": "639291078000000000"
+    },
+    {
+      "id": "utc-text-ambiguous",
+      "op": "UtcText",
+      "text": "2026-11-26T00:00:00",
+      "error": "AmbiguousTimestamp"
+    },
+    {
+      "id": "utc-text-invalid-date",
+      "op": "UtcText",
+      "text": "2026-02-30T00:00:00Z",
+      "error": "InvalidTimestamp"
+    },
+    {
+      "id": "cycle-zero",
+      "op": "Cycle",
+      "period": "1",
+      "progress": "0",
+      "elapsed": "0",
+      "expected": "0|0/1"
+    },
+    {
+      "id": "cycle-before",
+      "op": "Cycle",
+      "period": "1",
+      "progress": "0",
+      "elapsed": "0.9999999",
+      "expected": "0|9999999/10000000"
+    },
+    {
+      "id": "cycle-at",
+      "op": "Cycle",
+      "period": "1",
+      "progress": "0",
+      "elapsed": "1",
+      "expected": "1|0/1"
+    },
+    {
+      "id": "cycle-after",
+      "op": "Cycle",
+      "period": "1",
+      "progress": "0",
+      "elapsed": "1.0000001",
+      "expected": "1|1/10000000"
+    },
+    {
+      "id": "cycle-multiple",
+      "op": "Cycle",
+      "period": "3",
+      "progress": "1",
+      "elapsed": "8",
+      "expected": "3|0/1"
+    },
+    {
+      "id": "cycle-decimal",
+      "op": "Cycle",
+      "period": "0.3",
+      "progress": "0",
+      "elapsed": "1",
+      "expected": "3|1/10"
+    },
+    {
+      "id": "cycle-third",
+      "op": "Cycle",
+      "period": "1/3",
+      "progress": "0",
+      "elapsed": "1",
+      "expected": "3|0/1"
+    },
+    {
+      "id": "cycle-tiny-period",
+      "op": "Cycle",
+      "period": "1e-1000",
+      "progress": "0",
+      "elapsed": "1",
+      "expected": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|0/1"
+    },
+    {
+      "id": "cycle-huge",
+      "op": "Cycle",
+      "period": "3",
+      "progress": "0",
+      "elapsed": "1e1000",
+      "expected": "3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333|1/1"
+    },
+    {
+      "id": "cycle-unchanged-period",
+      "op": "Cycle",
+      "period": "1",
+      "previousPeriod": "1",
+      "progress": "0.5",
+      "elapsed": "0.5",
+      "expected": "1|0/1"
+    },
+    {
+      "id": "cycle-zero-period",
+      "op": "Cycle",
+      "period": "0",
+      "progress": "0",
+      "elapsed": "1",
+      "error": "InvalidPeriod"
+    },
+    {
+      "id": "cycle-negative-period",
+      "op": "Cycle",
+      "period": "-1",
+      "progress": "0",
+      "elapsed": "1",
+      "error": "InvalidPeriod"
+    },
+    {
+      "id": "cycle-invalid-progress",
+      "op": "Cycle",
+      "period": "1",
+      "progress": "1",
+      "elapsed": "1",
+      "error": "InvalidProgress"
+    },
+    {
+      "id": "cycle-negative-progress",
+      "op": "Cycle",
+      "period": "1",
+      "progress": "-1",
+      "elapsed": "1",
+      "error": "InvalidProgress"
+    },
+    {
+      "id": "cycle-negative-elapsed",
+      "op": "Cycle",
+      "period": "1",
+      "progress": "0",
+      "elapsed": "-1",
+      "error": "InvalidDuration"
+    },
+    {
+      "id": "cycle-implicit-period-change",
+      "op": "Cycle",
+      "period": "0.5",
+      "previousPeriod": "1",
+      "progress": "0.25",
+      "elapsed": "1",
+      "error": "UnsupportedPeriodTransition"
+    },
+    {
+      "id": "split-tenths",
+      "op": "SplitCycle",
+      "period": "1",
+      "progress": "0",
+      "parts": [
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1"
+      ],
+      "expected": "1|0/1"
+    },
+    {
+      "id": "split-third-period",
+      "op": "SplitCycle",
+      "period": "1/3",
+      "progress": "0",
+      "parts": [
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1",
+        "0.1"
+      ],
+      "expected": "3|0/1"
+    },
+    {
+      "id": "split-progress",
+      "op": "SplitCycle",
+      "period": "2",
+      "progress": "1",
+      "parts": [
+        "0.25",
+        "0.25",
+        "0.5"
+      ],
+      "expected": "1|0/1"
+    },
+    {
+      "id": "split-tiny",
+      "op": "SplitCycle",
+      "period": "1",
+      "progress": "0",
+      "parts": [
+        "1e-1000",
+        "1e-1000",
+        "1e-1000"
+      ],
+      "expected": "0|3/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "timer-before",
+      "op": "Timer",
+      "start": "5",
+      "duration": "2",
+      "now": "4",
+      "expected": "NotStarted|2/1"
+    },
+    {
+      "id": "timer-start",
+      "op": "Timer",
+      "start": "5",
+      "duration": "2",
+      "now": "5",
+      "expected": "Active|2/1"
+    },
+    {
+      "id": "timer-before-end",
+      "op": "Timer",
+      "start": "5",
+      "duration": "2",
+      "now": "6.9999999",
+      "expected": "Active|1/10000000"
+    },
+    {
+      "id": "timer-at-end",
+      "op": "Timer",
+      "start": "5",
+      "duration": "2",
+      "now": "7",
+      "expected": "Expired|0/1"
+    },
+    {
+      "id": "timer-after-end",
+      "op": "Timer",
+      "start": "5",
+      "duration": "2",
+      "now": "8",
+      "expected": "Expired|0/1"
+    },
+    {
+      "id": "timer-fraction-end",
+      "op": "Timer",
+      "start": "0",
+      "duration": "1/3",
+      "now": "1/3",
+      "expected": "Expired|0/1"
+    },
+    {
+      "id": "timer-huge-start",
+      "op": "Timer",
+      "start": "1e1000",
+      "duration": "1",
+      "now": "1e1000",
+      "expected": "Active|1/1"
+    },
+    {
+      "id": "timer-huge-end",
+      "op": "Timer",
+      "start": "1e1000",
+      "duration": "1",
+      "now": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+      "expected": "Expired|0/1"
+    },
+    {
+      "id": "timer-zero-duration",
+      "op": "Timer",
+      "start": "0",
+      "duration": "0",
+      "now": "0",
+      "error": "InvalidDuration"
+    },
+    {
+      "id": "timer-negative-now",
+      "op": "Timer",
+      "start": "0",
+      "duration": "1",
+      "now": "-1",
+      "error": "InvalidDuration"
+    },
+    {
+      "id": "allocation-running",
+      "op": "Allocation",
+      "route": "Running",
+      "delta": "1/3",
+      "expected": "1/3|1/3"
+    },
+    {
+      "id": "allocation-paused",
+      "op": "Allocation",
+      "route": "GameplayPause",
+      "delta": "1e1000",
+      "expected": "0/1|0/1"
+    },
+    {
+      "id": "allocation-offline",
+      "op": "Allocation",
+      "route": "OfflineAccepted",
+      "raw": "100",
+      "approved": "40",
+      "expected": "0/1|40/1"
+    },
+    {
+      "id": "allocation-offline-off",
+      "op": "Allocation",
+      "route": "OfflineAccepted",
+      "raw": "100",
+      "approved": "0",
+      "expected": "0/1|0/1"
+    },
+    {
+      "id": "allocation-invalid",
+      "op": "Allocation",
+      "route": "OfflineAccepted",
+      "raw": "100",
+      "approved": "101",
+      "error": "InvalidOfflineAllocation"
+    },
+    {
+      "id": "lifecycle-suspend",
+      "op": "Lifecycle",
+      "state": "Running",
+      "event": "Suspend",
+      "expected": "Suspended|CaptureRunningAndOpenWall"
+    },
+    {
+      "id": "lifecycle-duplicate-suspend",
+      "op": "Lifecycle",
+      "state": "Suspended",
+      "event": "Suspend",
+      "expected": "Suspended|NoOp"
+    },
+    {
+      "id": "lifecycle-resume",
+      "op": "Lifecycle",
+      "state": "Suspended",
+      "event": "Resume",
+      "expected": "Running|CloseWallAndReanchor"
+    },
+    {
+      "id": "lifecycle-startup-resume",
+      "op": "Lifecycle",
+      "state": "Running",
+      "event": "Resume",
+      "expected": "Running|NoOp"
+    },
+    {
+      "id": "lifecycle-focus-lost",
+      "op": "Lifecycle",
+      "state": "Running",
+      "event": "FocusLost",
+      "expected": "Running|NoOp"
+    },
+    {
+      "id": "lifecycle-pause",
+      "op": "Lifecycle",
+      "state": "Running",
+      "event": "Pause",
+      "expected": "Paused|CaptureRunningAndStop"
+    },
+    {
+      "id": "lifecycle-resume-play",
+      "op": "Lifecycle",
+      "state": "Paused",
+      "event": "ResumePlay",
+      "expected": "Running|ReanchorWithoutOffline"
+    },
+    {
+      "id": "lifecycle-paused-suspend",
+      "op": "Lifecycle",
+      "state": "Paused",
+      "event": "Suspend",
+      "expected": "SuspendedPaused|OpenExcludedPausedWall"
+    },
+    {
+      "id": "lifecycle-paused-resume",
+      "op": "Lifecycle",
+      "state": "SuspendedPaused",
+      "event": "Resume",
+      "expected": "Paused|CloseExcludedWallAndReanchor"
+    },
+    {
+      "id": "lifecycle-duplicate-paused-resume",
+      "op": "Lifecycle",
+      "state": "Paused",
+      "event": "Resume",
+      "expected": "Paused|NoOp"
+    },
+    {
+      "id": "ledger-prefix",
+      "op": "Ledger",
+      "committed": "2",
+      "pending": [
+        "1/3",
+        "2/3"
+      ],
+      "take": 1,
+      "success": true,
+      "lastSequence": 0,
+      "sequence": 1,
+      "expected": "7/3|2/3|1|Applied"
+    },
+    {
+      "id": "ledger-all",
+      "op": "Ledger",
+      "committed": "2",
+      "pending": [
+        "1/3",
+        "2/3"
+      ],
+      "take": 2,
+      "success": true,
+      "lastSequence": 0,
+      "sequence": 1,
+      "expected": "3/1|0/1|0|Applied"
+    },
+    {
+      "id": "ledger-failure-preserves",
+      "op": "Ledger",
+      "committed": "2",
+      "pending": [
+        "1/3",
+        "2/3"
+      ],
+      "take": 1,
+      "success": false,
+      "lastSequence": 0,
+      "sequence": 1,
+      "expected": "2/1|1/1|2|Deferred"
+    },
+    {
+      "id": "ledger-already-applied",
+      "op": "Ledger",
+      "committed": "3",
+      "pending": [
+        "2"
+      ],
+      "take": 1,
+      "success": true,
+      "lastSequence": 1,
+      "sequence": 1,
+      "expected": "3/1|2/1|1|AlreadyApplied"
+    },
+    {
+      "id": "ledger-out-of-order",
+      "op": "Ledger",
+      "committed": "0",
+      "pending": [
+        "1"
+      ],
+      "take": 1,
+      "success": true,
+      "lastSequence": 1,
+      "sequence": 3,
+      "error": "OutOfOrder"
+    },
+    {
+      "id": "ledger-batch-boundary",
+      "op": "Ledger",
+      "committed": "0",
+      "pending": [
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128",
+        "1/128"
+      ],
+      "take": 128,
+      "success": true,
+      "lastSequence": 0,
+      "sequence": 1,
+      "expected": "1/1|0/1|0|Applied"
+    },
+    {
+      "id": "ledger-batch-overflow",
+      "op": "Ledger",
+      "committed": "0",
+      "pending": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "take": 129,
+      "success": true,
+      "lastSequence": 0,
+      "sequence": 1,
+      "error": "TimeBatchLimitExceeded"
+    },
+    {
+      "id": "ledger-huge-and-fraction",
+      "op": "Ledger",
+      "committed": "0",
+      "pending": [
+        "1e1000",
+        "1/3"
+      ],
+      "take": 1,
+      "success": true,
+      "lastSequence": 0,
+      "sequence": 1,
+      "expected": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/1|1/3|1|Applied"
+    },
+    {
+      "id": "capture-duplicate-sample",
+      "op": "Capture",
+      "previous": {
+        "counter": "0",
+        "frequency": "3",
+        "epoch": "e1"
+      },
+      "samples": [
+        {
+          "counter": "1",
+          "frequency": "3",
+          "epoch": "e1"
+        },
+        {
+          "counter": "1",
+          "frequency": "3",
+          "epoch": "e1"
+        },
+        {
+          "counter": "3",
+          "frequency": "3",
+          "epoch": "e1"
+        }
+      ],
+      "pending": "2",
+      "expected": "3/1|3"
+    },
+    {
+      "id": "capture-after-failed-ack",
+      "op": "Capture",
+      "previous": {
+        "counter": "3",
+        "frequency": "3",
+        "epoch": "e1"
+      },
+      "samples": [
+        {
+          "counter": "6",
+          "frequency": "3",
+          "epoch": "e1"
+        }
+      ],
+      "pending": "3",
+      "expected": "4/1|6"
+    },
+    {
+      "id": "order-boundaries",
+      "op": "Order",
+      "events": [
+        {
+          "id": "input2",
+          "time": "1",
+          "kind": "Input",
+          "sequence": 2
+        },
+        {
+          "id": "production",
+          "time": "1",
+          "kind": "Production",
+          "sequence": 0
+        },
+        {
+          "id": "early",
+          "time": "1/2",
+          "kind": "Input",
+          "sequence": 3
+        },
+        {
+          "id": "input1",
+          "time": "1",
+          "kind": "Input",
+          "sequence": 1
+        },
+        {
+          "id": "expiry",
+          "time": "1",
+          "kind": "Expire",
+          "sequence": 0
+        }
+      ],
+      "expected": "early,expiry,production,input1,input2"
+    },
+    {
+      "id": "order-duplicate-sequence",
+      "op": "Order",
+      "events": [
+        {
+          "id": "a",
+          "time": "1",
+          "kind": "Input",
+          "sequence": 1
+        },
+        {
+          "id": "b",
+          "time": "1",
+          "kind": "Input",
+          "sequence": 1
+        }
+      ],
+      "error": "InvalidTimeSequence"
+    },
+    {
+      "id": "ledger-zero-sequence",
+      "op": "Ledger",
+      "committed": "0",
+      "pending": [
+        "1"
+      ],
+      "take": 1,
+      "success": true,
+      "lastSequence": 0,
+      "sequence": 0,
+      "error": "InvalidTimeSequence"
+    },
+    {
+      "id": "ledger-fractional-prefix",
+      "op": "Ledger",
+      "committed": "0",
+      "pending": [
+        "1"
+      ],
+      "take": 0.5,
+      "success": true,
+      "lastSequence": 0,
+      "sequence": 1,
+      "error": "InvalidTimeSequence"
+    },
+    {
+      "id": "ledger-negative-prefix",
+      "op": "Ledger",
+      "committed": "0",
+      "pending": [
+        "1"
+      ],
+      "take": -1,
+      "success": true,
+      "lastSequence": 0,
+      "sequence": 1,
+      "error": "InvalidTimeSequence"
+    },
+    {
+      "id": "event-negative-sequence",
+      "op": "Order",
+      "events": [
+        {
+          "id": "x",
+          "time": "1",
+          "kind": "Input",
+          "sequence": -1
+        }
+      ],
+      "error": "InvalidTimeSequence"
+    },
+    {
+      "id": "lifecycle-invalid-state",
+      "op": "Lifecycle",
+      "state": "Other",
+      "event": "Suspend",
+      "error": "InvalidLifecycleEvent"
+    },
+    {
+      "id": "timer-negative-duration",
+      "op": "Timer",
+      "start": "0",
+      "duration": "-1",
+      "now": "0",
+      "error": "InvalidDuration"
+    }
+  ]
+}

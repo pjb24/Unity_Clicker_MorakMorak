@@ -6,6 +6,25 @@ Systems 영역에 존재하는 문서의 역할과 책임을 정의한다.
 
 ---
 
+# 시스템 목록
+
+아래 문서는 확정한 책임 경계이며 제품 코드 구현 완료를 의미하지 않는다. 조합·입출력 공통 계약·상태 소유권·예정 어셈블리는 [Architecture](../00_Project/ARCHITECTURE.md), 기계 검증용 그래프와 Feature 주 담당 연결은 [설계 맵](../00_Project/ARCHITECTURE_MAP.json)을 따른다.
+
+| System | 책임 |
+|---|---|
+| [GameConfiguration](GameConfiguration.md) | 동작·콘텐츠 정의 검증 |
+| [FeatureAvailability](FeatureAvailability.md) | 기능·항목의 실제 사용 가능 판정 |
+| [GameSession](GameSession.md) | 세션 수명·요청 조정·일관된 상태 게시 |
+| [GameState](GameState.md) | 값 상태와 순수 상태 전이 |
+| [ProgressRecords](ProgressRecords.md) | 조건·집계를 위한 사실 기록 |
+| [ConditionEvaluation](ConditionEvaluation.md) | 공통 조건 판정 |
+| [StatisticsQuery](StatisticsQuery.md) | 통계·목표 읽기 전용 조회 |
+| [SaveData](SaveData.md) | 스냅샷 저장 표현·복원 후보 |
+| [PlatformServices](PlatformServices.md) | 시계·난수·기기 저장의 실제 환경 연결 |
+| [GamePresentation](GamePresentation.md) | 테마·입력·화면·피드백 표현 |
+
+Theme는 GamePresentation이 담당하는 표현 경계이다. 별도 Theme Feature 문서는 현재 없으며 새 기능 동작을 이 목록에서 임의로 추가하지 않는다.
+
 # 목적
 
 Systems 영역은 시스템 책임을 관리한다.

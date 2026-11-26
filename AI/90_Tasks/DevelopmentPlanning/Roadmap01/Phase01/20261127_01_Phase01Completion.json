@@ -1,0 +1,101 @@
+{
+    "schemaVersion":  1,
+    "date":  "2026-11-27",
+    "task":  "Roadmap01.Phase01.Completion",
+    "status":  "Complete",
+    "phase01Complete":  true,
+    "step08Complete":  true,
+    "step09Complete":  true,
+    "phase02Started":  false,
+    "nextPhase":  "Roadmap01.Phase02 - Feature configuration and availability",
+    "evidenceBasis":  "Detailed user-provided NUnit failure logs, console status and restored full-suite result; accepted under VERIFICATION_RULE XML-or-user-report criterion.",
+    "projectEditorVersion":  "6000.3.5f2",
+    "baselineUserReport":  {
+                               "compilation":  "Success",
+                               "executed":  389,
+                               "passed":  389,
+                               "unexpectedCompilationDiagnostics":  false,
+                               "unexpectedTestDiagnostics":  false
+                           },
+    "mutationUserReports":  [
+                                {
+                                    "mode":  "DropSmallAddition",
+                                    "test":  "Numeric_huge_plus_one_ExpectedValue",
+                                    "outcome":  "Expected assertion failure",
+                                    "expectedStringLength":  1003,
+                                    "actualStringLength":  1003,
+                                    "firstDifferenceIndex":  1000,
+                                    "meaning":  "Expected +1 was lost in deliberately altered addition",
+                                    "durationSeconds":  "0.013"
+                                },
+                                {
+                                    "mode":  "LateExpiry",
+                                    "test":  "Time_timer_at_end_ExpectedValue",
+                                    "outcome":  "Expected assertion failure",
+                                    "expected":  "Expired|0/1",
+                                    "actual":  "Active|0/1",
+                                    "durationSeconds":  "0.013"
+                                },
+                                {
+                                    "mode":  "SharedGameKey",
+                                    "test":  "Identifier_Save_key_morakmorak_main_ExpectedValue",
+                                    "outcome":  "Expected assertion failure",
+                                    "expected":  "saves/game-0001/slot-0001/progress.json",
+                                    "actual":  "saves/shared/slot-0001/progress.json",
+                                    "durationSeconds":  "0.012"
+                                }
+                            ],
+    "restoredUserReport":  {
+                               "console":  "Policy mutation: None",
+                               "executed":  389,
+                               "passed":  389
+                           },
+    "unreported":  {
+                       "xmlPaths":  [
+
+                                    ],
+                       "separateDiscoveredCount":  null,
+                       "separateSkippedCount":  null
+                   },
+    "staticSourceObservation":  {
+                                    "sourcesChecked":  18,
+                                    "mismatches":  [
+
+                                                   ],
+                                    "activeMutationBackup":  false
+                                },
+    "knownFindings":  {
+                          "count":  6,
+                          "registry":  "Tools/Validation/KnownFindings.json",
+                          "followupDefined":  true,
+                          "resolved":  false,
+                          "wholeProjectErrorFree":  false
+                      },
+    "actionsByAI":  {
+                        "unityExecuted":  false,
+                        "unityTestRunnerExecuted":  false,
+                        "buildExecuted":  false,
+                        "sceneOperations":  false,
+                        "productSourceChanges":  false
+                    },
+    "initialEvidenceSnapshotsPreserved":  [
+                                              "20261126_13_Step08Preparation.json",
+                                              "20261126_14_Step09Phase01Review.json"
+                                          ],
+    "finalStaticValidation":  {
+                                  "RequiredChecklistComplete":  true,
+                                  "ExitCode":  1,
+                                  "TaskTemplateSections":  13,
+                                  "CSharpAssemblies":  7,
+                                  "ToolSelfTestsPassed":  40,
+                                  "KnownFindings":  6,
+                                  "NewFindings":  0,
+                                  "Status":  "KnownFindingsOnly",
+                                  "CSharpSources":  18,
+                                  "MarkdownFiles":  120,
+                                  "ToolSelfTests":  40,
+                                  "CSharpErrors":  0,
+                                  "Checks":  9,
+                                  "Links":  764
+                              }
+}

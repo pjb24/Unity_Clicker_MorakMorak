@@ -32,7 +32,7 @@
 
 # 관련 System
 
-없음. 시스템 책임은 아직 정의하지 않았다.
+- [GameState](../02_Systems/GameState.md): 주 담당 책임. 조합·협력 책임은 해당 System과 Architecture를 따른다.
 
 # 제약 사항
 

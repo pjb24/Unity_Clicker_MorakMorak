@@ -1,0 +1,35 @@
+{
+    "Date":  "20261126",
+    "Command":  "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-NumericPolicy.ps1",
+    "ExitCode":  0,
+    "ReferenceModel":  {
+                           "PolicySchema":  1,
+                           "Representation":  "ReducedBigIntegerRational",
+                           "Cases":  88,
+                           "Passed":  88,
+                           "ExpectedErrorCases":  28,
+                           "Failed":  0,
+                           "OperandPreservationChecks":  83,
+                           "Failures":  [
+
+                                        ],
+                           "HostElapsedMilliseconds":  327,
+                           "Runtime":  "4.0.30319.42000",
+                           "Scope":  "Host .NET/PowerShell reference model, not product Unit Test, Unity/IL2CPP, or Android performance."
+                       },
+    "Mutation":  "Drop right-hand addend to simulate ignoring production",
+    "MutationExitCode":  1,
+    "MutationFailedCases":  12,
+    "MutationDetectedHugePlusOneLoss":  true,
+    "StaticUnityReference":  "C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.5f2\\Editor\\Data\\UnityReferenceAssemblies\\unity-4.8-api\\System.Numerics.dll",
+    "RequiredBigIntegerApiSymbols":  [
+                                         "Parse",
+                                         "GreatestCommonDivisor",
+                                         "DivRem",
+                                         "Pow",
+                                         "Compare"
+                                     ],
+    "StaticApiCheckPassed":  true,
+    "ActualProductCodeChanged":  false,
+    "UnityExecution":  "Not performed; reference metadata read only"
+}

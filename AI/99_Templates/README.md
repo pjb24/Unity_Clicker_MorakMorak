@@ -140,7 +140,7 @@ System 또는 Feature로 분류되지 않는 작업에 사용한다.
 
 Templates 영역은 기록 형식만 관리한다.
 
-90_Tasks 영역은 실제 작업 기록만 관리한다.
+90_Tasks 영역은 작업 기록과 사용자가 요청한 실행 계획을 관리한다. 하위 폴더와 실행 계획의 저장 기준은 [Tasks 안내](../90_Tasks/README.md)를 따른다.
 
 ---
 
@@ -256,7 +256,7 @@ System 작업을 기록하는 경우
 
 ```text
 1. SYSTEM_TASK_TEMPLATE.md를 사용한다.
-2. 90_Tasks/YYYYMMDD_<그 날 작업 번호>_작업명.md 형식으로 네이밍을 사용한다.
+2. 90_Tasks/<작업 범주>/<필요한 주제 하위 폴더>/YYYYMMDD_<그 날 작업 번호>_작업명.md 형식으로 네이밍을 사용한다.
 ```
 
 ---
@@ -265,7 +265,7 @@ Feature 작업을 기록하는 경우
 
 ```text
 1. FEATURE_TASK_TEMPLATE.md를 사용한다.
-2. 90_Tasks/YYYYMMDD_<그 날 작업 번호>_작업명.md 형식으로 네이밍을 사용한다.
+2. 90_Tasks/<작업 범주>/<필요한 주제 하위 폴더>/YYYYMMDD_<그 날 작업 번호>_작업명.md 형식으로 네이밍을 사용한다.
 ```
 
 ---
@@ -274,7 +274,7 @@ Feature 작업을 기록하는 경우
 
 ```text
 1. GENERAL_TASK_TEMPLATE.md를 사용한다.
-2. 90_Tasks/YYYYMMDD_<그 날 작업 번호>_작업명.md 형식으로 네이밍을 사용한다.
+2. 90_Tasks/<작업 범주>/<필요한 주제 하위 폴더>/YYYYMMDD_<그 날 작업 번호>_작업명.md 형식으로 네이밍을 사용한다.
 ```
 
 ---
@@ -283,7 +283,7 @@ Feature 작업을 기록하는 경우
 
 ```text
 1. BUGFIX_TASK_TEMPLATE.md를 사용한다.
-2. 90_Tasks/YYYYMMDD_<그 날 작업 번호>_작업명.md 형식으로 네이밍을 사용한다.
+2. 90_Tasks/<작업 범주>/<필요한 주제 하위 폴더>/YYYYMMDD_<그 날 작업 번호>_작업명.md 형식으로 네이밍을 사용한다.
 ```
 
 ---

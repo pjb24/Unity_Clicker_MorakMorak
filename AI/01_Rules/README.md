@@ -32,6 +32,16 @@ Rules 영역은 작업 기록을 관리하지 않는다.
 
 Rules 영역에는 아래 문서가 존재해야 한다.
 
+아래 파일은 실제 적용 규칙이다. 같은 이름의 `_TEMPLATE.md`는 문서 작성 형식이며 실제 규칙으로 사용하지 않는다.
+
+- [AI 작업 원칙](AI_RULE.md)
+- [코드 스타일](CODING_STYLE.md)
+- [이벤트 규칙](EVENT_RULE.md)
+- [로그 규칙](LOGGING_RULE.md)
+- [조사 규칙](INVESTIGATION_RULE.md)
+- [구현 규칙](IMPLEMENTATION_RULE.md)
+- [검증 규칙](VERIFICATION_RULE.md)
+
 ```text
 AI_RULE.md
 

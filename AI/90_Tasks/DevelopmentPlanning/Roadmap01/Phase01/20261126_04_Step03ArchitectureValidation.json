@@ -1,0 +1,28 @@
+{
+    "Date":  "20261126",
+    "Command":  "powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-Architecture.ps1",
+    "ExitCode":  0,
+    "DesignValidation":  {
+                             "Systems":  10,
+                             "PlannedAssemblies":  8,
+                             "PrimaryFeatureMappings":  30,
+                             "CheckedTemplateSections":  130,
+                             "Errors":  [
+
+                                        ],
+                             "Limitations":  [
+                                                 "Design graph and document consistency only; no product implementation exists yet.",
+                                                 "No runtime behavior, actual asmdef references, Unity build or tests were executed."
+                                             ]
+                         },
+    "InvalidFixtureExitCode":  1,
+    "DetectedFixtureErrorKinds":  [
+                                      "Cycle in Systems",
+                                      "Cycle in Assemblies",
+                                      "Unknown reference",
+                                      "Runtime depends on Editor/Test",
+                                      "Pure assembly depends on platform assembly",
+                                      "Duplicate feature owner"
+                                  ],
+    "RuntimeTestExecution":  "Not performed; design only"
+}

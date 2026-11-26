@@ -1,0 +1,235 @@
+{
+    "schemaVersion":  1,
+    "status":  "design-only",
+    "graphSemantics":  {
+                           "systems":  "Allowed logical service/definition dependencies, including contract ports. Passed value snapshots and output delivery do not create reverse call edges.",
+                           "assemblies":  "Planned compile references; logical ports do not imply implementation references."
+                       },
+    "assemblies":  [
+                       {
+                           "id":  "MorakMorak.Contracts",
+                           "kind":  "Runtime",
+                           "pure":  true,
+                           "references":  [
+
+                                          ]
+                       },
+                       {
+                           "id":  "MorakMorak.Core",
+                           "kind":  "Runtime",
+                           "pure":  true,
+                           "references":  [
+                                              "MorakMorak.Contracts"
+                                          ]
+                       },
+                       {
+                           "id":  "MorakMorak.Application",
+                           "kind":  "Runtime",
+                           "pure":  true,
+                           "references":  [
+                                              "MorakMorak.Contracts",
+                                              "MorakMorak.Core"
+                                          ]
+                       },
+                       {
+                           "id":  "MorakMorak.Infrastructure",
+                           "kind":  "Runtime",
+                           "pure":  false,
+                           "references":  [
+                                              "MorakMorak.Contracts"
+                                          ]
+                       },
+                       {
+                           "id":  "MorakMorak.Presentation",
+                           "kind":  "Runtime",
+                           "pure":  false,
+                           "references":  [
+                                              "MorakMorak.Contracts",
+                                              "MorakMorak.Application"
+                                          ]
+                       },
+                       {
+                           "id":  "MorakMorak.Bootstrap",
+                           "kind":  "Runtime",
+                           "pure":  false,
+                           "references":  [
+                                              "MorakMorak.Contracts",
+                                              "MorakMorak.Core",
+                                              "MorakMorak.Application",
+                                              "MorakMorak.Infrastructure",
+                                              "MorakMorak.Presentation"
+                                          ]
+                       },
+                       {
+                           "id":  "MorakMorak.Editor",
+                           "kind":  "Editor",
+                           "pure":  false,
+                           "references":  [
+                                              "MorakMorak.Contracts",
+                                              "MorakMorak.Core",
+                                              "MorakMorak.Application",
+                                              "MorakMorak.Infrastructure",
+                                              "MorakMorak.Presentation"
+                                          ]
+                       },
+                       {
+                           "id":  "MorakMorak.Tests.EditMode",
+                           "kind":  "Test",
+                           "pure":  false,
+                           "references":  [
+                                              "MorakMorak.Contracts",
+                                              "MorakMorak.Core",
+                                              "MorakMorak.Application",
+                                              "MorakMorak.Infrastructure",
+                                              "MorakMorak.Presentation"
+                                          ]
+                       }
+                   ],
+    "systems":  [
+                    {
+                        "id":  "GameConfiguration",
+                        "document":  "AI/02_Systems/GameConfiguration.md",
+                        "assembly":  "MorakMorak.Core",
+                        "dependsOn":  [
+
+                                      ],
+                        "primaryFeatures":  [
+
+                                            ]
+                    },
+                    {
+                        "id":  "FeatureAvailability",
+                        "document":  "AI/02_Systems/FeatureAvailability.md",
+                        "assembly":  "MorakMorak.Core",
+                        "dependsOn":  [
+                                          "GameConfiguration"
+                                      ],
+                        "primaryFeatures":  [
+                                                "FeatureConfiguration"
+                                            ]
+                    },
+                    {
+                        "id":  "GameSession",
+                        "document":  "AI/02_Systems/GameSession.md",
+                        "assembly":  "MorakMorak.Application",
+                        "dependsOn":  [
+                                          "GameConfiguration",
+                                          "FeatureAvailability",
+                                          "GameState",
+                                          "ProgressRecords",
+                                          "ConditionEvaluation",
+                                          "StatisticsQuery",
+                                          "SaveData",
+                                          "PlatformServices"
+                                      ],
+                        "primaryFeatures":  [
+                                                "AutoPurchase",
+                                                "OfflineProduction",
+                                                "Prestige"
+                                            ]
+                    },
+                    {
+                        "id":  "GameState",
+                        "document":  "AI/02_Systems/GameState.md",
+                        "assembly":  "MorakMorak.Core",
+                        "dependsOn":  [
+                                          "GameConfiguration",
+                                          "FeatureAvailability"
+                                      ],
+                        "primaryFeatures":  [
+                                                "Resource",
+                                                "TapResource",
+                                                "AutomaticProduction",
+                                                "AutomationPurchase",
+                                                "TapUpgrade",
+                                                "ProductionUpgrade",
+                                                "AutomationCooldownUpgrade",
+                                                "CriticalTap",
+                                                "CriticalTapUpgrade",
+                                                "CriticalTapBonus",
+                                                "TapCombo",
+                                                "MilestoneBonus",
+                                                "ProductionBoost",
+                                                "ProductionReward",
+                                                "CooldownReward",
+                                                "PurchaseLimit",
+                                                "Inventory",
+                                                "ProductionBoostItem",
+                                                "InstantResourceItem",
+                                                "BulkPurchase",
+                                                "Achievements",
+                                                "ConditionalUnlock"
+                                            ]
+                    },
+                    {
+                        "id":  "ProgressRecords",
+                        "document":  "AI/02_Systems/ProgressRecords.md",
+                        "assembly":  "MorakMorak.Core",
+                        "dependsOn":  [
+
+                                      ],
+                        "primaryFeatures":  [
+
+                                            ]
+                    },
+                    {
+                        "id":  "ConditionEvaluation",
+                        "document":  "AI/02_Systems/ConditionEvaluation.md",
+                        "assembly":  "MorakMorak.Core",
+                        "dependsOn":  [
+                                          "ProgressRecords",
+                                          "FeatureAvailability"
+                                      ],
+                        "primaryFeatures":  [
+                                                "Conditions"
+                                            ]
+                    },
+                    {
+                        "id":  "StatisticsQuery",
+                        "document":  "AI/02_Systems/StatisticsQuery.md",
+                        "assembly":  "MorakMorak.Core",
+                        "dependsOn":  [
+                                          "GameState",
+                                          "ProgressRecords",
+                                          "FeatureAvailability"
+                                      ],
+                        "primaryFeatures":  [
+                                                "GrowthStatistics",
+                                                "NextGoal"
+                                            ]
+                    },
+                    {
+                        "id":  "SaveData",
+                        "document":  "AI/02_Systems/SaveData.md",
+                        "assembly":  "MorakMorak.Infrastructure",
+                        "dependsOn":  [
+                                          "PlatformServices"
+                                      ],
+                        "primaryFeatures":  [
+                                                "LocalSave"
+                                            ]
+                    },
+                    {
+                        "id":  "PlatformServices",
+                        "document":  "AI/02_Systems/PlatformServices.md",
+                        "assembly":  "MorakMorak.Infrastructure",
+                        "dependsOn":  [
+
+                                      ],
+                        "primaryFeatures":  [
+
+                                            ]
+                    },
+                    {
+                        "id":  "GamePresentation",
+                        "document":  "AI/02_Systems/GamePresentation.md",
+                        "assembly":  "MorakMorak.Presentation",
+                        "dependsOn":  [
+                                          "GameSession"
+                                      ],
+                        "primaryFeatures":  [
+
+                                            ]
+                    }
+                ]
+}

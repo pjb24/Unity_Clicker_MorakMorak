@@ -1,0 +1,10 @@
+{
+  "rootNamespace": "MorakMorak.Core",
+  "autoReferenced": true,
+  "includePlatforms": [],
+  "name": "MorakMorak.Core",
+  "references": [
+    "MorakMorak.Contracts"
+  ],
+  "noEngineReferences": true
+}

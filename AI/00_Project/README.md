@@ -36,6 +36,18 @@ PROJECT_OVERVIEW.md
 ARCHITECTURE.md
 
 PROJECT_MEMORY.md
+
+NUMERIC_POLICY.md
+
+NUMERIC_POLICY.json
+
+TIME_POLICY.md
+
+TIME_POLICY.json
+
+IDENTIFIER_POLICY.md
+
+IDENTIFIER_POLICY.json
 ```
 
 ---
@@ -75,6 +87,24 @@ PROJECT_MEMORY.md
 향후 작업 시 반드시 알아야 하는 사항을 기록한다.
 
 프로젝트 진행 과정에서 확인된 사실을 기록한다.
+
+---
+
+# NUMERIC_POLICY.md / NUMERIC_POLICY.json
+
+[수치 정책](NUMERIC_POLICY.md)은 내부 표현·연산·저장 숫자·표시 경계의 프로젝트 데이터 계약을 관리한다. [정책 JSON](NUMERIC_POLICY.json)은 해당 계약의 기계 판독 프로필을 관리한다. 특정 기능의 밸런스나 작업 결과를 이 문서에 저장하지 않는다.
+
+---
+
+# TIME_POLICY.md / TIME_POLICY.json
+
+[시간 정책](TIME_POLICY.md)은 시간 원천·유리수 초·UTC·수명·주기·원장·실패 계약을 관리한다. [시간 프로필](TIME_POLICY.json)은 해상도·범위·처리 순서·안전 한계를 기계 판독용으로 관리한다. 구체적인 오프라인 배율·보상 상한은 해당 Feature에서 관리한다.
+
+---
+
+# IDENTIFIER_POLICY.md / IDENTIFIER_POLICY.json
+
+[식별자 정책](IDENTIFIER_POLICY.md)과 [프로필](IDENTIFIER_POLICY.json)은 사람이 읽을 수 있는 ID·게임/슬롯 저장 키·버전·호환 및 이전 책임을 관리한다. 정의·저장 구현과 작업 증거는 해당 System·Task에서 관리한다.
 
 ---
 

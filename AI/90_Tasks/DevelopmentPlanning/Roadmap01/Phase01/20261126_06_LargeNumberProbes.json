@@ -1,0 +1,17 @@
+{
+    "Date":  "20261126",
+    "Runtime":  "4.0.30319.42000",
+    "DoubleMax":  "1.7976931348623157E+308",
+    "DoubleMaxTimes2IsInfinity":  true,
+    "Double2Pow53Plus1EqualsOriginal":  true,
+    "BigInteger10Pow1000Digits":  1001,
+    "BigIntegerPlus1Preserved":  true,
+    "BigIntegerSubtractRestoresOriginal":  true,
+    "ExactStringRoundTrip":  true,
+    "ExampleOnlyScaleDigits":  6,
+    "ScaledHugePlusOneResourcePreserved":  true,
+    "FractionCarryCreditedUnits":  "1",
+    "FractionCarryRemainder":  "0",
+    "UnityBuildOrTestsExecuted":  false,
+    "Note":  "Host .NET arithmetic probes, not product implementation or Android performance tests; scale 6 is an example, not a final policy."
+}

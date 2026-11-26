@@ -10,7 +10,47 @@
 
 # 시스템 구조
 
-구체적인 System 분리와 시스템 간 관계는 미정이다.
+아래는 확정한 논리적 책임 경계이다. 구현 완료 상태나 System별 단일 클래스를 의미하지 않는다. 시스템별 책임·입출력의 원본은 각 System 문서이며, 기능 규칙은 기존 Feature 문서를 따른다.
+
+| System | 독립 책임 | 예정 계층 |
+|---|---|---|
+| [GameConfiguration](../02_Systems/GameConfiguration.md) | 파생 게임·콘텐츠·밸런스 정의의 검증과 읽기 전용 구성 공급 | Core |
+| [FeatureAvailability](../02_Systems/FeatureAvailability.md) | 제작자 체크값과 실제 기능·항목 사용 가능 상태의 분리 | Core |
+| [GameSession](../02_Systems/GameSession.md) | 실행 수명·요청 조정·일관된 세션 상태의 게시 | Application |
+| [GameState](../02_Systems/GameState.md) | 게임 상태 데이터와 명령별 순수 상태 전이 | Core |
+| [ProgressRecords](../02_Systems/ProgressRecords.md) | 조건·집계에 필요한 사실 기록 데이터와 갱신 | Core |
+| [ConditionEvaluation](../02_Systems/ConditionEvaluation.md) | 공통 조건의 읽기 전용 판정 | Core |
+| [StatisticsQuery](../02_Systems/StatisticsQuery.md) | 통계·목표 안내용 읽기 전용 조회 | Core |
+| [SaveData](../02_Systems/SaveData.md) | 세션 스냅샷의 저장 표현 변환·복원 후보 반환 | Infrastructure |
+| [PlatformServices](../02_Systems/PlatformServices.md) | 시계·난수·기기 저장·앱 수명 입력의 실제 환경 연결 | Infrastructure |
+| [GamePresentation](../02_Systems/GamePresentation.md) | 테마 에셋·입력·플레이 화면·피드백의 표현 | Presentation |
+
+GameState는 거대한 MonoBehaviour나 단일 분기 관리자를 요구하지 않는다. 기능별 순수 전이 핸들러를 책임 내부에 두고 Feature의 독립성을 유지한다. 자동 생산 진행과 자동화 구매 명령은 다른 진입점이며 생산이 구매 핸들러를 호출하지 않는다.
+
+## 참조와 어셈블리 경계
+
+아래 이름은 예정 asmdef와 namespace 경계이며 아직 파일을 생성하지 않았다. 화살표는 참조하는 쪽에서 참조 대상 쪽으로 향한다. Contracts·Core·Application은 UnityEngine·UnityEditor·테마 에셋·직접 파일/시계 접근에 의존하지 않는 순수 C# 영역이다.
+
+| 예정 어셈블리 | 허용 프로젝트 참조 |
+|---|---|
+| MorakMorak.Contracts | 없음 |
+| MorakMorak.Core | Contracts |
+| MorakMorak.Application | Contracts, Core |
+| MorakMorak.Infrastructure | Contracts |
+| MorakMorak.Presentation | Contracts, Application |
+| MorakMorak.Bootstrap | Contracts, Core, Application, Infrastructure, Presentation |
+| MorakMorak.Editor | Contracts, Core, Application, Infrastructure, Presentation; Editor 전용 |
+| MorakMorak.Tests.EditMode | Contracts, Core, Application, Infrastructure; 테스트·Editor 전용 |
+
+Contracts에는 값·명령·스냅샷·오류와 외부 포트 인터페이스만 둔다. 기능 구현이나 실제 저장 경로·Unity 객체를 넣지 않는다. Bootstrap은 실제 포트 구현을 조합하는 유일한 조립 지점이며 다른 런타임이 Bootstrap을 역참조하지 않는다.
+
+GameSession이 SaveData·PlatformServices를 사용하는 것은 Contracts의 포트 호출이다. Application이 Infrastructure 구현을 참조하는 것을 뜻하지 않는다. 허용되는 시스템의 논리적 서비스/정의 의존성과 실제 어셈블리 참조는 [설계 맵](ARCHITECTURE_MAP.json)의 별도 그래프로 관리한다. 이미 전달된 값 스냅샷이나 출력 전달은 역방향 호출 간선으로 추가하지 않는다. 이 맵은 설계 검증 자료이며 게임 실행 설정이 아니다.
+
+## 상태 소유권
+
+실행 중 게시된 세션 루트의 소유자는 GameSession 하나이다. 루트에는 구성 revision, 게임 상태, 사실 기록과 상태 revision이 함께 들어간다. GameState와 ProgressRecords는 각 데이터의 의미·불변 조건과 **새 후보를 만드는 전이**를 소유하며 별도의 가변 라이브 상태 저장소를 두지 않는다.
+
+GameSession은 같은 입력 revision의 게임 상태 후보·사실 기록 후보·공통 조건 결과를 조정해 하나의 일관된 루트로 게시한다. 실패하거나 revision이 낡은 후보는 게시하지 않는다. 통계·화면·저장은 게시된 동일 스냅샷을 읽으며 직접 상태를 변경하지 않는다. 수량 차감·보상·업적 처리의 상세 동작은 해당 Feature와 후속 구현 단계에서 정의한다.
 
 # 기능 구조
 
@@ -96,17 +136,73 @@
 
 테마 표현과 게임 동작 설정을 구분하여 관리한다. 테마 교체를 위해 공통 게임 로직을 수정하지 않아도 되는 구조를 목표로 한다.
 
-구체적인 데이터 정의, 설정 전달 방식과 밸런스 설정 구조는 미정이다.
+## 데이터 분리
+
+- 수치 축약은 표현 경계에서 내부 값으로부터 표시 문자열을 만드는 단방향 변환이다. 게임 로직·조건·저장은 내부 수치 계약을 사용하며 표시 문자열이나 표시용 반올림 값을 입력으로 되돌리지 않는다. 구체 표시 규칙은 [Resource](../03_Features/Resource.md)를 따른다.
+- GameDefinitionSnapshot: 파생 게임 식별자, 콘텐츠·밸런스 정의, 구성 revision. 게임 동작을 정의하며 Unity 객체를 포함하지 않는다.
+- FeatureSelectionSnapshot: 제작자 체크값과 의존 정의. FeatureStateSnapshot: 구현 지원 여부·실제 상태·차단 원인/경로·평가 revision. 체크값을 판정 결과로 덮어쓰지 않는다.
+- ThemeDefinition: 표시 이름·텍스트·색상·이미지·사운드·피드백 매핑. GamePresentation이 관리하며 선택 키만 파생 게임 구성에서 참조한다. 가격·생산량·확률·저장 키를 테마로 바꾸지 않는다.
+- SessionSnapshot: 게시 revision, 구성 revision, GameStateSnapshot, FactSnapshot과 저장 메타데이터. 조회·저장에 전달하는 값이며 가변 내부 컬렉션을 노출하지 않는다.
+
+직렬화 원본은 Infrastructure의 정의 로더가 값으로 변환해 GameConfiguration에 전달한다. ScriptableObject·JSON 등 실제 작성 형식은 Phase 2~3에서 정한다. 내부 수치는 [수치 정책](NUMERIC_POLICY.md)의 BigInteger 유리수와 오차 0 계약, 시간은 [시간 정책](TIME_POLICY.md)의 유리수 초·단조 표본·UTC·정산 원장을 따른다. ID·최소 정의 입력·저장 소유 키·버전은 [식별자 정책](IDENTIFIER_POLICY.md)을 따른다. 여기의 계약 이름은 컴파일 가능한 타입 선언이 아니다.
+
+## 공통 입출력 계약
+
+| 계약 | 입력 | 출력과 실패 전달 |
+|---|---|---|
+| 구성 검증 | DefinitionBundle, 구현된 기능 목록 | 유효 구성 snapshot 또는 필드·대상·원인을 가진 구조화 오류; 실패 구성은 활성화하지 않음 |
+| 기능 판정 | 체크값, 의존 정의, 구현 지원 목록, 개별 항목 참조 | FeatureStateSnapshot 또는 구성 오류; 기본값·적용 시점 정책은 Phase 2 |
+| 세션 요청 | GameCommand 또는 Advance 요청, 예상 revision | 성공/거절/오류, 게시 revision, 변화·피드백 데이터; UI 객체를 전달하지 않음 |
+| 상태 전이 | 같은 revision의 게임 상태·기록·실제 기능 상태·정의·외부 입력 표본 | 변경 후보와 의미 있는 사실 delta, 또는 실패 사유; 입력 상태를 직접 수정하지 않음 |
+| 공통 조건 | 조건 정의, 같은 후보 상태·사실 기록, 실제 기능 상태 | 달성/미달성/차단과 원인; 보상 지급·체크값 변경은 하지 않음 |
+| 통계 조회 | 게시된 상태·기록, 조회 범주, 실제 기능 상태 | 읽기 전용 집계·표시 가능 범주·목표 추정 또는 미제공 사유 |
+| 시간·난수 공급 | 세션이 요청한 표본 | Epoch/Counter/Frequency와 UTC 순간 또는 공급 오류; 공통 경과는 정확한 유리수 초, 난수 분포는 해당 후속 정책 |
+| 저장 포트 | 읽기/쓰기 요청, 저장 식별 정보, 스냅샷 | 데이터 없음/성공/실패 구분, 복원 후보·메타데이터; 라이브 상태를 직접 교체하지 않음 |
+
+구매 명령은 수동·일괄·자동에서 같은 구매 전이 계약을 사용한다. 조회 결과는 명령 시점에 재검증하며 화면에 표시한 구매 가능 수량을 확정 상태로 사용하지 않는다. 아이템 소비와 효과 적용 등 함께 바뀌는 값은 같은 후보 전이에 포함한다.
 
 # 실행 흐름
 
-파생 게임의 테마와 기능 구성에 맞게 플레이를 제공한다. 초기화 순서와 설정 적용 시점은 미정이다.
+## 초기화 계약
+
+1. Bootstrap이 실제 시계·난수·저장·정의 로더·표현 포트를 준비하고 GameSession에 전달한다. 구체 Scene 연결 작업은 구현 시 사용자가 수행한다.
+2. GameConfiguration이 정의 원본을 검증해 불변 구성 후보를 만든다. 실패 시 초기화를 중단하고 구조화 오류를 호출자에 전달한다.
+3. FeatureAvailability가 실제 구현 목록과 체크값·의존성을 판정한다. 미구현 기능은 사용 가능으로 노출하지 않는다.
+4. GameSession은 유효 구성·기능 상태로 새 상태 후보 또는 저장 복원 후보를 준비한다. LocalSave가 차단되면 저장 포트를 호출하지 않는다. 저장 기능은 다른 독립 기능의 필수 초기화 의존성이 아니다.
+5. 복원 후보는 게임·구성·스키마·상태 검증 후 적용한다. 데이터 없음·손상·버전 불일치 시 새 게임 여부와 복구 정책은 Roadmap 03에서 확정한다. 오류를 조용한 새 게임으로 바꾸지 않는다.
+6. GameSession이 준비된 게임 상태·사실 기록을 일관된 세션 루트로 게시한다. 미완성 루트를 화면·저장에 노출하지 않는다.
+7. GamePresentation이 읽기 전용 상태와 테마를 연결하고 요청을 전달한다. 테마 실패·Theme Off가 자원·생산의 상위 차단으로 전파되지 않는다. 중립 표현·대체 테마의 상세 정책은 Phase 3에서 정한다.
+
+체크값 변경을 라이브 세션에 즉시 적용할지, 재시작할지는 Phase 2에서 결정한다. 경계상 요청된 구성 후보와 활성 revision을 분리하며 검증 중 상태가 게임 실행에 섞이지 않게 한다. 이 구조가 플레이 중 설정 변경 지원을 확정하는 것은 아니다.
+
+## 실행·저장 실패의 구분
+
+입력·시간 표본은 GameSession을 통해 순수 전이에 전달한다. 확정 상태 변화는 게시 후에 표현 알림과 저장 요청으로 이어진다. 알림 수신 실패나 일반 저장 실패가 이미 게시한 상태를 암묵적으로 되돌리지 않는다. 요청 결과는 게임 전이 결과와 저장 내구성 결과를 구분한다. 환생처럼 내구성 보장이 필요한 전환의 성공 기준은 해당 후속 Feature에서 정한다.
+
+시간 관측과 처리 완료는 다른 커서이다. GameSession은 관측된 미처리 구간을 보존하고, 게임 상태·기록·시간 게시와 해당 구간 차감을 함께 확정한다. 수치 작업 예산 초과는 시간을 소비한 성공으로 처리하지 않는다. Suspended 구간은 UTC 후보로 한 번만 경계화하고 단조 delta와 중복 적용하지 않는다. 상세한 활성/Simulation 시간 축과 실패 보존은 시간 정책을 따른다.
 
 # 저장 구조
 
 초기에는 서버 없이 기기에 진행 상태를 저장한다. 기능별 저장 대상은 관련 Feature 문서에서 관리한다.
 
-파생 게임별 저장 데이터 구분 방식과 기능 구성 변경 시 기존 저장 데이터의 처리 정책은 미정이다.
+SaveData는 값 스냅샷과 저장 표현의 변환·포트 호출을 담당하고 PlatformServices가 실제 기기 경로·읽기/쓰기를 제공한다. 복원 후보의 라이브 적용 권한은 GameSession에만 있다. 저장 포맷·원자적 파일 교체·주기·마이그레이션·오프라인 정산 정책은 Roadmap 03에서 구현한다. 게임/슬롯별 소유 키·최소 봉투 버전·호환 실패 보존은 [식별자 정책](IDENTIFIER_POLICY.md)을 따른다. 저장 데이터가 화면·테마 에셋을 직접 참조하지 않도록 한다.
+
+## 테스트 경계
+
+Core의 판정·상태 전이·기록·조건·조회는 값과 고정 입력만으로 EditMode Unit Test할 수 있게 한다. Application은 가짜 clock/random/save 포트를 주입해 초기화 실패·revision 충돌·후보 미게시·중복 요청 계약을 검증한다. 실제 Unity 시각이나 Scene은 테스트 입력의 원천이 아니다.
+
+| 경계 | 예정 사례 | 실행 단계 |
+|---|---|---|
+| 구성·기능 판정 | 잘못된 참조·순환·미구현·체크값 보존 | Phase 2 |
+| 수치·시간·ID | 경계·오류 표본·독립 기대값·저장 키 안정성 | Step 8 정책 C#·NUnit 작성; 사용자 실행 결과 대기 |
+| 상태·기록 게시 | 실패 시 기존 루트 보존, 같은 revision의 조회·기록 | 해당 게임 기능 구현 단계 |
+| 생산/구매 분리 | 구매 차단 상태에서도 주어진 생산 수단의 전이가 구매 핸들러 없이 계산됨 | Roadmap 02 |
+| 기록/통계 분리 | 통계 화면이 꺼져도 활성 조건에 필요한 기록은 유지됨 | Roadmap 05·07 |
+| 저장·표현 포트 | 실패·미제공·테마 변경이 순수 계산 계약을 바꾸지 않음 | Roadmap 03·Phase 3 |
+
+이는 테스트 설계이며 테스트 코드·실행 통과를 의미하지 않는다. AI는 코드와 정적 검토를 준비하고 Unity Test Runner는 사용자가 실행한다.
+
+Step 8에서 예정 8개 중 Contracts·Core·Application·Infrastructure·Presentation·Editor·Tests.EditMode의 실제 asmdef 7개와 공통 정책 코드를 작성했다. Bootstrap과 전체 게임 시스템은 후속 구현이다. Tests.EditMode는 표시 정책 검증을 위해 Presentation도 참조하며 런타임 역참조는 없다. NUnit 작성·정적 타입 분석과 실제 실행 통과는 구분하고 [Step 8 기록](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261126_13_Step08PolicyTests.md)에 사용자 결과를 남긴다.
 
 # 외부 시스템
 
