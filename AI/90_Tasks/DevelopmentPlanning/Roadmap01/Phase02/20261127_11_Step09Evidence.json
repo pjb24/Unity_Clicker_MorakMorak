@@ -1,0 +1,186 @@
+{
+    "Date":  "2026-11-27",
+    "Task":  "Roadmap01.Phase02.Step09",
+    "Status":  "Complete",
+    "Source":  "User report in current conversation",
+    "ConfiguredEditorVersion":  "6000.3.5f2 (3fa8bc678cb0)",
+    "ReportedEditorVersion":  "6000.3.5f2",
+    "ScriptCompilation":  "UserReportedSuccess",
+    "UnexpectedCompilationErrorsOrWarnings":  "UserReportedNone",
+    "ActualAttempted":  782,
+    "ActualPassed":  782,
+    "ActualDiscovered":  null,
+    "ActualFailed":  null,
+    "ActualSkipped":  null,
+    "UnexpectedTestErrorsOrWarnings":  "UserReportedNone",
+    "NUnitExecutedByAI":  false,
+    "UnityExecutedByAI":  false,
+    "BuildExecutedByAI":  false,
+    "SceneOperationsByAI":  false,
+    "ProductMutationAppliedByAI":  false,
+    "ProductSources":  72,
+    "SourceChangesFromStep08":  [
+
+                                ],
+    "ToolChangesFromStep08":  [
+
+                              ],
+    "ActiveFeatureMutationBackup":  false,
+    "UIVerification":  "UserAcceptedLatestCreatorWindow",
+    "MutationDetection":  [
+                              {
+                                  "RestoredTestPass":  "CoveredByFinal776Success",
+                                  "ExpectedFailure":  true,
+                                  "Id":  "ClearChildRequest",
+                                  "ActualFailure":  "Expected True but was False at parent roundtrip assertion",
+                                  "ExactBytesRestoredUserReported":  true
+                              },
+                              {
+                                  "RestoredTestPass":  "CoveredByFinal776Success",
+                                  "ExpectedFailure":  true,
+                                  "Id":  "IgnoreAdditionalDependency",
+                                  "ActualFailure":  "Missing feature-0030 RequestedOff dependency path at array index 1",
+                                  "ExactBytesRestoredUserReported":  true
+                              },
+                              {
+                                  "RestoredTestPass":  "CoveredByFinal776Success",
+                                  "ExpectedFailure":  true,
+                                  "Id":  "AllowUnimplementedOn",
+                                  "ActualFailure":  "Expected four NotImplemented causes/paths, actual empty list at array index 0",
+                                  "ExactBytesRestoredUserReported":  true
+                              }
+                          ],
+    "FinalPostMutationRunAll":  "UserReported782SuccessAfterAllCorrections20261129",
+    "RawUserReport":  [
+                          "Unity Script Compilation 성공함.",
+                          "Unity Script Compilation에 대한 예상치 못한 Error와 Warning 없음을 확인함.",
+                          "Edit Mode 테스트 776개 시도 및 성공함.",
+                          "Edit Mode 테스트 관련한 예상치 못한 Error와 Warning 없음을 확인함."
+                      ],
+    "StaticVerification":  {
+                               "Report":  "20261127_11_Step09StaticValidation.json",
+                               "Status":  "KnownFindingsOnly",
+                               "ExitCode":  1,
+                               "Checks":  14,
+                               "NewFindingCount":  0,
+                               "KnownFindingCount":  6,
+                               "BaselineAudit":  "20261127_10_Step08Audit.json"
+                           },
+    "FollowupReport":  {
+                           "File":  "20261127_12_Step09FollowupUserReport.txt",
+                           "SHA256":  "5C1FF3D9247D5D727A2E1A0ED3C70D3DD4C610C5542ACB1C54C0125D49E4A6B1",
+                           "AllThreeExactByteRestoresUserReported":  true,
+                           "FinalInspectMode":  "None",
+                           "FinalBackupExists":  false,
+                           "ThirdMutationActualFailure":  "Expected four NotImplemented causes/paths; actual empty list. Availability false guard remained intact.",
+                           "UIRequests":  [
+                                              "Wrap JSON text",
+                                              "Selectable/copyable reasons",
+                                              "Starter JSON on New Draft",
+                                              "GUI for future mutation actions"
+                                          ]
+                       },
+    "LatestEditorChangesVerification":  "UserReportedCompilation782SuccessLockCleanupAndUIAcceptance20261129",
+    "FollowupCode":  {
+                         "Task":  "20261127_12_Step09EditorUsability.md",
+                         "Audit":  "20261127_12_Step09FollowupAudit.json",
+                         "SourceCount":  72,
+                         "PriorUserVerifiedSourceCount":  71,
+                         "RuntimeModelAndTestsUnchanged":  true,
+                         "PostChangeUserVerification":  "CoveredByLatestUserSuccessReport20261129",
+                         "ReportedDiscoveryAndSkippedCounts":  null
+                     },
+    "LatestStaticVerification":  {
+                                     "Report":  "20261128_02_LockLifecycleStaticValidation.json",
+                                     "Audit":  "20261128_02_LockLifecycleAudit.json",
+                                     "Status":  "KnownFindingsOnly",
+                                     "Checks":  14,
+                                     "NewFindings":  0,
+                                     "KnownFindings":  6,
+                                     "SourceCount":  72,
+                                     "PlannedCases":  782,
+                                     "DoesNotVerifyUnityUIOrNUnit":  true
+                                 },
+    "SaveAsCorrection":  {
+                             "Date":  "2026-11-28",
+                             "Task":  "20261128_01_OperationAndSaveAsFix.md",
+                             "Audit":  "20261128_01_OperationAndSaveAsAudit.json",
+                             "UserClarification":  "일반 저장은 성공함. 다른 이름 저장에 대해 파일을 지정해서 저장할 때 실패함.",
+                             "Cause":  "Existing destination sent to create-new-only path; persistent lock file presence is not the cause",
+                             "SourceCount":  72,
+                             "LatestPlannedNUnit":  779,
+                             "PreviousReportedPassed":  776,
+                             "PreviousSuccessDoesNotVerifyCorrection":  true,
+                             "LatestUserCompilation":  "Success20261129",
+                             "LatestUserUI":  "CreatorWindowAccepted; no separate per-button measurement",
+                             "LatestUserNUnit":  782
+                         },
+    "LockLifecycleCorrection":  {
+                                    "Date":  "2026-11-28",
+                                    "Task":  "20261128_02_LockLifecycleFix.md",
+                                    "Audit":  "20261128_02_LockLifecycleAudit.json",
+                                    "Policy":  "FileShare.None and DeleteOnClose within using; no delete-after-unlock",
+                                    "LegacyFiles":  "Acquired and removed on next save of corresponding JSON",
+                                    "LatestPlannedNUnit":  782,
+                                    "LatestUserCompilation":  "Success20261129",
+                                    "LatestUserUI":  "LockCleanupUserReportedWorking",
+                                    "LatestUserNUnit":  782,
+                                    "ExistingUserLocksDeletedByAI":  false
+                                },
+    "Completion":  {
+                       "Date":  "2026-11-29",
+                       "Task":  "20261129_01_Step09Completion.md",
+                       "Source":  "Latest user message",
+                       "LatestRawUserReport":  [
+                                                   "Unity Script Compilation 성공함.",
+                                                   "Unity Script Compilation에 대한 예상치 못한 Error와 Warning 없음을 확인함.",
+                                                   "Edit Mode 테스트 782개 시도 및 성공함.",
+                                                   "Edit Mode 테스트 관련한 예상치 못한 Error와 Warning 없음을 확인함.",
+                                                   ".lock 파일 정리 정상 작용 확인함.",
+                                                   "제작자 창 UI 만족함."
+                                               ],
+                       "ComparedAudit":  "20261128_02_LockLifecycleAudit.json",
+                       "ComparedSources":  72,
+                       "SourceHashMismatches":  0,
+                       "ActualAsmdefs":  7,
+                       "MutationMode":  "None",
+                       "BackupExists":  false,
+                       "LatestAttempted":  782,
+                       "LatestPassed":  782,
+                       "LatestDiscovered":  null,
+                       "LatestFailedIndependentCount":  null,
+                       "LatestSkipped":  null,
+                       "NextStep":  10,
+                       "Phase2Complete":  false,
+                       "DocumentValidation":  {
+                                                  "StaticProject":  "Passed",
+                                                  "RuleDocuments":  "Passed",
+                                                  "Architecture":  "Passed",
+                                                  "GitDiffCheck":  "Passed",
+                                                  "ToolHashMismatches":  0,
+                                                  "UnityExecutedByAI":  false,
+                                                  "NUnitExecutedByAI":  false
+                                              }
+                   },
+    "LastUpdated":  "2026-11-29",
+    "Phase2Completion":  {
+                             "Date":  "2026-11-29",
+                             "Step10":  "Complete",
+                             "Phase2":  "Complete",
+                             "Task":  "20261129_02_Phase02Completion.md",
+                             "Audit":  "20261129_02_Phase02FinalAudit.json",
+                             "StaticReport":  "20261129_02_Phase02StaticValidation.json",
+                             "StaticStatus":  "KnownFindingsOnly",
+                             "NewFindings":  0,
+                             "KnownFindings":  6,
+                             "CurrentSourceHashChanges":  0,
+                             "Sources":  72,
+                             "Asmdefs":  7,
+                             "PlannedCases":  782,
+                             "UserReportedPassed":  782,
+                             "Next":  "Roadmap01.Phase03.Planning",
+                             "Roadmap01Complete":  false,
+                             "ProductCodeChangedByStep10":  false,
+                             "FurtherManualWorkRequired":  false
+                         }
+}

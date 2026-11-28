@@ -6,7 +6,7 @@ param(
 # Strict aggregate: known findings remain visible and retain exit code 1.
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = [IO.Path]::GetFullPath($ProjectRoot)
-$checks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','CSharpAnalysis','ValidationTools')
+$checks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','Phase02Contracts','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
 $results = [Collections.Generic.List[object]]::new()
 $newFindings = [Collections.Generic.List[object]]::new()
 $knownFindings = [Collections.Generic.List[object]]::new()
@@ -34,7 +34,10 @@ foreach ($check in $checks) {
         $newFindings.Add([PSCustomObject]@{Check=$check; Code='ToolFailure'; Message=$rawText.Substring(0,[Math]::Min(4000,$rawText.Length))})
     }
     $results.Add([PSCustomObject]@{Check=$check; ExitCode=$childCode; Report=$report})
-    if ($null -eq $report) { continue }
+    if ($null -eq $report -or $report -isnot [pscustomobject] -or $report.PSObject.Properties.Name -notcontains 'Errors' -or $report.Errors -isnot [array]) {
+        $newFindings.Add([PSCustomObject]@{Check=$check; Code='ToolFailure'; Message='Expected a JSON object with an Errors array; empty/null/malformed reports cannot pass.'})
+        continue
+    }
     $errors = @($report.Errors)
     foreach ($errorValue in $errors) {
         if ($null -eq $errorValue) { continue }

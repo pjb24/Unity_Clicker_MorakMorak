@@ -24,7 +24,7 @@
 
 # 정의 검증 입력과 참조
 
-정의의 최소 논리 입력은 아래 JSON 형태이다. 실제 ScriptableObject·JSON 작성 도구 선택은 Phase 2~3에서 결정하되 이 값 계약으로 변환한 후 검증한다.
+정의의 최소 논리 입력은 아래 JSON 형태이다. Phase 2의 기능 구성 원본은 이 schema 1을 유지하는 UTF-8 JSON으로 확정했다. 엄격 파싱·누락 체크값·기반 분류·후보 적용은 [GameConfiguration](../02_Systems/GameConfiguration.md)·[FeatureConfiguration](../03_Features/FeatureConfiguration.md)을 따른다. 전체 콘텐츠/테마 작성 도구는 Phase 3에서 구체화한다.
 
 ```json
 {
@@ -78,7 +78,7 @@
 - 불가피한 콘텐츠 ID 변경에는 sourceRevision·targetRevision·gameId와 명시적인 일대일 rename 목록을 둔다. 예: `automation-0002` → `automation-0004`. 동일 contentKind만 허용하고 이전/새 정의에 실제 존재하는 ID인지 검사한다. `upgrade-tap-0001` → `upgrade-production-0001`은 양쪽 모두 upgrade 종류이므로 명시적 계획의 후보가 될 수 있지만 자동 재분류는 하지 않는다.
 - 중복 source, 중복 target(자동 합산), 자기 매핑, 연쇄/순환 매핑, 게임 간 이전을 거부한다. 각 source는 target 정의에서 제거되고 각 target은 source 정의에 없던 ID여야 한다. 임의 문자열 치환을 하지 않는다. 미매핑 삭제·kind 전환·다대일 병합은 별도의 명시적 변환 계약과 테스트가 필요하며 공통 rename으로 처리하지 않는다.
 - rename 검증 성공은 실제 이전 완료가 아니다. Roadmap 03은 잔액·수량·누적 사실·구매/한도·조건 참조·원장·영수증 등 모든 참조를 후보에 함께 변환하고 무손실 검사 후 원자 적용해야 한다. 실패 시 원본·라이브 상태를 보존한다. 이 단계는 rename 계획 유효성만 호스트에서 검증한다.
-- Phase 2: 체크값 기본값·구성 적용 시점·On/Off 전환 정책·의존성 변화의 호환 판정. Phase 3: 테마 선택/표현의 독립성과 파생 게임 등록. Roadmap 03: 저장/콘텐츠 revision별 변환, 미지원 데이터 보존, 복구와 원자 쓰기. Step 8: 본 정책 순수 제품 코드와 NUnit 테스트, 사용자 Test Runner 실행.
+- Phase 2: [체크값 기본값·초기화 적용·On/Off 보존](../03_Features/FeatureConfiguration.md)과 [의존성/지원 변경의 호환 검토](../02_Systems/GameConfiguration.md)를 확정했으며 실제 구현은 후속 Step에서 수행한다. 기존 schema 1·ID 레지스트리와 ID 정책 검증 API는 유지한다. Phase 3: 테마 선택/표현의 독립성과 파생 게임 등록. Roadmap 03: 저장/콘텐츠 revision별 변환, 미지원 데이터 보존, 복구와 원자 쓰기. Phase 1의 본 정책 순수 코드/NUnit 사용자 결과는 기존 완료 증거를 따른다.
 
 # 검증과 완료 범위
 

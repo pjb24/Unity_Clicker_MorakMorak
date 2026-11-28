@@ -21,7 +21,7 @@ Implementation Roadmap 영역에 존재하는 문서의 역할과 책임을 정�
 
 각 문서의 개발 단계는 Phase 1부터 시작하는 내부 작업 순서이다. 전체 단계 번호는 문서 번호 01~08을 따른다.
 
-01 문서 Phase 1은 20261127 완료했다. 기본 컴파일·389개 성공과 결함 3종 검출·상태 None·복원 후 389개 성공을 사용자 보고로 확인하고 최종 대조를 마쳤다. 다음은 Phase 2 기능 구성·의존성 판정이며 아직 구현을 시작하지 않았다. 기존 GUID 6건은 별도 추적한다. 상세 상태는 [01 문서](IMPLEMENTATION_ROADMAP_01.md)를 따른다.
+Roadmap 01 Phase 1은 20261127, Phase 2는 [20261129 완료](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)했다. 최신 컴파일/782개 성공·창/잠금 확인과 기존 3종 결함 실패/복원·정적 검사를 최종 대조했다. Phase 3는 [실행 계획 작성 완료](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_03_Roadmap01Phase03Plan.md), 실행 Step 1~10 대기이다. Roadmap 01 전체·실제 게임/진행 저장은 완료하지 않았고 기존 GUID 6건은 별도 추적한다.
 
 개발 인원·투입 시간·목표 일정은 정해지지 않았으므로 날짜와 소요 기간을 확정하지 않는다.
 
@@ -236,3 +236,5 @@ Tasks 영역은 실제 작업 기록을 관리한다.
 Templates 영역은 문서 작성 형식을 관리한다.
 
 동일한 내용을 여러 영역에 중복 저장하지 않는다.
+
+현재 상세 상태와 후속 책임은 [Phase 2 최종 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다.

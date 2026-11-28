@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "suites": [
+    {"file":"NumericPolicyTests.cs","phase":1,"contract":"정확 수치·비교·표시/직렬화·예산 경계"},
+    {"file":"TimePolicyTests.cs","phase":1,"contract":"고정 시간·만료/주기·수명·오프라인 중복 보존"},
+    {"file":"IdentifierPolicyTests.cs","phase":1,"contract":"ID/정의/저장 소유권·참조/이전 오류"},
+    {"file":"FailurePreservationTests.cs","phase":1,"contract":"실패 후 수치/시간 원본 보존"},
+    {"file":"FeatureConfigurationTests.cs","phase":2,"step":2,"contract":"등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사"},
+    {"file":"FeatureDependencyGraphTests.cs","phase":2,"step":3,"contract":"전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬"},
+    {"file":"FeatureAvailabilityEvaluatorTests.cs","phase":2,"step":4,"contract":"독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산"},
+    {"file":"FeatureItemAvailabilityTests.cs","phase":2,"step":5,"contract":"항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산"},
+    {"file":"ConfigurationJsonCodecTests.cs","phase":2,"step":6,"contract":"엄격 JSON/중복·정수/Unicode/예산·명시/누락 왕복"},
+    {"file":"FeatureConfigurationWorkspaceTests.cs","phase":2,"step":6,"contract":"편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존"},
+    {"file":"ConfigurationStorageTests.cs","phase":2,"step":6,"contract":"물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존"},
+    {"file":"FeatureConfigurationEditorModelTests.cs","phase":2,"step":7,"contract":"판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원"}
+  ],
+  "caseSources": [
+    {"attribute":"TestCaseSource(typeof(PolicyCases), nameof(PolicyCases.Numeric))","fixture":"Tools/Validation/Fixtures/NumericPolicyCases.json","providerAnchor":"return Cases(\"NumericPolicyCases.json\", \"Numeric\");"},
+    {"attribute":"TestCaseSource(typeof(PolicyCases), nameof(PolicyCases.Time))","fixture":"Tools/Validation/Fixtures/TimePolicyCases.json","providerAnchor":"return Cases(\"TimePolicyCases.json\", \"Time\");"},
+    {"attribute":"TestCaseSource(typeof(PolicyCases), nameof(PolicyCases.Identifier))","fixture":"Tools/Validation/Fixtures/IdentifierPolicyCases.json","providerAnchor":"return Cases(\"IdentifierPolicyCases.json\", \"Identifier\");"},
+    {"attribute":"TestCaseSource(nameof(ChainTruthCases))","loopAnchor":"for (int mask = 0; mask < 64; mask++)","count":64}
+  ],
+  "mutations": [
+    {
+      "id":"ClearChildRequest",
+      "path":"Assets/MorakMorak/Runtime/Application/FeatureConfigurationEditorModel.cs",
+      "from":"features[featureId] = new FeatureSelection(featureId, useDefault ? false : requested, !useDefault, before.IsImplementationSupported);",
+      "to":"features[featureId] = new FeatureSelection(featureId, useDefault ? false : requested, !useDefault, before.IsImplementationSupported); if (featureId == \"feature-0005\" && !requested) { features[\"feature-0007\"] = new FeatureSelection(\"feature-0007\", false, true, features[\"feature-0007\"].IsImplementationSupported); }",
+      "test":"MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ParentOffOnRoundTrip_DoesNotRewriteChildSelections",
+      "expected":"상위 Off 직후 하위 Requested가 false로 변해 Is.True 단언이 실패해야 한다."
+    },
+    {
+      "id":"IgnoreAdditionalDependency",
+      "path":"Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+      "from":"foreach (FeatureBlockReason cause in states[requirement.RequiredFeatureId].BlockReasons)",
+      "to":"foreach (FeatureBlockReason cause in (requirement.Kind == FeatureRequirementKind.Additional ? new FeatureBlockReason[0] : states[requirement.RequiredFeatureId].BlockReasons))",
+      "test":"MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate",
+      "expected":"OfflineProduction의 LocalSave RequestedOff 원인/경로가 누락되어 두 원인의 정확한 배열 단언이 실패해야 한다."
+    },
+    {
+      "id":"AllowUnimplementedOn",
+      "path":"Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+      "from":"if (!selection.IsImplementationSupported)",
+      "to":"if (!selection.IsImplementationSupported && !selection.Requested)",
+      "test":"MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable",
+      "expected":"요청 On인 미구현의 차단 원인/경로가 누락되어 정확 배열 단언이 실패해야 한다. IsAvailable 자체는 값 계약의 별도 지원 검사로 false를 유지한다."
+    }
+  ]
+}

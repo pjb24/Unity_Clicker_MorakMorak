@@ -1,0 +1,209 @@
+1. 제작자 창 확인.
+예시 JSON 넣고 검증 확인함.
+- 결과 메시지 : `검증 완료, 아직 적용되지 않았습니다.`
+
+`Resource(feature-0005) Off 상태 확인` 조작
+- `AutomaticProduction(feature-0007)의 요청 On이 유지됨` 확인함.
+
+`Resource를 On → Off로 변경` 조작
+- `하위 요청값이 자동으로 지워지지 않음` 확인함.
+
+`OfflineProduction(feature-0003)의 비고 확인`
+```
+OfflineProduction (feature-0003) : 미구현
+OfflineProduction (feature-0003)
+Resource (feature-0005) : 설정 Off
+OfflineProduction (feature-0003) -> AutomaticProduction (feature-0007) -> Resource (feature-0005)
+Resource (feature-0005) : 미구현
+OfflineProduction (feature-0003) -> AutomaticProduction (feature-0007) -> Resource (feature-0005)
+AutomaticProduction (feature-0007) : 미구현
+OfflineProduction (feature-0003) -> AutomaticProduction (feature-0007)
+LocalSave (feature-0030) : 설정 Off
+OfflineProduction (feature-0003) -> LocalSave (feature-0030)
+LocalSave (feature-0030) : 미구현
+OfflineProduction (feature-0003) -> LocalSave (feature-0030)
+```
+
+`Apply 후 체크값 변경` 조작
+- `현재 편집값과 이전 적용값이 구분됨` 확인함.
+
+`JSON을 잠시 잘못 입력하고 검증` 조작
+- `오류가 표시되고 이전 적용값은 유지됨` 확인함.
+- Key Value에서 Value 부분의 임의 조작은 `초안 변경, 검증 필요`로 메시지가 발생함.
+- Key Value에서 Key 부분의 임의 조작은 `정의/작업 오류 (일반적인 기능 차단과 별개): MissingField, definition.featureFlags. 대상. 원인.` 으로 메시지가 발생함.
+- `id`의 값이 정의되지 않은 값으로 설정하면 `정의/작업 오류 (일반적인 기능 차단과 별개): UnknownFeature. definition.featureFlags[0].id. 대상 feature-0445. 원인.` 으로 메시지가 발생함.
+
+`Undo / Redo` 조작
+- `이전·다음 선택값으로 복원됨` 확인함.
+
+`임시 새 JSON 파일에 저장하고 재열기`
+- `하위 On이 유지되며 자동 Apply되지 않음` 확인함.
+- `저장`, `다른 이름 저장` 기능을 사용할 때, 이미 같은 이름을 가진 파일이 있으면 저장에 실패함.
+- 값을 변경하고 저장된 JSON 파일을 열려고 하면 `저장하지 않은 초안을 버리고 계속하시겠습니까?` 창이 나옴.
+- `계속`을 선택하면 열기를 한 JSON 파일에서 읽은 값들로 창의 값이 변경됨.
+- `열기`로 파일을 열면 `파일을 검증해 열었습니다. 자동 적용하지 않습니다.` 메시지가 표시됨.
+
+`저장하지 않고 수정한 뒤 창 닫기 시도`
+- `미저장 변경 안내가 표시됨. 취소해 창 유지 가능` 확인함.
+
+`창을 스크롤하며 확인`
+- `체크박스·설명·긴 원인/경로가 읽기 좋게 표시됨` 확인함.
+- `구성 JSON 초안. 자동 저장/ 자동 적용 없음`에 해당하는 입력 창에 들어가는 문자열이 창의 크기에 맞춰서 자동 줄바꿈하여 표시되도록 하면 좋겠음.
+- 각각의 feature들을 표시해주는 창에서 `비고.모든 차단 원인/경로` 메시지가 표시되는 부분의 내용을 복사하기 편하게 입력 창으로 바꾸는게 좋겠어.
+
+제작자 창을 처음 시작할 때 시작 템플릿을 모르면 사용하기 어렵다.
+`새 초안` 버튼을 사용할 때 시작 템플릿 JSON 형식을 제공하는 것이 좋겠다.
+
+---
+
+2. 결함 3종 확인
+
+상태 확인
+```
+PS C:\Unity\Unity_Clicker_MorakMorak> powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-FeatureMutation.ps1 -Mode Inspect
+{
+    "Mode":  "None",
+    "BackupExists":  false,
+    "Errors":  [
+
+               ],
+    "Scope":  "Inspection only; no source edits or tests"
+}
+```
+
+첫번째 결함 적용
+```
+PS C:\Unity\Unity_Clicker_MorakMorak> powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-FeatureMutation.ps1 -Mode Apply -Mutation ClearChildRequest
+{
+    "Mode":  "ClearChildRequest",
+    "Path":  "Assets/MorakMorak/Runtime/Application/FeatureConfigurationEditorModel.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ParentOffOnRoundTrip_DoesNotRewriteChildSelections",
+    "Expected":  "상위 Off 직후 하위 Requested가 false로 변해 Is.True 단언이 실패해야 한다.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`ParentOffOnRoundTrip_DoesNotRewriteChildSelections` 테스트 실패함.
+```
+ParentOffOnRoundTrip_DoesNotRewriteChildSelections (0.033s)
+---
+  Expected: True
+  But was:  False
+
+---
+at MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ParentOffOnRoundTrip_DoesNotRewriteChildSelections () [0x0005b] in Assets\MorakMorak\Tests\EditMode\FeatureConfigurationEditorModelTests.cs:100
+```
+
+첫번째 결함 복원
+```
+PS C:\Unity\Unity_Clicker_MorakMorak> powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-FeatureMutation.ps1 -Mode Restore
+{
+    "Mode":  "None",
+    "RestoredExactBytes":  true,
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+두번째 결함 적용
+```
+PS C:\Unity\Unity_Clicker_MorakMorak> powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-FeatureMutation.ps1 -Mode Apply -Mutation IgnoreAdditionalDependency
+{
+    "Mode":  "IgnoreAdditionalDependency",
+    "Path":  "Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate",
+    "Expected":  "OfflineProduction의 LocalSave RequestedOff 원인/경로가 누락되어 두 원인의 정확한 배열 단언이 실패해야 한다.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate` 테스트 실패함.
+```
+Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate (0.028s)
+---
+  Expected is <System.String[2]>, actual is <System.Collections.Generic.List`1[System.String]> with 1 elements
+  Values differ at index [1]
+  Missing:  < "feature-0030|RequestedOff|feature-0003>feature-0030" >
+---
+at MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate () [0x000b4] in Assets\MorakMorak\Tests\EditMode\FeatureAvailabilityEvaluatorTests.cs:76
+```
+
+두번째 결함 복원
+```
+PS C:\Unity\Unity_Clicker_MorakMorak> powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-FeatureMutation.ps1 -Mode Restore
+{
+    "Mode":  "None",
+    "RestoredExactBytes":  true,
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+세번째 결함 적용
+```
+PS C:\Unity\Unity_Clicker_MorakMorak> powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-FeatureMutation.ps1 -Mode Apply -Mutation AllowUnimplementedOn
+{
+    "Mode":  "AllowUnimplementedOn",
+    "Path":  "Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable",
+    "Expected":  "전부 On/제품 지원 비어 있음에서 IsAvailable이 true가 되어 Is.False 단언이 실패해야 한다.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable` 테스트 실패함.
+```
+Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable (0.027s)
+---
+  Expected is <System.String[4]>, actual is <System.Collections.Generic.List`1[System.String]> with 0 elements
+  Values differ at index [0]
+  Missing:  < "feature-0003|NotImplemented|feature-0003", "feature-0005|NotImplemented|feature-0003>feature-0007>feature-0005", "feature-0007|NotImplemented|feature-0003>feature-0007"... >
+---
+at MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable () [0x000ee] in Assets\MorakMorak\Tests\EditMode\FeatureAvailabilityEvaluatorTests.cs:139
+```
+
+세번째 결함 복원
+```
+PS C:\Unity\Unity_Clicker_MorakMorak> powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-FeatureMutation.ps1 -Mode Restore
+{
+    "Mode":  "None",
+    "RestoredExactBytes":  true,
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+결함 모두 복원 후 상태 확인
+```
+PS C:\Unity\Unity_Clicker_MorakMorak> powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-FeatureMutation.ps1 -Mode Inspect
+{
+    "Mode":  "None",
+    "BackupExists":  false,
+    "Errors":  [
+
+               ],
+    "Scope":  "Inspection only; no source edits or tests"
+}
+```
+
+EditMode 테스트 776개 성공함.
+
+
+*다음부터는 결함 같은걸 적용할 때 사람이 사용하기 더 쉽게 GUI를 사용해서 적용할 수 있도록 만들어줘. CLI는 사람이 쓰기 힘들어.*
+
+Unity 버전: 6000.3.5f2

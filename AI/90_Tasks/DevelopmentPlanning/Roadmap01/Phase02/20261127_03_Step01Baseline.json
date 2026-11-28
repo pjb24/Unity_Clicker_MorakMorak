@@ -1,0 +1,490 @@
+﻿{
+    "date":  "2026-11-27",
+    "task":  "Roadmap01.Phase02.Step01",
+    "sourceChecks":  [
+                         {
+                             "Path":  "Assets/MorakMorak/Editor/PolicyMutationMenu.cs",
+                             "SHA256":  "46A916037D78767CA33BBC0FAEF23F526BD0EFADC594FDF0885B08D12224422E",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Application/ClockCaptureState.cs",
+                             "SHA256":  "0B413D97643719CB03A9D782ED82A0939FD2416CA12765E13E6B1F58AE140F21",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Application/PendingTimeState.cs",
+                             "SHA256":  "7BDDA5E7F9A583F099676E9F732A0BA7F7E89A595F4FB5971BBC185EA604375E",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Contracts/ExactValue.cs",
+                             "SHA256":  "41A1CB816C9D925D8CF9EBC2B0F42ABAFC4543F0515D9977FC5CFE7E755076DD",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Contracts/NumericBudget.cs",
+                             "SHA256":  "2FCEAFCBE781B7C11124E9533656A389ED4581C1530C2E3306FFB5839A443880",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Contracts/PolicyException.cs",
+                             "SHA256":  "E3F9293B8E499C674313F6E2FEA2374A2A6DD73D82AFE8094D48E00E5C1251B9",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Core/IdentifierCatalog.cs",
+                             "SHA256":  "0EB14CB5F10464201603BD818DD8E33CE0914D4D8FF188CAB70BE9E2BAAA4DA2",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Core/IdentifierPolicy.cs",
+                             "SHA256":  "80162BFA62EAB697CF4BEAA14B95D5248B47D4582B09D79314D53D3EF7903FA7",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Core/NumericPolicy.cs",
+                             "SHA256":  "EAF876A63371072285ADA7465C6412D350F214CAE86D250D57364077D0010E75",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Core/TimePolicy.cs",
+                             "SHA256":  "769A0C480E7B812E33492E6AEBDDE0173537D09A685E68897D2BC8528E455345",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Infrastructure/NumericSavePolicy.cs",
+                             "SHA256":  "DF08277D19B21969F1526720EFB193D3F3A1DE0FE2901A2838FBCB06DBC01CB9",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Runtime/Presentation/NumberFormatter.cs",
+                             "SHA256":  "27244E4F4E2CEC9A04E44BE943096EEB687536F464457A201240A81F5AABC6B4",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Tests/EditMode/FailurePreservationTests.cs",
+                             "SHA256":  "249B6BAAC5527D7F5EF8EF33B039C9D1B3D7066794A795D7376E60E5A70BC0A9",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Tests/EditMode/FixtureJson.cs",
+                             "SHA256":  "49E15BD08A8E4AA971BAD6BEF28AA749180A1D145666855BBB3B0DEF146BB3EE",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Tests/EditMode/IdentifierPolicyTests.cs",
+                             "SHA256":  "1163A09CC4A8814AE0F125CA7C94817CC9CDB973192BFC0EFD25FF3B21FEB272",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Tests/EditMode/NumericPolicyTests.cs",
+                             "SHA256":  "48873B4F9989F2348B5BE5F39F80FA685417F60424B436E36967353DDBA61BFC",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Tests/EditMode/PolicyCases.cs",
+                             "SHA256":  "CAB9170CCD06427B35CAC1F3D4ECC7A2025FAD6D04D759D9FF7AA1BEBFC983F2",
+                             "MatchesPhase01":  true
+                         },
+                         {
+                             "Path":  "Assets/MorakMorak/Tests/EditMode/TimePolicyTests.cs",
+                             "SHA256":  "1A1D7BB9272A2303BAEBC7F4A74C4F8A542592B050971F18F5A1E90D610929A9",
+                             "MatchesPhase01":  true
+                         }
+                     ],
+    "assetHashes":  [
+                        {
+                            "Path":  "Assets/MorakMorak/Editor.meta",
+                            "SHA256":  "E3A676CFAFFF250CED3FD891194CFE78B193E66B1937C8C5C4CEC504F1A5F915"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime.meta",
+                            "SHA256":  "379493C64A6D2EAE2C0E4328E50AB42414F2CE9625894F0C48BBE182FF1FC88B"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests.meta",
+                            "SHA256":  "27EFE053E301641A71233649F603F5F28A924ACA92CC4F3F21344470187B0CBA"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Editor/MorakMorak.Editor.asmdef",
+                            "SHA256":  "CFFE6F11979267FACE454D5E1D11D2AF8ADA7EB7CB06C50C66B5ED09B1EE101C"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Editor/MorakMorak.Editor.asmdef.meta",
+                            "SHA256":  "868FE3327A3DA1709D76A6E1CABD1A18FEB10ADF61B4F9F5A50412CB328B3FE8"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Editor/PolicyMutationMenu.cs",
+                            "SHA256":  "46A916037D78767CA33BBC0FAEF23F526BD0EFADC594FDF0885B08D12224422E"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Editor/PolicyMutationMenu.cs.meta",
+                            "SHA256":  "58D0E68412249601164905231BCC1CD2AFEF0FE40DCE03C4D32C95F4B4F2B981"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Application.meta",
+                            "SHA256":  "7C3D37A137B9572F5A4429C6B7AADDE66FD17FE91CA4B91207E24F35C293A268"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts.meta",
+                            "SHA256":  "1D74A005D1B0B38CA909D8CD5DA68DFE44E55AB21AEB34C74870963F5828BD2F"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core.meta",
+                            "SHA256":  "1166932F002854E4724066A88829611913A4955F7328D2F1D3412EE34F2ED5B8"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Infrastructure.meta",
+                            "SHA256":  "1005E67D54B5DBD47F507AD5CC758AA6BD2846FF446216937ED1FCA822E15591"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Presentation.meta",
+                            "SHA256":  "25F348BA11A881ADBC046615A20C3F52DB14B646255A52A19E2F7CE3270D5675"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Application/ClockCaptureState.cs",
+                            "SHA256":  "0B413D97643719CB03A9D782ED82A0939FD2416CA12765E13E6B1F58AE140F21"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Application/ClockCaptureState.cs.meta",
+                            "SHA256":  "963DFF7F8B023D870C5BD4A43066F3C7F48FBC196DEEFB318E0CCAE1C1241B20"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Application/MorakMorak.Application.asmdef",
+                            "SHA256":  "FB0723C3441F5B2DFEE7FC6DE6D8DDEB2DAA3164EEED734196CD38BC5F11560E"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Application/MorakMorak.Application.asmdef.meta",
+                            "SHA256":  "8D013E4A9D150AD917395DAA2FA1B649749A6B70AA211ACBA7BC756DCD5D1575"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Application/PendingTimeState.cs",
+                            "SHA256":  "7BDDA5E7F9A583F099676E9F732A0BA7F7E89A595F4FB5971BBC185EA604375E"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Application/PendingTimeState.cs.meta",
+                            "SHA256":  "59DCD4D5B527F301C4E8F7FFD494AF6633968A360165573E21D8DB32780AD253"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts/ExactValue.cs",
+                            "SHA256":  "41A1CB816C9D925D8CF9EBC2B0F42ABAFC4543F0515D9977FC5CFE7E755076DD"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts/ExactValue.cs.meta",
+                            "SHA256":  "8C0655FE235AA70ABE23194E190A7A9C5F567F13DD66DCEBDBB80045F5D48B38"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts/MorakMorak.Contracts.asmdef",
+                            "SHA256":  "D80A9BE0184E56F9C5C3CB287AC5711D7FEB569D165CBDB7E96F7D5EA18080FB"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts/MorakMorak.Contracts.asmdef.meta",
+                            "SHA256":  "9D13A3AB81A1C45ED051B98D0EC87E323F206E55647CFC040DD208927BC8A863"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts/NumericBudget.cs",
+                            "SHA256":  "2FCEAFCBE781B7C11124E9533656A389ED4581C1530C2E3306FFB5839A443880"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts/NumericBudget.cs.meta",
+                            "SHA256":  "872FD628DF51C73820DF449C6B6208D6AA7A53DA33AEF189BC127F66060C1043"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts/PolicyException.cs",
+                            "SHA256":  "E3F9293B8E499C674313F6E2FEA2374A2A6DD73D82AFE8094D48E00E5C1251B9"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Contracts/PolicyException.cs.meta",
+                            "SHA256":  "DC0ED268A2C1987F97BDFEF757C75E421794DF1829C4B823213E9B3E1ECE8B76"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/IdentifierCatalog.cs",
+                            "SHA256":  "0EB14CB5F10464201603BD818DD8E33CE0914D4D8FF188CAB70BE9E2BAAA4DA2"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/IdentifierCatalog.cs.meta",
+                            "SHA256":  "DBFAC4C0B092890AD62C2A80021A03AC641A20C11DB846ED03BE4477DCF2ECE8"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/IdentifierPolicy.cs",
+                            "SHA256":  "80162BFA62EAB697CF4BEAA14B95D5248B47D4582B09D79314D53D3EF7903FA7"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/IdentifierPolicy.cs.meta",
+                            "SHA256":  "54A3BE8E683773E9C4E39EC14D8CA46F14898498EF626486AF25DE49F8119104"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/MorakMorak.Core.asmdef",
+                            "SHA256":  "9E1055F36DB37FC0B35778F28FF8EE454BE126A8CCFBA52852D0FE111B5C0826"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/MorakMorak.Core.asmdef.meta",
+                            "SHA256":  "88355B99A99D867B9E6FB999FDA03F731B1381750D6517B6BEC7BAD0D80E2557"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/NumericPolicy.cs",
+                            "SHA256":  "EAF876A63371072285ADA7465C6412D350F214CAE86D250D57364077D0010E75"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/NumericPolicy.cs.meta",
+                            "SHA256":  "697E70538E60FBCD8406A11BA5DB639F6F17982CCCABA396D28E200E2EA3AFDE"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/TimePolicy.cs",
+                            "SHA256":  "769A0C480E7B812E33492E6AEBDDE0173537D09A685E68897D2BC8528E455345"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Core/TimePolicy.cs.meta",
+                            "SHA256":  "AD1EC3D2BC68005F7B45417849B1C03FC6AE238A25D7D4CDE491655064552C15"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Infrastructure/MorakMorak.Infrastructure.asmdef",
+                            "SHA256":  "24D1BA9CAF787BCF706036A1FBB290593446EAECD841D715B2A28FD829F0BB13"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Infrastructure/MorakMorak.Infrastructure.asmdef.meta",
+                            "SHA256":  "D17BB4F006A77730AB886D11492C661B7E11874185512D0601EE1A9CB42F99CC"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Infrastructure/NumericSavePolicy.cs",
+                            "SHA256":  "DF08277D19B21969F1526720EFB193D3F3A1DE0FE2901A2838FBCB06DBC01CB9"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Infrastructure/NumericSavePolicy.cs.meta",
+                            "SHA256":  "F1776C1091C4764A78ADD84B189478EE6CF3CCD54005B2C8C87CFE629CA02359"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Presentation/MorakMorak.Presentation.asmdef",
+                            "SHA256":  "E246888B6850919512CE078FFBF4926B4AB8CA720854BE84A92CB7C9CE068439"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Presentation/MorakMorak.Presentation.asmdef.meta",
+                            "SHA256":  "DF9D12FD3A17F57127985569A0E3C4964A8DD4E67CC1E20DF1AD5F1AF5A8676D"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Presentation/NumberFormatter.cs",
+                            "SHA256":  "27244E4F4E2CEC9A04E44BE943096EEB687536F464457A201240A81F5AABC6B4"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Runtime/Presentation/NumberFormatter.cs.meta",
+                            "SHA256":  "7C88499C0FB98E244EBBD7F3F9497CEE0D151E7F3981F597979557A85D1BDDDF"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode.meta",
+                            "SHA256":  "3D724FC98BD690FDABE0FA2C746DEFDBCC0574EA4C88E7D8BF14CE69C7F01A33"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/FailurePreservationTests.cs",
+                            "SHA256":  "249B6BAAC5527D7F5EF8EF33B039C9D1B3D7066794A795D7376E60E5A70BC0A9"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/FailurePreservationTests.cs.meta",
+                            "SHA256":  "F77232A93955CF54A07257812444DB103EF9F071ABFB4D125E80A0B574D44EE5"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/FixtureJson.cs",
+                            "SHA256":  "49E15BD08A8E4AA971BAD6BEF28AA749180A1D145666855BBB3B0DEF146BB3EE"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/FixtureJson.cs.meta",
+                            "SHA256":  "A6C18D276BC256FA580252C1480BC97F00D368050D523D6E4557FBB6CD5F2D54"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/IdentifierPolicyTests.cs",
+                            "SHA256":  "1163A09CC4A8814AE0F125CA7C94817CC9CDB973192BFC0EFD25FF3B21FEB272"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/IdentifierPolicyTests.cs.meta",
+                            "SHA256":  "9956C8B43ED992CF3CE8026ABD804DCD44D9555717B83A21CE5F6D78A0D55865"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/MorakMorak.Tests.EditMode.asmdef",
+                            "SHA256":  "DA59FD5C769D1FCCAD71C7948E189843AD0518C95FFDBCF2E66C9751526DAA7C"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/MorakMorak.Tests.EditMode.asmdef.meta",
+                            "SHA256":  "5102401F99F9272A07581E8038CD6212EBBCB6ECB9B76366C9940B0EB27DF74C"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/NumericPolicyTests.cs",
+                            "SHA256":  "48873B4F9989F2348B5BE5F39F80FA685417F60424B436E36967353DDBA61BFC"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/NumericPolicyTests.cs.meta",
+                            "SHA256":  "6BF7099FD78F698B70327075BDE4A42FC54C5C3FE33B6AD29851A47D6A04F7A6"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/PolicyCases.cs",
+                            "SHA256":  "CAB9170CCD06427B35CAC1F3D4ECC7A2025FAD6D04D759D9FF7AA1BEBFC983F2"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/PolicyCases.cs.meta",
+                            "SHA256":  "63B0CCD907610BD2187C301358CA286930259518178BFA5300E4C08807ED8E77"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/TimePolicyTests.cs",
+                            "SHA256":  "1A1D7BB9272A2303BAEBC7F4A74C4F8A542592B050971F18F5A1E90D610929A9"
+                        },
+                        {
+                            "Path":  "Assets/MorakMorak/Tests/EditMode/TimePolicyTests.cs.meta",
+                            "SHA256":  "E5F3D63C045FD226FEF033F39B8E040477E1FEA8D1864B59FBD4908F7AD4DED5"
+                        }
+                    ],
+    "features":  [
+                     {
+                         "Id":  "feature-0001",
+                         "Document":  "FeatureConfiguration",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0002",
+                         "Document":  "AutoPurchase",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0003",
+                         "Document":  "OfflineProduction",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0004",
+                         "Document":  "Prestige",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0005",
+                         "Document":  "Resource",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0006",
+                         "Document":  "TapResource",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0007",
+                         "Document":  "AutomaticProduction",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0008",
+                         "Document":  "AutomationPurchase",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0009",
+                         "Document":  "TapUpgrade",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0010",
+                         "Document":  "ProductionUpgrade",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0011",
+                         "Document":  "AutomationCooldownUpgrade",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0012",
+                         "Document":  "CriticalTap",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0013",
+                         "Document":  "CriticalTapUpgrade",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0014",
+                         "Document":  "CriticalTapBonus",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0015",
+                         "Document":  "TapCombo",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0016",
+                         "Document":  "MilestoneBonus",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0017",
+                         "Document":  "ProductionBoost",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0018",
+                         "Document":  "ProductionReward",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0019",
+                         "Document":  "CooldownReward",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0020",
+                         "Document":  "PurchaseLimit",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0021",
+                         "Document":  "Inventory",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0022",
+                         "Document":  "ProductionBoostItem",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0023",
+                         "Document":  "InstantResourceItem",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0024",
+                         "Document":  "BulkPurchase",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0025",
+                         "Document":  "Achievements",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0026",
+                         "Document":  "ConditionalUnlock",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0027",
+                         "Document":  "Conditions",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0028",
+                         "Document":  "GrowthStatistics",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0029",
+                         "Document":  "NextGoal",
+                         "DocumentExists":  true
+                     },
+                     {
+                         "Id":  "feature-0030",
+                         "Document":  "LocalSave",
+                         "DocumentExists":  true
+                     }
+                 ],
+    "sourceCount":  18,
+    "asmdefCount":  7,
+    "activeMutationBackup":  false,
+    "phase01Evidence":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261127_01_Phase01Completion.json"
+}

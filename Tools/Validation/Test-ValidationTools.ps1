@@ -9,6 +9,7 @@ $baseRoot = Join-Path $fixtureRoot 'base'
 $utf8 = [Text.UTF8Encoding]::new($false)
 $sourcePolicy = [IO.File]::ReadAllText((Join-Path $toolDirectory 'ValidationPolicy.json')) | ConvertFrom-Json
 $script:fixtureGuid = 0
+$runnerChecks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','Phase02Contracts','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
 function Write-FixtureText([string]$Root, [string]$Relative, [string]$Text) {
     $path = Join-Path $Root $Relative
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null
@@ -39,7 +40,7 @@ function Write-RunnerFixture([string]$Root, [string]$CaseName) {
         $registeredFindings = @(@{id='fixture-known';message='Fixture tracked problem';status='open';followup='Fixture review';sourceTask='AI/Guide.md'})
     }
     Write-FixtureJson $Root 'Tools/Validation/KnownFindings.json' @{schemaVersion=1;findings=$registeredFindings}
-    foreach ($check in @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','CSharpAnalysis','ValidationTools')) {
+    foreach ($check in $runnerChecks) {
         $payload = '{"Errors":[]}'
         $stubExit = 0
         if ($check -eq 'ProjectBaseline') {
@@ -47,6 +48,10 @@ function Write-RunnerFixture([string]$Root, [string]$CaseName) {
                 'RunnerKnown' { $payload='{"Errors":["Fixture tracked problem"]}'; $stubExit=1 }
                 'RunnerNew' { $payload='{"Errors":["Unexpected fixture problem"]}'; $stubExit=1 }
                 'RunnerMalformed' { $payload='not-json'; $stubExit=1 }
+                'RunnerEmptySuccess' { $payload=''; $stubExit=0 }
+                'RunnerNullSuccess' { $payload='null'; $stubExit=0 }
+                'RunnerNoErrors' { $payload='{}'; $stubExit=0 }
+                'RunnerExitWithoutErrors' { $stubExit=1 }
             }
         }
         Write-FixtureText $Root "Tools/Validation/Test-$check.ps1" ("param([string]`$ProjectRoot)`n'" + $payload + "'`nexit " + $stubExit)
@@ -73,7 +78,10 @@ $cases = @(
     @('ManifestLockMismatch','Baseline','version mismatch'), @('ManifestLockMissing','Baseline','missing in lock'),
     @('UnknownInputAction','Baseline','Unknown input action'),
     @('RunnerPass','Runner','Passed'), @('RunnerKnown','Runner','KnownFindingsOnly'),
-    @('RunnerNew','Runner','Failed'), @('RunnerMalformed','Runner','Failed')
+    @('RunnerNew','Runner','Failed'), @('RunnerMalformed','Runner','Failed'),
+    @('RunnerEmptySuccess','Runner','Failed'), @('RunnerNullSuccess','Runner','Failed'),
+    @('RunnerNoErrors','Runner','Failed'), @('RunnerExitWithoutErrors','Runner','Failed'),
+    @('RunnerMissingScript','Runner','Failed')
 )
 $results = [Collections.Generic.List[object]]::new()
 try {
@@ -163,7 +171,10 @@ try {
                 $v.sourceExceptions=@(@{path=$math;code='DirectClockAccess';line=1;token='DateTime.UtcNow';reason='Host fixture demonstrating reviewed clock adapter exception.'})
             }
         }
-        if ($kind -eq 'Runner') { Write-RunnerFixture $caseRoot $name }
+        if ($kind -eq 'Runner') {
+            Write-RunnerFixture $caseRoot $name
+            if ($name -eq 'RunnerMissingScript') {Remove-Item -LiteralPath (Join-Path $caseRoot 'Tools/Validation/Test-ProjectBaseline.ps1')}
+        }
         $digest = Get-FixtureDigest $caseRoot
         $scriptPath = if ($kind -eq 'Runner') { Join-Path $caseRoot 'Tools/Validation/Invoke-Validation.ps1' }
             elseif ($kind -eq 'Static') { Join-Path $toolDirectory 'Test-StaticProject.ps1' }
@@ -178,7 +189,7 @@ try {
             else { $exitCode -eq 1 -and @($errors | Where-Object { $_ -match [regex]::Escape($expected) }).Count -gt 0 }
         if ($kind -eq 'Runner') {
             $expectedExit = if ($name -eq 'RunnerPass') {0} else {1}
-            $matched = $exitCode -eq $expectedExit -and $report.Status -ceq $expected -and @($report.Checks).Count -eq 9
+            $matched = $exitCode -eq $expectedExit -and $report.Status -ceq $expected -and @($report.Checks).Count -eq $runnerChecks.Count
             if ($name -eq 'RunnerKnown') { $matched = $matched -and $report.KnownFindingCount -eq 1 -and $report.NewFindingCount -eq 0 }
             if ($name -eq 'RunnerNew') { $matched = $matched -and $report.NewFindingCount -eq 1 }
             if ($name -eq 'RunnerMalformed') { $matched = $matched -and $errors -contains 'ToolFailure' }
@@ -196,6 +207,7 @@ $failed = @($results | Where-Object { -not $_.Passed })
 [PSCustomObject]@{
     Cases=$results.Count; Passed=($results.Count-$failed.Count); Failed=$failed.Count
     InputPreservationChecks=$results.Count; Results=@($results.ToArray())
+    Errors=@($failed | ForEach-Object {'Validation fixture failed: '+$_.Name})
     Scope='Generated non-Scene host fixtures; no Unity, compiler, build or product edits.'
 } | ConvertTo-Json -Depth 7
 if ($failed.Count -gt 0) { exit 1 }

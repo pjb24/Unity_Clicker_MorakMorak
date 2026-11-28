@@ -1,0 +1,1408 @@
+﻿{
+    "Phase1PlannedCases":  389,
+    "Phase2PlannedCases":  387,
+    "TotalPlannedCases":  776,
+    "Methods":  [
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationJsonCodecTests.Parse_MalformedOrDuplicateJson_IsRejected",
+                        "File":  "ConfigurationJsonCodecTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "엄격 JSON/중복·정수/Unicode/예산·명시/누락 왕복",
+                        "PlannedCases":  14
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationJsonCodecTests.Parse_NonIntegerOrOversizedVersion_PreservesExactTokenAndCoreRejects",
+                        "File":  "ConfigurationJsonCodecTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "엄격 JSON/중복·정수/Unicode/예산·명시/누락 왕복",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationJsonCodecTests.Parse_StringsEscapesUnicodeAndBooleans_AreExact",
+                        "File":  "ConfigurationJsonCodecTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "엄격 JSON/중복·정수/Unicode/예산·명시/누락 왕복",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationJsonCodecTests.Encode_RoundTrip_PreservesParentOffChildOnExplicitOffAndMissingFlags",
+                        "File":  "ConfigurationJsonCodecTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "엄격 JSON/중복·정수/Unicode/예산·명시/누락 왕복",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationJsonCodecTests.Parse_CaseDistinctKeys_AreNotMergedAndUnknownSchemaFieldFailsCore",
+                        "File":  "ConfigurationJsonCodecTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "엄격 JSON/중복·정수/Unicode/예산·명시/누락 왕복",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationJsonCodecTests.Codec_DepthAndLengthBudgets_AreExplicitFailures",
+                        "File":  "ConfigurationJsonCodecTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "엄격 JSON/중복·정수/Unicode/예산·명시/누락 왕복",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationJsonCodecTests.Codec_TurkishCulture_DoesNotChangeVersionOrSelectionValues",
+                        "File":  "ConfigurationJsonCodecTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "엄격 JSON/중복·정수/Unicode/예산·명시/누락 왕복",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.FileStore_CreateReadReplaceAndReopen_ReturnsExactTextAndContentVersion",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.FileStore_StaleVersionAndCreateOverExisting_RejectWithoutOverwrite",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.FileStore_InvalidOrNonConfigurationPath_IsRejected",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  6
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.FileStore_InvalidJsonWriteAndUnavailableParent_PreserveExistingFile",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.FileStore_InvalidUtf8_IsRejectedAndOriginalBytesRemain",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.Repository_SaveAndReopen_PreserveChildOnAndMissingValuesWithoutApplying",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.Repository_LoadOrSaveFailures_DoNotReplaceDraftCandidateAppliedOrSourceFile",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.Repository_StaleCandidateIsNeverWritten_AndRunningSaveDoesNotLiveApply",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.ConfigurationStorageTests.Repository_LossyCodecRoundTrip_IsRejectedBeforeWrite",
+                        "File":  "ConfigurationStorageTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "물리 JSON IO/재열기·UTF-8·원자 교체·version/경로/쓰기 실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FailurePreservationTests.Catalog_DuplicateRegistryEntry_IsRejected",
+                        "File":  "FailurePreservationTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "실패 후 수치/시간 원본 보존",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FailurePreservationTests.Catalog_InvalidCategoryRegistration_IsRejected",
+                        "File":  "FailurePreservationTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "실패 후 수치/시간 원본 보존",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FailurePreservationTests.PendingTime_OperationBudgetFailure_PreservesOriginalState",
+                        "File":  "FailurePreservationTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "실패 후 수치/시간 원본 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FailurePreservationTests.ClockCapture_BudgetFailure_PreservesAnchorAndPending",
+                        "File":  "FailurePreservationTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "실패 후 수치/시간 원본 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FailurePreservationTests.PendingTime_RepeatedReceipt_DoesNotApplyElapsedTwice",
+                        "File":  "FailurePreservationTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "실패 후 수치/시간 원본 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FailurePreservationTests.Catalog_SourceCollectionChanges_DoNotChangeRegisteredIdentity",
+                        "File":  "FailurePreservationTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "실패 후 수치/시간 원본 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ThreeNodeChain_MatchesIndependentTruthAndCauseTable",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  64
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ParentRecoveryAndOwnOff_PreserveChildChoicesAndPriorResults",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_Diamond_DeduplicatesCauseAndRetainsBothPathsForBothKinds",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_SelfOffAndUnsupportedAncestor_PreserveEveryIndependentCause",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_MissingConditionImplementation_BlocksOnlyItsConsumers",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_IndependentNode_RemainsAvailableWhenOtherComponentIsBlocked",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_DefaultAndExplicitOff_KeepDifferentSelectionProvenance",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ReversedInputsAndTurkishCulture_PreserveOrdinalCausesPathsAndFeatureOrder",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_SharedActualPathBudget_CountsOffAndUnimplementedSeparately",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_BudgetFailure_DoesNotChangePreviouslySuccessfulResultOrInput",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_MissingInput_IsAnErrorNotOrdinaryUnavailability",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_InvalidEvaluationRevision_IsRejected",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_GraphRevisionMismatch_IsRejectedWithConfigurationContext",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_InvalidDefinitionIdentity_IsRejected",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ParentOnRestoration_KeepsUnimplementedCauseAndChildRequest",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_SubsetOrSameSizeDifferentNodeSet_IsRejected",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_InconsistentSelectionSnapshot_IsRejected",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_InconsistentSupportSnapshot_IsRejected",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  4
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_EmptyGraph_IsValidAndResultRetainsFullRevisionAndScope",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_SourceChangesAndAttemptedWrites_CannotChangeCapturedChoicesOrPaths",
+                        "File":  "FeatureAvailabilityEvaluatorTests.cs",
+                        "Phase":  2,
+                        "Step":  4,
+                        "Contract":  "독립 진리표·추가 의존·모든 원인/경로·미구현·보존/격리·예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.Rows_ExposeAllThirtyCatalogEntriesAndExactEvaluatorStates",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ProductSupport_IsNeverReplacedWithTestHandlersForDisplay",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.BlockedChild_RemainsVisibleAndEditableWithParentOff",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ParentOffOnRoundTrip_DoesNotRewriteChildSelections",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.MultipleActualCausesAndFullPaths_AreShownForAdditionalDependency",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ReasonFormatter_IncludesEveryPathForOneCause",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.FoundationAndUnknownEdits_FailWithoutMutation",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ResetDefault_RemovesExplicitFlagAndKeepsOptionalDefaultOff",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.IdenticalExplicitSelection_IsNoOpWithoutHistoryOrRevisionChange",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ApplyIsExplicit_EditingAndValidationPreservePreviousAppliedObject",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.InvalidRawDraft_HasNoCurrentPreviewAndCannotApplyOrSave",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.PlayModeApply_IsRejectedUntilStopped_WithoutReplacingApplied",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.UndoRedo_RestoreSelectionsWithIncreasingRevision_AfterApply",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.InvalidRawUndoRedo_PreservesTextAndClearsRedoAfterNewEdit",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.History_IsBoundedAndEmptyUndoDoesNotChangeDraft",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.RevisionOverflow_RejectsCheckboxEditWithoutMutation",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.SaveAndReopen_PreserveChildOnDefaultOmissionAndDoNotApply",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.SavedDocumentEditedToEmpty_IsDirtyAndCannotOverwriteSavedVersion",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.SaveConflict_PreservesDirtyDraftAppliedSnapshotAndVersion",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.InvalidLoad_PreservesDraftAppliedHistoryAndBaseline",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.MissingStoreAndReadFailure_AreExplicitAndNonMutating",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.DomainReload_RestoresDraftBaselineAndVersionButNeverAppliedPermit",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.EmptyNewDraft_HasNoValidationErrorOrDirtyFlag",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.InvalidNewDocumentAndNullText_DoNotDiscardCurrentState",
+                        "File":  "FeatureConfigurationEditorModelTests.cs",
+                        "Phase":  2,
+                        "Step":  7,
+                        "Contract":  "판정 결과/모든 경로 표시·차단 하위 편집·적용 분리·저장 왕복·Undo/dirty·복원",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Catalog_RealProfile_UsesThirtyExistingMappingsAndTwoFoundations",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_MinimalSparseDefinition_PreservesDefaultAndUnsupportedStatus",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_AllThirtyFlagsOn_PreservesRequestsWithoutInventingImplementations",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_ExplicitOffAndAbsentFlag_HaveDifferentProvenance",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Catalog_NewRegisteredFeature_DoesNotChangeExistingExplicitChoice",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Support_ExplicitTestRegistration_IsSeparateFromProductSupport",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_RequiredFieldMissing_FailsWithoutPartialCandidate",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  6
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_InvalidRootValue_ReturnsPreciseField",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  17
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_RevisionBoundary_IsAccepted",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Selection_InvalidEvenWhenOff_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  7
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Selection_FoundationOff_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Selection_NonBooleanRequest_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Selection_MissingRequest_DoesNotBecomeDefaultOff",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Selection_DuplicateOffAndOn_DoesNotOverwriteEarlierChoice",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Selection_UnknownFeatureError_IncludesValidatedRevisionAndTarget",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_NullObject_ReturnsShapeError",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_InvalidExternalRevision_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  4
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Contents_DuplicateReference_IsRejectedWithoutRemovingEitherInput",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Items_MissingCollectionOrNullEntry_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Selection_OverInputBudget_IsRejectedBeforeBuildingPartialCandidate",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_UnknownFieldAtAnyLevel_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  4
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Configuration_CaseInsensitiveInputMap_DoesNotAcceptWrongFieldCase",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Contents_BrokenReferenceWhileFeatureOff_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Contents_DuplicateId_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Support_InvalidExplicitInput_IsRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  7
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Items_ValidContentOrStatisticsArea_IsCopiedSeparately",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Items_InvalidReferencesOrKeys_AreRejected",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  8
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Snapshot_SourceMutationAndAttemptedWrite_CannotChangeCapturedValues",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Catalog_InvalidProfile_FailsWithoutPartialRegistry",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  6
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.Diagnostic_SourcePathMutation_DoesNotChangeCapturedCausePath",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationTests.EvaluationIdentity_SameRevisionInDifferentScopes_PreservesDistinctOwners",
+                        "File":  "FeatureConfigurationTests.cs",
+                        "Phase":  2,
+                        "Step":  2,
+                        "Contract":  "등록/기반·누락/명시·타입/schema·참조/중복·지원·불변 복사",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Workspace_EditPrepareAndApply_AreSeparateAndUseDistinctPreviewAndExecutionScopes",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Workspace_InvalidPrepareAndFailedOpen_PreserveDraftAppliedAndPriorCandidate",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_ActiveSuspendedOrClosingSession_IsRejectedWithoutChangingApplied",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  4
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_Initializing_IsAllowedButLifetimeCannotBeResetFromRunning",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_ChangedDefinitionRequiresIncreasingContentRevision",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_UnknownOrChangedProgressCompatibility_IsHeldWithoutDeletion",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_SameBundleWithExistingProgress_IsAccepted",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_EnvironmentRevisionChangeRequiresProgressReview",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_SameEnvironmentRevisionWithDifferentContents_IsConflict",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_TestSupportIsRejectedByDefaultAndDifferentGameIsNotMerged",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Execution_BlockedFeature_DoesNotCallHandlerSubtractQuantityOrAppendRecord",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Execution_SupportedTestHandler_IsCalledExactlyOnceWithAppliedStamp",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Execution_StaleOrForeignAppliedToken_IsRejectedEvenWithMatchingRevisionNumbers",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Execution_ItemBlockAndMissingItem_DoNotFallBackToAvailableMenuFeature",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Execution_ReentrantMutationAndExecution_AreRejectedAndGuardIsReleasedAfterHandlerError",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Candidate_EditAfterPrepareOrForeignOwner_CannotApplyAndSourceCollectionsAreCopied",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Apply_ParentOffOnRoundTrip_PreservesChildRequestAndOldSnapshots",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Execution_ItemEffectBlocked_PreservesTestInventoryAndRecords",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Execution_AvailableItem_UsesSameAppliedEvaluationAndCallsOnce",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Revision_Next_UsesPositiveBoundedIntegers",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureConfigurationWorkspaceTests.Revision_ExhaustionOrInvalidInput_DoesNotWrap",
+                        "File":  "FeatureConfigurationWorkspaceTests.cs",
+                        "Phase":  2,
+                        "Step":  6,
+                        "Contract":  "편집/적용 분리·수명/호환/revision·실행 0/1회·항목/낡은 표식·실패 보존",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_ActualGraph_ContainsEveryRegisteredFeatureAndThirtyRelations",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_EmptySingleOrLongChain_HasPrerequisitesFirstAndExactStructuralCost",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  4
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_IndependentNodes_AreOrderedOrdinallyWithNoInventedPath",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_DiamondWithMultipleParents_PreservesBothPathsToSharedAncestor",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_PermutedInputAndTurkishCulture_KeepOrderAndPaths",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_UnknownEndpoint_FailsWithOriginalPositionAndBothIds",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_SelfDependency_FailsWithClosedPath",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_DuplicatePairEvenWithDifferentKind_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_InvalidRequirementEnum_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_CycleInConnectedOrDisconnectedComponent_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_CycleInputPermutation_KeepsClosedPathAndReportsNewSourcePosition",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_AllGameplayFlagsOff_DoesNotHideCycleInAuthoredGraph",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Budget_NodeBoundary_AcceptsLimitAndRejectsLimitPlusOne",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Budget_EdgeBoundary_AcceptsLimitAndRejectsLimitPlusOne",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Budget_ExactHundredThousandTokens_RejectsOneMoreWithoutPartialGraph",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Budget_ExponentialSharedPaths_FailsBeforePathMaterialization",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_MissingRequiredField_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_InvalidRootValue_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  7
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_NonExactRequirementKind_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  5
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_MissingEdgeField_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_UnknownRootOrEdgeField_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_MissingCatalogAndNullRoot_AreRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_NonCanonicalNodeId_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  4
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_DuplicateNode_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_NullInput_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_InvalidRevision_IsRejected",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Paths_UnknownEndpoint_IsAnErrorInsteadOfEmptySuccess",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Graph_SourceMutationAndAttemptedWrite_DoNotChangeTopologyOrPaths",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureDependencyGraphTests.Definition_ValidationAndSubsequentSourceMutation_KeepInputAndGraphSeparate",
+                        "File":  "FeatureDependencyGraphTests.cs",
+                        "Phase":  2,
+                        "Step":  3,
+                        "Contract":  "전체 노드·자기/순환/중복·없는 참조·다이아몬드/예산/정렬",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Statistics_TapOff_BlocksOnlyTapAreaAndPreservesMenu",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Statistics_ProductionOff_DoesNotBlockOverallOrTapArea",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.PurchaseTargets_OnePurchaseFeatureOff_PreservesOtherTargetAndAutoPurchase",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.PurchaseLimit_Off_DoesNotDisableItsTargetPurchaseFunction",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Inventory_BoostEffectOrUsageOff_BlocksOnlyBoostItem",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Conditional_AchievementsOff_DoesNotDisableIndependentMilestoneBonus",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Builder_ConditionAndEffectOverlap_IsOneRequirementAndCopiesBothInputLists",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Builder_ConditionalReward_RequiresCommonConditionService",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Configuration_InventoryRowWithNonItemContent_IsRejected",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Conditional_ConditionAndEffectRequirements_AreBothInspected",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  4
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Items_CommonCause_KeepsOwnerAndAdditionalPathsWithoutChangingFeatureResults",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Items_UnsupportedDependency_PreservesRequestedValueAndBothCauseKinds",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Items_ProvisionAvailable_DoesNotExecuteConditionsCostsLimitsOrConsumption",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Items_OrderAndImmutableOutput_AreIndependentOfInputOrderAndCulture",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  1
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Items_InvalidSnapshot_IsRejectedWithoutPartialFeatureOrItemResult",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  8
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Configuration_MissingConventionalStatisticsRequirement_IsRejected",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Configuration_MissingPurchaseOrItemEffectRequirement_IsRejected",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  3
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Builder_InvalidRolesOrExplicitRequirementSources_AreRejected",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  9
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.FeatureItemAvailabilityTests.Items_PathBudgetIncludesFeatureCosts_AcceptsExactlyLimitAndRejectsNextItem",
+                        "File":  "FeatureItemAvailabilityTests.cs",
+                        "Phase":  2,
+                        "Step":  5,
+                        "Contract":  "항목 역할별 필수 요구·독립 차단·조회/실행 구분·불변/공유 예산",
+                        "PlannedCases":  2
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.IdentifierPolicyTests.IdentifierPolicy_FixedCase_MatchesValueOrError",
+                        "File":  "IdentifierPolicyTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "ID/정의/저장 소유권·참조/이전 오류",
+                        "PlannedCases":  204
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.NumericPolicyTests.NumericPolicy_FixedCase_MatchesValueOrError",
+                        "File":  "NumericPolicyTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "정확 수치·비교·표시/직렬화·예산 경계",
+                        "PlannedCases":  88
+                    },
+                    {
+                        "Name":  "MorakMorak.Tests.EditMode.TimePolicyTests.TimePolicy_FixedCase_MatchesValueOrError",
+                        "File":  "TimePolicyTests.cs",
+                        "Phase":  1,
+                        "Step":  null,
+                        "Contract":  "고정 시간·만료/주기·수명·오프라인 중복 보존",
+                        "PlannedCases":  89
+                    }
+                ],
+    "Mutations":  [
+                      {
+                          "id":  "ClearChildRequest",
+                          "path":  "Assets/MorakMorak/Runtime/Application/FeatureConfigurationEditorModel.cs",
+                          "from":  "features[featureId] = new FeatureSelection(featureId, useDefault ? false : requested, !useDefault, before.IsImplementationSupported);",
+                          "to":  "features[featureId] = new FeatureSelection(featureId, useDefault ? false : requested, !useDefault, before.IsImplementationSupported); if (featureId == \"feature-0005\" \u0026\u0026 !requested) { features[\"feature-0007\"] = new FeatureSelection(\"feature-0007\", false, true, features[\"feature-0007\"].IsImplementationSupported); }",
+                          "test":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ParentOffOnRoundTrip_DoesNotRewriteChildSelections",
+                          "expected":  "상위 Off 직후 하위 Requested가 false로 변해 Is.True 단언이 실패해야 한다."
+                      },
+                      {
+                          "id":  "IgnoreAdditionalDependency",
+                          "path":  "Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+                          "from":  "foreach (FeatureBlockReason cause in states[requirement.RequiredFeatureId].BlockReasons)",
+                          "to":  "foreach (FeatureBlockReason cause in (requirement.Kind == FeatureRequirementKind.Additional ? new FeatureBlockReason[0] : states[requirement.RequiredFeatureId].BlockReasons))",
+                          "test":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate",
+                          "expected":  "OfflineProduction의 LocalSave RequestedOff 원인/경로가 누락되어 두 원인의 정확한 배열 단언이 실패해야 한다."
+                      },
+                      {
+                          "id":  "AllowUnimplementedOn",
+                          "path":  "Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+                          "from":  "if (!selection.IsImplementationSupported)",
+                          "to":  "if (!selection.IsImplementationSupported \u0026\u0026 !selection.Requested)",
+                          "test":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable",
+                          "expected":  "전부 On/제품 지원 비어 있음에서 IsAvailable이 true가 되어 Is.False 단언이 실패해야 한다."
+                      }
+                  ],
+    "Errors":  [
+
+               ],
+    "ActualDiscovered":  null,
+    "ActualExecuted":  null,
+    "NUnitExecuted":  false,
+    "Scope":  "Roslyn AST inventory and reviewed static source-provider counts only. Names/counts are not executed NUnit, behavioral coverage or mutation detection evidence."
+}

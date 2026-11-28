@@ -240,6 +240,7 @@ $timer.Stop()
     InputPreservationChecks = @($timeFixture.cases).Count
     Failed = $failures.Count
     Failures = @($failures.ToArray())
+    Errors = @($failures.ToArray())
     HostElapsedMilliseconds = $timer.ElapsedMilliseconds
     Scope = 'Fixed-input .NET/PowerShell reference model; no real sleeping, Unity, lifecycle callback or device verification.'
 } | ConvertTo-Json -Depth 5

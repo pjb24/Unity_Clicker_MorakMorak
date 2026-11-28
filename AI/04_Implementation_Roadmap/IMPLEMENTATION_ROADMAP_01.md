@@ -18,7 +18,7 @@
 
 # 개발 단계
 
-Phase 1의 기존 프로젝트·Android 환경 정적 조사를 시작했다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
+Phase 1과 Phase 2는 완료했다. Phase 3는 [실행 계획 작성 완료](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_03_Roadmap01Phase03Plan.md), 실행 Step 1~10 대기이다. Roadmap 01 전체는 진행 중이다. 세부 규칙은 관련 Project·Feature·Rules·System 문서를 따른다.
 
 ## Phase 1: 기존 프로젝트 확인과 설계 구체화
 
@@ -58,13 +58,13 @@ Phase 1의 기존 프로젝트·Android 환경 정적 조사를 시작했다. �
 
 ### 완료 조건
 
-- [ ] 상위 Off에서 하위 On을 유지하면서 실제 실행이 차단되고 원인·경로가 표시된다.
-- [ ] 상위 복원·복수 의존성·순환 및 잘못된 참조를 검증했다.
-- [ ] 미구현 기능은 실제 사용할 수 있는 기능으로 표시되지 않는다.
+- [x] 상위 Off에서 하위 On을 유지하면서 실제 실행이 차단되고 원인·경로가 표시된다.
+- [x] 상위 복원·복수 의존성·순환 및 잘못된 참조를 검증했다.
+- [x] 미구현 기능은 실제 사용할 수 있는 기능으로 표시되지 않는다.
 
 ### 상태
 
-대기 — [Phase 2 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261127_02_Roadmap01Phase02Plan.md)을 작성했다. Step 1~10과 실제 구현은 아직 대기이며, 다음은 Step 1 선행 상태 조사·기본값/적용/호환 정책 결정이다.
+완료 — 20261129 [Step 10 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)에 따라 Step 1~10과 Phase 2를 완료했다. 최신 컴파일/782개 성공·창/잠금 정상과 기존 세 결함 실패/정확 복원 사용자 증거를 현재 코드/정적 검사와 대조했다. 실행 차단은 구성/기능·항목 실행 허용 경계까지이며 실제 생산/구매/전체 GameSession·진행 저장은 후속 책임이다. 제품 지원은 빈 목록·기존 GUID 6건은 별도 추적한다.
 
 ## Phase 3: 테마와 파생 게임 설정
 
@@ -85,17 +85,17 @@ Phase 1의 기존 프로젝트·Android 환경 정적 조사를 시작했다. �
 
 ### 상태
 
-대기
+대기 — [실행 계획 작성 완료](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_03_Roadmap01Phase03Plan.md). Step 1 선행 조사/미정 정책 결정부터 진행하며 Step 1~10 구현/실행은 아직 대기이다.
 
 # 현재 개발 진행 상태
 
 ## 진행 중인 작업
 
-없음. Phase 1은 완료했으며 Phase 2 구현은 아직 시작하지 않았다.
+없음. Phase 1/2 완료, Phase 3 계획 작성 완료·실행 Step 1~10 대기이다. Roadmap 01 전체는 아직 완료하지 않았다.
 
 ## 다음 작업
 
-[Phase 2 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261127_02_Roadmap01Phase02Plan.md)의 Step 1 선행 조사·미정 정책 결정. 이후 정의/지원 계약·의존 그래프·기능/항목 판정·적용 보존·제작자 Editor·정적/NUnit/사용자 검증 순서로 구현한다. 선행 Phase 1의 완료 증거는 [최종 기록](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261127_01_Phase01Completion.md)을 따른다.
+[Phase 3 실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_03_Roadmap01Phase03Plan.md)의 Step 1 선행 조사/미정 정책 결정. [Phase 2 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)의 구성 공급·테스트/제품 지원 격리·실제 세션/후속 로드맵 책임을 이어받는다.
 
 ## 보류된 작업
 
@@ -104,6 +104,8 @@ Phase 1의 기존 프로젝트·Android 환경 정적 조사를 시작했다. �
 ## 완료된 단계
 
 Phase 1: 기존 프로젝트 확인과 설계 구체화 — 20261127 완료.
+
+Phase 2: 기능 구성과 의존성 판정 — 20261129 완료.
 
 # 구현 우선순위
 

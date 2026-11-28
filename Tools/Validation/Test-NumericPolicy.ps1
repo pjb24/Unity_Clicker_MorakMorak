@@ -232,6 +232,7 @@ $timer.Stop()
     Failed = $failures.Count
     OperandPreservationChecks = $operandPreservationChecks
     Failures = @($failures.ToArray())
+    Errors = @($failures.ToArray())
     HostElapsedMilliseconds = $timer.ElapsedMilliseconds
     Runtime = [Environment]::Version.ToString()
     Scope = 'Host .NET/PowerShell reference model, not product Unit Test, Unity/IL2CPP, or Android performance.'

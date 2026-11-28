@@ -1,0 +1,943 @@
+{
+    "Status":  "KnownFindingsOnly",
+    "ExitCode":  1,
+    "NewFindingCount":  0,
+    "KnownFindingCount":  6,
+    "NewFindings":  [
+
+                    ],
+    "KnownFindings":  [
+                          {
+                              "id":  "legacy-renderer-guid-e5c6678ed2aaa91408dd3df699057aae",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: e5c6678ed2aaa91408dd3df699057aae",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-03cfc4915c15d504a9ed85ecc404e607",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 03cfc4915c15d504a9ed85ecc404e607",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-53a11f4ebaebf4049b3638ef78dc9664",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 53a11f4ebaebf4049b3638ef78dc9664",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-8f96cd657dc40064aa21efcc7e50a2e7",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 8f96cd657dc40064aa21efcc7e50a2e7",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-57d7c4c16e2765b47a4d2069b311bffe",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 57d7c4c16e2765b47a4d2069b311bffe",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-24ec0e140fb444a44ab96ee80844e18e",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 24ec0e140fb444a44ab96ee80844e18e",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          }
+                      ],
+    "RegisteredButNotObserved":  [
+
+                                 ],
+    "Checks":  [
+                   {
+                       "Check":  "StaticProject",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "MarkdownFiles":  125,
+                                      "RelativeLinks":  942,
+                                      "ActualAssemblies":  7,
+                                      "Asmrefs":  0,
+                                      "ProjectOwnedScripts":  44,
+                                      "SourceExceptionsApplied":  0,
+                                      "ProductDefinitions":  "Not implemented; policy fixtures are not product content validation.",
+                                      "Errors":  [
+
+                                                 ],
+                                      "Limitations":  [
+                                                          "Only project-owned asmdefs are resolved; package assembly additions require an explicit architecture decision.",
+                                                          "C# lexical rules require review; aliases, interpolation expressions and semantic/type conversions are not fully analyzed.",
+                                                          "Inline Markdown local destinations are checked; anchors, reference-style links and external URLs are not resolved.",
+                                                          "No Scene, Scene metadata/template, build Scene list, Unity, compiler, Test Runner or build was used."
+                                                      ]
+                                  }
+                   },
+                   {
+                       "Check":  "ProjectBaseline",
+                       "ExitCode":  1,
+                       "Report":  {
+                                      "DirectPackages":  52,
+                                      "LockedPackages":  65,
+                                      "MatchedCachePackages":  65,
+                                      "AssetInventory":  [
+                                                             {
+                                                                 "Extension":  ".asset",
+                                                                 "Count":  4
+                                                             },
+                                                             {
+                                                                 "Extension":  ".inputactions",
+                                                                 "Count":  1
+                                                             },
+                                                             {
+                                                                 "Extension":  ".json",
+                                                                 "Count":  1
+                                                             },
+                                                             {
+                                                                 "Extension":  ".asmdef",
+                                                                 "Count":  7
+                                                             },
+                                                             {
+                                                                 "Extension":  ".cs",
+                                                                 "Count":  44
+                                                             },
+                                                             {
+                                                                 "Extension":  ".unity",
+                                                                 "Count":  2
+                                                             },
+                                                             {
+                                                                 "Extension":  ".scenetemplate",
+                                                                 "Count":  1
+                                                             }
+                                                         ],
+                                      "ProjectScripts":  44,
+                                      "ProjectAssemblies":  7,
+                                      "ProjectPrefabs":  0,
+                                      "NonSceneMetaCount":  71,
+                                      "ReferenceSourceCount":  27,
+                                      "References":  {
+                                                         "Local":  9,
+                                                         "Builtin":  16,
+                                                         "Unresolved":  6,
+                                                         "Package":  173
+                                                     },
+                                      "InputMaps":  [
+                                                        {
+                                                            "Map":  "Player",
+                                                            "Actions":  [
+                                                                            "Move",
+                                                                            "Look",
+                                                                            "Attack",
+                                                                            "Interact",
+                                                                            "Crouch",
+                                                                            "Jump",
+                                                                            "Previous",
+                                                                            "Next",
+                                                                            "Sprint"
+                                                                        ],
+                                                            "Bindings":  35
+                                                        },
+                                                        {
+                                                            "Map":  "UI",
+                                                            "Actions":  [
+                                                                            "Navigate",
+                                                                            "Submit",
+                                                                            "Cancel",
+                                                                            "Point",
+                                                                            "Click",
+                                                                            "RightClick",
+                                                                            "MiddleClick",
+                                                                            "ScrollWheel",
+                                                                            "TrackedDevicePosition",
+                                                                            "TrackedDeviceOrientation"
+                                                                        ],
+                                                            "Bindings":  38
+                                                        }
+                                                    ],
+                                      "Errors":  [
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: e5c6678ed2aaa91408dd3df699057aae",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 03cfc4915c15d504a9ed85ecc404e607",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 53a11f4ebaebf4049b3638ef78dc9664",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 8f96cd657dc40064aa21efcc7e50a2e7",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 57d7c4c16e2765b47a4d2069b311bffe",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 24ec0e140fb444a44ab96ee80844e18e"
+                                                 ],
+                                      "Limitations":  [
+                                                          "No scene content, scene metadata, scene template, or build scene list was inspected.",
+                                                          "GUID resolution proves identifier existence, not fileID/type compatibility or runtime rendering.",
+                                                          "Build, compilation, Test Runner, SDK executables, and device discovery were not executed."
+                                                      ]
+                                  }
+                   },
+                   {
+                       "Check":  "RuleDocuments",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "RequiredDocuments":  8,
+                                      "CheckedSections":  85,
+                                      "CheckedLinks":  74,
+                                      "Errors":  [
+
+                                                 ],
+                                      "Limitations":  [
+                                                          "Checks document structure and local links, not semantic consistency.",
+                                                          "Does not execute Unity, Test Runner, a build, or Scene operations."
+                                                      ]
+                                  }
+                   },
+                   {
+                       "Check":  "Architecture",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Systems":  10,
+                                      "PlannedAssemblies":  8,
+                                      "PrimaryFeatureMappings":  30,
+                                      "CheckedTemplateSections":  130,
+                                      "Errors":  [
+
+                                                 ],
+                                      "Limitations":  [
+                                                          "Planned graph and document consistency only; actual policy assemblies and sources are checked separately.",
+                                                          "No runtime behavior, actual asmdef references, Unity build or tests were executed."
+                                                      ]
+                                  }
+                   },
+                   {
+                       "Check":  "NumericPolicy",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "PolicySchema":  1,
+                                      "Representation":  "ReducedBigIntegerRational",
+                                      "Cases":  88,
+                                      "Passed":  88,
+                                      "ExpectedErrorCases":  28,
+                                      "Failed":  0,
+                                      "OperandPreservationChecks":  83,
+                                      "Failures":  [
+
+                                                   ],
+                                      "HostElapsedMilliseconds":  322,
+                                      "Runtime":  "4.0.30319.42000",
+                                      "Scope":  "Host .NET/PowerShell reference model, not product Unit Test, Unity/IL2CPP, or Android performance."
+                                  }
+                   },
+                   {
+                       "Check":  "TimePolicy",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "TimeSchema":  1,
+                                      "Cases":  89,
+                                      "Passed":  89,
+                                      "ExpectedErrorCases":  28,
+                                      "InputPreservationChecks":  89,
+                                      "Failed":  0,
+                                      "Failures":  [
+
+                                                   ],
+                                      "HostElapsedMilliseconds":  434,
+                                      "Scope":  "Fixed-input .NET/PowerShell reference model; no real sleeping, Unity, lifecycle callback or device verification."
+                                  }
+                   },
+                   {
+                       "Check":  "IdentifierPolicy",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "PolicySchema":  3,
+                                      "FeatureRegistryEntries":  30,
+                                      "Cases":  204,
+                                      "Passed":  204,
+                                      "ExpectedErrorCases":  138,
+                                      "InputPreservationChecks":  204,
+                                      "Failed":  0,
+                                      "Failures":  [
+
+                                                   ],
+                                      "ProductContentStatus":  "Not present; design fixtures only",
+                                      "Scope":  "Host reference model only; no product NUnit, Unity, Scene or physical save verification."
+                                  }
+                   },
+                   {
+                       "Check":  "FeatureGraph",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "GraphPath":  "Assets/MorakMorak/Configuration/FeatureDependencies.json",
+                                      "ProfilePath":  "AI/00_Project/IDENTIFIER_POLICY.json",
+                                      "DocumentationCompared":  true,
+                                      "Nodes":  30,
+                                      "Edges":  30,
+                                      "StructuralPathTokens":  161,
+                                      "EvaluationOrder":  [
+                                                              "feature-0001",
+                                                              "feature-0005",
+                                                              "feature-0002",
+                                                              "feature-0006",
+                                                              "feature-0007",
+                                                              "feature-0008",
+                                                              "feature-0009",
+                                                              "feature-0010",
+                                                              "feature-0011",
+                                                              "feature-0012",
+                                                              "feature-0013",
+                                                              "feature-0015",
+                                                              "feature-0017",
+                                                              "feature-0018",
+                                                              "feature-0019",
+                                                              "feature-0020",
+                                                              "feature-0021",
+                                                              "feature-0022",
+                                                              "feature-0023",
+                                                              "feature-0024",
+                                                              "feature-0027",
+                                                              "feature-0014",
+                                                              "feature-0016",
+                                                              "feature-0025",
+                                                              "feature-0026",
+                                                              "feature-0028",
+                                                              "feature-0029",
+                                                              "feature-0030",
+                                                              "feature-0003",
+                                                              "feature-0004"
+                                                          ],
+                                      "Errors":  [
+
+                                                 ],
+                                      "Scope":  "Host graph/data/document checks only; no C# or Unity/NUnit execution"
+                                  }
+                   },
+                   {
+                       "Check":  "FeatureGraphTools",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Cases":  26,
+                                      "Passed":  26,
+                                      "Failed":  0,
+                                      "Results":  [
+                                                      {
+                                                          "Name":  "Empty",
+                                                          "Passed":  true,
+                                                          "ExitCode":  0,
+                                                          "ExpectedCode":  "",
+                                                          "ActualCode":  "",
+                                                          "ActualField":  "",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "Single",
+                                                          "Passed":  true,
+                                                          "ExitCode":  0,
+                                                          "ExpectedCode":  "",
+                                                          "ActualCode":  "",
+                                                          "ActualField":  "",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "Independent256",
+                                                          "Passed":  true,
+                                                          "ExitCode":  0,
+                                                          "ExpectedCode":  "",
+                                                          "ActualCode":  "",
+                                                          "ActualField":  "",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "LongChain64",
+                                                          "Passed":  true,
+                                                          "ExitCode":  0,
+                                                          "ExpectedCode":  "",
+                                                          "ActualCode":  "",
+                                                          "ActualField":  "",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "PathBudgetChain83",
+                                                          "Passed":  true,
+                                                          "ExitCode":  0,
+                                                          "ExpectedCode":  "",
+                                                          "ActualCode":  "",
+                                                          "ActualField":  "",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "Diamond",
+                                                          "Passed":  true,
+                                                          "ExitCode":  0,
+                                                          "ExpectedCode":  "",
+                                                          "ActualCode":  "",
+                                                          "ActualField":  "",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "Self",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "SelfDependency",
+                                                          "ActualCode":  "SelfDependency",
+                                                          "ActualField":  "graph.dependencies[0]",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "Cycle",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "DependencyCycle",
+                                                          "ActualCode":  "DependencyCycle",
+                                                          "ActualField":  "graph.dependencies[2]",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "DisconnectedCycle",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "DependencyCycle",
+                                                          "ActualCode":  "DependencyCycle",
+                                                          "ActualField":  "graph.dependencies[1]",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "MissingTarget",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "UnknownFeature",
+                                                          "ActualCode":  "UnknownFeature",
+                                                          "ActualField":  "graph.dependencies[0].featureId",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "MissingRequirement",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "UnknownFeature",
+                                                          "ActualCode":  "UnknownFeature",
+                                                          "ActualField":  "graph.dependencies[0].requiredFeatureId",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "DuplicateEdge",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "DuplicateDependency",
+                                                          "ActualCode":  "DuplicateDependency",
+                                                          "ActualField":  "graph.dependencies[1]",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "DuplicatePairDifferentKind",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "DuplicateDependency",
+                                                          "ActualCode":  "DuplicateDependency",
+                                                          "ActualField":  "graph.dependencies[1]",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "BadKind",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "InvalidRequirementKind",
+                                                          "ActualCode":  "InvalidRequirementKind",
+                                                          "ActualField":  "graph.dependencies[0].kind",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "NodeBudget257",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "FeatureEvaluationBudgetExceeded",
+                                                          "ActualCode":  "FeatureEvaluationBudgetExceeded",
+                                                          "ActualField":  "graph.nodes",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "PathBudgetChain84",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "FeatureEvaluationBudgetExceeded",
+                                                          "ActualCode":  "FeatureEvaluationBudgetExceeded",
+                                                          "ActualField":  "graph.paths",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "MalformedId",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "InvalidIdentifier",
+                                                          "ActualCode":  "InvalidIdentifier",
+                                                          "ActualField":  "graph.nodes[0]",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "DuplicateNode",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "DuplicateFeatureNode",
+                                                          "ActualCode":  "DuplicateFeatureNode",
+                                                          "ActualField":  "graph.nodes[1]",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "SchemaUnsupported",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "UnsupportedFeatureGraphSchema",
+                                                          "ActualCode":  "UnsupportedFeatureGraphSchema",
+                                                          "ActualField":  "graph.graphSchema",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "RevisionWrongType",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "InvalidVersion",
+                                                          "ActualCode":  "InvalidVersion",
+                                                          "ActualField":  "graph.graphRevision",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "MissingDependencies",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "MissingField",
+                                                          "ActualCode":  "MissingField",
+                                                          "ActualField":  "graph.dependencies",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "DocumentMissingEdges",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "DocumentGraphMismatch",
+                                                          "ActualCode":  "DocumentGraphMismatch",
+                                                          "ActualField":  "graph.dependencies",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "DocumentWrongKind",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "DocumentGraphMismatch",
+                                                          "ActualCode":  "DocumentGraphMismatch",
+                                                          "ActualField":  "graph.dependencies",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "ExactPathBudget100000",
+                                                          "Passed":  true,
+                                                          "ExitCode":  0,
+                                                          "ExpectedCode":  "",
+                                                          "ActualCode":  "",
+                                                          "ActualField":  "",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "PathBudget100001",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "FeatureEvaluationBudgetExceeded",
+                                                          "ActualCode":  "FeatureEvaluationBudgetExceeded",
+                                                          "ActualField":  "graph.paths",
+                                                          "InputsPreserved":  true
+                                                      },
+                                                      {
+                                                          "Name":  "EdgeBudget2049",
+                                                          "Passed":  true,
+                                                          "ExitCode":  1,
+                                                          "ExpectedCode":  "FeatureEvaluationBudgetExceeded",
+                                                          "ActualCode":  "FeatureEvaluationBudgetExceeded",
+                                                          "ActualField":  "graph.dependencies",
+                                                          "InputsPreserved":  true
+                                                      }
+                                                  ],
+                                      "Errors":  [
+
+                                                 ],
+                                      "Scope":  "Isolated CLI fixtures only; no product C#/NUnit/Unity execution"
+                                  }
+                   },
+                   {
+                       "Check":  "CSharpAnalysis",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Assemblies":  7,
+                                      "Sources":  44,
+                                      "Errors":  [
+
+                                                 ],
+                                      "Warnings":  [
+
+                                                   ],
+                                      "Language":  "CSharp9",
+                                      "ReferenceProfile":  "Installed Unity .NET 4.8 API and installed NUnit metadata",
+                                      "Mutation":  "None",
+                                      "MutationAppliedInMemory":  false,
+                                      "NUnitExecuted":  false,
+                                      "Scope":  "Static syntax/type diagnostics only. No Emit, generated DLL, compiler executable, Unity, build or NUnit execution."
+                                  }
+                   },
+                   {
+                       "Check":  "ValidationTools",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Cases":  40,
+                                      "Passed":  40,
+                                      "Failed":  0,
+                                      "InputPreservationChecks":  40,
+                                      "Results":  [
+                                                      {
+                                                          "Name":  "StaticValid",
+                                                          "Expected":  "",
+                                                          "ExitCode":  0,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  null
+                                                      },
+                                                      {
+                                                          "Name":  "MissingDocument",
+                                                          "Expected":  "MissingDocument",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  [
+                                                                              "MissingDocument",
+                                                                              "BrokenDocumentLink"
+                                                                          ]
+                                                      },
+                                                      {
+                                                          "Name":  "BrokenLink",
+                                                          "Expected":  "BrokenDocumentLink",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "BrokenDocumentLink"
+                                                      },
+                                                      {
+                                                          "Name":  "MissingSection",
+                                                          "Expected":  "MissingOrDuplicateSection",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "MissingOrDuplicateSection"
+                                                      },
+                                                      {
+                                                          "Name":  "MalformedJson",
+                                                          "Expected":  "MalformedJson",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "MalformedJson"
+                                                      },
+                                                      {
+                                                          "Name":  "PackageShape",
+                                                          "Expected":  "InvalidPackageShape",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "InvalidPackageShape"
+                                                      },
+                                                      {
+                                                          "Name":  "DuplicateAssembly",
+                                                          "Expected":  "DuplicateAssemblyName",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  [
+                                                                              "DuplicateAssemblyName",
+                                                                              "UnknownAssemblyReference",
+                                                                              "UnknownAssemblyReference",
+                                                                              "UnassignedProjectScript"
+                                                                          ]
+                                                      },
+                                                      {
+                                                          "Name":  "UnknownAssembly",
+                                                          "Expected":  "UnknownAssemblyReference",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "UnknownAssemblyReference"
+                                                      },
+                                                      {
+                                                          "Name":  "GuidAssemblyReference",
+                                                          "Expected":  "",
+                                                          "ExitCode":  0,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  null
+                                                      },
+                                                      {
+                                                          "Name":  "UnknownGuidAssembly",
+                                                          "Expected":  "UnknownAssemblyReference",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "UnknownAssemblyReference"
+                                                      },
+                                                      {
+                                                          "Name":  "AssemblyCycle",
+                                                          "Expected":  "AssemblyCycle",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  [
+                                                                              "UnplannedAssemblyReference",
+                                                                              "AssemblyCycle"
+                                                                          ]
+                                                      },
+                                                      {
+                                                          "Name":  "RuntimeEditor",
+                                                          "Expected":  "RuntimeToEditorOrTest",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  [
+                                                                              "UnplannedAssemblyReference",
+                                                                              "RuntimeToEditorOrTest",
+                                                                              "PureToPlatformAssembly",
+                                                                              "AssemblyCycle"
+                                                                          ]
+                                                      },
+                                                      {
+                                                          "Name":  "PurePlatform",
+                                                          "Expected":  "PureToPlatformAssembly",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  [
+                                                                              "UnplannedAssemblyReference",
+                                                                              "RuntimeToEditorOrTest",
+                                                                              "PureToPlatformAssembly",
+                                                                              "AssemblyCycle"
+                                                                          ]
+                                                      },
+                                                      {
+                                                          "Name":  "EngineReference",
+                                                          "Expected":  "PureAssemblyHasEngineReferences",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "PureAssemblyHasEngineReferences"
+                                                      },
+                                                      {
+                                                          "Name":  "EditorIsolation",
+                                                          "Expected":  "EditorOrTestNotIsolated",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "EditorOrTestNotIsolated"
+                                                      },
+                                                      {
+                                                          "Name":  "TestMarker",
+                                                          "Expected":  "MissingTestAssemblyMarker",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "MissingTestAssemblyMarker"
+                                                      },
+                                                      {
+                                                          "Name":  "AsmrefValid",
+                                                          "Expected":  "",
+                                                          "ExitCode":  0,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  null
+                                                      },
+                                                      {
+                                                          "Name":  "AsmrefUnknown",
+                                                          "Expected":  "UnknownAsmrefTarget",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "UnknownAsmrefTarget"
+                                                      },
+                                                      {
+                                                          "Name":  "UnassignedSource",
+                                                          "Expected":  "UnassignedProjectScript",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "UnassignedProjectScript"
+                                                      },
+                                                      {
+                                                          "Name":  "NullConditional",
+                                                          "Expected":  "NullConditionalAccess",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "NullConditionalAccess"
+                                                      },
+                                                      {
+                                                          "Name":  "DirectClock",
+                                                          "Expected":  "DirectClockAccess",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "DirectClockAccess"
+                                                      },
+                                                      {
+                                                          "Name":  "NumericCast",
+                                                          "Expected":  "ApproximateNumericConversion",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "ApproximateNumericConversion"
+                                                      },
+                                                      {
+                                                          "Name":  "ThemeLiteral",
+                                                          "Expected":  "ThemeLiteralInPureCode",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "ThemeLiteralInPureCode"
+                                                      },
+                                                      {
+                                                          "Name":  "PlatformNamespace",
+                                                          "Expected":  "PurePlatformDependency",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "PurePlatformDependency"
+                                                      },
+                                                      {
+                                                          "Name":  "CommentsAndStrings",
+                                                          "Expected":  "",
+                                                          "ExitCode":  0,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  null
+                                                      },
+                                                      {
+                                                          "Name":  "ClockException",
+                                                          "Expected":  "",
+                                                          "ExitCode":  0,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  null
+                                                      },
+                                                      {
+                                                          "Name":  "StaleException",
+                                                          "Expected":  "UnusedOrInvalidSourceException",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "UnusedOrInvalidSourceException"
+                                                      },
+                                                      {
+                                                          "Name":  "BaselineValid",
+                                                          "Expected":  "",
+                                                          "ExitCode":  0,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  {
+
+                                                                          }
+                                                      },
+                                                      {
+                                                          "Name":  "DuplicateGuid",
+                                                          "Expected":  "Duplicate local GUID",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "Duplicate local GUID: 00000000000000000000000000000001 in C:\\Unity\\Unity_Clicker_MorakMorak\\.utmp\\StaticValidationFixtures-b4723145d9004573b37f73c9c5ecb738\\DuplicateGuid\\Assets\\MorakMorak\\Core\\Core.asmdef.meta, first seen in C:\\Unity\\Unity_Clicker_MorakMorak\\.utmp\\StaticValidationFixtures-b4723145d9004573b37f73c9c5ecb738\\DuplicateGuid\\Assets\\MorakMorak\\Contracts\\Contracts.asmdef.meta"
+                                                      },
+                                                      {
+                                                          "Name":  "OrphanMeta",
+                                                          "Expected":  "Orphan meta",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "Orphan meta: C:\\Unity\\Unity_Clicker_MorakMorak\\.utmp\\StaticValidationFixtures-b4723145d9004573b37f73c9c5ecb738\\OrphanMeta\\Assets\\Orphan.asset.meta"
+                                                      },
+                                                      {
+                                                          "Name":  "MissingMeta",
+                                                          "Expected":  "Missing meta",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "Missing meta: C:\\Unity\\Unity_Clicker_MorakMorak\\.utmp\\StaticValidationFixtures-b4723145d9004573b37f73c9c5ecb738\\MissingMeta\\Assets\\MorakMorak\\Core\\Math.cs"
+                                                      },
+                                                      {
+                                                          "Name":  "UnknownAssetGuid",
+                                                          "Expected":  "Unresolved GUID",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\.utmp\\StaticValidationFixtures-b4723145d9004573b37f73c9c5ecb738\\UnknownAssetGuid\\Assets\\Test.asset: ffffffffffffffffffffffffffffffff"
+                                                      },
+                                                      {
+                                                          "Name":  "UnknownPrefabGuid",
+                                                          "Expected":  "Unresolved GUID",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\.utmp\\StaticValidationFixtures-b4723145d9004573b37f73c9c5ecb738\\UnknownPrefabGuid\\Assets\\Test.prefab: ffffffffffffffffffffffffffffffff"
+                                                      },
+                                                      {
+                                                          "Name":  "ManifestLockMismatch",
+                                                          "Expected":  "version mismatch",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "Manifest/lock version mismatch: demo"
+                                                      },
+                                                      {
+                                                          "Name":  "ManifestLockMissing",
+                                                          "Expected":  "missing in lock",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "Manifest package missing in lock: demo"
+                                                      },
+                                                      {
+                                                          "Name":  "UnknownInputAction",
+                                                          "Expected":  "Unknown input action",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "Unknown input action: Player/Missing"
+                                                      },
+                                                      {
+                                                          "Name":  "RunnerPass",
+                                                          "Expected":  "Passed",
+                                                          "ExitCode":  0,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  null
+                                                      },
+                                                      {
+                                                          "Name":  "RunnerKnown",
+                                                          "Expected":  "KnownFindingsOnly",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  null
+                                                      },
+                                                      {
+                                                          "Name":  "RunnerNew",
+                                                          "Expected":  "Failed",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "ValidationFinding"
+                                                      },
+                                                      {
+                                                          "Name":  "RunnerMalformed",
+                                                          "Expected":  "Failed",
+                                                          "ExitCode":  1,
+                                                          "Passed":  true,
+                                                          "InputsPreserved":  true,
+                                                          "Diagnostics":  "ToolFailure"
+                                                      }
+                                                  ],
+                                      "Scope":  "Generated non-Scene host fixtures; no Unity, compiler, build or product edits."
+                                  }
+                   }
+               ],
+    "Scope":  "Read-only host project validation and isolated non-Scene fixtures; no Unity/compiler/Test Runner/build."
+}

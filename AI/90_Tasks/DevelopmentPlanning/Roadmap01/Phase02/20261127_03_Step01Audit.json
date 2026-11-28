@@ -1,0 +1,180 @@
+﻿{
+    "Scope":  "Step01 document/source survey; not product graph validation or NUnit execution",
+    "Date":  "2026-11-27",
+    "FeatureMappings":  30,
+    "SelectableFeatures":  28,
+    "Foundations":  [
+                        "FeatureConfiguration",
+                        "Conditions"
+                    ],
+    "Theme":  "Deferred to Phase03; no feature ID allocated",
+    "DependencyEdges":  [
+                            {
+                                "Target":  "TapResource",
+                                "Requires":  "Resource",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "TapUpgrade",
+                                "Requires":  "TapResource",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "CriticalTap",
+                                "Requires":  "TapResource",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "CriticalTapUpgrade",
+                                "Requires":  "CriticalTap",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "CriticalTapBonus",
+                                "Requires":  "CriticalTap",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "TapCombo",
+                                "Requires":  "TapResource",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "AutomaticProduction",
+                                "Requires":  "Resource",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "AutomationPurchase",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "BulkPurchase",
+                                "Requires":  "AutomationPurchase",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "NextGoal",
+                                "Requires":  "AutomationPurchase",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "ProductionUpgrade",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "AutomationCooldownUpgrade",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "ProductionReward",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "CooldownReward",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "MilestoneBonus",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "ProductionBoost",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "OfflineProduction",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "GrowthStatistics",
+                                "Requires":  "Resource",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "AutoPurchase",
+                                "Requires":  "Resource",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "Prestige",
+                                "Requires":  "Resource",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "ProductionBoostItem",
+                                "Requires":  "Inventory",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "InstantResourceItem",
+                                "Requires":  "Inventory",
+                                "Kind":  "Parent"
+                            },
+                            {
+                                "Target":  "OfflineProduction",
+                                "Requires":  "LocalSave",
+                                "Kind":  "Additional"
+                            },
+                            {
+                                "Target":  "Prestige",
+                                "Requires":  "LocalSave",
+                                "Kind":  "Additional"
+                            },
+                            {
+                                "Target":  "ProductionBoostItem",
+                                "Requires":  "ProductionBoost",
+                                "Kind":  "Additional"
+                            },
+                            {
+                                "Target":  "InstantResourceItem",
+                                "Requires":  "AutomaticProduction",
+                                "Kind":  "Additional"
+                            },
+                            {
+                                "Target":  "Achievements",
+                                "Requires":  "Conditions",
+                                "Kind":  "Foundation"
+                            },
+                            {
+                                "Target":  "MilestoneBonus",
+                                "Requires":  "Conditions",
+                                "Kind":  "Foundation"
+                            },
+                            {
+                                "Target":  "CriticalTapBonus",
+                                "Requires":  "Conditions",
+                                "Kind":  "Foundation"
+                            },
+                            {
+                                "Target":  "ConditionalUnlock",
+                                "Requires":  "Conditions",
+                                "Kind":  "Foundation"
+                            }
+                        ],
+    "DependencyCyclesDetected":  false,
+    "ProductFilesUnchanged":  59,
+    "SourceCount":  18,
+    "AsmdefCount":  7,
+    "Phase01SourceHashMatches":  18,
+    "HashMismatches":  [
+
+                       ],
+    "PlannedNUnitRegressionCases":  389,
+    "NUnitExecuted":  false,
+    "UnityExecuted":  false,
+    "BuildExecuted":  false,
+    "SceneOperations":  false,
+    "Errors":  [
+
+               ],
+    "ExitCode":  0
+}

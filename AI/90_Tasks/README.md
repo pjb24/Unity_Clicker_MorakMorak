@@ -48,7 +48,8 @@ Tasks 영역에는 기본적으로 작업 기록을 저장한다.
 │  ├─ Roadmaps/
 │  └─ Roadmap01/
 │     ├─ Phase01/
-│     └─ Phase02/
+│     ├─ Phase02/
+│     └─ Phase03/
 └─ Documentation/
 ```
 
@@ -59,7 +60,19 @@ Tasks 영역에는 기본적으로 작업 기록을 저장한다.
 - 계획 문서는 완료 후에도 원래 위치에 유지하고 실제 결과 기록을 연결한다.
 - 문서를 이동할 때는 문서 내부와 다른 문서의 참조 링크를 함께 수정한다.
 
+Phase 2는 [20261129 최종 대조/인수인계](DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)에 따라 Step 1~10 완료이다. 최신 컴파일/782개 성공·UI/잠금·기존 3종 결함 실패/복원과 정적 검사를 대조했다. Phase 3 계획 작성 완료·실행 Step 1 대기이며 실제 게임/진행 저장은 후속 책임이다.
+
+[20261129 Step 9 완료](DevelopmentPlanning/Roadmap01/Phase02/20261129_01_Step09Completion.md): 최신 컴파일/782개 성공·잠금/UI와 기존 3종 결함/복원 확인. 다음은 Step 10 최종 대조이다.
+
+[Roadmap 01 · Phase 3 실행 Task 계획](DevelopmentPlanning/Roadmap01/Phase03/20261129_03_Roadmap01Phase03Plan.md): 계획 작성 완료. Step 1~10은 모두 대기이며 다음은 Step 1 조사/정책 결정이다. 각 구현 Step의 정적/Unit Test와 Step 9 사용자 실행을 구분한다.
+
 ## 범주와 저장 기준
+
+[20261128 잠금 파일 수명 정리](DevelopmentPlanning/Roadmap01/Phase02/20261128_02_LockLifecycleFix.md): DeleteOnClose·using으로 핸들/파일을 함께 정리한다. 수정 당시 예정 782개였으며 최신 사용자 성공은 20261129 Step 9 완료 기록에 반영했다.
+
+[20261128 작업 메시지 복사·기존 대상 다른 이름 저장 수정](DevelopmentPlanning/Roadmap01/Phase02/20261128_01_OperationAndSaveAsFix.md): 일반 저장 성공/다른 이름 저장 충돌 사용자 보고를 반영했다. 수정 당시 예정 779개였으며 추가 수정 후 782개 성공은 20261129 Step 9 완료 기록에 반영했다.
+
+Step 9의 원래 창·세 결함/정확 복원·최종 776개 성공 보고는 확보했다. [사용자 피드백 후속 구현](DevelopmentPlanning/Roadmap01/Phase02/20261127_12_Step09EditorUsability.md)에서 JSON 줄바꿈/진단 복사/시작 템플릿·결함 GUI를 추가했으며 후속 수정/최신 사용자 확인까지 20261129 Step 9에서 완료했다.
 
 | 폴더 | 작업 의도와 대상 |
 |---|---|
@@ -73,8 +86,8 @@ Tasks 영역에는 기본적으로 작업 기록을 저장한다.
 
 ## 실행 계획
 
-- [Roadmap 01 · Phase 2 실행 Task 계획](DevelopmentPlanning/Roadmap01/Phase02/20261127_02_Roadmap01Phase02Plan.md): 계획 작성 완료; Step 1~10 대기. 다음은 Step 1 선행 조사·기본값/적용/호환 정책 결정.
-- [Roadmap 01 · Phase 1 실행 Task 계획](DevelopmentPlanning/Roadmap01/Phase01/20261125_13_Roadmap01Phase01Plan.md): 20261127 Step 1~9·Phase 1 완료. 다음은 Phase 2 기능 구성·의존성 판정이며 아직 시작하지 않았다. 기존 GUID 6건은 별도 추적.
+- [Roadmap 01 · Phase 2 실행 Task 계획](DevelopmentPlanning/Roadmap01/Phase02/20261127_02_Roadmap01Phase02Plan.md): [20261129 Step 1~10·Phase 2 완료](DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md). 사용자 최신 컴파일/782개 성공·창/잠금 정상·이전 3종 결함 실패/복원과 현재 소스를 대조했다. 제품 지원은 빈 목록·기존 GUID 6건은 추적 유지. Phase 3 계획 작성 완료·실행 Step 1 대기.
+- [Roadmap 01 · Phase 1 실행 Task 계획](DevelopmentPlanning/Roadmap01/Phase01/20261125_13_Roadmap01Phase01Plan.md): 20261127 Step 1~9·Phase 1 완료. Phase 2는 20261129 Step 1~10 완료이며 Phase 3 계획 작성 완료·실행 Step 1 대기이다. 기존 GUID 6건은 별도 추적.
 
 ---
 

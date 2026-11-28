@@ -205,6 +205,7 @@ foreach ($testCase in $fixture.cases) {
     InputPreservationChecks = @($fixture.cases).Count
     Failed = $failures.Count
     Failures = @($failures.ToArray())
+    Errors = @($failures.ToArray())
     ProductContentStatus = 'Not present; design fixtures only'
     Scope = 'Host reference model only; no product NUnit, Unity, Scene or physical save verification.'
 } | ConvertTo-Json -Depth 5

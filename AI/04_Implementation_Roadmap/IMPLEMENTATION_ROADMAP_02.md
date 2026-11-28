@@ -16,6 +16,8 @@
 
 [이전 단계](IMPLEMENTATION_ROADMAP_01.md)의 완료 조건 충족.
 
+Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다. 실제 GameSession/상태·기록·시간의 단일 게시 루트와 명령 핸들러를 도입할 때 현재 Applied 표식의 ExecuteFeature/ExecuteItem을 연결한다. 실제 서비스/실행 연결 없이 제품 지원에 테스트 대역을 등록하지 않는다. Roadmap 01 Phase 3는 아직 대기이므로 이 로드맵은 착수하지 않는다.
+
 # 개발 단계
 
 이 문서의 작업은 아직 시작하지 않았다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.

@@ -2,7 +2,7 @@ param(
     [string]$ProjectRoot = (Join-Path $PSScriptRoot '../..'),
     [string]$UnityEditorPath = 'C:/Program Files/Unity/Hub/Editor/6000.3.5f2/Editor',
     [string]$VectorsAssemblyPath = 'C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/FSharp/Tools/System.Numerics.Vectors.dll',
-    [ValidateSet('None','DropSmallAddition','LateExpiry','SharedGameKey')][string]$Mutation = 'None'
+    [ValidateSet('None','DropSmallAddition','LateExpiry','SharedGameKey','ClearChildRequest','IgnoreAdditionalDependency','AllowUnimplementedOn')][string]$Mutation = 'None'
 )
 
 # Static syntax/type binding only. Never calls Emit, compiler executables, Unity or tests.
@@ -52,6 +52,8 @@ $errors = [Collections.Generic.List[string]]::new()
 $warnings = [Collections.Generic.List[string]]::new()
 $sourceCount = 0
 $mutationApplied = $false
+$testMethods = [Collections.Generic.List[object]]::new()
+$featureMutations = ([IO.File]::ReadAllText((Join-Path $ProjectRoot 'Tools/Validation/Phase02Verification.json')) | ConvertFrom-Json).mutations
 $remaining = [Collections.Generic.List[string]]::new()
 foreach ($name in $entries.Keys) { $remaining.Add($name) }
 while ($remaining.Count -gt 0) {
@@ -69,6 +71,7 @@ while ($remaining.Count -gt 0) {
             $text = [IO.File]::ReadAllText($file.FullName)
             $oldText = $null
             $newText = $null
+            $featureMutation = @($featureMutations | Where-Object {$_.id -ceq $Mutation -and (Join-Path $ProjectRoot $_.path) -ceq $file.FullName})
             if ($Mutation -eq 'DropSmallAddition' -and $file.Name -eq 'NumericPolicy.cs') {
                 $oldText = 'left.Numerator * right.Denominator + right.Numerator * left.Denominator'
                 $newText = 'left.Numerator * right.Denominator'
@@ -79,6 +82,7 @@ while ($remaining.Count -gt 0) {
                 $oldText = '"saves/" + gameId + "/" + slotId + "/progress.json"'
                 $newText = '"saves/shared/" + slotId + "/progress.json"'
             }
+            if ($featureMutation.Count -eq 1) { $oldText=$featureMutation[0].from; $newText=$featureMutation[0].to }
             if ($null -ne $oldText) {
                 if (-not $text.Contains($oldText)) { throw "Mutation source not found: $Mutation" }
                 $text = $text.Replace($oldText,$newText)
@@ -86,6 +90,12 @@ while ($remaining.Count -gt 0) {
             }
             $tree = [Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree]::ParseText($text,$parseOptions,$file.FullName,[Text.Encoding]::UTF8,[Threading.CancellationToken]::None)
             $trees.Add($tree)
+            foreach ($method in $tree.GetRoot().DescendantNodes() | Where-Object {$_ -is [Microsoft.CodeAnalysis.CSharp.Syntax.MethodDeclarationSyntax]}) {
+                $attributes=@($method.AttributeLists | ForEach-Object {$_.Attributes} | Where-Object {$_.Name.ToString() -in @('Test','TestCase','TestCaseSource')})
+                if ($attributes.Count -gt 0) {
+                    $testMethods.Add([pscustomobject]@{File=$file.Name;Class=$method.Parent.Identifier.ValueText;Method=$method.Identifier.ValueText;Attributes=@($attributes | ForEach-Object ToString)})
+                }
+            }
             $sourceCount++
         }
         $assemblyReferences = [Collections.Generic.List[Microsoft.CodeAnalysis.MetadataReference]]::new($references)
@@ -111,7 +121,7 @@ if ($Mutation -ne 'None' -and -not $mutationApplied) { throw 'Requested mutation
 [PSCustomObject]@{
     Assemblies=$entries.Count; Sources=$sourceCount; Errors=@($errors.ToArray()); Warnings=@($warnings.ToArray())
     Language='CSharp9'; ReferenceProfile='Installed Unity .NET 4.8 API and installed NUnit metadata'
-    Mutation=$Mutation; MutationAppliedInMemory=$mutationApplied; NUnitExecuted=$false
+    Mutation=$Mutation; MutationAppliedInMemory=$mutationApplied; NUnitExecuted=$false; TestMethods=@($testMethods.ToArray())
     Scope='Static syntax/type diagnostics only. No Emit, generated DLL, compiler executable, Unity, build or NUnit execution.'
 } | ConvertTo-Json -Depth 5
 if ($errors.Count -gt 0) { exit 1 }

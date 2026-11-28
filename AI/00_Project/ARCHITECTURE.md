@@ -97,10 +97,10 @@ GameSession은 같은 입력 revision의 게임 상태 후보·사실 기록 후
 
 | 기능 | 추가로 필요한 기능 | 이유 |
 |---|---|---|
-| 오프라인 생산 | 로컬 저장 | 종료 전 진행 상태와 정산 기준을 다음 실행으로 이어야 함 |
-| 환생·영구 성장 | 로컬 저장 | 회차 전환과 영구 성장을 유지해야 함 |
-| 기간제 생산 부스트 아이템 | 기간제 생산 부스트 | 사용 시 부스트 효과를 활성화해야 함 |
-| 시간분 재화 즉시 획득 아이템 | 자동 생산 | 설정 시간분의 생산 재화를 계산해야 함 |
+| [오프라인 생산](../03_Features/OfflineProduction.md) | [로컬 저장](../03_Features/LocalSave.md) | 종료 전 진행 상태와 정산 기준을 다음 실행으로 이어야 함 |
+| [환생·영구 성장](../03_Features/Prestige.md) | [로컬 저장](../03_Features/LocalSave.md) | 회차 전환과 영구 성장을 유지해야 함 |
+| [기간제 생산 부스트 아이템](../03_Features/ProductionBoostItem.md) | [기간제 생산 부스트](../03_Features/ProductionBoost.md) | 사용 시 부스트 효과를 활성화해야 함 |
+| [시간분 재화 즉시 획득 아이템](../03_Features/InstantResourceItem.md) | [자동 생산](../03_Features/AutomaticProduction.md) | 설정 시간분의 생산 재화를 계산해야 함 |
 
 다음 관계는 기능 전체를 차단하지 않고 개별 항목을 판정하는 의존성이다. 필요한 기능이 차단된 항목은 설정 체크값을 바꾸지 않고 해당 항목만 사용 불가로 표시한다.
 
@@ -126,6 +126,21 @@ GameSession은 같은 입력 revision의 게임 상태 후보·사실 기록 후
 
 기능 구성과 의존성 판정은 구성을 해석하기 위한 기반으로 항상 제공한다.
 
+Phase 2에서는 기존 30개 등록 중 FeatureConfiguration·Conditions를 항상 필요한 기반으로, 나머지 28개를 선택 기능으로 분류한다. 기반의 요청 On 고정은 실제 지원을 의미하지 않는다. Theme는 트리에서 표현 영역의 독립성을 나타내며 Phase 2의 기능 ID/체크박스에 추가하지 않는다. Theme의 실제 선택·Off·대체 표현은 Phase 3에서 정의한다. 기본값·미설정·초기화 적용은 [FeatureConfiguration](../03_Features/FeatureConfiguration.md)을 따른다.
+
+공통 조건을 사용하는 아래 기능은 부모/추가 의존성과 함께 기반 요구(`Foundation`)도 검사한다. 이 관계는 조건 판정 구현을 추가하는 작업이 아니며 Conditions가 미구현이면 해당 소비 기능을 사용 불가로 판정하기 위한 관계이다. 항목별 조건/효과가 참조하는 추가 기능은 위 항목별 규칙으로 검사한다.
+
+| 기능 | 필요한 기반 |
+|---|---|
+| [업적](../03_Features/Achievements.md) | [공통 조건 판정](../03_Features/Conditions.md) |
+| [보유 수량 달성 보너스](../03_Features/MilestoneBonus.md) | [공통 조건 판정](../03_Features/Conditions.md) |
+| [조건부 확률 탭 보너스](../03_Features/CriticalTapBonus.md) | [공통 조건 판정](../03_Features/Conditions.md) |
+| [조건부 해금](../03_Features/ConditionalUnlock.md) | [공통 조건 판정](../03_Features/Conditions.md) |
+
+FeatureConfiguration은 판정 서비스 자체의 기반이며 모든 기능에 인위적인 부모 간선을 추가하지 않는다. 기반 서비스가 조립되지 않으면 판정 호출 자체를 제공하지 않는다. 독립 기능의 미구현과 서비스 미존재를 가짜 성공 결과로 대체하지 않는다.
+
+기능 의존성의 제품 데이터 원본은 [FeatureDependencies.json](../../Assets/MorakMorak/Configuration/FeatureDependencies.json)이다. graphSchema 1·graphRevision 1의 간선만 저장하고 노드/ID 대응은 기존 식별자 레지스트리에서 가져온다. 위 트리와 표는 요구사항이며 정적 도구가 원본의 모든 부모/추가/기반 간선과 일치하는지 대조한다. C#에 같은 의존성 표를 별도로 하드코딩하지 않는다. 항목별 요구와 System/asmdef 설계 맵은 이 전체 기능 그래프에 합치지 않는다.
+
 구매 한도는 기능 의존성 차단과 별개의 구매 조건이다. 개별 상품·자동화 종류·강화별로 설정하며 수동·일괄·자동 구매가 같은 한도를 따른다. 구매 한도 기능 Off는 대상 구매 기능을 차단하지 않는다.
 
 인벤토리는 아이템 보관을 담당한다. 아이템별 사용은 해당 효과 기능에도 의존하며 효과가 차단되면 해당 아이템만 사용 불가로 표시하고 차단 원인과 보유 수량을 유지한다. 기간제 부스트는 아이템 없이도 활성화 경로를 제공할 수 있으므로 인벤토리를 상위 의존성으로 두지 않는다.
@@ -140,18 +155,18 @@ GameSession은 같은 입력 revision의 게임 상태 후보·사실 기록 후
 
 - 수치 축약은 표현 경계에서 내부 값으로부터 표시 문자열을 만드는 단방향 변환이다. 게임 로직·조건·저장은 내부 수치 계약을 사용하며 표시 문자열이나 표시용 반올림 값을 입력으로 되돌리지 않는다. 구체 표시 규칙은 [Resource](../03_Features/Resource.md)를 따른다.
 - GameDefinitionSnapshot: 파생 게임 식별자, 콘텐츠·밸런스 정의, 구성 revision. 게임 동작을 정의하며 Unity 객체를 포함하지 않는다.
-- FeatureSelectionSnapshot: 제작자 체크값과 의존 정의. FeatureStateSnapshot: 구현 지원 여부·실제 상태·차단 원인/경로·평가 revision. 체크값을 판정 결과로 덮어쓰지 않는다.
+- FeatureSelectionSnapshot: 제작자 체크값·명시/기본 출처와 의존 정의. FeatureStateSnapshot: 구현 지원 여부·실제 상태·차단 원인/경로·평가 revision. 체크값을 판정 결과로 덮어쓰지 않는다. 구성·그래프·지원·정책 revision과 평가 소유 문맥은 [GameConfiguration](../02_Systems/GameConfiguration.md)·[FeatureAvailability](../02_Systems/FeatureAvailability.md)를 따른다.
 - ThemeDefinition: 표시 이름·텍스트·색상·이미지·사운드·피드백 매핑. GamePresentation이 관리하며 선택 키만 파생 게임 구성에서 참조한다. 가격·생산량·확률·저장 키를 테마로 바꾸지 않는다.
 - SessionSnapshot: 게시 revision, 구성 revision, GameStateSnapshot, FactSnapshot과 저장 메타데이터. 조회·저장에 전달하는 값이며 가변 내부 컬렉션을 노출하지 않는다.
 
-직렬화 원본은 Infrastructure의 정의 로더가 값으로 변환해 GameConfiguration에 전달한다. ScriptableObject·JSON 등 실제 작성 형식은 Phase 2~3에서 정한다. 내부 수치는 [수치 정책](NUMERIC_POLICY.md)의 BigInteger 유리수와 오차 0 계약, 시간은 [시간 정책](TIME_POLICY.md)의 유리수 초·단조 표본·UTC·정산 원장을 따른다. ID·최소 정의 입력·저장 소유 키·버전은 [식별자 정책](IDENTIFIER_POLICY.md)을 따른다. 여기의 계약 이름은 컴파일 가능한 타입 선언이 아니다.
+직렬화 원본은 Infrastructure의 정의 로더가 값으로 변환해 GameConfiguration에 전달한다. Phase 2 기능 구성은 기존 definitionSchema 1의 UTF-8 JSON을 원본으로 선택했다. 전체 콘텐츠·테마 에셋 작성 형식은 Phase 3에서 구체화한다. 내부 수치는 [수치 정책](NUMERIC_POLICY.md)의 BigInteger 유리수와 오차 0 계약, 시간은 [시간 정책](TIME_POLICY.md)의 유리수 초·단조 표본·UTC·정산 원장을 따른다. ID·최소 정의 입력·저장 소유 키·버전은 [식별자 정책](IDENTIFIER_POLICY.md)을 따른다. 여기의 계약 이름은 컴파일 가능한 타입 선언이 아니다.
 
 ## 공통 입출력 계약
 
 | 계약 | 입력 | 출력과 실패 전달 |
 |---|---|---|
 | 구성 검증 | DefinitionBundle, 구현된 기능 목록 | 유효 구성 snapshot 또는 필드·대상·원인을 가진 구조화 오류; 실패 구성은 활성화하지 않음 |
-| 기능 판정 | 체크값, 의존 정의, 구현 지원 목록, 개별 항목 참조 | FeatureStateSnapshot 또는 구성 오류; 기본값·적용 시점 정책은 Phase 2 |
+| 기능 판정 | 체크값, 의존 정의, 구현 지원 목록, 개별 항목 참조 | FeatureStateSnapshot 또는 구성 오류; 기본값·적용 시점은 FeatureConfiguration 계약 |
 | 세션 요청 | GameCommand 또는 Advance 요청, 예상 revision | 성공/거절/오류, 게시 revision, 변화·피드백 데이터; UI 객체를 전달하지 않음 |
 | 상태 전이 | 같은 revision의 게임 상태·기록·실제 기능 상태·정의·외부 입력 표본 | 변경 후보와 의미 있는 사실 delta, 또는 실패 사유; 입력 상태를 직접 수정하지 않음 |
 | 공통 조건 | 조건 정의, 같은 후보 상태·사실 기록, 실제 기능 상태 | 달성/미달성/차단과 원인; 보상 지급·체크값 변경은 하지 않음 |
@@ -173,7 +188,7 @@ GameSession은 같은 입력 revision의 게임 상태 후보·사실 기록 후
 6. GameSession이 준비된 게임 상태·사실 기록을 일관된 세션 루트로 게시한다. 미완성 루트를 화면·저장에 노출하지 않는다.
 7. GamePresentation이 읽기 전용 상태와 테마를 연결하고 요청을 전달한다. 테마 실패·Theme Off가 자원·생산의 상위 차단으로 전파되지 않는다. 중립 표현·대체 테마의 상세 정책은 Phase 3에서 정한다.
 
-체크값 변경을 라이브 세션에 즉시 적용할지, 재시작할지는 Phase 2에서 결정한다. 경계상 요청된 구성 후보와 활성 revision을 분리하며 검증 중 상태가 게임 실행에 섞이지 않게 한다. 이 구조가 플레이 중 설정 변경 지원을 확정하는 것은 아니다.
+구성 적용은 세션 초기화 시에만 허용하고 실행·중단·종료 중 변경은 거부한다. 다음 세션용 구성 파일 저장과 현재 라이브 적용을 구분한다. 요청된 구성 후보와 활성 revision을 분리하며 검증 중 상태가 게임 실행에 섞이지 않게 한다. 상세 적용·호환·실패 보존 계약은 GameConfiguration과 FeatureConfiguration을 따른다.
 
 ## 실행·저장 실패의 구분
 
@@ -194,7 +209,7 @@ Core의 판정·상태 전이·기록·조건·조회는 값과 고정 입력만
 | 경계 | 예정 사례 | 실행 단계 |
 |---|---|---|
 | 구성·기능 판정 | 잘못된 참조·순환·미구현·체크값 보존 | Phase 2 |
-| 수치·시간·ID | 경계·오류 표본·독립 기대값·저장 키 안정성 | Step 8 정책 C#·NUnit 작성; 사용자 실행 결과 대기 |
+| 수치·시간·ID | 경계·오류 표본·독립 기대값·저장 키 안정성 | Phase 1 정책 C#·NUnit 389개 사용자 성공 확인; 후속 변경은 별도 검증 |
 | 상태·기록 게시 | 실패 시 기존 루트 보존, 같은 revision의 조회·기록 | 해당 게임 기능 구현 단계 |
 | 생산/구매 분리 | 구매 차단 상태에서도 주어진 생산 수단의 전이가 구매 핸들러 없이 계산됨 | Roadmap 02 |
 | 기록/통계 분리 | 통계 화면이 꺼져도 활성 조건에 필요한 기록은 유지됨 | Roadmap 05·07 |
@@ -213,7 +228,7 @@ Step 8에서 예정 8개 중 Contracts·Core·Application·Infrastructure·Prese
 - 테마는 공통 게임 로직과 분리하여 쉽게 교체할 수 있어야 한다.
 - 특정 테마를 전제로 공통 게임 로직을 구성하지 않는다.
 - 파생 게임별로 제공 기능의 사용 여부를 설정할 수 있어야 한다.
-- 기능 설정을 플레이어가 변경하는 옵션으로 제공할지, 플레이 도중 변경할지는 아직 정의하지 않았다.
+- Phase 2 기능 설정은 제작자용이며 플레이 도중 변경을 지원하지 않는다. 플레이어용 설정 화면은 이번 범위에 포함하지 않는다.
 
 # 관련 문서
 

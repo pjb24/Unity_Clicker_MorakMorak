@@ -237,7 +237,7 @@ $notes.Add('No Scene, Scene metadata/template, build Scene list, Unity, compiler
     MarkdownFiles=$markdown.Count; RelativeLinks=$linkCount
     ActualAssemblies=$assemblies.Count; Asmrefs=$asmrefs.Count; ProjectOwnedScripts=$sources.Count
     SourceExceptionsApplied=$usedExceptions.Count
-    ProductDefinitions='Not implemented; policy fixtures are not product content validation.'
+    ProductDefinitions='See FeatureConfiguration check for actual authored JSON discovery and schema/reference results; policy fixtures are not product content.'
     Errors=@($issues.ToArray()); Limitations=@($notes.ToArray())
 } | ConvertTo-Json -Depth 6
 if ($issues.Count -gt 0) { exit 1 }
