@@ -49,6 +49,23 @@ Infrastructure의 정의 로더에서 받은 파생 게임·콘텐츠·밸런스
 - 표시 이름·번역만 변경하고 ID/동작/요청값이 동일하면 기존 ID/동작 revision을 유지한다. On/Off 전환·기능/콘텐츠 추가/삭제·실제 지원/의존성 변화·ID 변경은 기존 데이터가 있을 때 자동 호환으로 승인하지 않는다. ID rename 유효성은 IdentifierPolicy를 재사용하고 실제 무손실 이전은 Roadmap 03에 맡긴다.
 - saveSchema 1에는 graph/support/policy revision 필드가 없다. Phase 2에서 이 필드를 저장 파일에 몰래 추가하지 않는다. 후속 저장 구현은 어떤 구성 묶음으로 생성된 데이터인지 검증할 메타데이터와 schema/이전 계약을 정해야 하며, 이전 출처가 불명확하면 호환 검토로 보류한다.
 
+## Phase 3 파생 구성 묶음·공급 계약
+
+- 기존 definitionSchema/saveSchema 1과 구성의 필수 themeId를 유지한다. 테마 원본·선택·배포 manifest는 별도 schema로 관리하며 기존 JSON에 추가하지 않는다. 동작/기능 요청은 기존 구성 원본 하나, 표현 역할/중립/오류 정책은 [GamePresentation](GamePresentation.md) 하나가 소유한다.
+- 표현 선택 파일은 UTF-8 JSON의 정확히 `selectionSchema`, `mode`와 조건부 `themeId`이다. selectionSchema는 정수 1, mode는 `Configured`/`Off`/`Explicit`이다. Explicit만 themeId가 필수이고 나머지 모드에 themeId가 있으면 오류이다. 파일 부재는 Configured이며 손상 파일은 부재로 취급하지 않는다. 파일당 기존 codec보다 엄격한 문자 4,096·바이트 16,384·컨테이너 깊이 4 한계를 적용한다. 중복/미정 필드·미지원 버전 거부와 원본 보존은 테마/구성과 동일하다.
+- 읽기/쓰기 구현은 Infrastructure, 순수 테마 값/진단은 Contracts, 검증은 Core, 조정은 Application, Unity 참조 해석/뷰는 Presentation이다. codec의 엄격 JSON 토큰 파서는 기존 ConfigurationJsonCodec에서 공통으로 추출해 재사용하고 테스트 FixtureJson을 제품으로 복사하지 않는다. 기존 IConfigurationCodec의 구성 Encode 계약은 유지하고 테마/선택은 별도 codec 포트를 둔다. 새 포트/API의 실제 C# 타입은 Step 2~3에서 작성한다.
+- 단일 원본 경로는 기존 `AI/00_Project/IDENTIFIER_POLICY.json`과 `Assets/MorakMorak/Configuration/FeatureDependencies.json`을 유지한다. Step 3에서 프로필 전체의 검증된 배포 snapshot을 생성하며 수동 편집을 금지한다. 제품 런타임은 AI 경로/AssetDatabase를 읽지 않고 공급 포트가 주입한 TextAsset의 JSON 값과 Unity 참조 카탈로그만 사용한다. Core는 경로/생성 시각 없이 값만 검증한다.
+- 예정 작성 경로는 `Assets/MorakMorak/Authoring/Themes/<themeId>.json`, `Authoring/DemoConfigurations/<gameId>.json`, `Authoring/Selections/<name>.json`, `Authoring/ThemeAssets/<themeId>.asset`이다. 카탈로그는 선택 에셋을 선언한 경우만 필요하다. 경로의 `<name>`은 선택 파일의 로컬 파일명이며 영구 ID가 아니다. 실제 파일과 공급/정적 발견 구현은 Step 3~4/8에서 함께 추가한다. 지금 존재하는 것으로 보고하지 않는다.
+- 배포 산출물은 `Assets/MorakMorak/Generated/Presentation/`에 두며 packageSchema 1 manifest는 정확히 `packageSchema`, `scope`, `entries`를 가진다. scope는 `editor-demo`/`product`이고 한 묶음에서 섞지 않는다. 각 entry는 정확히 `kind`, `key`, `sourcePath`, `sourceSha256`, `payloadPath`, `payloadSha256`이다. kind는 `identifier-profile`/`feature-graph`/`configuration`/`theme`/`selection`/`theme-assets`, key는 각각 `identifiers`/`dependencies`/gameId/themeId/선택 파일명/themeId이다. 같은 kind+key 중복은 거부한다. 필수 profile/graph는 각각 한 개, configuration은 1개 이상이며 설정된 테마/선택 참조의 전체성을 검사한다. theme-assets entry는 참조 카탈로그를 선언한 테마에만 둔다.
+- sourcePath는 repo 상대 경로, payloadPath는 패키지 루트 상대 경로이다. 절대 경로·`..` 세그먼트·루트 탈출·링크 경로를 거부한다. hash는 실제 바이트의 대문자 SHA256 64자리이다. JSON snapshot은 원본 바이트를 복사하여 source/payload hash가 같아야 한다. Unity 카탈로그는 동일 원본 에셋 참조를 주입하고 그 에셋 및 선언된 의존 에셋의 바이트 hash를 검사한다. 의존 에셋은 kind=`theme-assets`의 별도 key `<themeId>/<asset-key>`로 등록해 종류별 중복/누락을 검사한다. GUID만 존재하는 것은 타입 승인 증거가 아니다.
+- manifest 자체를 콘텐츠 등록 원본으로 사용하지 않는다. Editor/정적 검사는 원본에서 재생성해 경로/분류/누락/추가/hash 차이를 검사한다. 런타임은 원본 경로를 열지 않고 공급된 payload의 무결성/버전/참조를 검사한다. 해시는 보안 서명이나 실행 호환 증거가 아니다. manifest는 UTF-8 최대 1,048,576바이트·262,144 UTF-16 코드 단위·깊이 8·entries 4,096개를 허용한다. 초과/미정 필드/타입/버전은 묶음 전체 실패이다.
+- 참조 전체성에서 Explicit 대상은 반드시 실제 theme entry가 있어야 한다. Configured의 등록 ID에 theme entry가 없는 경우는 GamePresentation의 NeutralUnassigned라는 정상 결과로 명시하며 거짓 theme entry를 생성하지 않는다. Off는 테마 참조를 요구하지 않는다. 단 manifest에 포함된 theme/asset entry는 현재 선택 여부와 무관하게 모두 검증하고 손상/미정/중복을 거부한다. 미사용 손상 파일을 포함하지 않도록 원본 발견/분류 검사도 함께 유지한다.
+- 새 schema 1(theme/selection/package)은 아직 배포 이력이 없으므로 이전 변환은 제공하지 않는다. 현재 버전만 읽고 쓰며 미래/미지원 버전은 원본을 유지하고 재저장/적용을 거부한다. 기존 구성/저장은 기존 v1 계약으로만 읽고 쓴다. 무음 schema 승격·구버전 의미 추정은 금지한다.
+- 저장은 개별 원본마다 명시적으로 검증/관측 version/덮어쓰기 동의·충돌 거부·임시 교체를 적용한다. 여러 원본 파일을 원자 저장했다고 주장하지 않는다. 내보내기는 모든 입력을 읽어 검증한 고정 묶음을 새 임시 출력 디렉터리에 생성하고 검증 성공 뒤 새 패키지로 게시한다. 실패 패키지는 현재 공급으로 선택하지 않는다. 외부 변경이 있으면 이전 유효 공급/현재 초안을 유지하고 다시 준비한다. Unity 참조 카탈로그는 Unity Undo/dirty·명시적 저장이며 생성 JSON을 직접 수정하지 않는다.
+- 동작 구성과 테마/표현 선택을 묶는 Application 조정자는 준비 전용 workspace/비활성 뷰로 후보를 만들고 둘 다 준비된 뒤 현재 묶음 참조를 한 번 교체한다. 실패한 staging workspace의 Applied는 외부에 노출하지 않는다. 이전 Applied workspace를 먼저 변경한 뒤 렌더링 실패를 롤백하는 방식은 사용하지 않는다. 세대/소유자·구성/그래프/지원/정책/theme revision·hash가 다른 후보는 거부하고 기존 유효 묶음을 보존한다. 기존 workspace의 Apply 수명/호환 검사와 재진입 가드는 그대로 사용한다.
+- 미리보기는 진행 데이터가 없는 명시적 문맥이다. 실행을 새로 시작하면 새 workspace를 소유하고 제품/테스트 지원 문맥을 구별한다. 같은 실행 전 workspace에서 동일 gameId를 다시 적용할 때 기존 revision 충돌/하락 검사를 유지한다. gameId가 다른 구성 선택은 별도 미리보기 소유자에서 시작한다. 전체 GameSession·진행 데이터 복원/이전은 이번 조정자의 책임이 아니다.
+- staging workspace 생성이 기존 적용 대비 revision/동작 identity 검사를 초기화하는 우회가 되지 않도록 조정자가 현재 같은 소유자의 Applied와 후보를 비교한 뒤 staging Apply한다. themeRevision도 themeId별로 비교하며 서로 다른 테마의 revision 크기를 비교하지 않는다. 초기화 전 재적용은 현재 미리보기 소유자의 마지막 유효 묶음을 기준으로 검증한다. 실제 이전 게임 진행의 알려진 출처는 기존 ConfigurationRestoreContext 검사가 별도로 담당한다.
+
 # 출력
 
 FeatureAvailability·GameState·GameSession에 전달할 값 스냅샷 또는 필드·대상·원인을 포함한 오류.
@@ -83,6 +100,27 @@ FeatureAvailability·GameState·GameSession에 전달할 값 스냅샷 또는 �
 
 ## 현재 값 계약과 검증 진입점
 
+### Phase 3 Step 3 실제 공급 경계
+
+- Contracts의 IPresentationDataCodec/IPresentationPackageSource는 엄격 JSON 변환과 manifest/payload 바이트 공급을 분리한다. Infrastructure의 PresentationDataCodec과 기존 ConfigurationJsonCodec은 공통 StrictJson을 사용한다. 기존 구성 Parse/Encode·오류 코드·legacy 깊이 계약은 유지하고 새 문서만 컨테이너 기준 깊이/문자/UTF-8 바이트 한계를 적용한다. 원본 null/배열/스칼라는 실패이며 선택 원본 부재로 전달하지 않는다. DTO 인코딩은 기계적 변환이고 실제 저장 전 Core 검증/왕복 확인은 호출자 책임이다.
+- PresentationPackageValidator가 strict manifest 필드/버전/종류·동일 kind+key/파일 경로 중복·논리 상대 경로·source/payload SHA256을 검사한다. PresentationRelativePath가 루트/빈·`.`/`..`/역슬래시·비정규 문자/Windows 예약 이름을 거부한다. FileSource는 실제 루트 포함/기존 조상의 reparse point·길이를 확인한 제한된 스트림만 읽고 쓰기/링크/누락 실패를 구조화한다. 링크 검사는 비협조 외부 프로세스의 경로 교체와의 완전한 원자성을 보증하지 않는다.
+- PresentationPackageLoader는 주입 codec/source로 manifest와 모든 payload를 읽어 실제 바이트 hash를 대조하고 프로필→카탈로그·그래프·전체 구성/테마/선택을 검증한다. entry key와 정의 ID 불일치·명시 테마 누락·선언 에셋의 카탈로그/의존 provenance 누락도 거부한다. 마지막까지 성공한 새 PreparedPresentationPackage만 Current로 교체하고 실패 시 이전 공급을 유지한다. Current는 구성 Apply나 게임 세션 게시가 아니다.
+- PreparedPresentationPackage의 Resolve는 같은 공급 안의 게임/선택만 해석한다. PreparePresentation은 Contracts의 IThemeAssetResolver로 Unity 에셋 준비를 요청하고 소유 ID/revision·유효성을 확인한 PreparedPresentationResources를 반환한다. 실패/다른 identity의 lease는 폐기하고 이전 자원을 건드리지 않는다. 이 준비는 뷰/입력을 활성화하지 않으며 묶음 Apply/세대 게시/교체는 아래 Phase 3 Step 5 조정자가 담당한다.
+
+## Phase 3 Step 5 구성/표현 조립 경계
+
+PresentationCompositionWorkspace는 불변 Draft·Prepared·Current를 분리하고 기존 FeatureConfigurationWorkspace의 Open/Apply/Compare/실행 허용을 사용한다. 별도 staging workspace를 만들기 전에 현재 적용 이력과 비교하고 첫 편집도 공급 원본의 같은 revision 동작 변경을 거부한다. 정의/그래프/지원/정책 revision 하향·같은 revision 다른 내용은 거부한다. 현재 진행 문맥을 NewGame으로 낮춰 호환 검사를 우회하지 않는다.
+
+Edit는 미적용 원문을 보존하고 SelectTheme는 편집 원문/지원 문맥을 유지한다. 전체 Select는 검증된 공급 원본으로 새 초안을 만든다. 같은 소유자에서 현재 gameId 변경은 거부하며 다른 게임은 새 소유자에서 연다. 준비/Apply는 Editing/Initializing에서만 가능하고 현재 수명을 staging에 이어 준다. 기능/항목 실행은 정확한 Current 참조와 실제 가용성·Running·유효 자원을 확인한다. 전체 게임 상태/진행 저장은 제공하지 않는다.
+
+Prepared는 같은 초안 참조·소유자·generation의 구성/판정·테마/에셋·비활성 뷰만 묶는다. 동기 직렬 게시 성공 후 Current를 교체하고 이전 표현을 해제한다. Cancel/편집/선택/다음 준비가 버린 후보만 해제하며 낡은 후보·재진입·generation 상한은 명시 거부한다. 표현 포트의 원자 게시/해제 계약은 [GamePresentation](GamePresentation.md)의 Step 5~6을 따른다. [조립 작성/정적 증거](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_08_Step05Composition.md), [Step 6 공통 어댑터/호스트 준비](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_01_Step06PresentationPreview.md)를 완료했다. 실제 사용자 실행은 Step 9 대기이다.
+- PresentationDataLimits는 테마/선택/manifest의 공통 I/O 한계를 소유하고 기존 ThemeValidationLimits는 같은 상수를 참조한다. manifest 값 그래프는 32,768노드, 바이너리 payload는 파일당 16 MiB, 묶음은 64 MiB 이하이다. 현재 소규모 입력의 초기 보호 한계이며 모바일 성능/배포 메모리 보증이 아니다.
+- 실제 editor-demo 원본은 `Authoring/DemoConfigurations/game-0001.json`·`game-0002.json`, 두 테마와 네 표현 선택이다. 생성 패키지 선택은 `Generated/Presentation/current-package.txt`가 관리하며 작성 프로필/그래프·구성은 바이트 그대로 복사한다. current가 아닌 불변 사본은 보관 산출물로 내부 hash/구조를 검사하고 현재 원본 변경을 소급 반영하지 않는다. 현재 사본만 전체 원본/추가/누락/출처를 대조한다. 실행 공급은 원본의 AI 경로를 열지 않는다. 현재 Configured는 theme-0001/Warm을 선택하며 정상 미지정은 테마 원본이 없는 격리 문맥에서 구별해 검사한다. [Step 4 실제 원본/행렬](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_07_Step04DemoData.md)은 공급/검증 준비이며 실제 Apply/뷰 실행은 후속 책임이다.
+- `product` 패키지는 현재 영구 제품 게임/테마 registry가 없으므로 ProductPresentationCatalogNotIssued로 거부한다. profile의 임의 status 문자열 변경만으로 제품 승격하지 않는다. 제품 발급/등록과 함께 그 승인 계약/검증을 확장해야 하며 제품 지원은 빈 목록을 유지한다.
+- 내보내기/출처 검사의 호스트 도구는 [검증 도구 안내](../../Tools/Validation/README.md)를 따른다. 불변 새 디렉터리를 검증한 뒤 pointer 파일을 교체하며 실패 시 기존 선택을 보존한다. Windows PowerShell의 null 문자열 바인딩은 NullString.Value로 명시한다. 원본의 지속적인 외부 변경에 대한 전역 compare-and-swap, 기기 진행 저장 내구성을 제공하는 API가 아니다.
+
+- Phase 3 Step 2는 Contracts의 `DerivedPresentationSnapshot`으로 기존 `FeatureConfigurationSnapshot`을 불변 테마 선택 결과와 묶는다. Core의 ThemeCatalog/ThemeDefinitionValidator/ThemeSelectionValidator/ThemeSelectionResolver가 순수 값 검증·참조 해석을 담당하며 동작 구성 JSON/schema와 workspace를 변경하지 않는다. 입력/진단·중립/오류의 상세 경계는 [GamePresentation](GamePresentation.md)의 Step 2를 따른다. 이 카탈로그는 검증된 메모리 값이며 Step 3의 배포 snapshot/파일 공급 구현을 뜻하지 않는다.
+
 - `FeatureCatalog.FromIdentifierProfile`은 외부에서 전달한 파싱 완료 프로필 값으로 기존 featureRegistry의 ID/문서명·기반 분류와 IdentifierCatalog를 함께 만든다. 런타임이 AI 문서 경로나 Unity 에셋을 직접 읽지 않으며 별도 ID 대응표를 하드코딩하지 않는다. 실제 프로필 파일 공급/배포 경계는 후속 조립 작업이다.
 - `FeatureConfigurationValidator.Validate`는 파싱 완료 schema 1 정의, 명시적 지원 입력, 항목별 요구, graphRevision/policyRevision을 검증한다. ID 문법과 콘텐츠 종류 판정은 기존 IdentifierPolicy를 사용한다. 상위 검증에서 기반 Off·미등록/중복 지원·항목/참조·미정 필드도 거부하고 Off 기능의 정의를 검사한다.
 - 성공은 읽기 전용 `FeatureConfigurationSnapshot`, 실패는 후보가 없는 `FeatureValidationResult`와 첫 구조 오류의 코드/필드/대상/원인·확인 가능한 revision이다. 원본 값은 변경하지 않는다. 진단의 DependencyPath 값 계약은 준비했으며 실제 의존 경로 생성은 Step 3~4에서 구현한다.
@@ -101,6 +139,14 @@ FeatureAvailability·GameState·GameSession에 전달할 값 스냅샷 또는 �
 # 제약 사항
 
 Core의 순수 값 영역이다. ScriptableObject·Scene·파일 시스템을 직접 읽지 않는다. 기능 구성의 기본값·초기화 적용 정책은 확정 계약이며 serializer·후보 적용 코드와 전체 콘텐츠 작성 도구의 구현 완료를 뜻하지 않는다.
+
+## Phase 3 Step 7 문서 저장/편집 경계
+
+PresentationDocumentEditorModel은 실제 공급의 등록된 configuration/theme/selection을 한 문서씩 편집하며 구성 판정/요청/Undo/저장은 기존 FeatureConfigurationEditorModel을 재사용한다. 현재 검증 텍스트만 저장하고 문서 identity·구성/테마 revision 충돌/하향·명시 테마/선언 에셋 출처 오류를 거부한다. 파일 열기는 별도 모델에서 검증한 뒤에만 편집 문서를 바꾼다. 실패/취소는 본문/저장 기준/version/dirty를 유지한다.
+
+JSON 저장은 기존 ConfigurationFileStore의 엄격 구문/UTF-8·version 검사·FileShare.None/DeleteOnClose·임시 파일 검증/교체를 사용한다. 현재 대상의 외부 변경은 거부하고 다른 기존 대상은 관측 version과 명시 동의를 필요로 한다. 생성 사본 직접 저장·다른 종류/ID의 등록 원본 덮어쓰기를 막는다. 명시 내보내기는 저장된 등록 원본에 기존 exporter를 사용하고 결과/오류를 표시한다. 별도 사본 저장을 자동 등록/내보내기/Apply로 취급하지 않는다.
+
+미리보기는 등록 payload만 대체하는 메모리 overlay→공통 loader/검증/Prepare→명시 Apply를 사용한다. 임시 hash는 편집본을 가리키며 실제 디스크 원본 저장의 증명이 아니다. 원본 저장/배포 pointer 갱신과 적용 표식을 분리한다. 실제 GUI/저장/재열기·전체 NUnit 실행은 Step 9 대기이며 [작성/정적 기록](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_02_Step07Authoring.md)을 따른다.
 
 # 문서 작성 원칙
 

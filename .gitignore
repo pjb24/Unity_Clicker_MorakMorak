@@ -121,3 +121,9 @@ InitTestScene*.unity*
 /AI/Temp.md
 /AI/AI 질문.md
 /AI/98_Archived
+
+# Verbose Phase 3 validation output; tracked summaries retain evidence.
+/AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/*StaticValidation.json
+# Retired generated package; current-package.txt selects the retained package.
+/Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/
+/Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d.meta

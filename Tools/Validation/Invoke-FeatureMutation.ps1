@@ -1,7 +1,7 @@
 param(
     [string]$ProjectRoot=(Join-Path $PSScriptRoot '../..'),
     [ValidateSet('Inspect','Apply','Restore')][string]$Mode='Inspect',
-    [ValidateSet('ClearChildRequest','IgnoreAdditionalDependency','AllowUnimplementedOn')][string]$Mutation,
+    [ValidateSet('ClearChildRequest','IgnoreAdditionalDependency','AllowUnimplementedOn','ThemeOffChangesRequests','AllowThemeBehaviorField','AllowMissingThemeRole','AllowMissingThemeAsset','AcceptStalePresentationRequest')][string]$Mutation,
     [switch]$Utf8Output
 )
 # User-invoked source mutation only. Never launches Unity, a compiler or tests.
@@ -12,7 +12,7 @@ $statePath=Join-Path $ProjectRoot 'Library/MorakMorakFeatureMutation.json'
 $encoding=[Text.UTF8Encoding]::new($false,$true)
 function Equal-Bytes([byte[]]$Left,[byte[]]$Right) {return [Convert]::ToBase64String($Left) -ceq [Convert]::ToBase64String($Right)}
 function Mutation-Target($Entry) {
-    if ($Entry.path -cnotmatch '\AAssets/MorakMorak/Runtime/(Core/FeatureAvailabilityEvaluator|Application/FeatureConfigurationEditorModel)\.cs\z') {throw 'Invalid mutation target'}
+    if ($Entry.path -cnotmatch '\AAssets/MorakMorak/Runtime/(Core/(FeatureAvailabilityEvaluator|ThemeSelectionResolver|ThemeValueReader|ThemeDefinitionValidator)|Application/(FeatureConfigurationEditorModel|PresentationCompositionWorkspace)|Presentation/UnityThemeAssetResolver)\.cs\z') {throw 'Invalid mutation target'}
     return Join-Path $ProjectRoot $Entry.path
 }
 function Mutated-Bytes([byte[]]$Original,$Entry) {
@@ -23,6 +23,9 @@ function Mutated-Bytes([byte[]]$Original,$Entry) {
 try {
     $manifest=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Phase02Verification.json')) | ConvertFrom-Json
     if ($manifest.schemaVersion -ne 1) {throw 'Unsupported mutation manifest'}
+    $phase3=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Phase03Verification.json')) | ConvertFrom-Json
+    if ($phase3.schemaVersion -ne 1 -or $phase3.mutations -isnot [array]) {throw 'Unsupported Phase 3 mutation manifest'}
+    $manifest.mutations=@($manifest.mutations)+@($phase3.mutations)
     if (Test-Path -LiteralPath (Join-Path $ProjectRoot 'Library/MorakMorakPolicyMutation.json')) {throw 'Restore Phase 1 policy mutation first'}
     $state=$null; if (Test-Path -LiteralPath $statePath) {$state=[IO.File]::ReadAllText($statePath) | ConvertFrom-Json}
     if ($Mode -eq 'Inspect') {

@@ -9,7 +9,7 @@ $baseRoot = Join-Path $fixtureRoot 'base'
 $utf8 = [Text.UTF8Encoding]::new($false)
 $sourcePolicy = [IO.File]::ReadAllText((Join-Path $toolDirectory 'ValidationPolicy.json')) | ConvertFrom-Json
 $script:fixtureGuid = 0
-$runnerChecks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','Phase02Contracts','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
+$runnerChecks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','PresentationPackage','PresentationTools','Phase02Contracts','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
 function Write-FixtureText([string]$Root, [string]$Relative, [string]$Text) {
     $path = Join-Path $Root $Relative
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null
@@ -69,6 +69,7 @@ $cases = @(
     @('AsmrefValid','Static',''), @('AsmrefUnknown','Static','UnknownAsmrefTarget'),
     @('UnassignedSource','Static','UnassignedProjectScript'), @('NullConditional','Static','NullConditionalAccess'),
     @('DirectClock','Static','DirectClockAccess'), @('NumericCast','Static','ApproximateNumericConversion'),
+    @('FloatType','Static','ApproximateNumericType'), @('DecimalType','Static','ApproximateNumericType'), @('ThemeName','Static','ThemeLiteralInPureCode'),
     @('ThemeLiteral','Static','ThemeLiteralInPureCode'), @('PlatformNamespace','Static','PurePlatformDependency'),
     @('CommentsAndStrings','Static',''), @('ClockException','Static',''),
     @('StaleException','Static','UnusedOrInvalidSourceException'),
@@ -145,6 +146,9 @@ try {
             'NullConditional' { Write-FixtureText $caseRoot $math 'class Example { string Read(string value) { return value?.Trim(); } }' }
             {$_ -in @('DirectClock','ClockException')} { Write-FixtureText $caseRoot $math 'class Example { object Read() { return DateTime.UtcNow; } }' }
             'NumericCast' { Write-FixtureText $caseRoot $math 'class Example { double Read(int value) { return (double)value; } }' }
+            'FloatType' { Write-FixtureText $caseRoot $math 'class Example { float value = 0.5f; }' }
+            'DecimalType' { Write-FixtureText $caseRoot $math 'class Example { decimal value = 1m; }' }
+            'ThemeName' { Write-FixtureText $caseRoot $math 'class Example { string Theme = "Warm"; }' }
             'ThemeLiteral' { Write-FixtureText $caseRoot $math 'class Example { string Theme = "theme-0001"; }' }
             'PlatformNamespace' { Write-FixtureText $caseRoot $math 'using UnityEngine; class Example {}' }
             'CommentsAndStrings' { Write-FixtureText $caseRoot $math "// value?.Trim(); DateTime.UtcNow`nclass Example { string Text = `"DateTime.UtcNow`"; }" }

@@ -16,11 +16,11 @@
 
 [이전 단계](IMPLEMENTATION_ROADMAP_01.md)의 완료 조건 충족.
 
-Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다. 실제 GameSession/상태·기록·시간의 단일 게시 루트와 명령 핸들러를 도입할 때 현재 Applied 표식의 ExecuteFeature/ExecuteItem을 연결한다. 실제 서비스/실행 연결 없이 제품 지원에 테스트 대역을 등록하지 않는다. Roadmap 01 Phase 3는 아직 대기이므로 이 로드맵은 착수하지 않는다.
+Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다. 실제 GameSession/상태·기록·시간의 단일 게시 루트와 명령 핸들러를 도입할 때 현재 Applied 표식의 ExecuteFeature/ExecuteItem을 연결한다. 실제 서비스/실행 연결 없이 제품 지원에 테스트 대역을 등록하지 않는다. Roadmap 01은 [Phase 3 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)까지 완료했다. 이제 이 로드맵의 계획을 작성할 수 있으며 실제 구현은 아직 시작하지 않았다. 구성/테마 Current의 소유·세대·자원 수명과 실행 허용 경계를 인계하고, 테마별 이미지/사운드 실데이터·이펙트/사전 제작 UI·Object 교체의 추가 설계·작업 순서를 계획에서 정한다.
 
 # 개발 단계
 
-이 문서의 작업은 아직 시작하지 않았다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
+Phase 1의 [실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md) 작성을 마쳤다. Step 1~9의 실제 수행과 Phase 1~3 구현/검증은 대기이다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
 
 ## Phase 1: 프로토타입 범위와 기본 정책
 
@@ -41,7 +41,7 @@ Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/P
 
 ### 상태
 
-대기
+실행 계획 작성 완료·실제 수행 대기 — [Step 1~9 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md). 정책 결정·검증 코드/Unit Test 준비와 사용자 실행·최종 대조를 구분한다.
 
 ## Phase 2: 자원·탭·자동화 구현
 
@@ -95,7 +95,7 @@ Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/P
 
 ## 다음 작업
 
-이전 단계 완료 후 이 문서의 Phase 1 시작.
+[Phase 1 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md)의 Step 1 선행 조사/범위·미정 목록 정리. 이번 계획 작성만으로 실제 수행을 시작하거나 Phase 1을 완료하지 않는다.
 
 ## 보류된 작업
 

@@ -16,7 +16,7 @@
 
 [이전 단계](IMPLEMENTATION_ROADMAP_02.md)의 완료 조건 충족.
 
-Roadmap 01 Phase 2의 [저장/호환 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 이어받는다. 구성 JSON 저장을 진행 저장으로 간주하지 않으며, 기존 진행의 구성/그래프/지원/정책 출처·호환 검토·무손실 이전과 Android 원장/정산/내구성을 실제로 구현해야 한다. 이 로드맵은 선행 단계 완료 전까지 대기이다.
+Roadmap 01 Phase 2의 [저장/호환 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 이어받는다. 구성 JSON 저장을 진행 저장으로 간주하지 않으며, 기존 진행의 구성/그래프/지원/정책 출처·호환 검토·무손실 이전과 Android 원장/정산/내구성을 실제로 구현해야 한다. [Phase 3 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)의 구성/테마 출처·적용 소유권·실패 보존 경계도 이어받는다. 이 로드맵은 선행 단계 완료 전까지 대기이다.
 
 # 개발 단계
 

@@ -1,0 +1,292 @@
+{
+    "SchemaVersion":  1,
+    "Date":  "2026-11-30",
+    "Task":  "Roadmap01.Phase03.ArtifactRetention",
+    "DetailedReports":  [
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_04_Step01StaticValidation.json",
+                                                 "SHA256":  "D75CEC9F638C6FBFDAF8C126072AA0F110C8DF2FEC83083A84460B09855DEF46",
+                                                 "Bytes":  380406,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261129_04_Step01StaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_04_Step01StaticValidationSummary.json",
+                                "SummarySHA256":  "25A233053759A1BA3656431A31274653C7C6860C6637121B6A1F6466B0ACAA6C",
+                                "SummaryBytes":  21093,
+                                "Checks":  14,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            },
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_05_Step02StaticValidation.json",
+                                                 "SHA256":  "68B41398CC9DC29EBA774954F21B0443D59A67B525F14F939E11A6D49010CDC1",
+                                                 "Bytes":  466247,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261129_05_Step02StaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_05_Step02StaticValidationSummary.json",
+                                "SummarySHA256":  "D7F91DFE936466CA66F3B5699D1EE096220E04D1CC21E5575D6E6874B4CA33FF",
+                                "SummaryBytes":  21180,
+                                "Checks":  14,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            },
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_06_Step03StaticValidation.json",
+                                                 "SHA256":  "876FE42C45462CD0289FC1A2CC0E9E9A7EFBB2BDA52EAEBC1D72EFEF69A81359",
+                                                 "Bytes":  504097,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261129_06_Step03StaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_06_Step03StaticValidationSummary.json",
+                                "SummarySHA256":  "195117DD57319B736AF36A8E0E482E7E9C0633B4C9A69338980FD0854CC85973",
+                                "SummaryBytes":  21959,
+                                "Checks":  15,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            },
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_07_Step04StaticValidation.json",
+                                                 "SHA256":  "2A1EE0311D1A1A87D937F5FA0D52C3E70CE5D215A14886D5C173DAA57C729AE2",
+                                                 "Bytes":  519341,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261129_07_Step04StaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_07_Step04StaticValidationSummary.json",
+                                "SummarySHA256":  "8724A0AFF5026DAD1ED51AE4C4173CA8106A188D53E8F85A44138105A16DCE90",
+                                "SummaryBytes":  21960,
+                                "Checks":  15,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            },
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_08_Step05StaticValidation.json",
+                                                 "SHA256":  "609B19D559270DC77F920DA227517D0665E7BBEB8B4FF154096C01AD5FC9CFB4",
+                                                 "Bytes":  558522,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261129_08_Step05StaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_08_Step05StaticValidationSummary.json",
+                                "SummarySHA256":  "FE6DC0BA158555D30031CEE6CB61B0D531B8F5AB95EDAF13A27B00B618383690",
+                                "SummaryBytes":  21961,
+                                "Checks":  15,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            },
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_01_Step06StaticValidation.json",
+                                                 "SHA256":  "D6F7D2D0C4DF4BBC80A4BA678A0B53ECF74B05EC5D920761BA60D3B67385C064",
+                                                 "Bytes":  585699,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261130_01_Step06StaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_01_Step06StaticValidationSummary.json",
+                                "SummarySHA256":  "8CE7DF482F674682FBC9D6431485B8E20CA548EB43BA9F56A7AB6B5866928CFC",
+                                "SummaryBytes":  21961,
+                                "Checks":  15,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            },
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_02_Step07StaticValidation.json",
+                                                 "SHA256":  "EB7F0198B56F917A74C14E0B8F876020EE86D8F96C8ED3036B6B01920D50A02C",
+                                                 "Bytes":  606538,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261130_02_Step07StaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_02_Step07StaticValidationSummary.json",
+                                "SummarySHA256":  "86FACC99D43E65475262A990BAD825D3EE1CD563AE445F810566D1BBC4EA13AC",
+                                "SummaryBytes":  21961,
+                                "Checks":  15,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            },
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_03_Step08StaticValidation.json",
+                                                 "SHA256":  "0A2981605524E4106B85FD3216D85CABA2EC59B52C50A4BAF87ADC9DBD55AE48",
+                                                 "Bytes":  667103,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261130_03_Step08StaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_03_Step08StaticValidationSummary.json",
+                                "SummarySHA256":  "682C9A05B7B25299005D3E78C77BDC74557B9732B33BF362675A5022C690880E",
+                                "SummaryBytes":  22936,
+                                "Checks":  16,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            },
+                            {
+                                "Original":  {
+                                                 "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFixStaticValidation.json",
+                                                 "SHA256":  "5931F94E53AB7DD032AB3D2161F904CDDF1447E1E835738A81EC07454D7EBCEE",
+                                                 "Bytes":  673687,
+                                                 "Tracked":  false,
+                                                 "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261130_05_Step09AuthoringFixStaticValidation.json"
+                                             },
+                                "SummaryPath":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFixStaticValidationSummary.json",
+                                "SummarySHA256":  "CEB108C39D352B1B1A167B60F8D2CC8DAD08AAEB433A65561FD60F69F63C5A05",
+                                "SummaryBytes":  22960,
+                                "Checks":  16,
+                                "Status":  "KnownFindingsOnly",
+                                "ExitCode":  1,
+                                "NewFindingCount":  0,
+                                "KnownFindingCount":  6
+                            }
+                        ],
+    "RetiredPackage":  {
+                           "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d",
+                           "SelectedByCurrentPointer":  false,
+                           "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/package-5ca7844e2bc1e51d",
+                           "Files":  [
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/configurations.meta",
+                                             "SHA256":  "02DD1E591E4C962B895867179BB6271E22690F5B20E8737658BFA44F710D90BC",
+                                             "Bytes":  177
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/graph.json",
+                                             "SHA256":  "676CA97853AEE518D2006037127FC250BE8CB7A673FDA2ADEC185E7450D90CF3",
+                                             "Bytes":  7125
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/graph.json.meta",
+                                             "SHA256":  "A7806BF766E8F71750715A99BA64EAF664DE3AA1A73F3B69670E8BE57954A39F",
+                                             "Bytes":  162
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/manifest.json",
+                                             "SHA256":  "5CA7844E2BC1E51D6F48B9F74AD62F71F1BDA07CF28AF6654F2D969F1ADBDAF4",
+                                             "Bytes":  1670
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/manifest.json.meta",
+                                             "SHA256":  "84654895CD079525E968C880BB7642F529E037E68BAFD082BEF7A9F23557F0A8",
+                                             "Bytes":  162
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/profile.json",
+                                             "SHA256":  "4F91C27D8EA3ECB00BF75627C64AA7A97D965A71AE44EDA05583815DAE03B3AF",
+                                             "Bytes":  10670
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/profile.json.meta",
+                                             "SHA256":  "B79679797F8F17613EE0A741ED7017C27A582BEE8153350AA4C44671A55BAF51",
+                                             "Bytes":  162
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/configurations/game-0001.json",
+                                             "SHA256":  "D48FC87E972083698B4D32D53782FE7CDF89DCD44418889289E42D490AFC4036",
+                                             "Bytes":  240
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/configurations/game-0001.json.meta",
+                                             "SHA256":  "2D2BE5A77785E23C6350D488996A32510EB6FFFBA8378F51EC5C0719325CFDBD",
+                                             "Bytes":  162
+                                         },
+                                         {
+                                             "Path":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d.meta",
+                                             "SHA256":  "D95ED7D3A4C19464CB4ECF0147ADEF8A150745BE6A18B5483DE9A6EDFC77BEEE",
+                                             "Bytes":  177
+                                         }
+                                     ]
+                       },
+    "ActivePackage":  {
+                          "Path":  "Assets/MorakMorak/Generated/Presentation/package-32870c59d9cb1eab",
+                          "ManifestSHA256":  "32870C59D9CB1EAB364E916D79099FB98C2EFBDA4CAA91382CEEFF1B3E40C7FC"
+                      },
+    "PreservedHistoricalRecords":  [
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_04_Step01ThemePolicyAudit.json",
+                                           "SHA256":  "8B5B354B1C6B2EB2369E5D8259FE8A035989908EAB1AA110623C6DCA013D3C8A"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_05_Step02ThemeContractsAudit.json",
+                                           "SHA256":  "947D5A0039885D0A65905D9CDCC93CE5E48002BAEE617815CF95D60E1A31DB77"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_06_Step03SupplyAudit.json",
+                                           "SHA256":  "36D77B7B7C84734EC5DDE48EA25156142331EACF07F60117A81F27E913F5F8FB"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_07_Step04DemoDataAudit.json",
+                                           "SHA256":  "617D1750080085A64C28DB777EAF7E4195D2A29D1FD347A4C18D92218E4AE14D"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_08_Step05CompositionAudit.json",
+                                           "SHA256":  "C879575887C0E82CE73ED19787A4A54AA227E08AEB2C12F163D412093313FAA2"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_01_Step06PreviewAudit.json",
+                                           "SHA256":  "566E9B8A529489A72DE1A3358BD09E77AB1B1166F20EDA8B1D7F79A795EDDCF0"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_02_Step07AuthoringAudit.json",
+                                           "SHA256":  "6C857387078763D6A716838C6ABBBF62FAC89773AC170CA4010FA56DD312C749"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_03_Step08Audit.json",
+                                           "SHA256":  "A565063FD00A8123FBD7CC319DD7604FDA74CBE3F6AF653656340C4EE5BE9B54"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09Evidence.json",
+                                           "SHA256":  "CDB640E678784661AAB3C3705FD5E5A5D1161899123933BEF9220FAC1E5FCC78"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09ReadinessAudit.json",
+                                           "SHA256":  "5F674A994C3AC4453F835798E19BB53000A7A67F911F1FC281E9FFA125EE8918"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09Report01Audit.json",
+                                           "SHA256":  "3A657EE92F725380B1FE807AEE17D1BA755B4B4F0B85770D79A8FE756604BB63"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09Report02Audit.json",
+                                           "SHA256":  "B14077EEC626AA8A056B522785C9DCA24E8DEA8E8A425C74C5EEE4E5E4BA3E4F"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09Report04Audit.json",
+                                           "SHA256":  "4070AAA3A5D8E53522A207CA8DD2A5420E6EE7688AB4E1ADF503F4D4DE3F697E"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09Report05Audit.json",
+                                           "SHA256":  "BF8F4E854B184945EB5D7EB40DD191F1E42ED9B936979C9481FC3A9E46D82DAE"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09Report06Audit.json",
+                                           "SHA256":  "F52A1629081E0F4D0CB8CEF4BBB41B16B2EAFC97EE1EE6C5766FB9815B725E05"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFixAudit.json",
+                                           "SHA256":  "57DBBFE072AAD9ABD4F29F5DEE9C942E599F4BD9F66706D87C74237813889454"
+                                       },
+                                       {
+                                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03CompletionAudit.json",
+                                           "SHA256":  "AD6E4E0BBE3B24942AC089C93475FF7793BA0E255FCB403B1D6F480DE0D8D0F6"
+                                       }
+                                   ],
+    "Scope":  "Retention migration only. Historical Audit/Evidence JSON bytes remain unchanged; their original paths/hashes are provenance resolved through this map, not mandatory live artifact paths. User reports and active runtime package remain versioned. No Unity/NUnit/build/Scene operations."
+}

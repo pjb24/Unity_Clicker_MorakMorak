@@ -1,0 +1,356 @@
+{
+    "SchemaVersion":  1,
+    "EvidenceKind":  "HistoricalStaticValidationSummary",
+    "OriginalReport":  {
+                           "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_02_Step07StaticValidation.json",
+                           "SHA256":  "EB7F0198B56F917A74C14E0B8F876020EE86D8F96C8ED3036B6B01920D50A02C",
+                           "Bytes":  606538,
+                           "Tracked":  false,
+                           "LocalArchive":  ".utmp/Phase03ArtifactRetention-20261130/20261130_02_Step07StaticValidation.json"
+                       },
+    "Status":  "KnownFindingsOnly",
+    "ExitCode":  1,
+    "NewFindingCount":  0,
+    "KnownFindingCount":  6,
+    "NewFindings":  [
+
+                    ],
+    "KnownFindings":  [
+                          {
+                              "id":  "legacy-renderer-guid-e5c6678ed2aaa91408dd3df699057aae",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: e5c6678ed2aaa91408dd3df699057aae",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-03cfc4915c15d504a9ed85ecc404e607",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 03cfc4915c15d504a9ed85ecc404e607",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-53a11f4ebaebf4049b3638ef78dc9664",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 53a11f4ebaebf4049b3638ef78dc9664",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-8f96cd657dc40064aa21efcc7e50a2e7",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 8f96cd657dc40064aa21efcc7e50a2e7",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-57d7c4c16e2765b47a4d2069b311bffe",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 57d7c4c16e2765b47a4d2069b311bffe",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          },
+                          {
+                              "id":  "legacy-renderer-guid-24ec0e140fb444a44ab96ee80844e18e",
+                              "message":  "Unresolved GUID in Assets/Settings/Renderer2D.asset: 24ec0e140fb444a44ab96ee80844e18e",
+                              "status":  "open",
+                              "owner":  "Project asset reference review",
+                              "followup":  "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+                              "sourceTask":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+                          }
+                      ],
+    "RegisteredButNotObserved":  [
+
+                                 ],
+    "Checks":  [
+                   {
+                       "Check":  "StaticProject",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "MarkdownFiles":  143,
+                                      "RelativeLinks":  1303,
+                                      "ActualAssemblies":  7,
+                                      "Asmrefs":  0,
+                                      "ProjectOwnedScripts":  134,
+                                      "SourceExceptionsApplied":  0,
+                                      "ProductDefinitions":  "See FeatureConfiguration check for actual authored JSON discovery and schema/reference results; policy fixtures are not product content.",
+                                      "Errors":  [
+
+                                                 ]
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Limitations":  4
+                                                   }
+                   },
+                   {
+                       "Check":  "ProjectBaseline",
+                       "ExitCode":  1,
+                       "Report":  {
+                                      "DirectPackages":  52,
+                                      "LockedPackages":  65,
+                                      "MatchedCachePackages":  65,
+                                      "ProjectScripts":  134,
+                                      "ProjectAssemblies":  7,
+                                      "ProjectPrefabs":  0,
+                                      "NonSceneMetaCount":  197,
+                                      "ReferenceSourceCount":  27,
+                                      "Errors":  [
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: e5c6678ed2aaa91408dd3df699057aae",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 03cfc4915c15d504a9ed85ecc404e607",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 53a11f4ebaebf4049b3638ef78dc9664",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 8f96cd657dc40064aa21efcc7e50a2e7",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 57d7c4c16e2765b47a4d2069b311bffe",
+                                                     "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 24ec0e140fb444a44ab96ee80844e18e"
+                                                 ]
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "AssetInventory":  8,
+                                                       "References":  1,
+                                                       "InputMaps":  2,
+                                                       "Limitations":  3
+                                                   }
+                   },
+                   {
+                       "Check":  "RuleDocuments",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "RequiredDocuments":  8,
+                                      "CheckedSections":  85,
+                                      "CheckedLinks":  78,
+                                      "Errors":  [
+
+                                                 ]
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Limitations":  2
+                                                   }
+                   },
+                   {
+                       "Check":  "Architecture",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Systems":  10,
+                                      "PlannedAssemblies":  8,
+                                      "PrimaryFeatureMappings":  30,
+                                      "CheckedTemplateSections":  130,
+                                      "Errors":  [
+
+                                                 ]
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Limitations":  2
+                                                   }
+                   },
+                   {
+                       "Check":  "NumericPolicy",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "PolicySchema":  1,
+                                      "Representation":  "ReducedBigIntegerRational",
+                                      "Cases":  88,
+                                      "Passed":  88,
+                                      "ExpectedErrorCases":  28,
+                                      "Failed":  0,
+                                      "OperandPreservationChecks":  83,
+                                      "Errors":  [
+
+                                                 ],
+                                      "HostElapsedMilliseconds":  346,
+                                      "Runtime":  "4.0.30319.42000",
+                                      "Scope":  "Host .NET/PowerShell reference model, not product Unit Test, Unity/IL2CPP, or Android performance."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Failures":  0
+                                                   }
+                   },
+                   {
+                       "Check":  "TimePolicy",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "TimeSchema":  1,
+                                      "Cases":  89,
+                                      "Passed":  89,
+                                      "ExpectedErrorCases":  28,
+                                      "InputPreservationChecks":  89,
+                                      "Failed":  0,
+                                      "Errors":  [
+
+                                                 ],
+                                      "HostElapsedMilliseconds":  465,
+                                      "Scope":  "Fixed-input .NET/PowerShell reference model; no real sleeping, Unity, lifecycle callback or device verification."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Failures":  0
+                                                   }
+                   },
+                   {
+                       "Check":  "IdentifierPolicy",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "PolicySchema":  3,
+                                      "FeatureRegistryEntries":  30,
+                                      "Cases":  204,
+                                      "Passed":  204,
+                                      "ExpectedErrorCases":  138,
+                                      "InputPreservationChecks":  204,
+                                      "Failed":  0,
+                                      "Errors":  [
+
+                                                 ],
+                                      "ProductContentStatus":  "Not present; design fixtures only",
+                                      "Scope":  "Host reference model only; no product NUnit, Unity, Scene or physical save verification."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Failures":  0
+                                                   }
+                   },
+                   {
+                       "Check":  "FeatureGraph",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "GraphPath":  "Assets/MorakMorak/Configuration/FeatureDependencies.json",
+                                      "ProfilePath":  "AI/00_Project/IDENTIFIER_POLICY.json",
+                                      "DocumentationCompared":  true,
+                                      "Nodes":  30,
+                                      "Edges":  30,
+                                      "StructuralPathTokens":  161,
+                                      "Errors":  [
+
+                                                 ],
+                                      "Scope":  "Host graph/data/document checks only; no C# or Unity/NUnit execution"
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "EvaluationOrder":  30
+                                                   }
+                   },
+                   {
+                       "Check":  "FeatureGraphTools",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Cases":  26,
+                                      "Passed":  26,
+                                      "Failed":  0,
+                                      "Errors":  [
+
+                                                 ],
+                                      "Scope":  "Isolated CLI fixtures only; no product C#/NUnit/Unity execution"
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Results":  26
+                                                   }
+                   },
+                   {
+                       "Check":  "FeatureConfiguration",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "DefinitionFiles":  0,
+                                      "ProductSupport":  "Current explicit empty product registration verified statically; registrations are not feature catalog entries.",
+                                      "Status":  "NoProductDefinitions",
+                                      "Errors":  [
+
+                                                 ],
+                                      "Scope":  "Host schema/reference/duplicate checks only; graph/document checks are separate. Runtime codec/evaluation/item requirements and IO behavior require NUnit. No product configuration files are invented."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Definitions":  0
+                                                   }
+                   },
+                   {
+                       "Check":  "PresentationPackage",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Errors":  [
+
+                                                 ],
+                                      "Scope":  "Actual authored/generated non-Scene provenance, strict host JSON and source classification. Runtime semantics/assets require C# and user Unity results."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Inputs":  10,
+                                                       "Packages":  2
+                                                   }
+                   },
+                   {
+                       "Check":  "Phase02Contracts",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Phase1PlannedCases":  389,
+                                      "Phase2PlannedCases":  393,
+                                      "Phase3PlannedCases":  301,
+                                      "TotalPlannedCases":  1083,
+                                      "Errors":  [
+
+                                                 ],
+                                      "ActualDiscovered":  null,
+                                      "ActualExecuted":  null,
+                                      "NUnitExecuted":  false,
+                                      "Scope":  "Roslyn AST inventory across Phase 1/2/3 and reviewed static source-provider counts only. Names/counts are not executed NUnit, behavioral coverage or mutation detection evidence."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Methods":  300,
+                                                       "Mutations":  3
+                                                   }
+                   },
+                   {
+                       "Check":  "FeaturePreparationTools",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Cases":  39,
+                                      "Passed":  39,
+                                      "Errors":  [
+
+                                                 ],
+                                      "Scope":  "Host CLI/data and source-edit/restore fixtures in validated temporary copies only. No product source edits, C# execution, Unity, Test Runner or build."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Results":  39
+                                                   }
+                   },
+                   {
+                       "Check":  "CSharpAnalysis",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Assemblies":  7,
+                                      "Sources":  134,
+                                      "Errors":  [
+
+                                                 ],
+                                      "Warnings":  [
+
+                                                   ],
+                                      "Language":  "CSharp9",
+                                      "ReferenceProfile":  "Installed Unity .NET 4.8 API and installed NUnit metadata",
+                                      "Mutation":  "None",
+                                      "MutationAppliedInMemory":  false,
+                                      "NUnitExecuted":  false,
+                                      "Scope":  "Static syntax/type diagnostics only. No Emit, generated DLL, compiler executable, Unity, build or NUnit execution."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "TestMethods":  300
+                                                   }
+                   },
+                   {
+                       "Check":  "ValidationTools",
+                       "ExitCode":  0,
+                       "Report":  {
+                                      "Cases":  45,
+                                      "Passed":  45,
+                                      "Failed":  0,
+                                      "InputPreservationChecks":  45,
+                                      "Errors":  [
+
+                                                 ],
+                                      "Scope":  "Generated non-Scene host fixtures; no Unity, compiler, build or product edits."
+                                  },
+                       "OmittedCollectionCounts":  {
+                                                       "Results":  45
+                                                   }
+                   }
+               ],
+    "Scope":  "Lossy historical summary preserving aggregate/per-check outcomes, errors/warnings and scalar metrics. Verbose fixtures, inventories and machine-specific diagnostics are omitted. Not a fresh validation run. Original raw fingerprint is retained; regenerating current validation does not reproduce historical bytes."
+}

@@ -1,0 +1,146 @@
+{
+    "Date":  "2026-11-30",
+    "Task":  "Roadmap01.Phase03.BytePreservation",
+    "Status":  "Passed",
+    "CheckoutCases":  [
+                          {
+                              "CoreAutocrlf":  "true",
+                              "ExtractedFiles":  687,
+                              "SceneRelatedFilesNotReadOrCreated":  7,
+                              "SummaryFilesChecked":  9,
+                              "SummaryMismatches":  [
+
+                                                    ],
+                              "HistoricalFilesChecked":  17,
+                              "HistoricalMismatches":  [
+
+                                                       ],
+                              "SourcesChecked":  136,
+                              "ToolsChecked":  25,
+                              "InputsChecked":  10,
+                              "BaselineMismatches":  {
+                                                         "SourceHashes":  [
+
+                                                                          ],
+                                                         "ToolHashes":  [
+
+                                                                        ],
+                                                         "Inputs":  [
+
+                                                                    ]
+                                                     },
+                              "UserReportsChecked":  6,
+                              "UserReportMismatches":  [
+
+                                                       ],
+                              "PayloadsChecked":  10,
+                              "PayloadMismatches":  [
+
+                                                    ],
+                              "StaticChecks":  [
+                                                   {
+                                                       "Check":  "StaticProject",
+                                                       "ExitCode":  0,
+                                                       "Errors":  [
+
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "Check":  "RuleDocuments",
+                                                       "ExitCode":  0,
+                                                       "Errors":  [
+
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "Check":  "Architecture",
+                                                       "ExitCode":  0,
+                                                       "Errors":  [
+
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "Check":  "PresentationPackage",
+                                                       "ExitCode":  0,
+                                                       "Errors":  [
+
+                                                                  ]
+                                                   }
+                                               ]
+                          },
+                          {
+                              "CoreAutocrlf":  "false",
+                              "ExtractedFiles":  687,
+                              "SceneRelatedFilesNotReadOrCreated":  7,
+                              "SummaryFilesChecked":  9,
+                              "SummaryMismatches":  [
+
+                                                    ],
+                              "HistoricalFilesChecked":  17,
+                              "HistoricalMismatches":  [
+
+                                                       ],
+                              "SourcesChecked":  136,
+                              "ToolsChecked":  25,
+                              "InputsChecked":  10,
+                              "BaselineMismatches":  {
+                                                         "SourceHashes":  [
+
+                                                                          ],
+                                                         "ToolHashes":  [
+
+                                                                        ],
+                                                         "Inputs":  [
+
+                                                                    ]
+                                                     },
+                              "UserReportsChecked":  6,
+                              "UserReportMismatches":  [
+
+                                                       ],
+                              "PayloadsChecked":  10,
+                              "PayloadMismatches":  [
+
+                                                    ],
+                              "StaticChecks":  [
+                                                   {
+                                                       "Check":  "StaticProject",
+                                                       "ExitCode":  0,
+                                                       "Errors":  [
+
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "Check":  "RuleDocuments",
+                                                       "ExitCode":  0,
+                                                       "Errors":  [
+
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "Check":  "Architecture",
+                                                       "ExitCode":  0,
+                                                       "Errors":  [
+
+                                                                  ]
+                                                   },
+                                                   {
+                                                       "Check":  "PresentationPackage",
+                                                       "ExitCode":  0,
+                                                       "Errors":  [
+
+                                                                  ]
+                                                   }
+                                               ]
+                          }
+                      ],
+    "ExcludedArtifactsNotIndexed":  19,
+    "PreservationPolicy":  ".gitattributes pins original LF/CRLF checkout endings for hashed source/data/tools and disables conversion for Phase03 evidence. Original byte hashes are preserved; no historical digest rewrites.",
+    "UnityExecutedByAI":  false,
+    "BuildExecutedByAI":  false,
+    "NUnitExecutedByAI":  false,
+    "SceneOperationsByAI":  false,
+    "Errors":  [
+
+               ]
+}

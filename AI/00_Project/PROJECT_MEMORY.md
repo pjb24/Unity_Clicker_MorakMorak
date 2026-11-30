@@ -4,10 +4,14 @@
 
 # 프로젝트 결정 사항
 
+## 현재 개발 상태
+
+**현재 상태(20261130 Step 10 최종 대조): Roadmap 01 Phase 1~3 완료.** [Phase 3 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)에 따라 두 테마/두 구성의 실제 공급·공통 표현·제작자 편집과 기능 판정/실행 허용 기반을 확인했다. 정상 1,089개(보고 04)·새 결함 5종 실패(보고 05)·복원 후 전체 성공(보고 06)과 원본 지문/정적 증거를 대조했다. Roadmap 02 [Phase 1 실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md) 작성 완료·Step 1~9 수행 대기이며 실제 게임/진행 저장·이펙트/일반 UI·Object 교체 전체는 미구현이다. 아래 과거 보고의 대기 상태는 이 최종 상태로 대체한다.
+
 ## 프로젝트 구조
 
 - 공통 게임 로직에 테마와 파생 게임별 기능 구성을 적용하는 방향을 채택했다. 표현 데이터와 게임 동작 설정은 구분한다. 정의의 원본은 [Architecture](ARCHITECTURE.md)이다.
-- Roadmap 01 Phase 1은 [20261127 완료](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261127_01_Phase01Completion.md), Phase 2는 [20261129 Step 1~10/최종 대조 완료](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)이다. Phase 3는 [실행 계획 작성 완료](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_03_Roadmap01Phase03Plan.md), Step 1 선행 조사/미정 정책 결정 대기이다. Roadmap 01 전체는 진행 중이다.
+- Roadmap 01은 Phase 1(20261127)·Phase 2(20261129)·[Phase 3/Step 1~10(20261130)](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md) 완료이다. Roadmap 02 Phase 1 실행 계획 작성 완료·Step 1~9 수행 대기이다. 실제 구현은 미착수이다.
 - Phase 1의 설계·구현·검증 증거 대조와 후속 단계별 미정 정책/시작 조건은 [Step 9 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261126_14_Step09Phase01Review.md)를 따른다. 기본 컴파일·389개 성공과 결함 3종 검출·원본 복원 후 389개 성공을 사용자 보고로 확인했다. 다음 단계는 이 인수인계의 시작 조건을 따른다.
 
 ## 프로젝트 규칙
@@ -22,14 +26,18 @@
 
 ## 시스템
 
-- 논리 System 10개·예정 어셈블리 8개의 경계는 [Architecture](ARCHITECTURE.md), 실제 제품/Editor/테스트 asmdef는 7개이다. 현재 C# 72개·정적 NUnit 목록 782개(Phase 1 389+Phase 2 393)이며 사용자가 최신 컴파일/782개 시도·성공·예상치 못한 오류/경고 없음·제작자 UI/잠금 정상과 기존 결함 3종/정확 복원을 확인했다. XML/독립 발견·실패·건너뜀 수는 미제공이다. [사용자 증거](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261127_11_Step09Evidence.json), [최종 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다.
+- 논리 System 10개·예정 어셈블리 8개, 실제 asmdef 7개·C# 136개이다. 현재 NUnit 예정 1,089개(389+393+307)와 사용자 보고 04의 정상 1,089개 성공·보고 06의 복원 후 전체 성공을 구분한다. 기존 GUID 6건은 별도 추적하며 증거/인수인계는 [최종 대조](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)를 따른다.
 - 구현 범위는 카탈로그/구성 검증·단일 의존 그래프·기능/항목 판정·불변 후보/적용·수명/revision/호환·실행 허용과 구성 JSON/파일·Scene 독립 제작자 창이다. 실제 GameSession/상태·기록·시간의 단일 게시 루트·생산/구매 핸들러는 Roadmap 02, 진행 저장/원장/복원/이전·Android 내구성은 Roadmap 03 책임이다. 구성 전용 workspace를 전체 게임 세션으로 바꾸어 보고하지 않는다.
 - 제품 지원은 CreateProductSupport의 명시적 빈 목록이다. 검사 루트의 실제 제품 구성/콘텐츠는 없으며 테스트/예시를 제품으로 취급하지 않는다. 후속 실제 핸들러/필수 서비스 조립 때 같은 Applied의 ExecuteFeature/ExecuteItem을 연결하고 지원 revision을 증가시킨다. 판정/정책·테스트 코드 존재만으로 지원 등록하지 않는다.
-- Phase 3에서 테마 표현/게임 동작 분리·실제 테스트 구성/배포용 카탈로그·그래프 공급과 에셋 정책을 정한다. 현재 Editor가 읽는 AI 프로필 경로를 런타임 Core에 직접 넣지 않는다. 기존 ID/스키마/정책을 유지하고 테스트 지원 문맥을 제품과 격리한다.
+- Phase 3의 테마/선택 계약·실제 공급·두 테마/두 구성·조립/공통 Unity 뷰·제작자 편집과 회귀/결함 대응을 준비하고 사용자 실행/수정 확인과 최종 대조를 마쳤다. [Step 1~10 기록](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)을 따른다. 기존 ID/schema·제품 지원/대역 격리를 유지한다.
+
+- 사용자 테마 구상은 UI/Object의 공통 역할별 연결 지점에 테마별 사전 제작 이미지·사운드·이펙트 등 표현 구성요소를 매핑/교체하는 방식이다. 현재 문구/색 데모와 선택 Sprite/AudioClip 연결 경계는 일부 범위이며 이펙트/일반 UI·Object 변형 교체는 미구현이다. 구체 교체 단위·타입/수명·스키마 확장은 추가 대조 대상이다. 계약/범위는 [GamePresentation](../02_Systems/GamePresentation.md)을 따른다.
+
+- [Step 9 제작자 후속 수정](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFix.md): 파일 대화상자/문서 작업을 IMGUI 종료 후 delayCall로 실행하고 대기 중복/재진입·닫기 취소/편집 보존을 처리한다. JSON/진단은 화면 너비로 자동 줄바꿈하며 LF 정리는 원문의 줄 끝 형식만 바꾼다. 사용자 1,085개 성공은 수정 전 기준이고 [보고 04](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09UserReport04.txt)로 수정 후 컴파일/1,089개 성공·예상 밖 오류/경고 없음과 저장/열기·wrap 해소를 확인했다. 새 결함 5종 검출과 복원 후 전체 성공도 보고 05~06으로 확인했다. 이미 성공한 검증은 반복 요구하지 않는다.
 
 ## 기능
 
-- 선택 기능 기본 Off·필수 기반 On 고정·명시/누락 flag 보존·UTF-8 JSON schema 1·초기화 Apply/라이브 변경 거부·Unknown/변경된 진행의 호환 검토/데이터 보존 계약을 유지한다. 원본은 [FeatureConfiguration](../03_Features/FeatureConfiguration.md)·[GameConfiguration](../02_Systems/GameConfiguration.md)·[FeatureAvailability](../02_Systems/FeatureAvailability.md)이다. Theme의 실제 적용/대체 정책은 Phase 3 책임이다.
+- 선택 기능 기본 Off·필수 기반 On 고정·명시/누락 flag 보존·UTF-8 JSON schema 1·초기화 Apply/라이브 변경 거부·Unknown/변경된 진행의 호환 검토/데이터 보존 계약을 유지한다. 원본은 [FeatureConfiguration](../03_Features/FeatureConfiguration.md)·[GameConfiguration](../02_Systems/GameConfiguration.md)·[FeatureAvailability](../02_Systems/FeatureAvailability.md)이다. Theme의 선택/중립/오류 정책은 GamePresentation에 확정했으며 실제 공급은 Step 3, Apply 조립은 Phase 3 Step 5, 공통 Unity 뷰/호스트 코드는 Step 6에서 준비했다. 최소 호스트의 사용자 실행/회귀는 Step 9에서 확인했고 실제 게임 구현은 후속 로드맵 책임이다.
 - 제작자 창은 JSON 줄바꿈·메시지/원인/경로 선택·전체 복사·예시 시작 템플릿·Undo/dirty·현재 후보/적용 구분을 제공한다. 다른 이름 저장의 기존 대상은 읽기 version과 명시적 덮어쓰기 동의로 저장하고 외부 변경은 거부한다. 구성 잠금은 FileShare.None/DeleteOnClose·using으로 소유 핸들과 파일을 함께 정리한다. 기존 잔여 lock은 해당 JSON의 다음 저장에서 회수하며 다른 소유자의 활성 잠금이나 사용자 파일을 일괄 삭제하지 않는다.
 - 확정 기능 범위는 [Project Overview](PROJECT_OVERVIEW.md), 의존성은 [Architecture](ARCHITECTURE.md)를 따른다. 등록/요청값·구현 지원·실제 가용성과 콘텐츠 조건/구매 비용 판정을 구분한다. 실제 콘텐츠 공급/항목 편집기·실제 플레이어 UI는 완료 범위가 아니다.
 

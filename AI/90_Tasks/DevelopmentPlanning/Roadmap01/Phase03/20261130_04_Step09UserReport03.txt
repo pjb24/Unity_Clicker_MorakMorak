@@ -1,0 +1,23 @@
+[질문]
+MorakMorak > Presentation > Authoring과 MorakMorak > Configuration > Feature Settings가 어떻게 다른지, 각각 어떤 역할을 가지는지 설명 요청.
+줄바꿈 LF 정리 버튼의 용도 설명 요청.
+
+[제작자 확인]
+검증 / 비활성 준비 → 명시적 Apply로 표현 제작 창 하단에 테마 미리보기가 표시됨을 확인함.
+편집 칸에 { 같은 잘못된 JSON을 넣으면 오류가 표시되고 이전 화면이 유지됨을 확인함.
+JSON 오류 상태에서 검증 / 비활성 준비를 누르면 오류 원인을 복사할 수 있음.
+Resource를 Off로 바꿔도 TapResource의 요청 On은 남는 것을 확인함.
+Undo/Redo, 미저장 표시, 닫기 안내가 동작함을 확인함.
+표현 JSON이 가로로 길게 표시됨. 창 크기에 맞게 자동 줄바꿈 요청.
+
+[저장 후 오류]
+EndLayoutGroup: BeginLayoutGroup must be called first.
+UnityEditor.EditorGUILayout:EndScrollView ()
+MorakMorak.Editor.PresentationAuthoringWindow:DrawEditor () (at Assets/MorakMorak/Editor/PresentationAuthoringWindow.cs:320)
+UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)
+
+[다른 JSON 열기 오류]
+EndLayoutGroup: BeginLayoutGroup must be called first.
+UnityEngine.GUI/Scope:Dispose ()
+MorakMorak.Editor.PresentationAuthoringWindow:DrawEditor () (at Assets/MorakMorak/Editor/PresentationAuthoringWindow.cs:184)
+UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)

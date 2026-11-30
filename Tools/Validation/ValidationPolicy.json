@@ -1,77 +1,87 @@
 {
-  "schemaVersion": 1,
-  "codeRoot": "Assets/MorakMorak",
-  "architectureMap": "AI/00_Project/ARCHITECTURE_MAP.json",
-  "requiredDocuments": [
-    "README.md",
-    "AI/README.md",
-    "AI/00_Project/README.md",
-    "AI/00_Project/PROJECT_OVERVIEW.md",
-    "AI/00_Project/ARCHITECTURE.md",
-    "AI/00_Project/PROJECT_MEMORY.md",
-    "AI/01_Rules/README.md",
-    "AI/02_Systems/README.md",
-    "AI/03_Features/README.md",
-    "AI/04_Implementation_Roadmap/README.md",
-    "AI/90_Tasks/README.md",
-    "AI/99_Templates/README.md",
-    "Tools/Validation/README.md"
-  ],
-  "requiredSections": [],
-  "templateGroups": [
-    {
-      "directory": "AI/03_Features",
-      "template": "AI/99_Templates/FEATURE_DOCUMENT_TEMPLATE.md",
-      "excludeFinalGuidance": true
-    }
-  ],
-  "markdownRoots": [
-    "README.md",
-    "AI",
-    "Tools/Validation/README.md"
-  ],
-  "jsonFiles": [
-    "Packages/manifest.json",
-    "Packages/packages-lock.json",
-    "AI/00_Project/ARCHITECTURE_MAP.json",
-    "AI/00_Project/NUMERIC_POLICY.json",
-    "AI/00_Project/TIME_POLICY.json",
-    "AI/00_Project/IDENTIFIER_POLICY.json",
-    "Tools/Validation/ValidationPolicy.json",
-    "Tools/Validation/KnownFindings.json",
-    "Assets/MorakMorak/Configuration/FeatureDependencies.json"
-  ],
-  "sourceRules": [
-    {
-      "code": "NullConditionalAccess",
-      "pattern": "\\?\\s*\\.",
-      "pureOnly": false,
-      "scanLiterals": false
-    },
-    {
-      "code": "DirectClockAccess",
-      "pattern": "\\b(?:DateTime(?:Offset)?\\s*\\.\\s*(?:Now|UtcNow)|Stopwatch\\s*\\.\\s*(?:GetTimestamp|Frequency|StartNew)|Time\\s*\\.\\s*(?:time|timeAsDouble|deltaTime|unscaledDeltaTime|unscaledTime|realtimeSinceStartup|realtimeSinceStartupAsDouble))\\b",
-      "pureOnly": false,
-      "scanLiterals": false
-    },
-    {
-      "code": "ApproximateNumericConversion",
-      "pattern": "\\b(?:float|double|decimal)\\s*\\.\\s*(?:Parse|TryParse)\\b|\\((?:float|double|decimal)\\)|\\bConvert\\s*\\.\\s*To(?:Double|Single|Decimal)\\b",
-      "pureOnly": true,
-      "scanLiterals": false
-    },
-    {
-      "code": "PurePlatformDependency",
-      "pattern": "\\b(?:UnityEngine|UnityEditor|System\\s*\\.\\s*IO|File\\s*\\.\\s*(?:ReadAllText|WriteAllText))\\b",
-      "pureOnly": true,
-      "scanLiterals": false
-    },
-    {
-      "code": "ThemeLiteralInPureCode",
-      "pattern": "\"(?:theme-[0-9]{4}|cozy-kitchen|moon-garden)\"",
-      "pureOnly": true,
-      "scanLiterals": true
-    }
-  ],
-  "sourceExceptions": []
+    "schemaVersion":  1,
+    "codeRoot":  "Assets/MorakMorak",
+    "architectureMap":  "AI/00_Project/ARCHITECTURE_MAP.json",
+    "requiredDocuments":  [
+                              "README.md",
+                              "AI/README.md",
+                              "AI/00_Project/README.md",
+                              "AI/00_Project/PROJECT_OVERVIEW.md",
+                              "AI/00_Project/ARCHITECTURE.md",
+                              "AI/00_Project/PROJECT_MEMORY.md",
+                              "AI/01_Rules/README.md",
+                              "AI/02_Systems/README.md",
+                              "AI/03_Features/README.md",
+                              "AI/04_Implementation_Roadmap/README.md",
+                              "AI/90_Tasks/README.md",
+                              "AI/99_Templates/README.md",
+                              "Tools/Validation/README.md"
+                          ],
+    "requiredSections":  [
+
+                         ],
+    "templateGroups":  [
+                           {
+                               "directory":  "AI/03_Features",
+                               "template":  "AI/99_Templates/FEATURE_DOCUMENT_TEMPLATE.md",
+                               "excludeFinalGuidance":  true
+                           }
+                       ],
+    "markdownRoots":  [
+                          "README.md",
+                          "AI",
+                          "Tools/Validation/README.md"
+                      ],
+    "jsonFiles":  [
+                      "Packages/manifest.json",
+                      "Packages/packages-lock.json",
+                      "AI/00_Project/ARCHITECTURE_MAP.json",
+                      "AI/00_Project/NUMERIC_POLICY.json",
+                      "AI/00_Project/TIME_POLICY.json",
+                      "AI/00_Project/IDENTIFIER_POLICY.json",
+                      "Tools/Validation/ValidationPolicy.json",
+                      "Tools/Validation/KnownFindings.json",
+                      "Assets/MorakMorak/Configuration/FeatureDependencies.json"
+                  ],
+    "sourceRules":  [
+                        {
+                            "code":  "NullConditionalAccess",
+                            "pattern":  "\\?\\s*\\.",
+                            "pureOnly":  false,
+                            "scanLiterals":  false
+                        },
+                        {
+                            "code":  "DirectClockAccess",
+                            "pattern":  "\\b(?:DateTime(?:Offset)?\\s*\\.\\s*(?:Now|UtcNow)|Stopwatch\\s*\\.\\s*(?:GetTimestamp|Frequency|StartNew)|Time\\s*\\.\\s*(?:time|timeAsDouble|deltaTime|unscaledDeltaTime|unscaledTime|realtimeSinceStartup|realtimeSinceStartupAsDouble))\\b",
+                            "pureOnly":  false,
+                            "scanLiterals":  false
+                        },
+                        {
+                            "code":  "ApproximateNumericConversion",
+                            "pattern":  "\\b(?:float|double|decimal)\\s*\\.\\s*(?:Parse|TryParse)\\b|\\((?:float|double|decimal)\\)|\\bConvert\\s*\\.\\s*To(?:Double|Single|Decimal)\\b",
+                            "pureOnly":  true,
+                            "scanLiterals":  false
+                        },
+                        {
+                            "code":  "PurePlatformDependency",
+                            "pattern":  "\\b(?:UnityEngine|UnityEditor|System\\s*\\.\\s*IO|File\\s*\\.\\s*(?:ReadAllText|WriteAllText))\\b",
+                            "pureOnly":  true,
+                            "scanLiterals":  false
+                        },
+                        {
+                            "code":  "ThemeLiteralInPureCode",
+                            "pattern":  "\"(?:theme-[0-9]{4}|cozy-kitchen|moon-garden|Warm|Cool)\"",
+                            "pureOnly":  true,
+                            "scanLiterals":  true
+                        },
+                        {
+                            "code":  "ApproximateNumericType",
+                            "pattern":  "\\b(?:float|double|decimal|Single|Double|Decimal)\\b",
+                            "pureOnly":  true,
+                            "scanLiterals":  false
+                        }
+                    ],
+    "sourceExceptions":  [
+
+                         ]
 }

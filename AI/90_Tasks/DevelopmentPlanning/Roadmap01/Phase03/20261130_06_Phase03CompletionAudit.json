@@ -1,0 +1,283 @@
+{
+    "Date":  "2026-11-30",
+    "Task":  "Roadmap01.Phase03.Step10",
+    "Status":  "Completed_MinimalFoundationScope",
+    "Step10Complete":  true,
+    "Phase3Complete":  true,
+    "Roadmap01Complete":  true,
+    "Baseline":  {
+                     "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFixAudit.json",
+                     "SHA256":  "57DBBFE072AAD9ABD4F29F5DEE9C942E599F4BD9F66706D87C74237813889454"
+                 },
+    "ChangedSources":  [
+
+                       ],
+    "ChangedTools":  [
+
+                     ],
+    "ChangedInputs":  [
+
+                      ],
+    "NewSources":  [
+
+                   ],
+    "Sources":  136,
+    "AssemblyHashes":  [
+                           {
+                               "Path":  "Assets/MorakMorak/Editor/MorakMorak.Editor.asmdef",
+                               "SHA256":  "CFFE6F11979267FACE454D5E1D11D2AF8ADA7EB7CB06C50C66B5ED09B1EE101C"
+                           },
+                           {
+                               "Path":  "Assets/MorakMorak/Runtime/Application/MorakMorak.Application.asmdef",
+                               "SHA256":  "FB0723C3441F5B2DFEE7FC6DE6D8DDEB2DAA3164EEED734196CD38BC5F11560E"
+                           },
+                           {
+                               "Path":  "Assets/MorakMorak/Runtime/Contracts/MorakMorak.Contracts.asmdef",
+                               "SHA256":  "D80A9BE0184E56F9C5C3CB287AC5711D7FEB569D165CBDB7E96F7D5EA18080FB"
+                           },
+                           {
+                               "Path":  "Assets/MorakMorak/Runtime/Core/MorakMorak.Core.asmdef",
+                               "SHA256":  "9E1055F36DB37FC0B35778F28FF8EE454BE126A8CCFBA52852D0FE111B5C0826"
+                           },
+                           {
+                               "Path":  "Assets/MorakMorak/Runtime/Infrastructure/MorakMorak.Infrastructure.asmdef",
+                               "SHA256":  "24D1BA9CAF787BCF706036A1FBB290593446EAECD841D715B2A28FD829F0BB13"
+                           },
+                           {
+                               "Path":  "Assets/MorakMorak/Runtime/Presentation/MorakMorak.Presentation.asmdef",
+                               "SHA256":  "8AA483B05AD56BAC462362FF13E5C8ADAB3F22D2DEFBD73E80C7C01CBDCF259B"
+                           },
+                           {
+                               "Path":  "Assets/MorakMorak/Tests/EditMode/MorakMorak.Tests.EditMode.asmdef",
+                               "SHA256":  "DA59FD5C769D1FCCAD71C7948E189843AD0518C95FFDBCF2E66C9751526DAA7C"
+                           }
+                       ],
+    "Package":  "Assets/MorakMorak/Generated/Presentation/package-32870c59d9cb1eab",
+    "ManifestSHA256":  "32870C59D9CB1EAB364E916D79099FB98C2EFBDA4CAA91382CEEFF1B3E40C7FC",
+    "PayloadChanges":  [
+
+                       ],
+    "MutationInspection":  {
+                               "Mode":  "None",
+                               "BackupExists":  false,
+                               "Errors":  [
+
+                                          ],
+                               "Scope":  "Inspection only; no source edits or tests"
+                           },
+    "PolicyMutationBackupExists":  false,
+    "UserEvidence":  {
+                         "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09Evidence.json",
+                         "SHA256":  "CDB640E678784661AAB3C3705FD5E5A5D1161899123933BEF9220FAC1E5FCC78",
+                         "Reports":  [
+                                         {
+                                             "Id":  "Report01",
+                                             "File":  "20261130_04_Step09UserReport01.txt",
+                                             "SHA256":  "5DED492E0F249D5E33D82DD698C9362531A43E979B6C0402E8BD4EDF219AC403"
+                                         },
+                                         {
+                                             "Id":  "Report02",
+                                             "File":  "20261130_04_Step09UserReport02.txt",
+                                             "SHA256":  "C17FC2017C8F23B3B376405CA3E3BF511145F626817B6A4395FB8B6FA2420369"
+                                         },
+                                         {
+                                             "Id":  "Report03",
+                                             "File":  "20261130_04_Step09UserReport03.txt",
+                                             "SHA256":  "0C91521C651B3DFFEE5E46393B3C873B2F983629FD72B3A5D99F6B7E3B8B49C2"
+                                         },
+                                         {
+                                             "Id":  "Report04",
+                                             "File":  "20261130_04_Step09UserReport04.txt",
+                                             "SHA256":  "9EAF8BBEB617C5671B07F82F48A6D751CEDCF5714919E8371605494DD552FB98"
+                                         },
+                                         {
+                                             "Id":  "Report05",
+                                             "File":  "20261130_04_Step09UserReport05.txt",
+                                             "SHA256":  "236F425FD336562CBA7210ACE978F60B5F4670FB8BEB8A4862E1A34DA86D0CB4"
+                                         },
+                                         {
+                                             "Id":  "Report06",
+                                             "File":  "20261130_04_Step09UserReport06.txt",
+                                             "SHA256":  "710DB955E760A352C72D13556D3CE80C41918F25C59F368FC15C5FC3CE2F9CF0"
+                                         }
+                                     ],
+                         "NormalReport04Passed":  1089,
+                         "FinalReport06AllPassed":  true,
+                         "ExactFinalCount":  null,
+                         "Xml":  null,
+                         "UnityVersion":  null,
+                         "NewMutationExpectedFailures":  5,
+                         "RestoredSelectedPassesCoveredByFinalFullRun":  5
+                     },
+    "ReusedAggregate":  {
+                            "Path":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFixStaticValidation.json",
+                            "SHA256":  "5931F94E53AB7DD032AB3D2161F904CDDF1447E1E835738A81EC07454D7EBCEE",
+                            "Status":  "KnownFindingsOnly",
+                            "ExitCode":  1,
+                            "Checks":  16,
+                            "NewFindings":  0,
+                            "KnownFindings":  6,
+                            "Rerun":  false,
+                            "Reason":  "Current source/tool/canonical input fingerprints match the fix snapshot; document-only work. Unchanged host fixture tests are not repeated."
+                        },
+    "CurrentStaticChecks":  [
+                                {
+                                    "Check":  "StaticProject",
+                                    "ExitCode":  0,
+                                    "Report":  {
+                                                   "MarkdownFiles":  147,
+                                                   "RelativeLinks":  1369,
+                                                   "ActualAssemblies":  7,
+                                                   "Asmrefs":  0,
+                                                   "ProjectOwnedScripts":  136,
+                                                   "SourceExceptionsApplied":  0,
+                                                   "ProductDefinitions":  "See FeatureConfiguration check for actual authored JSON discovery and schema/reference results; policy fixtures are not product content.",
+                                                   "Errors":  [
+
+                                                              ],
+                                                   "Limitations":  [
+                                                                       "Only project-owned asmdefs are resolved; package assembly additions require an explicit architecture decision.",
+                                                                       "C# lexical rules require review; aliases, interpolation expressions and semantic/type conversions are not fully analyzed.",
+                                                                       "Inline Markdown local destinations are checked; anchors, reference-style links and external URLs are not resolved.",
+                                                                       "No Scene, Scene metadata/template, build Scene list, Unity, compiler, Test Runner or build was used."
+                                                                   ]
+                                               }
+                                },
+                                {
+                                    "Check":  "RuleDocuments",
+                                    "ExitCode":  0,
+                                    "Report":  {
+                                                   "RequiredDocuments":  8,
+                                                   "CheckedSections":  85,
+                                                   "CheckedLinks":  72,
+                                                   "Errors":  [
+
+                                                              ],
+                                                   "Limitations":  [
+                                                                       "Checks document structure and local links, not semantic consistency.",
+                                                                       "Does not execute Unity, Test Runner, a build, or Scene operations."
+                                                                   ]
+                                               }
+                                },
+                                {
+                                    "Check":  "Architecture",
+                                    "ExitCode":  0,
+                                    "Report":  {
+                                                   "Systems":  10,
+                                                   "PlannedAssemblies":  8,
+                                                   "PrimaryFeatureMappings":  30,
+                                                   "CheckedTemplateSections":  130,
+                                                   "Errors":  [
+
+                                                              ],
+                                                   "Limitations":  [
+                                                                       "Planned graph and document consistency only; actual policy assemblies and sources are checked separately.",
+                                                                       "No runtime behavior, actual asmdef references, Unity build or tests were executed."
+                                                                   ]
+                                               }
+                                },
+                                {
+                                    "Check":  "PresentationPackage",
+                                    "ExitCode":  0,
+                                    "Report":  {
+                                                   "Inputs":  [
+                                                                  {
+                                                                      "kind":  "configuration",
+                                                                      "key":  "game-0001",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/DemoConfigurations/game-0001.json",
+                                                                      "payloadPath":  "configurations/game-0001.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "configuration",
+                                                                      "key":  "game-0002",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/DemoConfigurations/game-0002.json",
+                                                                      "payloadPath":  "configurations/game-0002.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "feature-graph",
+                                                                      "key":  "dependencies",
+                                                                      "sourcePath":  "Assets/MorakMorak/Configuration/FeatureDependencies.json",
+                                                                      "payloadPath":  "graph.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "identifier-profile",
+                                                                      "key":  "identifiers",
+                                                                      "sourcePath":  "AI/00_Project/IDENTIFIER_POLICY.json",
+                                                                      "payloadPath":  "profile.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "selection",
+                                                                      "key":  "configured",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Selections/configured.json",
+                                                                      "payloadPath":  "selections/configured.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "selection",
+                                                                      "key":  "cool",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Selections/cool.json",
+                                                                      "payloadPath":  "selections/cool.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "selection",
+                                                                      "key":  "off",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Selections/off.json",
+                                                                      "payloadPath":  "selections/off.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "selection",
+                                                                      "key":  "warm",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Selections/warm.json",
+                                                                      "payloadPath":  "selections/warm.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "theme",
+                                                                      "key":  "theme-0001",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Themes/theme-0001.json",
+                                                                      "payloadPath":  "themes/theme-0001.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "theme",
+                                                                      "key":  "theme-0002",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Themes/theme-0002.json",
+                                                                      "payloadPath":  "themes/theme-0002.json"
+                                                                  }
+                                                              ],
+                                                   "Packages":  [
+                                                                    {
+                                                                        "Package":  "Assets/MorakMorak/Generated/Presentation/package-32870c59d9cb1eab",
+                                                                        "Scope":  "editor-demo",
+                                                                        "Entries":  10,
+                                                                        "ComparedSources":  true,
+                                                                        "Bytes":  19341
+                                                                    },
+                                                                    {
+                                                                        "Package":  "Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d",
+                                                                        "Scope":  "editor-demo",
+                                                                        "Entries":  3,
+                                                                        "ComparedSources":  false,
+                                                                        "Bytes":  18035
+                                                                    }
+                                                                ],
+                                                   "Diagnostics":  [
+
+                                                                   ],
+                                                   "Errors":  [
+
+                                                              ],
+                                                   "Scope":  "Actual authored/generated non-Scene provenance, strict host JSON and source classification. Native asset content/types and rendering still require C# and user Unity results."
+                                               }
+                                }
+                            ],
+    "TaskSections":  13,
+    "UserSavedCopySHA256":  "591D34A8810D0D6E4AAD3AA09B17F41F8A9D8E5ADE1A0F64DF9276BDA9AA6381",
+    "Scope":  "Completed minimal text/color theme and feature-configuration foundation, shared host/authoring and isolated execution gate. Optional Sprite/AudioClip binding boundary exists. No claim of real game commands/progress saving, native audio/image demo, effects or generic prebuilt UI/Object replacement.",
+    "Next":  "Roadmap02 planning; theme component extension scope/order to be decided there",
+    "UnityExecutedByAI":  false,
+    "BuildExecutedByAI":  false,
+    "NUnitExecutedByAI":  false,
+    "SceneOperationsByAI":  false,
+    "ProductMutationAppliedOrRestoredByAI":  false,
+    "Errors":  [
+
+               ]
+}

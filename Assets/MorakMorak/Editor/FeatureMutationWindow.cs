@@ -50,7 +50,13 @@ namespace MorakMorak.Editor
         [MenuItem("MorakMorak/Feature Tests/Mutation Tools")]
         public static void OpenWindow()
         {
-            GetWindow<FeatureMutationWindow>("기능 결함 테스트");
+            GetWindow<FeatureMutationWindow>("기능/표현 결함 테스트");
+        }
+
+        [MenuItem("MorakMorak/Presentation/Mutation Tools")]
+        public static void OpenPresentationWindow()
+        {
+            OpenWindow();
         }
 
         private void OnEnable()
@@ -59,10 +65,20 @@ namespace MorakMorak.Editor
             try
             {
                 _manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(Path.Combine(ProjectRoot, "Tools/Validation/Phase02Verification.json")));
+                Manifest presentation = JsonUtility.FromJson<Manifest>(File.ReadAllText(Path.Combine(ProjectRoot, "Tools/Validation/Phase03Verification.json")));
                 if (_manifest == null || _manifest.schemaVersion != 1 || _manifest.mutations == null || _manifest.mutations.Length != 3)
                 {
                     throw new InvalidOperationException("지원하지 않는 결함 목록입니다.");
                 }
+
+                if (presentation == null || presentation.schemaVersion != 1 || presentation.mutations == null || presentation.mutations.Length != 5)
+                {
+                    throw new InvalidOperationException("지원하지 않는 표현 결함 목록입니다.");
+                }
+
+                System.Collections.Generic.List<Entry> entries = new System.Collections.Generic.List<Entry>(_manifest.mutations);
+                entries.AddRange(presentation.mutations);
+                _manifest.mutations = entries.ToArray();
             }
             catch (Exception exception)
             {
@@ -168,7 +184,7 @@ namespace MorakMorak.Editor
                     throw new ArgumentException("Unknown mode");
                 }
 
-                if (mutation != null && mutation != "ClearChildRequest" && mutation != "IgnoreAdditionalDependency" && mutation != "AllowUnimplementedOn")
+                if (mutation != null && mutation != "ClearChildRequest" && mutation != "IgnoreAdditionalDependency" && mutation != "AllowUnimplementedOn" && mutation != "ThemeOffChangesRequests" && mutation != "AllowThemeBehaviorField" && mutation != "AllowMissingThemeRole" && mutation != "AllowMissingThemeAsset" && mutation != "AcceptStalePresentationRequest")
                 {
                     throw new ArgumentException("Unknown mutation");
                 }
@@ -202,7 +218,6 @@ namespace MorakMorak.Editor
             {
                 _message = "도구 실행 실패: " + exception.GetType().Name + " · " + exception.Message;
             }
-
             finally
             {
                 EditorUtility.SetDirty(this);

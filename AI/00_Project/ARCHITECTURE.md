@@ -126,7 +126,7 @@ GameSession은 같은 입력 revision의 게임 상태 후보·사실 기록 후
 
 기능 구성과 의존성 판정은 구성을 해석하기 위한 기반으로 항상 제공한다.
 
-Phase 2에서는 기존 30개 등록 중 FeatureConfiguration·Conditions를 항상 필요한 기반으로, 나머지 28개를 선택 기능으로 분류한다. 기반의 요청 On 고정은 실제 지원을 의미하지 않는다. Theme는 트리에서 표현 영역의 독립성을 나타내며 Phase 2의 기능 ID/체크박스에 추가하지 않는다. Theme의 실제 선택·Off·대체 표현은 Phase 3에서 정의한다. 기본값·미설정·초기화 적용은 [FeatureConfiguration](../03_Features/FeatureConfiguration.md)을 따른다.
+Phase 2에서는 기존 30개 등록 중 FeatureConfiguration·Conditions를 항상 필요한 기반으로, 나머지 28개를 선택 기능으로 분류한다. 기반의 요청 On 고정은 실제 지원을 의미하지 않는다. Theme는 트리에서 표현 영역의 독립성을 나타내며 기능 ID/체크박스에 추가하지 않는다. Theme의 선택·Off·중립 표현 계약은 [GamePresentation](../02_Systems/GamePresentation.md)을 따른다. 기본값·미설정·초기화 적용은 [FeatureConfiguration](../03_Features/FeatureConfiguration.md)을 따른다.
 
 공통 조건을 사용하는 아래 기능은 부모/추가 의존성과 함께 기반 요구(`Foundation`)도 검사한다. 이 관계는 조건 판정 구현을 추가하는 작업이 아니며 Conditions가 미구현이면 해당 소비 기능을 사용 불가로 판정하기 위한 관계이다. 항목별 조건/효과가 참조하는 추가 기능은 위 항목별 규칙으로 검사한다.
 
@@ -186,11 +186,23 @@ FeatureConfiguration은 판정 서비스 자체의 기반이며 모든 기능에
 4. GameSession은 유효 구성·기능 상태로 새 상태 후보 또는 저장 복원 후보를 준비한다. LocalSave가 차단되면 저장 포트를 호출하지 않는다. 저장 기능은 다른 독립 기능의 필수 초기화 의존성이 아니다.
 5. 복원 후보는 게임·구성·스키마·상태 검증 후 적용한다. 데이터 없음·손상·버전 불일치 시 새 게임 여부와 복구 정책은 Roadmap 03에서 확정한다. 오류를 조용한 새 게임으로 바꾸지 않는다.
 6. GameSession이 준비된 게임 상태·사실 기록을 일관된 세션 루트로 게시한다. 미완성 루트를 화면·저장에 노출하지 않는다.
-7. GamePresentation이 읽기 전용 상태와 테마를 연결하고 요청을 전달한다. 테마 실패·Theme Off가 자원·생산의 상위 차단으로 전파되지 않는다. 중립 표현·대체 테마의 상세 정책은 Phase 3에서 정한다.
+7. GamePresentation이 읽기 전용 상태와 테마를 연결하고 요청을 전달한다. 테마 실패·Theme Off가 자원·생산의 상위 차단으로 전파되지 않는다. 중립/실패와 초기화 전 교체 계약은 [GamePresentation](../02_Systems/GamePresentation.md)을 따른다.
 
 구성 적용은 세션 초기화 시에만 허용하고 실행·중단·종료 중 변경은 거부한다. 다음 세션용 구성 파일 저장과 현재 라이브 적용을 구분한다. 요청된 구성 후보와 활성 revision을 분리하며 검증 중 상태가 게임 실행에 섞이지 않게 한다. 상세 적용·호환·실패 보존 계약은 GameConfiguration과 FeatureConfiguration을 따른다.
 
+## Phase 3 최소 조립 호스트
+
+Step 3에서 Presentation의 `noEngineReferences`를 false로 바꿔 Unity 참조 카탈로그/실제 타입/파괴 null 및 TextAsset 입력을 구현했다. Step 5에서 Application의 PresentationCompositionWorkspace가 기존 구성 workspace와 공급/테마 해석을 재사용해 Draft/Prepared/Current의 소유/세대·초기화/호환 검사·동기 게시/이전 해제를 조립했다. Contracts의 비활성 뷰 준비/원자 게시 포트를 사용하며 실제 Unity 구현/실행 호스트는 Step 6 책임이다. 순수 Application은 Core·Contracts만 참조하며 새 어셈블리 참조 간선/설계 맵 변경은 없다. 포트 게시/해제·실패 보존 계약은 GamePresentation/GameConfiguration을 따른다. 전체 GameSession·Bootstrap·Scene 구현 완료를 의미하지 않는다.
+
+Step 6의 Scene 독립 PresentationPreviewWindow가 Presentation의 공통 UnityPresentationViewFactory/UI Toolkit 뷰를 호스팅한다. Editor는 실제 생성 File 공급/codec·Core 검증·Application의 PresentationPreviewController/기존 composition Apply·Presentation 어댑터를 조립한다. Application의 순수 PresentationDisplayPlan은 역할/중립 값을 매핑하고 실제 Unity 타입/입력·피드백은 Presentation이 담당한다. 제품 창에는 실제 게임 핸들러/테스트 지원을 주입하지 않는다. 제품 배포 경로는 같은 Contracts 포트를 Bootstrap에서 주입할 수 있도록 하며 이번에 Bootstrap/전체 GameSession을 만들지 않는다. EditorWindow만의 파서·기능 판정·테마 값 원본은 두지 않는다. 작성/저장 GUI는 Step 7, 실제 사용자 화면/입력 확인은 Step 9이다.
+
+순수 테마 값/오류/공급·표현 포트는 Contracts, 값 검증은 Core, 후보/수명/게시 조정은 Application, JSON/파일은 Infrastructure, Unity 참조/뷰는 Presentation 책임이다. 기존 asmdef 참조 방향과 [설계 맵](ARCHITECTURE_MAP.json)은 바뀌지 않는다. 어댑터를 주입하므로 Application은 Presentation을 참조하지 않고 Presentation도 Core/Infrastructure를 직접 참조하지 않는다. System의 GamePresentation→GameSession 논리 의존은 Application 조정 포트를 의미하며 Theme 값 검증을 위해 역방향 System 간선을 추가하지 않는다.
+
+현재 실제 제품 지원은 빈 목록이다. editor-demo 데이터와 격리 테스트 지원을 제품 지원으로 승격하지 않는다. 실행 전 교체/실행 재시작은 진행 데이터 없는 미리보기의 수명이며 실제 진행 삭제·호환 우회를 뜻하지 않는다. 원본/생성물·버전·묶음 게시 계약은 [GameConfiguration](../02_Systems/GameConfiguration.md), 표현 역할/입력과 실패는 [GamePresentation](../02_Systems/GamePresentation.md)을 따른다. 최소 테마는 문구/색만 사용해 기존 Renderer2D GUID 미해석 6건에 의존하지 않는다. 발견 사항은 해결되지 않은 채 별도 추적한다. 이번 호스트는 Scene 연결을 요구하지 않는다.
+
 ## 실행·저장 실패의 구분
+
+Step 7의 PresentationAuthoringWindow는 실제 등록 JSON의 편집/검증·명시 Apply/저장/내보내기·재열기를 호스팅한다. 순수 PresentationDocumentEditorModel은 기존 구성 편집 모델을 재사용하고 Infrastructure의 PresentationPackageOverlaySource는 등록 편집 payload만 메모리 공급으로 대체한다. 임시 manifest와 실제 원본/배포 저장은 분리한다. 적용/실행 표식은 재로드/Play Mode에서 복원하지 않는다. 추가 어셈블리/참조 간선은 없으며 실제 GUI·native 수명/전체 NUnit은 Step 9 사용자 확인 대상이다.
 
 입력·시간 표본은 GameSession을 통해 순수 전이에 전달한다. 확정 상태 변화는 게시 후에 표현 알림과 저장 요청으로 이어진다. 알림 수신 실패나 일반 저장 실패가 이미 게시한 상태를 암묵적으로 되돌리지 않는다. 요청 결과는 게임 전이 결과와 저장 내구성 결과를 구분한다. 환생처럼 내구성 보장이 필요한 전환의 성공 기준은 해당 후속 Feature에서 정한다.
 

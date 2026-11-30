@@ -1,0 +1,86 @@
+{
+    "packageSchema":  1,
+    "scope":  "editor-demo",
+    "entries":  [
+                    {
+                        "kind":  "configuration",
+                        "key":  "game-0001",
+                        "sourcePath":  "Assets/MorakMorak/Authoring/DemoConfigurations/game-0001.json",
+                        "sourceSha256":  "D48FC87E972083698B4D32D53782FE7CDF89DCD44418889289E42D490AFC4036",
+                        "payloadPath":  "configurations/game-0001.json",
+                        "payloadSha256":  "D48FC87E972083698B4D32D53782FE7CDF89DCD44418889289E42D490AFC4036"
+                    },
+                    {
+                        "kind":  "configuration",
+                        "key":  "game-0002",
+                        "sourcePath":  "Assets/MorakMorak/Authoring/DemoConfigurations/game-0002.json",
+                        "sourceSha256":  "3472404244D03A33A8DBB6F61B1B8E215E9279808165FF22E463D3588E3741A8",
+                        "payloadPath":  "configurations/game-0002.json",
+                        "payloadSha256":  "3472404244D03A33A8DBB6F61B1B8E215E9279808165FF22E463D3588E3741A8"
+                    },
+                    {
+                        "kind":  "feature-graph",
+                        "key":  "dependencies",
+                        "sourcePath":  "Assets/MorakMorak/Configuration/FeatureDependencies.json",
+                        "sourceSha256":  "676CA97853AEE518D2006037127FC250BE8CB7A673FDA2ADEC185E7450D90CF3",
+                        "payloadPath":  "graph.json",
+                        "payloadSha256":  "676CA97853AEE518D2006037127FC250BE8CB7A673FDA2ADEC185E7450D90CF3"
+                    },
+                    {
+                        "kind":  "identifier-profile",
+                        "key":  "identifiers",
+                        "sourcePath":  "AI/00_Project/IDENTIFIER_POLICY.json",
+                        "sourceSha256":  "4F91C27D8EA3ECB00BF75627C64AA7A97D965A71AE44EDA05583815DAE03B3AF",
+                        "payloadPath":  "profile.json",
+                        "payloadSha256":  "4F91C27D8EA3ECB00BF75627C64AA7A97D965A71AE44EDA05583815DAE03B3AF"
+                    },
+                    {
+                        "kind":  "selection",
+                        "key":  "configured",
+                        "sourcePath":  "Assets/MorakMorak/Authoring/Selections/configured.json",
+                        "sourceSha256":  "FA18524182453F6D447C4390809E06B1EADF48CF3A3EB57CAD343984B35024C6",
+                        "payloadPath":  "selections/configured.json",
+                        "payloadSha256":  "FA18524182453F6D447C4390809E06B1EADF48CF3A3EB57CAD343984B35024C6"
+                    },
+                    {
+                        "kind":  "selection",
+                        "key":  "cool",
+                        "sourcePath":  "Assets/MorakMorak/Authoring/Selections/cool.json",
+                        "sourceSha256":  "2F5D0D0942DECE0802C0EBBC7F547216662A411356B4DA26CA55498E6932AE80",
+                        "payloadPath":  "selections/cool.json",
+                        "payloadSha256":  "2F5D0D0942DECE0802C0EBBC7F547216662A411356B4DA26CA55498E6932AE80"
+                    },
+                    {
+                        "kind":  "selection",
+                        "key":  "off",
+                        "sourcePath":  "Assets/MorakMorak/Authoring/Selections/off.json",
+                        "sourceSha256":  "BC4C774BD4E548C8E67D3C1EBE1700E6CEA5DE3F6062330A4D2D4B84A3E806CC",
+                        "payloadPath":  "selections/off.json",
+                        "payloadSha256":  "BC4C774BD4E548C8E67D3C1EBE1700E6CEA5DE3F6062330A4D2D4B84A3E806CC"
+                    },
+                    {
+                        "kind":  "selection",
+                        "key":  "warm",
+                        "sourcePath":  "Assets/MorakMorak/Authoring/Selections/warm.json",
+                        "sourceSha256":  "9BA4752420FB1189ED11E35E6582036D96D28258A55C7A365E89FF1C31BA8C73",
+                        "payloadPath":  "selections/warm.json",
+                        "payloadSha256":  "9BA4752420FB1189ED11E35E6582036D96D28258A55C7A365E89FF1C31BA8C73"
+                    },
+                    {
+                        "kind":  "theme",
+                        "key":  "theme-0001",
+                        "sourcePath":  "Assets/MorakMorak/Authoring/Themes/theme-0001.json",
+                        "sourceSha256":  "191F3252633A8E910DE5F2EC6296A93CB6DE7CBE0CB5AA935A17216E78945E1F",
+                        "payloadPath":  "themes/theme-0001.json",
+                        "payloadSha256":  "191F3252633A8E910DE5F2EC6296A93CB6DE7CBE0CB5AA935A17216E78945E1F"
+                    },
+                    {
+                        "kind":  "theme",
+                        "key":  "theme-0002",
+                        "sourcePath":  "Assets/MorakMorak/Authoring/Themes/theme-0002.json",
+                        "sourceSha256":  "2B5916187681D1BEFDD4CAD19D476EE3B6C69CFE86E6C3DECD60E66BFB15B760",
+                        "payloadPath":  "themes/theme-0002.json",
+                        "payloadSha256":  "2B5916187681D1BEFDD4CAD19D476EE3B6C69CFE86E6C3DECD60E66BFB15B760"
+                    }
+                ]
+}

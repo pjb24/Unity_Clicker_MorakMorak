@@ -1,0 +1,341 @@
+{
+    "SchemaVersion":  1,
+    "Date":  "2026-11-30",
+    "Task":  "Roadmap01.Phase03.Step09",
+    "Status":  "Step09Complete_UserConfirmedPostRestorationAllTestsSuccess",
+    "Step09Complete":  true,
+    "ReadinessReport":  "20261130_04_Step09ReadinessAudit.json",
+    "Instructions":  "20261130_04_Step09UserVerification.md",
+    "BaselineAudit":  "20261130_03_Step08Audit.json",
+    "PlannedNUnitCases":  1089,
+    "PlannedTestMethods":  306,
+    "PreviousPhase2Evidence":  {
+                                   "UserReportedSuccess":  782,
+                                   "Report":  "../Phase02/20261129_02_Phase02Completion.md",
+                                   "CountsAsPhase3Execution":  false
+                               },
+    "UserReports":  [
+                        {
+                            "Id":  "Report01",
+                            "Date":  "2026-11-30",
+                            "File":  "20261130_04_Step09UserReport01.txt",
+                            "SHA256":  "5DED492E0F249D5E33D82DD698C9362531A43E979B6C0402E8BD4EDF219AC403",
+                            "Scope":  "User explicitly reports Unity compilation success, no unexpected errors/warnings, 1085 EditMode attempted and passed. GUI and mutation results not reported."
+                        },
+                        {
+                            "Id":  "Report02",
+                            "Date":  "2026-11-30",
+                            "File":  "20261130_04_Step09UserReport02.txt",
+                            "SHA256":  "C17FC2017C8F23B3B376405CA3E3BF511145F626817B6A4395FB8B6FA2420369",
+                            "Scope":  "User confirms configuration-dependent descriptions, theme display switching through load/apply, and disabled action buttons for all configurations/selections; describes intended prebuilt image/sound/effect component mappings."
+                        },
+                        {
+                            "Id":  "Report03",
+                            "Date":  "2026-11-30",
+                            "File":  "20261130_04_Step09UserReport03.txt",
+                            "SHA256":  "0C91521C651B3DFFEE5E46393B3C873B2F983629FD72B3A5D99F6B7E3B8B49C2",
+                            "Scope":  "User confirms Authoring preview apply, invalid-input/current preservation, cause copy, child request retention and Undo/dirty/close; requests wrapping and reports native save/open EndLayoutGroup errors. Fix verification not yet reported."
+                        },
+                        {
+                            "Id":  "Report04",
+                            "Date":  "2026-11-30",
+                            "File":  "20261130_04_Step09UserReport04.txt",
+                            "SHA256":  "9EAF8BBEB617C5671B07F82F48A6D751CEDCF5714919E8371605494DD552FB98",
+                            "Scope":  "User confirms window-width wrapping, no errors during Save/Open, compilation success and 1089 EditMode attempts/success with no unexpected errors/warnings. Five mutations and final post-mutation regression not reported."
+                        },
+                        {
+                            "Id":  "Report05",
+                            "Date":  "2026-11-30",
+                            "File":  "20261130_04_Step09UserReport05.txt",
+                            "SHA256":  "236F425FD336562CBA7210ACE978F60B5F4670FB8BEB8A4862E1A34DA86D0CB4",
+                            "Scope":  "User reports initial Inspect None and eight applied mutations with matching assertion failures (three prior Phase2, five Phase3). Individual restore/pass logs and final full regression not supplied. Last repeated heading resolved by explicit Mode and test identity."
+                        },
+                        {
+                            "Id":  "Report06",
+                            "Date":  "2026-11-30",
+                            "File":  "20261130_04_Step09UserReport06.txt",
+                            "SHA256":  "710DB955E760A352C72D13556D3CE80C41918F25C59F368FC15C5FC3CE2F9CF0",
+                            "Scope":  "User confirms all tests succeed after defect restoration. Exact final counts/XML and separate per-restoration chronology not supplied; selected regression cases covered by reported all-tests success."
+                        }
+                    ],
+    "ActualUnityVersion":  null,
+    "Compilation":  {
+                        "Passed":  true,
+                        "UnexpectedErrors":  0,
+                        "UnexpectedWarnings":  0,
+                        "Details":  "User report 04 at unchanged GUI fix source snapshot; Unity version not separately provided.",
+                        "SourceBaseline":  "20261130_05_Step09AuthoringFixAudit.json"
+                    },
+    "NormalEditMode":  {
+                           "Discovered":  null,
+                           "Executed":  1089,
+                           "Passed":  1089,
+                           "Failed":  null,
+                           "Skipped":  null,
+                           "ResultXml":  null,
+                           "Details":  "Report04: 1089 attempted and succeeded at current fix snapshot; no unexpected errors/warnings. Independent discovery/failure/skip counts and XML not supplied. Not inferred as a final post-mutation result.",
+                           "UnexpectedErrors":  0,
+                           "UnexpectedWarnings":  0,
+                           "Status":  "UserReportedPassed",
+                           "SourceBaseline":  "20261130_05_Step09AuthoringFixAudit.json"
+                       },
+    "RuntimePreview":  [
+                           {
+                               "Game":  "game-0001",
+                               "Selection":  "warm",
+                               "ActualDisplay":  null,
+                               "RequestedStatePreserved":  null,
+                               "ProductExecutionBlocked":  true,
+                               "Status":  "UserReportedButtonsDisabled_DisplaySwitchReportedGenerally",
+                               "UserReport":  "Report02"
+                           },
+                           {
+                               "Game":  "game-0001",
+                               "Selection":  "cool",
+                               "ActualDisplay":  null,
+                               "RequestedStatePreserved":  null,
+                               "ProductExecutionBlocked":  true,
+                               "Status":  "UserReportedButtonsDisabled_DisplaySwitchReportedGenerally",
+                               "UserReport":  "Report02"
+                           },
+                           {
+                               "Game":  "game-0001",
+                               "Selection":  "off",
+                               "ActualDisplay":  null,
+                               "RequestedStatePreserved":  null,
+                               "ProductExecutionBlocked":  true,
+                               "Status":  "UserReportedButtonsDisabled_DisplaySwitchReportedGenerally",
+                               "UserReport":  "Report02"
+                           },
+                           {
+                               "Game":  "game-0001",
+                               "Selection":  "configured",
+                               "ActualDisplay":  null,
+                               "RequestedStatePreserved":  null,
+                               "ProductExecutionBlocked":  true,
+                               "Status":  "UserReportedButtonsDisabled_DisplaySwitchReportedGenerally",
+                               "UserReport":  "Report02"
+                           },
+                           {
+                               "Game":  "game-0002",
+                               "Selection":  "warm",
+                               "ActualDisplay":  null,
+                               "RequestedStatePreserved":  null,
+                               "ProductExecutionBlocked":  true,
+                               "Status":  "UserReportedButtonsDisabled_DisplaySwitchReportedGenerally",
+                               "UserReport":  "Report02"
+                           },
+                           {
+                               "Game":  "game-0002",
+                               "Selection":  "cool",
+                               "ActualDisplay":  null,
+                               "RequestedStatePreserved":  null,
+                               "ProductExecutionBlocked":  true,
+                               "Status":  "UserReportedButtonsDisabled_DisplaySwitchReportedGenerally",
+                               "UserReport":  "Report02"
+                           },
+                           {
+                               "Game":  "game-0002",
+                               "Selection":  "off",
+                               "ActualDisplay":  null,
+                               "RequestedStatePreserved":  null,
+                               "ProductExecutionBlocked":  true,
+                               "Status":  "UserReportedButtonsDisabled_DisplaySwitchReportedGenerally",
+                               "UserReport":  "Report02"
+                           },
+                           {
+                               "Game":  "game-0002",
+                               "Selection":  "configured",
+                               "ActualDisplay":  null,
+                               "RequestedStatePreserved":  null,
+                               "ProductExecutionBlocked":  true,
+                               "Status":  "UserReportedButtonsDisabled_DisplaySwitchReportedGenerally",
+                               "UserReport":  "Report02"
+                           }
+                       ],
+    "Authoring":  {
+                      "ExplicitValidationApply":  true,
+                      "FailurePreservesCurrent":  true,
+                      "TextAndDiagnosticCopy":  null,
+                      "UndoRedoAndChildRequest":  true,
+                      "DirtyAndClose":  true,
+                      "SaveAndReopenCopy":  null,
+                      "ReloadClearsApplied":  null,
+                      "ExplicitExport":  null,
+                      "SourceInputsChangedByUser":  null,
+                      "Details":  "Report03 partial Authoring features retained. Report04 confirms width-aware wrapping and Save/Open without errors after fix. Native cancel paths, exact roundtrip content/export/reload outcomes are not separately inferred.",
+                      "DiagnosticCauseCopy":  true,
+                      "Status":  "ReportedLayoutErrorsAndWrappingFixConfirmed",
+                      "ReportedProblems":  [
+                                               "Long JSON does not wrap to window width",
+                                               "EndLayoutGroup after Save at former DrawEditor line 320",
+                                               "EndLayoutGroup when opening another JSON at former DrawEditor line 184"
+                                           ],
+                      "NativeWrapConfirmed":  true,
+                      "NativeSaveWithoutLayoutError":  true,
+                      "NativeOpenWithoutLayoutError":  true
+                  },
+    "DemoOptionalAssets":  {
+                               "DeclaredByNormalDemo":  false,
+                               "NativeSpritePlaybackOrAudioVerified":  null,
+                               "Scope":  "Normal themes use text/colors only. Do not claim native asset playback from static or fixture results."
+                           },
+    "MutationDetection":  [
+                              {
+                                  "Id":  "ThemeOffChangesRequests",
+                                  "SelectedMethod":  "MorakMorak.Tests.EditMode.Phase03RegressionTests.Off_PreservesReturnedRequestsAndIsolatedCallback",
+                                  "ExpectedAssertion":  "Off result must keep feature-0006 Requested=true and isolated execution exactly once. Mutant returns false; an assertion must fail.",
+                                  "ActualFailure":  "Expected True, actual False at Phase03RegressionTests.cs:17",
+                                  "ExpectedAssertionFailureConfirmed":  true,
+                                  "RestoredSelectedTestPass":  true,
+                                  "UserReport":  "Report05",
+                                  "UserRestoreReport":  "Report06: covered by all-tests success after restoration; individual intermediate runs not separately asserted",
+                                  "Status":  "ExpectedFailureAndRestoredRegressionConfirmed"
+                              },
+                              {
+                                  "Id":  "AllowThemeBehaviorField",
+                                  "SelectedMethod":  "MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_BehaviorFieldAtRootOrRole_RejectsAndPreservesInput",
+                                  "ExpectedAssertion":  "The price TestCase must fail: accepting the behavior field violates the expected UnknownThemeField rejection.",
+                                  "ActualFailure":  "price case: Expected False, actual True at ThemeDefinitionValidatorTests.cs:166 via ThemeTestData.Error",
+                                  "ExpectedAssertionFailureConfirmed":  true,
+                                  "RestoredSelectedTestPass":  true,
+                                  "UserReport":  "Report05",
+                                  "UserRestoreReport":  "Report06: covered by all-tests success after restoration; individual intermediate runs not separately asserted",
+                                  "Status":  "ExpectedFailureAndRestoredRegressionConfirmed"
+                              },
+                              {
+                                  "Id":  "AllowMissingThemeRole",
+                                  "SelectedMethod":  "MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_MissingRequiredRole_ReportsThemeAndRole",
+                                  "ExpectedAssertion":  "The title TestCase must fail: missing title is wrongly accepted instead of MissingThemeRole.",
+                                  "ActualFailure":  "(0,title) case: Expected False, actual True at ThemeDefinitionValidatorTests.cs:118 via ThemeTestData.Error",
+                                  "ExpectedAssertionFailureConfirmed":  true,
+                                  "RestoredSelectedTestPass":  true,
+                                  "UserReport":  "Report05",
+                                  "UserRestoreReport":  "Report06: covered by all-tests success after restoration; individual intermediate runs not separately asserted",
+                                  "Status":  "ExpectedFailureAndRestoredRegressionConfirmed"
+                              },
+                              {
+                                  "Id":  "AllowMissingThemeAsset",
+                                  "SelectedMethod":  "MorakMorak.Tests.EditMode.UnityThemeAssetResolverTests.Prepare_NoOptionalReferences_DoesNotRequireUnityCatalog",
+                                  "ExpectedAssertion":  "Declared sprite without a catalog must be rejected as MissingUnityThemeCatalog; mutant incorrectly returns a valid lease.",
+                                  "ActualFailure":  "Expected False, actual True at UnityThemeAssetResolverTests.cs:21 via ThemeTestData.Error",
+                                  "ExpectedAssertionFailureConfirmed":  true,
+                                  "RestoredSelectedTestPass":  true,
+                                  "UserReport":  "Report05",
+                                  "UserRestoreReport":  "Report06: covered by all-tests success after restoration; individual intermediate runs not separately asserted",
+                                  "Status":  "ExpectedFailureAndRestoredRegressionConfirmed"
+                              },
+                              {
+                                  "Id":  "AcceptStalePresentationRequest",
+                                  "SelectedMethod":  "MorakMorak.Tests.EditMode.Phase03RegressionTests.StaleRequest_CannotPublishNewerPreparedView",
+                                  "ExpectedAssertion":  "Applying stale A while newer B is prepared must fail and preserve Current. Mutant publishes B under the stale request; IsValid=false assertion must fail.",
+                                  "ActualFailure":  "Expected False, actual True at Phase03RegressionTests.cs:53",
+                                  "ExpectedAssertionFailureConfirmed":  true,
+                                  "RestoredSelectedTestPass":  true,
+                                  "UserReport":  "Report05",
+                                  "UserRestoreReport":  "Report06: covered by all-tests success after restoration; individual intermediate runs not separately asserted",
+                                  "Status":  "ExpectedFailureAndRestoredRegressionConfirmed"
+                              }
+                          ],
+    "FinalPostMutationEditMode":  {
+                                      "Discovered":  null,
+                                      "Executed":  null,
+                                      "Passed":  null,
+                                      "Failed":  null,
+                                      "Skipped":  null,
+                                      "ResultXml":  null,
+                                      "Details":  "User explicitly confirms all tests succeeded after restoration. Exact final executed/passed counts not repeated; previous normal 1089 remains Report04 only. XML/version/console warning details and intermediate per-restoration chronology not inferred.",
+                                      "AllTestsPassed":  true,
+                                      "UserReport":  "Report06"
+                                  },
+    "FinalUserInspectNone":  null,
+    "FinalUserBackupAbsent":  null,
+    "PostUserSourceComparison":  {
+                                     "Report":  "20261130_04_Step09Report01Audit.json",
+                                     "ReportSHA256":  "3A657EE92F725380B1FE807AEE17D1BA755B4B4F0B85770D79A8FE756604BB63",
+                                     "SourceToolInputPayloadChanges":  0,
+                                     "PackagePointerAndManifestUnchanged":  true,
+                                     "MutationBackupsAbsent":  true
+                                 },
+    "AiAssessment":  "Report06 satisfies remaining restored-selected regression and final all-tests-success confirmation, combined with Report05 expected assertions and current original source/tool/input hashes and None/backup absent inspection. Step9 user verification complete for implemented minimal demo. Step10 scope/completion review remains pending; whole image/audio/effect/component replacement vision is not claimed implemented. Unreported GUI subpaths and numerical/XML detail remain unverified.",
+    "UnityExecutedByAI":  false,
+    "BuildExecutedByAI":  false,
+    "NUnitExecutedByAI":  false,
+    "ProductMutationAppliedByAI":  false,
+    "SceneOperationsByAI":  false,
+    "Scope":  "User reports 01-06. User executed Unity/tests/mutations/restoration. AI performed read-only static comparison and documentation only. Step10 must distinguish verified minimal demo from unimplemented wider theme vision.",
+    "RuntimePreviewSummary":  {
+                                  "ConfigurationDescriptionMatches":  true,
+                                  "ThemeDisplayChangesWithSelection":  true,
+                                  "LoadThenApplyUsed":  true,
+                                  "AllConfigurationSelectionActionButtonsDisabled":  true,
+                                  "PerCaseTextColorReadabilityDetails":  null,
+                                  "LifecycleRejectionAndFailurePreservation":  null,
+                                  "UserReport":  "Report02"
+                              },
+    "ThemeIntent":  {
+                        "UserReport":  "Report02",
+                        "Direction":  "Map common UI/Object roles to theme-specific prebuilt components, including image, sound and effect connections.",
+                        "CurrentSupport":  "Schema 1 text/colors and optional Sprite/AudioClip reference/binding boundaries; normal demo uses text/colors only.",
+                        "UnimplementedScope":  "Effect role/type/lifecycle and general prebuilt UI/Object variant replacement; concrete units and schema changes require further design.",
+                        "NativeImageAudioEffectReplacementVerified":  null,
+                        "CountsAsImplementedWholeVision":  false
+                    },
+    "LatestPostUserSourceComparison":  {
+                                           "Report":  "20261130_04_Step09Report06Audit.json",
+                                           "ReportSHA256":  "F52A1629081E0F4D0CB8CEF4BBB41B16B2EAFC97EE1EE6C5766FB9815B725E05"
+                                       },
+    "CurrentRevisionVerification":  {
+                                        "Task":  "20261130_05_Step09AuthoringFix.md",
+                                        "Audit":  "20261130_05_Step09AuthoringFixAudit.json",
+                                        "PlannedNUnitCases":  1089,
+                                        "PlannedTestMethods":  306,
+                                        "PriorNormalSuccess":  1085,
+                                        "PriorNormalSuccessAppliesTo":  "20261130_04_Step09ReadinessAudit.json",
+                                        "Compilation":  true,
+                                        "NewWindowRegressionTests":  "CoveredByUserReported1089Success",
+                                        "NativeWrap":  true,
+                                        "NativeSaveAndOpen":  true,
+                                        "RequiredRecheck":  [
+
+                                                            ],
+                                        "RuntimePreviewMatrixRepeatRequired":  false,
+                                        "Status":  "Step09UserVerificationComplete"
+                                    },
+    "AdditionalPhase2MutationDetection":  [
+                                              {
+                                                  "Id":  "ClearChildRequest",
+                                                  "ExpectedAssertionFailureConfirmed":  true,
+                                                  "ActualFailure":  "Expected True, actual False at FeatureConfigurationEditorModelTests.cs:100",
+                                                  "RestoredSelectedTestPass":  true,
+                                                  "UserReport":  "Report05",
+                                                  "UserRestoreReport":  "Report06: covered by all-tests success after restoration; individual intermediate runs not separately asserted",
+                                                  "Status":  "ExpectedFailureAndRestoredRegressionConfirmed"
+                                              },
+                                              {
+                                                  "Id":  "IgnoreAdditionalDependency",
+                                                  "ExpectedAssertionFailureConfirmed":  true,
+                                                  "ActualFailure":  "Missing feature-0030|RequestedOff|feature-0003\u003efeature-0030 at FeatureAvailabilityEvaluatorTests.cs:76",
+                                                  "RestoredSelectedTestPass":  true,
+                                                  "UserReport":  "Report05",
+                                                  "UserRestoreReport":  "Report06: covered by all-tests success after restoration; individual intermediate runs not separately asserted",
+                                                  "Status":  "ExpectedFailureAndRestoredRegressionConfirmed"
+                                              },
+                                              {
+                                                  "Id":  "AllowUnimplementedOn",
+                                                  "ExpectedAssertionFailureConfirmed":  true,
+                                                  "ActualFailure":  "Expected four reasons, actual zero at FeatureAvailabilityEvaluatorTests.cs:139",
+                                                  "RestoredSelectedTestPass":  true,
+                                                  "UserReport":  "Report05",
+                                                  "UserRestoreReport":  "Report06: covered by all-tests success after restoration; individual intermediate runs not separately asserted",
+                                                  "Status":  "ExpectedFailureAndRestoredRegressionConfirmed"
+                                              }
+                                          ],
+    "MutationReport05Notes":  "Final heading repeats AllowMissingThemeAsset; explicit Mode AcceptStalePresentationRequest and selected stale-request test establish identity. Initial user None inspection is not a final inspection. AI current None/source match is separate read-only evidence.",
+    "CurrentFinalMutationState":  {
+                                      "Mode":  "None",
+                                      "BackupExists":  false,
+                                      "Evidence":  "20261130_04_Step09Report06Audit.json",
+                                      "Source":  "AI read-only inspection; not a separately reported final user GUI click"
+                                  }
+}

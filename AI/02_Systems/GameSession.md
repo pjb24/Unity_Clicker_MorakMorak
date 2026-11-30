@@ -65,6 +65,8 @@ Step 6의 인스턴스별 FeatureConfigurationWorkspace는 구성 후보/적용�
 
 # 제약 사항
 
+Phase 3 Step 5의 PresentationCompositionWorkspace는 [Architecture](../00_Project/ARCHITECTURE.md)의 최소 조립 경계이며 전체 GameSession의 상태/기록/시간 게시 구현이 아니다. 구성·테마 모두 초기화 전 Apply만 허용하며 실행 중 표현만의 교체도 제공하지 않는다. 같은 현재 구성/판정·테마/자원/뷰를 함께 게시하고 테마 후보 준비 실패는 이전 적용과 기능 요청/제품 지원을 보존한다. 현재 진행 문맥을 NewGame으로 낮추거나 새 staging workspace로 revision 이력을 초기화할 수 없다. 현재 루트 참조를 사용하는 ExecuteFeature/ExecuteItem만 실행 경계에 연결한다. 미리보기 재시작은 진행 데이터 없는 명시적 실행에만 사용하며 실제 호스트는 Step 6 책임이다.
+
 Application은 Core·Contracts만 참조한다. SaveData·PlatformServices는 Contracts 포트로 사용하며 Infrastructure 구현을 역참조하지 않는다. UI가 상태나 기록을 직접 바꾸는 경로를 제공하지 않는다.
 
 # 문서 작성 원칙

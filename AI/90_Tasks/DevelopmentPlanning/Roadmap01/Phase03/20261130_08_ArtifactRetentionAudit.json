@@ -1,0 +1,263 @@
+{
+    "Date":  "2026-11-30",
+    "Task":  "Roadmap01.Phase03.ArtifactRetention",
+    "Status":  "Completed_KnownFindingsOnly",
+    "RawReportCount":  9,
+    "RawBytes":  4961640,
+    "SummaryBytes":  197971,
+    "LocalRawReportsCompared":  9,
+    "LocalRetiredPackageFilesCompared":  10,
+    "HistoricalJsonPreserved":  17,
+    "RetiredPackageFiles":  10,
+    "ActivePackage":  "Assets/MorakMorak/Generated/Presentation/package-32870c59d9cb1eab",
+    "SourceCount":  136,
+    "CurrentStaticChecks":  [
+                                {
+                                    "Check":  "StaticProject",
+                                    "ExitCode":  0,
+                                    "Report":  {
+                                                   "MarkdownFiles":  149,
+                                                   "RelativeLinks":  1409,
+                                                   "ActualAssemblies":  7,
+                                                   "Asmrefs":  0,
+                                                   "ProjectOwnedScripts":  136,
+                                                   "SourceExceptionsApplied":  0,
+                                                   "ProductDefinitions":  "See FeatureConfiguration check for actual authored JSON discovery and schema/reference results; policy fixtures are not product content.",
+                                                   "Errors":  [
+
+                                                              ],
+                                                   "Limitations":  [
+                                                                       "Only project-owned asmdefs are resolved; package assembly additions require an explicit architecture decision.",
+                                                                       "C# lexical rules require review; aliases, interpolation expressions and semantic/type conversions are not fully analyzed.",
+                                                                       "Inline Markdown local destinations are checked; anchors, reference-style links and external URLs are not resolved.",
+                                                                       "No Scene, Scene metadata/template, build Scene list, Unity, compiler, Test Runner or build was used."
+                                                                   ]
+                                               }
+                                },
+                                {
+                                    "Check":  "RuleDocuments",
+                                    "ExitCode":  0,
+                                    "Report":  {
+                                                   "RequiredDocuments":  8,
+                                                   "CheckedSections":  85,
+                                                   "CheckedLinks":  73,
+                                                   "Errors":  [
+
+                                                              ],
+                                                   "Limitations":  [
+                                                                       "Checks document structure and local links, not semantic consistency.",
+                                                                       "Does not execute Unity, Test Runner, a build, or Scene operations."
+                                                                   ]
+                                               }
+                                },
+                                {
+                                    "Check":  "Architecture",
+                                    "ExitCode":  0,
+                                    "Report":  {
+                                                   "Systems":  10,
+                                                   "PlannedAssemblies":  8,
+                                                   "PrimaryFeatureMappings":  30,
+                                                   "CheckedTemplateSections":  130,
+                                                   "Errors":  [
+
+                                                              ],
+                                                   "Limitations":  [
+                                                                       "Planned graph and document consistency only; actual policy assemblies and sources are checked separately.",
+                                                                       "No runtime behavior, actual asmdef references, Unity build or tests were executed."
+                                                                   ]
+                                               }
+                                },
+                                {
+                                    "Check":  "PresentationPackage",
+                                    "ExitCode":  0,
+                                    "Report":  {
+                                                   "Inputs":  [
+                                                                  {
+                                                                      "kind":  "configuration",
+                                                                      "key":  "game-0001",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/DemoConfigurations/game-0001.json",
+                                                                      "payloadPath":  "configurations/game-0001.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "configuration",
+                                                                      "key":  "game-0002",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/DemoConfigurations/game-0002.json",
+                                                                      "payloadPath":  "configurations/game-0002.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "feature-graph",
+                                                                      "key":  "dependencies",
+                                                                      "sourcePath":  "Assets/MorakMorak/Configuration/FeatureDependencies.json",
+                                                                      "payloadPath":  "graph.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "identifier-profile",
+                                                                      "key":  "identifiers",
+                                                                      "sourcePath":  "AI/00_Project/IDENTIFIER_POLICY.json",
+                                                                      "payloadPath":  "profile.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "selection",
+                                                                      "key":  "configured",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Selections/configured.json",
+                                                                      "payloadPath":  "selections/configured.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "selection",
+                                                                      "key":  "cool",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Selections/cool.json",
+                                                                      "payloadPath":  "selections/cool.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "selection",
+                                                                      "key":  "off",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Selections/off.json",
+                                                                      "payloadPath":  "selections/off.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "selection",
+                                                                      "key":  "warm",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Selections/warm.json",
+                                                                      "payloadPath":  "selections/warm.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "theme",
+                                                                      "key":  "theme-0001",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Themes/theme-0001.json",
+                                                                      "payloadPath":  "themes/theme-0001.json"
+                                                                  },
+                                                                  {
+                                                                      "kind":  "theme",
+                                                                      "key":  "theme-0002",
+                                                                      "sourcePath":  "Assets/MorakMorak/Authoring/Themes/theme-0002.json",
+                                                                      "payloadPath":  "themes/theme-0002.json"
+                                                                  }
+                                                              ],
+                                                   "Packages":  [
+                                                                    {
+                                                                        "Package":  "Assets/MorakMorak/Generated/Presentation/package-32870c59d9cb1eab",
+                                                                        "Scope":  "editor-demo",
+                                                                        "Entries":  10,
+                                                                        "ComparedSources":  true,
+                                                                        "Bytes":  19341
+                                                                    }
+                                                                ],
+                                                   "Diagnostics":  [
+
+                                                                   ],
+                                                   "Errors":  [
+
+                                                              ],
+                                                   "Scope":  "Actual authored/generated non-Scene provenance, strict host JSON and source classification. Native asset content/types and rendering still require C# and user Unity results."
+                                               }
+                                },
+                                {
+                                    "Check":  "ProjectBaseline",
+                                    "ExitCode":  1,
+                                    "Report":  {
+                                                   "DirectPackages":  52,
+                                                   "LockedPackages":  65,
+                                                   "MatchedCachePackages":  65,
+                                                   "AssetInventory":  [
+                                                                          {
+                                                                              "Extension":  ".asset",
+                                                                              "Count":  4
+                                                                          },
+                                                                          {
+                                                                              "Extension":  ".inputactions",
+                                                                              "Count":  1
+                                                                          },
+                                                                          {
+                                                                              "Extension":  ".json",
+                                                                              "Count":  20
+                                                                          },
+                                                                          {
+                                                                              "Extension":  ".cs",
+                                                                              "Count":  136
+                                                                          },
+                                                                          {
+                                                                              "Extension":  ".asmdef",
+                                                                              "Count":  7
+                                                                          },
+                                                                          {
+                                                                              "Extension":  ".txt",
+                                                                              "Count":  1
+                                                                          },
+                                                                          {
+                                                                              "Extension":  ".unity",
+                                                                              "Count":  2
+                                                                          },
+                                                                          {
+                                                                              "Extension":  ".scenetemplate",
+                                                                              "Count":  1
+                                                                          }
+                                                                      ],
+                                                   "ProjectScripts":  136,
+                                                   "ProjectAssemblies":  7,
+                                                   "ProjectPrefabs":  0,
+                                                   "NonSceneMetaCount":  193,
+                                                   "ReferenceSourceCount":  27,
+                                                   "References":  {
+                                                                      "Local":  9,
+                                                                      "Builtin":  16,
+                                                                      "Unresolved":  6,
+                                                                      "Package":  173
+                                                                  },
+                                                   "InputMaps":  [
+                                                                     {
+                                                                         "Map":  "Player",
+                                                                         "Actions":  [
+                                                                                         "Move",
+                                                                                         "Look",
+                                                                                         "Attack",
+                                                                                         "Interact",
+                                                                                         "Crouch",
+                                                                                         "Jump",
+                                                                                         "Previous",
+                                                                                         "Next",
+                                                                                         "Sprint"
+                                                                                     ],
+                                                                         "Bindings":  35
+                                                                     },
+                                                                     {
+                                                                         "Map":  "UI",
+                                                                         "Actions":  [
+                                                                                         "Navigate",
+                                                                                         "Submit",
+                                                                                         "Cancel",
+                                                                                         "Point",
+                                                                                         "Click",
+                                                                                         "RightClick",
+                                                                                         "MiddleClick",
+                                                                                         "ScrollWheel",
+                                                                                         "TrackedDevicePosition",
+                                                                                         "TrackedDeviceOrientation"
+                                                                                     ],
+                                                                         "Bindings":  38
+                                                                     }
+                                                                 ],
+                                                   "Errors":  [
+                                                                  "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: e5c6678ed2aaa91408dd3df699057aae",
+                                                                  "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 03cfc4915c15d504a9ed85ecc404e607",
+                                                                  "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 53a11f4ebaebf4049b3638ef78dc9664",
+                                                                  "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 8f96cd657dc40064aa21efcc7e50a2e7",
+                                                                  "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 57d7c4c16e2765b47a4d2069b311bffe",
+                                                                  "Unresolved GUID in C:\\Unity\\Unity_Clicker_MorakMorak\\Assets\\Settings\\Renderer2D.asset: 24ec0e140fb444a44ab96ee80844e18e"
+                                                              ],
+                                                   "Limitations":  [
+                                                                       "No scene content, scene metadata, scene template, or build scene list was inspected.",
+                                                                       "GUID resolution proves identifier existence, not fileID/type compatibility or runtime rendering.",
+                                                                       "Build, compilation, Test Runner, SDK executables, and device discovery were not executed."
+                                                                   ]
+                                               }
+                                }
+                            ],
+    "ExistingGuidFindings":  6,
+    "UnityExecutedByAI":  false,
+    "NUnitExecutedByAI":  false,
+    "SceneOperationsByAI":  false,
+    "BuildExecutedByAI":  false,
+    "Errors":  [
+
+               ]
+}

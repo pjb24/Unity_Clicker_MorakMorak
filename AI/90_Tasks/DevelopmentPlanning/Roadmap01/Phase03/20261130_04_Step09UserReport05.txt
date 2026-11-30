@@ -1,0 +1,226 @@
+`MorakMorak > Presentation > Mutation Tools`
+
+`현재 상태 확인` 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "None",
+    "BackupExists":  false,
+    "Errors":  [
+
+               ],
+    "Scope":  "Inspection only; no source edits or tests"
+}
+```
+
+`ClearChildRequest`의 이 결함 적용 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "ClearChildRequest",
+    "Path":  "Assets/MorakMorak/Runtime/Application/FeatureConfigurationEditorModel.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ParentOffOnRoundTrip_DoesNotRewriteChildSelections",
+    "Expected":  "상위 Off 직후 하위 Requested가 false로 변해 Is.True 단언이 실패해야 한다.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ParentOffOnRoundTrip_DoesNotRewriteChildSelections` 테스트 시도.
+```
+ParentOffOnRoundTrip_DoesNotRewriteChildSelections (0.032s)
+---
+  Expected: True
+  But was:  False
+
+---
+at MorakMorak.Tests.EditMode.FeatureConfigurationEditorModelTests.ParentOffOnRoundTrip_DoesNotRewriteChildSelections () [0x0005b] in Assets\MorakMorak\Tests\EditMode\FeatureConfigurationEditorModelTests.cs:100
+
+```
+
+`IgnoreAdditionalDependency`의 이 결함 적용 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "IgnoreAdditionalDependency",
+    "Path":  "Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate",
+    "Expected":  "OfflineProduction의 LocalSave RequestedOff 원인/경로가 누락되어 두 원인의 정확한 배열 단언이 실패해야 한다.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate` 테스트 시도
+```
+Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate (0.028s)
+---
+  Expected is <System.String[2]>, actual is <System.Collections.Generic.List`1[System.String]> with 1 elements
+  Values differ at index [1]
+  Missing:  < "feature-0030|RequestedOff|feature-0003>feature-0030" >
+---
+at MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_ActualOfflineDependencies_ReportsResourceAndLocalSaveWithoutRenamingOnIntermediate () [0x000b4] in Assets\MorakMorak\Tests\EditMode\FeatureAvailabilityEvaluatorTests.cs:76
+```
+
+`AllowUnimplementedOn`의 이 결함 적용 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "AllowUnimplementedOn",
+    "Path":  "Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable",
+    "Expected":  "요청 On인 미구현의 차단 원인/경로가 누락되어 정확 배열 단언이 실패해야 한다. IsAvailable 자체는 값 계약의 별도 지원 검사로 false를 유지한다.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable` 테스트 시도
+```
+Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable (0.007s)
+---
+  Expected is <System.String[4]>, actual is <System.Collections.Generic.List`1[System.String]> with 0 elements
+  Values differ at index [0]
+  Missing:  < "feature-0003|NotImplemented|feature-0003", "feature-0005|NotImplemented|feature-0003>feature-0007>feature-0005", "feature-0007|NotImplemented|feature-0003>feature-0007"... >
+---
+at MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable () [0x000ee] in Assets\MorakMorak\Tests\EditMode\FeatureAvailabilityEvaluatorTests.cs:139
+```
+
+`ThemeOffChangesRequests`의 이 결함 적용 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "ThemeOffChangesRequests",
+    "Path":  "Assets/MorakMorak/Runtime/Core/ThemeSelectionResolver.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.Phase03RegressionTests.Off_PreservesReturnedRequestsAndIsolatedCallback",
+    "Expected":  "Off result must keep feature-0006 Requested=true and isolated execution exactly once. Mutant returns false; an assertion must fail.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`MorakMorak.Tests.EditMode.Phase03RegressionTests.Off_PreservesReturnedRequestsAndIsolatedCallback` 테스트 시도
+```
+Off_PreservesReturnedRequestsAndIsolatedCallback (0.025s)
+---
+  Expected: True
+  But was:  False
+
+---
+at MorakMorak.Tests.EditMode.Phase03RegressionTests.Off_PreservesReturnedRequestsAndIsolatedCallback () [0x00042] in Assets\MorakMorak\Tests\EditMode\Phase03RegressionTests.cs:17
+```
+
+`AllowThemeBehaviorField`의 이 결함 적용 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "AllowThemeBehaviorField",
+    "Path":  "Assets/MorakMorak/Runtime/Core/ThemeValueReader.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_BehaviorFieldAtRootOrRole_RejectsAndPreservesInput",
+    "Expected":  "The price TestCase must fail: accepting the behavior field violates the expected UnknownThemeField rejection.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_BehaviorFieldAtRootOrRole_RejectsAndPreservesInput("price")` 테스트 시도
+```
+Validate_BehaviorFieldAtRootOrRole_RejectsAndPreservesInput("price") (0.001s)
+---
+  Expected: False
+  But was:  True
+
+---
+at MorakMorak.Tests.EditMode.ThemeTestData.Error[T] (MorakMorak.Contracts.FeatureValidationResult`1[T] result, System.String code, System.String field) [0x00001] in Assets\MorakMorak\Tests\EditMode\ThemeTestData.cs:81
+at MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_BehaviorFieldAtRootOrRole_RejectsAndPreservesInput (System.String field) [0x0001a] in Assets\MorakMorak\Tests\EditMode\ThemeDefinitionValidatorTests.cs:166
+```
+
+`AllowMissingThemeRole`의 이 결함 적용 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "AllowMissingThemeRole",
+    "Path":  "Assets/MorakMorak/Runtime/Core/ThemeDefinitionValidator.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_MissingRequiredRole_ReportsThemeAndRole",
+    "Expected":  "The title TestCase must fail: missing title is wrongly accepted instead of MissingThemeRole.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_MissingRequiredRole_ReportsThemeAndRole(0,"title")` 테스트 시도
+```
+Validate_MissingRequiredRole_ReportsThemeAndRole(0,"title") (0.006s)
+---
+  Expected: False
+  But was:  True
+
+---
+at MorakMorak.Tests.EditMode.ThemeTestData.Error[T] (MorakMorak.Contracts.FeatureValidationResult`1[T] result, System.String code, System.String field) [0x00001] in Assets\MorakMorak\Tests\EditMode\ThemeTestData.cs:81
+at MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_MissingRequiredRole_ReportsThemeAndRole (System.Int32 index, System.String key) [0x00049] in Assets\MorakMorak\Tests\EditMode\ThemeDefinitionValidatorTests.cs:118
+```
+
+`AllowMissingThemeAsset`의 이 결함 적용 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "AllowMissingThemeAsset",
+    "Path":  "Assets/MorakMorak/Runtime/Presentation/UnityThemeAssetResolver.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.UnityThemeAssetResolverTests.Prepare_NoOptionalReferences_DoesNotRequireUnityCatalog",
+    "Expected":  "Declared sprite without a catalog must be rejected as MissingUnityThemeCatalog; mutant incorrectly returns a valid lease.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`MorakMorak.Tests.EditMode.UnityThemeAssetResolverTests.Prepare_NoOptionalReferences_DoesNotRequireUnityCatalog` 테스트 시도
+```
+Prepare_NoOptionalReferences_DoesNotRequireUnityCatalog (0.008s)
+---
+  Expected: False
+  But was:  True
+
+---
+at MorakMorak.Tests.EditMode.ThemeTestData.Error[T] (MorakMorak.Contracts.FeatureValidationResult`1[T] result, System.String code, System.String field) [0x00001] in Assets\MorakMorak\Tests\EditMode\ThemeTestData.cs:81
+at MorakMorak.Tests.EditMode.UnityThemeAssetResolverTests.Prepare_NoOptionalReferences_DoesNotRequireUnityCatalog () [0x0006d] in Assets\MorakMorak\Tests\EditMode\UnityThemeAssetResolverTests.cs:21
+```
+
+`AllowMissingThemeAsset`의 이 결함 적용 버튼의 작업 결과 확인.
+```
+종료 코드 0
+{
+    "Mode":  "AcceptStalePresentationRequest",
+    "Path":  "Assets/MorakMorak/Runtime/Application/PresentationCompositionWorkspace.cs",
+    "ExpectedFailedTest":  "MorakMorak.Tests.EditMode.Phase03RegressionTests.StaleRequest_CannotPublishNewerPreparedView",
+    "Expected":  "Applying stale A while newer B is prepared must fail and preserve Current. Mutant publishes B under the stale request; IsValid=false assertion must fail.",
+    "Errors":  [
+
+               ],
+    "TestsExecuted":  false
+}
+```
+
+`MorakMorak.Tests.EditMode.Phase03RegressionTests.StaleRequest_CannotPublishNewerPreparedView` 테스트 시도
+```
+StaleRequest_CannotPublishNewerPreparedView (0.042s)
+---
+  Expected: False
+  But was:  True
+
+---
+at MorakMorak.Tests.EditMode.Phase03RegressionTests.StaleRequest_CannotPublishNewerPreparedView () [0x00086] in Assets\MorakMorak\Tests\EditMode\Phase03RegressionTests.cs:53
+```

@@ -1,0 +1,11 @@
+{
+  "definitionSchema": 1,
+  "gameId": "game-0002",
+  "contentRevision": 1,
+  "themeId": "theme-0001",
+  "featureFlags": [
+    {"id": "feature-0005", "requested": false},
+    {"id": "feature-0006", "requested": true}
+  ],
+  "contents": []
+}

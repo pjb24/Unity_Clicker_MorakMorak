@@ -2,7 +2,7 @@ param(
     [string]$ProjectRoot = (Join-Path $PSScriptRoot '../..'),
     [string]$UnityEditorPath = 'C:/Program Files/Unity/Hub/Editor/6000.3.5f2/Editor',
     [string]$VectorsAssemblyPath = 'C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/FSharp/Tools/System.Numerics.Vectors.dll',
-    [ValidateSet('None','DropSmallAddition','LateExpiry','SharedGameKey','ClearChildRequest','IgnoreAdditionalDependency','AllowUnimplementedOn')][string]$Mutation = 'None'
+    [ValidateSet('None','DropSmallAddition','LateExpiry','SharedGameKey','ClearChildRequest','IgnoreAdditionalDependency','AllowUnimplementedOn','ThemeOffChangesRequests','AllowThemeBehaviorField','AllowMissingThemeRole','AllowMissingThemeAsset','AcceptStalePresentationRequest')][string]$Mutation = 'None'
 )
 
 # Static syntax/type binding only. Never calls Emit, compiler executables, Unity or tests.
@@ -54,6 +54,7 @@ $sourceCount = 0
 $mutationApplied = $false
 $testMethods = [Collections.Generic.List[object]]::new()
 $featureMutations = ([IO.File]::ReadAllText((Join-Path $ProjectRoot 'Tools/Validation/Phase02Verification.json')) | ConvertFrom-Json).mutations
+$featureMutations = @($featureMutations) + @(([IO.File]::ReadAllText((Join-Path $ProjectRoot 'Tools/Validation/Phase03Verification.json')) | ConvertFrom-Json).mutations)
 $remaining = [Collections.Generic.List[string]]::new()
 foreach ($name in $entries.Keys) { $remaining.Add($name) }
 while ($remaining.Count -gt 0) {
@@ -84,7 +85,7 @@ while ($remaining.Count -gt 0) {
             }
             if ($featureMutation.Count -eq 1) { $oldText=$featureMutation[0].from; $newText=$featureMutation[0].to }
             if ($null -ne $oldText) {
-                if (-not $text.Contains($oldText)) { throw "Mutation source not found: $Mutation" }
+                if ([regex]::Matches($text,[regex]::Escape($oldText)).Count -ne 1) { throw "Mutation source absent or ambiguous: $Mutation" }
                 $text = $text.Replace($oldText,$newText)
                 $mutationApplied = $true
             }

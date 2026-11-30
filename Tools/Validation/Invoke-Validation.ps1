@@ -6,7 +6,7 @@ param(
 # Strict aggregate: known findings remain visible and retain exit code 1.
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = [IO.Path]::GetFullPath($ProjectRoot)
-$checks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','Phase02Contracts','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
+$checks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','PresentationPackage','PresentationTools','Phase02Contracts','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
 $results = [Collections.Generic.List[object]]::new()
 $newFindings = [Collections.Generic.List[object]]::new()
 $knownFindings = [Collections.Generic.List[object]]::new()

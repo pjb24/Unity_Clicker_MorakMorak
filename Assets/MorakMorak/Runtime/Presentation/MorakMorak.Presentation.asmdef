@@ -7,5 +7,5 @@
     "MorakMorak.Contracts",
     "MorakMorak.Application"
   ],
-  "noEngineReferences": true
+  "noEngineReferences": false
 }

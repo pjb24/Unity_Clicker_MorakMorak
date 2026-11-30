@@ -48,6 +48,15 @@
 - [기능 레지스트리](IDENTIFIER_POLICY.json)의 30개 featureId와 기존 PascalCase Feature 문서명은 명시적으로 대응한다. Feature 문서·System명·C# 타입·예정 asmdef 이름을 일괄 개명하지 않는다. 레지스트리 존재는 구현 완료/사용 가능을 뜻하지 않는다. 실제 상태는 FeatureAvailability가 판정한다.
 - 일반 콘텐츠 참조의 순환 금지는 일괄 적용하지 않는다. 기능 의존성·조건 그래프처럼 순환이 금지된 관계는 해당 검사기가 검사한다. 이 단계의 공통 검사는 ID와 타입·참조의 유효성이다.
 
+# Phase 3 예시·미리보기와 제품 등록
+
+- 기존 프로필의 `theme-0001`/`theme-0002`와 `themeRegistryStatus: design-examples-only`를 유지한다. 이 ID는 Phase 3 `editor-demo` 문맥에서만 실제 샘플 테마 원본을 연결할 수 있다. JSON/에셋을 만들었다는 이유로 제품 발급·제품 지원으로 승격하지 않는다. 제품 묶음은 이 예시 등록을 실제 제품 테마 등록으로 받아들이지 않는다.
+- Phase 3의 두 테스트 구성은 예시 gameId `game-0001`/`game-0002`를 각각 사용한다. 영구 제품 발급이 아닌 격리된 제작자 미리보기 식별이며 제품/진행 저장을 호출하지 않는다. 같은 예시 ID를 제품 레지스트리에 자동 등록하지 않는다. 제품 게임 등록 시에는 소유자·기존 배포/삭제 이력과 번호 충돌을 먼저 조사하고 영구 번호를 발급한다. 이번 Step은 새 영구 ID나 제품 게임 레지스트리를 만들지 않는다.
+- 미리보기 1은 `feature-0005`(Resource)와 `feature-0006`(TapResource)를 명시 On, 미리보기 2는 Resource 명시 Off·TapResource 명시 On으로 정한다. 나머지 선택 기능은 누락/기본 Off, 기반은 누락/On 고정, contents는 빈 배열, contentRevision은 각각 1, 구성의 themeId는 `theme-0001`이다. 동일 게임 저장의 파생본이 아닌 서로 다른 예시 소유자이며 두 테마 비교는 별도 표현 선택으로 수행한다. 실제 원본/분류 검증은 [Step 4 기록](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_07_Step04DemoData.md)을 따른다. 제품 발급으로 승격하지 않는다.
+- 제품 등록 절차는 기존 공통 프로필/발급 이력을 먼저 조사하고 다음 번호를 배정한 뒤 소유자·종류·예시/제품 분류를 계약 원본에 반영하고 엄격 검증한다. 테마 원본/선택 에셋의 실제 바인딩을 준비한 뒤 배포 snapshot을 재생성해 원본 hash·종류·분류를 대조한다. 예시만 있는 현 프로필로 `product` 테마 묶음을 승인하지 않는다. 실제 발급이 필요해지면 프로필 버전/reader 및 기존 검증을 함께 갱신하고 예시 번호를 조용히 재사용하지 않는다.
+- 미리보기 테마 표시 이름은 `Warm`/`Cool`로 정하며 의미 있는 제품 테마를 확정한 것으로 취급하지 않는다. 두 원본은 프로젝트 작성 문구/색만 사용하고 외부 에셋 권리를 가정하지 않는다. Theme Off는 등록 ID가 아니며 새 featureId·theme-0000을 발급하지 않는다.
+- 배포 카탈로그는 기존 프로필의 검증된 생성 사본이다. 수동으로 별도의 themeIds/featureRegistry를 작성하지 않는다. 테마 schema/revision·역할·대체 규칙은 [GamePresentation](../02_Systems/GamePresentation.md), 선택/패키지와 공급 출처는 [GameConfiguration](../02_Systems/GameConfiguration.md)을 따른다.
+
 # 게임별 데이터와 저장 키
 
 - 저장 소유자는 `(gameId, slotId)`이다. 콘텐츠별 키는 `(gameId, slotId, contentId)`이며 각각 별도 필드로 전달한다. 화면 이름·themeId·contentRevision·버전을 소유 키에 포함하지 않는다. 테마·revision 변경으로 새 저장을 만들지 않는다.

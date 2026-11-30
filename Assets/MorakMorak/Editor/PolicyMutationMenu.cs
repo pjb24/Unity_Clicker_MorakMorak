@@ -90,6 +90,12 @@ namespace MorakMorak.Editor
 
         private static void Apply(string mode)
         {
+            if (File.Exists(Path.Combine(ProjectRoot, "Library/MorakMorakFeatureMutation.json")))
+            {
+                Debug.LogError("Restore the feature/presentation mutation before applying a policy mutation.");
+                return;
+            }
+
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 Debug.LogError("Stop Play Mode before changing policy test mutations.");

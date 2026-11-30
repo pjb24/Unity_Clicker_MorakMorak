@@ -1,0 +1,7 @@
+Authoring 창의 크기에 맞춰서 긴 JSON이 자동 줄바꿈됨을 확인함.
+저장, 다른 JSON 열기를 수행할 때 에러 미시지 없음을 확인함.
+
+1. Unity Script Compilation 성공함.
+2. Unity Script Compilation에 대한 예상치 못한 Error와 Warning 없음을 확인함.
+3. Edit Mode 테스트 1089개 시도 및 성공함.
+4. Edit Mode 테스트 관련한 예상치 못한 Error와 Warning 없음을 확인함.

@@ -221,7 +221,7 @@ namespace MorakMorak.Application
             return FeatureValidationResult<AppliedFeatureConfiguration>.Success(applied);
         }
 
-        private static FeatureDiagnostic Compare(PreparedFeatureConfiguration before, PreparedFeatureConfiguration after, bool progress)
+        internal static FeatureDiagnostic Compare(PreparedFeatureConfiguration before, PreparedFeatureConfiguration after, bool progress)
         {
             FeatureRevisionStamp left = before.Configuration.Revision, right = after.Configuration.Revision;
             if (left.GameId != right.GameId)

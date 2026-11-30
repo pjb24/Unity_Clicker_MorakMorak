@@ -1,0 +1,113 @@
+{
+    "schemaVersion":  1,
+    "suites":  [
+                   {
+                       "file":  "PresentationAuthoringTests.cs",
+                       "phase":  3,
+                       "step":  7,
+                       "contract":  "실제 템플릿/미검증 저장 거부·테마/구성/선택 저장/재열기·version 충돌·Undo/revision·reload·메모리 overlay/공통 Apply·취소/원본 보존·에셋 출처 거부"
+                   },
+                   {
+                       "file":  "PresentationPreviewTests.cs",
+                       "phase":  3,
+                       "step":  6,
+                       "contract":  "실제 공급/공통 UI Toolkit 경로·역할/중립 매핑·두 구성/테마 행렬·현재 실행/테스트 지원·숨긴 준비/해제·중복 구독·Unity 파괴 null·피드백 실패/재진입. 실제 Unity 실행은 사용자 Step 9"
+                   },
+                   {
+                       "file":  "PresentationCompositionTests.cs",
+                       "phase":  3,
+                       "step":  5,
+                       "contract":  "동일 묶음 준비/게시·초안 분리·소유/세대/버전·초기화/진행 호환·실패/취소 보존·자원 해제·재진입/현재 실행 표식"
+                   },
+                   {
+                       "file":  "DemoPresentationDataTests.cs",
+                       "phase":  3,
+                       "step":  4,
+                       "contract":  "실제 두 테마/두 구성·독립 기대값·A/B/Off/Configured·테스트 콜백 0/1회·격리 오류 원본/공급 보존"
+                   },
+                   {
+                       "file":  "PresentationCodecTests.cs",
+                       "phase":  3,
+                       "step":  3,
+                       "contract":  "공통 엄격 JSON/UTF-8/중복 키/Unicode·theme/selection 왕복·문자/바이트/컨테이너 예산"
+                   },
+                   {
+                       "file":  "PresentationPackageLoaderTests.cs",
+                       "phase":  3,
+                       "step":  3,
+                       "contract":  "실제 생성 공급·manifest/hash/누락/IO/부분 후보 보존·테마 독립·경로·포트 수명/소유"
+                   },
+                   {
+                       "file":  "UnityThemeAssetResolverTests.cs",
+                       "phase":  3,
+                       "step":  3,
+                       "contract":  "실제 Unity 타입/파괴 null·참조 복사/해제·TextAsset 주입 공급. 실행은 사용자 Step 9"
+                   },
+                   {
+                       "file":  "ThemeDefinitionValidatorTests.cs",
+                       "phase":  3,
+                       "step":  2,
+                       "contract":  "순수 테마 값/역할/색/선택 참조·엄격 필드/버전/ID·예산·불변·문화권/순서 독립"
+                   },
+                   {
+                       "file":  "ThemeSelectionResolverTests.cs",
+                       "phase":  3,
+                       "step":  2,
+                       "contract":  "선택/Off/미지정/명시 오류 구분·검증된 카탈로그/부분 후보 거부·원본/동작 구성/저장 소유 불변"
+                   },
+                   {
+                       "file":  "Phase03RegressionTests.cs",
+                       "phase":  3,
+                       "step":  8,
+                       "contract":  "Off returned request/execution invariance and stale A request versus prepared B; common composition with isolated support."
+                   },
+                   {
+                       "file":  "PresentationAuthoringWindowTests.cs",
+                       "phase":  3,
+                       "step":  9,
+                       "contract":  "Actual Editor window delayed dispatch: no inline/duplicate/reentrant file action, exception recovery, latest draft flush and disable cancellation. Native GUI/dialog verification remains user-owned."
+                   }
+               ],
+    "mutations":  [
+                      {
+                          "id":  "ThemeOffChangesRequests",
+                          "path":  "Assets/MorakMorak/Runtime/Core/ThemeSelectionResolver.cs",
+                          "from":  "new DerivedPresentationSnapshot(configuration, selection,\n                        ThemePresentationState.NeutralOff",
+                          "to":  "new DerivedPresentationSnapshot(new FeatureConfigurationSnapshot(configuration.Revision, configuration.ThemeId, configuration.IsTestSupport, System.Linq.Enumerable.ToDictionary(configuration.Features, p =\u003e p.Key, p =\u003e p.Key == \"feature-0006\" ? new FeatureSelection(p.Key, false, p.Value.IsExplicit, p.Value.IsImplementationSupported) : p.Value, StringComparer.Ordinal), configuration.Support, configuration.Items, configuration.Contents), selection,\n                        ThemePresentationState.NeutralOff",
+                          "test":  "MorakMorak.Tests.EditMode.Phase03RegressionTests.Off_PreservesReturnedRequestsAndIsolatedCallback",
+                          "expected":  "Off result must keep feature-0006 Requested=true and isolated execution exactly once. Mutant returns false; an assertion must fail."
+                      },
+                      {
+                          "id":  "AllowThemeBehaviorField",
+                          "path":  "Assets/MorakMorak/Runtime/Core/ThemeValueReader.cs",
+                          "from":  "if (Array.IndexOf(fields, name) \u003c 0)",
+                          "to":  "if (Array.IndexOf(fields, name) \u003c 0 \u0026\u0026 name != \"price\")",
+                          "test":  "MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_BehaviorFieldAtRootOrRole_RejectsAndPreservesInput",
+                          "expected":  "The price TestCase must fail: accepting the behavior field violates the expected UnknownThemeField rejection."
+                      },
+                      {
+                          "id":  "AllowMissingThemeRole",
+                          "path":  "Assets/MorakMorak/Runtime/Core/ThemeDefinitionValidator.cs",
+                          "from":  "if (!keys.Contains(required))",
+                          "to":  "if (!keys.Contains(required) \u0026\u0026 required != \"title\")",
+                          "test":  "MorakMorak.Tests.EditMode.ThemeDefinitionValidatorTests.Validate_MissingRequiredRole_ReportsThemeAndRole",
+                          "expected":  "The title TestCase must fail: missing title is wrongly accepted instead of MissingThemeRole."
+                      },
+                      {
+                          "id":  "AllowMissingThemeAsset",
+                          "path":  "Assets/MorakMorak/Runtime/Presentation/UnityThemeAssetResolver.cs",
+                          "from":  "if (theme.AssetReferences.Count != 0)",
+                          "to":  "if (theme.AssetReferences.Count \u003c 0)",
+                          "test":  "MorakMorak.Tests.EditMode.UnityThemeAssetResolverTests.Prepare_NoOptionalReferences_DoesNotRequireUnityCatalog",
+                          "expected":  "Declared sprite without a catalog must be rejected as MissingUnityThemeCatalog; mutant incorrectly returns a valid lease."
+                      },
+                      {
+                          "id":  "AcceptStalePresentationRequest",
+                          "path":  "Assets/MorakMorak/Runtime/Application/PresentationCompositionWorkspace.cs",
+                          "from":  "if (candidate == null || candidate.Owner != this || !ReferenceEquals(candidate, Prepared) || !ReferenceEquals(candidate.Draft, Draft) || candidate.Draft.Generation != _generation || candidate.Consumed || candidate.Released)",
+                          "to":  "if ((candidate = Prepared) == null)",
+                          "test":  "MorakMorak.Tests.EditMode.Phase03RegressionTests.StaleRequest_CannotPublishNewerPreparedView",
+                          "expected":  "Applying stale A while newer B is prepared must fail and preserve Current. Mutant publishes B under the stale request; IsValid=false assertion must fail."
+                      }
+                  ]
+}

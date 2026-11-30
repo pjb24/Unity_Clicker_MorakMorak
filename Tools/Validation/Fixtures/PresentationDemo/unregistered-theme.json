@@ -1,0 +1,32 @@
+{
+    "themeSchema":  1,
+    "themeId":  "theme-9999",
+    "themeRevision":  1,
+    "roles":  [
+                  {
+                      "key":  "title",
+                      "kind":  "text",
+                      "value":  "Warm"
+                  },
+                  {
+                      "key":  "action-label",
+                      "kind":  "text",
+                      "value":  "실행 요청"
+                  },
+                  {
+                      "key":  "background",
+                      "kind":  "color",
+                      "value":  "#FFF4E6FF"
+                  },
+                  {
+                      "key":  "foreground",
+                      "kind":  "color",
+                      "value":  "#3B2414FF"
+                  },
+                  {
+                      "key":  "accent",
+                      "kind":  "color",
+                      "value":  "#E6A15CFF"
+                  }
+              ]
+}
