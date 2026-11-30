@@ -4,11 +4,26 @@
 
 Tasks 영역의 역할을 정의한다.
 
-**현재 상태(20261130 Step 10 최종 대조): Roadmap 01 Phase 1~3 완료.** [Phase 3 최종 대조/인수인계](DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)에 따라 두 테마/두 구성의 실제 공급·공통 표현·제작자 편집과 기능 판정/실행 허용 기반을 확인했다. 정상 1,089개(보고 04)·새 결함 5종 실패(보고 05)·복원 후 전체 성공(보고 06)과 원본 지문/정적 증거를 대조했다. Roadmap 02 [Phase 1 실행 계획](DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md)을 작성했고 Step 1~9 수행은 대기이며 실제 게임/진행 저장·이펙트/일반 UI·Object 교체 전체는 미구현이다. 아래 과거 보고의 대기 상태는 이 최종 상태로 대체한다.
+**현재 상태(20261130): Roadmap 01 Phase 1~3 및 Roadmap 02 Phase 1 완료.** [Roadmap 01 최종 대조](DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)와 [Roadmap 02 Phase 1 Step 9 완료/인수인계](DevelopmentPlanning/Roadmap02/Phase01/20261130_19_Phase01Completion.md)를 따른다. Step 1~9/두 완료 조건·사용자 컴파일/전체 EditMode 1,198개 성공을 대조했다. Phase 2 실행 Task 계획도 작성했고 다음은 그 Step 1이며 실제 게임/지원 활성화·진행 저장·확장 테마 전체는 미구현이다. 추가 필수 수동 작업 없음. 아래 과거 대기 상태는 이 최종 상태로 대체한다.
 
 ---
 
 # 목적
+
+[Staged 파일/감사 바이트 보존 정리](Documentation/VersionControl/20261130_25_StagedCleanup.md): 필요한 원본은 유지하고 Roadmap 02 이력/정의 지문의 줄바꿈 보존과 staging을 정리한다. 날짜별 Audit 스크립트는 해당 시점의 이력이며 현재 일괄 CI 목록과 구분한다.
+
+[Roadmap 02 Phase 2 실행 계획](DevelopmentPlanning/Roadmap02/Phase02/20261130_20_Roadmap02Phase02Plan.md) 작성 완료. Step 1~18의 구현 대상/의존·정적 검증·Unit Test·필수 사용자 실행/완료 조건을 정리했고 실행은 모두 대기이다. 다음은 Step 1 선행 조사/구현 계약 확정이다. 추가 수동 작업 없음.
+
+- [T1 공통 Player UI/입력](DevelopmentPlanning/Roadmap02/Phase02/Presentation/20261130_21_T1PlayerUIPlan.md): 주 Step 10.
+- [T2 이미지/사운드 실데이터](DevelopmentPlanning/Roadmap02/Phase02/Presentation/20261130_22_T2ThemeAssetsPlan.md): 주 Step 11.
+- [T3 확장 schema/역할·타입](DevelopmentPlanning/Roadmap02/Phase02/Presentation/20261130_23_T3ThemeSchemaPlan.md): 주 Step 12~13.
+- [T4 효과/UI/Object 교체](DevelopmentPlanning/Roadmap02/Phase02/Presentation/20261130_24_T4PresentationReplacementPlan.md): 주 Step 14~15.
+
+[Roadmap 02 · Phase 1 Step 8](DevelopmentPlanning/Roadmap02/Phase01/20261130_18_Step08ExecutionVerification.md): 수정 후 사용자 컴파일/전체 EditMode 1,198개 성공·예상 밖 오류/경고 없음과 현재 지문 대조 완료. 추가 필수 결함 실험 비해당, 수동 작업 없음. 다음은 Step 9이며 아래 과거 Step 8 대기를 대체한다.
+
+[Roadmap 02 · Phase 1 Step 7](DevelopmentPlanning/Roadmap02/Phase01/20261130_17_Step07VerificationIntegration.md): 7-1~7-3 완료. 현재 검사 13종·변경 없는 호스트 5종 증거 재사용, 신규 오류 0·기존 GUID 6건, 예정/사용자 성공 1,198개 대조. 추가 필수 수동 작업 없음. Step 8도 완료했고 다음은 Step 9이며 아래 과거 Step 7 대기를 대체한다.
+
+[Roadmap 02 JSON 깊이 경계 테스트 수정](DevelopmentPlanning/Roadmap02/Phase01/20261130_16_JsonDepthBoundaryTestFix.md): 수정 후 사용자 컴파일 성공·EditMode 1,198개 시도/성공과 예상 밖 Error/Warning 없음을 확인했다. 버그 수정 검증 완료이며 Step 7 통합 대조도 완료했고 Step 8 증거 대조도 완료했고 다음은 Step 9이다. Phase 1 전체 완료와 구분한다.
 
 Tasks 영역은 실제 작업 기록을 관리한다.
 
@@ -53,7 +68,9 @@ Tasks 영역에는 기본적으로 작업 기록을 저장한다.
 │     ├─ Phase02/
 │     └─ Phase03/
 │  └─ Roadmap02/
-│     └─ Phase01/
+│     ├─ Phase01/
+│     └─ Phase02/
+│        └─ Presentation/
 └─ Documentation/
 ```
 
@@ -68,7 +85,7 @@ Phase 2는 [20261129 최종 대조/인수인계](DevelopmentPlanning/Roadmap01/P
 
 [20261129 Step 9 완료](DevelopmentPlanning/Roadmap01/Phase02/20261129_01_Step09Completion.md): 최신 컴파일/782개 성공·잠금/UI와 기존 3종 결함/복원 확인. 다음은 Step 10 최종 대조이다.
 
-[Roadmap 01 · Phase 3 Step 1~10 완료](DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md): 두 테마/두 구성 실제 공급·공통 뷰/제작자 편집과 판정/실행 허용 기반을 검증했다. 컴파일/정상 1,089개·핵심 GUI 수정·새 5종 기대 실패·복원 후 전체 성공과 현재 지문을 최종 대조했다. Roadmap 01 완료, Roadmap 02 [Phase 1 실행 계획](DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md)을 작성했고 Step 1~9 수행은 대기이며 실제 게임/진행 저장·확장 테마 구성요소 구현은 후속 범위이다.
+[Roadmap 01 · Phase 3 Step 1~10 완료](DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md): 두 테마/두 구성 실제 공급·공통 뷰/제작자 편집과 판정/실행 허용 기반을 검증했다. 컴파일/정상 1,089개·핵심 GUI 수정·새 5종 기대 실패·복원 후 전체 성공과 현재 지문을 최종 대조했다. Roadmap 01 완료, Roadmap 02 [Phase 1 실행 계획](DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md)을 작성했고 Step 1~8 완료·Step 9 대기이며 실제 게임/진행 저장·확장 테마 구성요소 구현은 후속 범위이다.
 
 ## 범주와 저장 기준
 
@@ -88,9 +105,23 @@ Step 9의 원래 창·세 결함/정확 복원·최종 776개 성공 보고는 �
 
 향후 구현·버그 수정·검증 작업이 늘어나면 해당 목적의 범주와 기능·시스템별 하위 폴더를 추가하고 이 표에 기준을 등록한다. 템플릿 종류만으로 저장 위치를 결정하지 않는다.
 
+## 현재 실행 결과
+
+- [Roadmap 02 · Phase 1 Step 6](DevelopmentPlanning/Roadmap02/Phase01/20261130_15_Step06PolicyValidation.md): 6-1~6-5 실제 정책 데이터·불변 값/validator·순수 가격/주기 계산과 Unit Test/호스트 검증 준비 완료. C# 148개/asmdef 7개이며 수정 후 사용자 컴파일/EditMode 1,198개 성공을 확인했다. Step 8도 완료했고 다음은 Step 9이며 Phase 1은 미완료이다.
+
+- [Roadmap 02 · Phase 1 Step 5](DevelopmentPlanning/Roadmap02/Phase01/20261130_14_Step05InputPresentation.md): 5-1~5-3 안전 영역/레이아웃·포인터/취소/피드백과 테마 T1~T4/Phase 2 구현 순서 정의 완료. 다음은 Step 6이며 필수 수동 작업은 없다.
+
+- [Roadmap 02 · Phase 1 Step 4](DevelopmentPlanning/Roadmap02/Phase01/20261130_13_Step04ProductionPolicy.md): 4-1~4-3 개체별 주기·추가 구매/동종 진행·정확 합산과 차단/중단·실패 보존 정의 완료. 다음은 Step 5이며 필수 수동 작업은 없다.
+
+- [Roadmap 02 · Phase 1 Step 3](DevelopmentPlanning/Roadmap02/Phase01/20261130_12_Step03PurchasePolicy.md): 3-1~3-3 변경 가능한 기하 가격·정확 비교/표시·단건 구매 실패/게시 규칙과 독립 기대값 정의 완료. 다음은 Step 4이며 필수 수동 작업은 없다.
+
+- [Roadmap 02 · Phase 1 Step 2](DevelopmentPlanning/Roadmap02/Phase01/20261130_11_Step02Content.md): 2-1~2-3 콘텐츠/초기 수치·ID/참조·성장 목표와 독립 산술 시나리오 정의 완료. 필수 수동 작업 없음. Step 3~9/Phase 1 완료는 대기이다.
+
+- [Roadmap 02 · Phase 1 Step 1](DevelopmentPlanning/Roadmap02/Phase01/20261130_10_Step01Scope.md): 1-1~1-3 선행 조사·재사용/변경 표·정책 목록·포함/후속 범위 정리 완료. 제품 구현/지원 활성화 없이 정적 대조했으며 필수 수동 작업은 없다. Phase 1은 미완료이다.
+
 ## 실행 계획
 
-- [Roadmap 02 · Phase 1 실행 Task 계획](DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md): 계획 작성 완료. Step 1~9는 선행 조사→콘텐츠/수치→가격→생산→입력/UI·표현 확장 순서→정책 검증/Unit Test→정적/회귀 통합→사용자 실행→최종 대조이며 실제 수행은 모두 대기이다.
+- [Roadmap 02 · Phase 1 실행 Task 계획](DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md): 계획 작성 완료. Step 1~9는 선행 조사→콘텐츠/수치→가격→생산→입력/UI·표현 확장 순서→정책 검증/Unit Test→정적/회귀 통합→사용자 실행→최종 대조이며 현재 Step 1~8 완료·Step 9 대기이며 Step 6 준비도 완료했고 Step 7 통합 대조도 완료했고 다음은 Step 9 최종 대조이다. 수정 후 컴파일/EditMode 1,198개 성공 증거를 받았고 Step 8 전체 대조도 완료했다.
 
 - [Roadmap 01 · Phase 2 실행 Task 계획](DevelopmentPlanning/Roadmap01/Phase02/20261127_02_Roadmap01Phase02Plan.md): [20261129 Step 1~10·Phase 2 완료](DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md). 사용자 최신 컴파일/782개 성공·창/잠금 정상·이전 3종 결함 실패/복원과 현재 소스를 대조했다. 제품 지원은 빈 목록·기존 GUID 6건은 추적 유지. Phase 3 Step 1~8 완료·두 테마/두 구성·정적/회귀/결함 대응 통합 준비·Step 1~10·Phase 3·Roadmap 01 완료(최소 기반 범위), 다음 Roadmap 02 계획.
 - [Roadmap 01 · Phase 1 실행 Task 계획](DevelopmentPlanning/Roadmap01/Phase01/20261125_13_Roadmap01Phase01Plan.md): 20261127 Step 1~9·Phase 1 완료. Phase 2는 20261129 Step 1~10 완료이며 Phase 3 Step 1~8 완료·두 테마/두 구성·정적/회귀/결함 대응 통합 준비·Step 1~10·Phase 3·Roadmap 01 완료(최소 기반 범위), 다음 Roadmap 02 계획이다. 기존 GUID 6건은 별도 추적.

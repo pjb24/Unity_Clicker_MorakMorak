@@ -1,0 +1,448 @@
+{
+    "Date":  "2026-11-30",
+    "Task":  "Roadmap02.Phase01.Step02",
+    "Status":  "PassedWithinScope",
+    "Step02Complete":  true,
+    "Phase01Complete":  false,
+    "ContentSource":  "AI/02_Systems/GameConfiguration.md",
+    "UserPreference":  "User selected the three-type default with proposed neutral names, initial prices, yields and periods.",
+    "ContentDefinitions":  [
+                               {
+                                   "Id":  "resource-0001",
+                                   "Name":  "자원",
+                                   "Kind":  "resource",
+                                   "Resource":  "해당 없음",
+                                   "Price":  "해당 없음",
+                                   "Yield":  "해당 없음",
+                                   "Period":  "해당 없음",
+                                   "Count":  "0"
+                               },
+                               {
+                                   "Id":  "automation-0001",
+                                   "Name":  "자동화 1",
+                                   "Kind":  "automation",
+                                   "Resource":  "resource-0001",
+                                   "Price":  "10",
+                                   "Yield":  "1",
+                                   "Period":  "1",
+                                   "Count":  "0"
+                               },
+                               {
+                                   "Id":  "automation-0002",
+                                   "Name":  "자동화 2",
+                                   "Kind":  "automation",
+                                   "Resource":  "resource-0001",
+                                   "Price":  "100",
+                                   "Yield":  "10",
+                                   "Period":  "2",
+                                   "Count":  "0"
+                               },
+                               {
+                                   "Id":  "automation-0003",
+                                   "Name":  "자동화 3",
+                                   "Kind":  "automation",
+                                   "Resource":  "resource-0001",
+                                   "Price":  "1000",
+                                   "Yield":  "100",
+                                   "Period":  "5",
+                                   "Count":  "0"
+                               }
+                           ],
+    "MinimumContents":  {
+                            "value":  [
+                                          {
+                                              "id":  "resource-0001",
+                                              "references":  [
+
+                                                             ]
+                                          },
+                                          {
+                                              "id":  "automation-0001",
+                                              "references":  [
+                                                                 {
+                                                                     "id":  "resource-0001",
+                                                                     "expectedKind":  "resource"
+                                                                 }
+                                                             ]
+                                          },
+                                          {
+                                              "id":  "automation-0002",
+                                              "references":  [
+                                                                 {
+                                                                     "id":  "resource-0001",
+                                                                     "expectedKind":  "resource"
+                                                                 }
+                                                             ]
+                                          },
+                                          {
+                                              "id":  "automation-0003",
+                                              "references":  [
+                                                                 {
+                                                                     "id":  "resource-0001",
+                                                                     "expectedKind":  "resource"
+                                                                 }
+                                                             ]
+                                          }
+                                      ],
+                            "Count":  4
+                        },
+    "InvalidMemoryCases":  7,
+    "BoundaryCases":  [
+                          {
+                              "Id":  "automation-0001",
+                              "OffsetMillis":  -1,
+                              "Cycles":  "0",
+                              "Production":  "0",
+                              "ProgressMillis":  "999"
+                          },
+                          {
+                              "Id":  "automation-0001",
+                              "OffsetMillis":  0,
+                              "Cycles":  "1",
+                              "Production":  "1",
+                              "ProgressMillis":  "0"
+                          },
+                          {
+                              "Id":  "automation-0001",
+                              "OffsetMillis":  1,
+                              "Cycles":  "1",
+                              "Production":  "1",
+                              "ProgressMillis":  "1"
+                          },
+                          {
+                              "Id":  "automation-0002",
+                              "OffsetMillis":  -1,
+                              "Cycles":  "0",
+                              "Production":  "0",
+                              "ProgressMillis":  "1999"
+                          },
+                          {
+                              "Id":  "automation-0002",
+                              "OffsetMillis":  0,
+                              "Cycles":  "1",
+                              "Production":  "10",
+                              "ProgressMillis":  "0"
+                          },
+                          {
+                              "Id":  "automation-0002",
+                              "OffsetMillis":  1,
+                              "Cycles":  "1",
+                              "Production":  "10",
+                              "ProgressMillis":  "1"
+                          },
+                          {
+                              "Id":  "automation-0003",
+                              "OffsetMillis":  -1,
+                              "Cycles":  "0",
+                              "Production":  "0",
+                              "ProgressMillis":  "4999"
+                          },
+                          {
+                              "Id":  "automation-0003",
+                              "OffsetMillis":  0,
+                              "Cycles":  "1",
+                              "Production":  "100",
+                              "ProgressMillis":  "0"
+                          },
+                          {
+                              "Id":  "automation-0003",
+                              "OffsetMillis":  1,
+                              "Cycles":  "1",
+                              "Production":  "100",
+                              "ProgressMillis":  "1"
+                          }
+                      ],
+    "PurchaseHalfSecondTicks":  [
+                                    10,
+                                    77,
+                                    329
+                                ],
+    "FinalBalance":  "425",
+    "NumericScope":  "Exact integer initial content and BigInteger/half-second reference arithmetic. No runtime algorithm, operation budget execution or NUnit.",
+    "Baseline":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFixAudit.json",
+    "Preservation":  {
+                         "SourceHashes":  {
+                                              "Checked":  136,
+                                              "Changed":  [
+
+                                                          ]
+                                          },
+                         "ToolHashes":  {
+                                            "Checked":  25,
+                                            "Changed":  [
+
+                                                        ]
+                                        },
+                         "Inputs":  {
+                                        "Checked":  10,
+                                        "Changed":  [
+
+                                                    ]
+                                    }
+                     },
+    "StaticChecks":  [
+                         {
+                             "Check":  "StaticProject",
+                             "ExitCode":  0,
+                             "Errors":  [
+
+                                        ]
+                         },
+                         {
+                             "Check":  "RuleDocuments",
+                             "ExitCode":  0,
+                             "Errors":  [
+
+                                        ]
+                         },
+                         {
+                             "Check":  "Architecture",
+                             "ExitCode":  0,
+                             "Errors":  [
+
+                                        ]
+                         },
+                         {
+                             "Check":  "FeatureGraph",
+                             "ExitCode":  0,
+                             "Errors":  [
+
+                                        ]
+                         }
+                     ],
+    "PriorKnownFindings":  6,
+    "PriorKnownFindingSource":  "20261130_10_Step01Audit.json",
+    "KnownFindingsRechecked":  false,
+    "PriorKnownFindingScope":  "Renderer2D GUID investigation remains open; asset/source/tool/input bytes unchanged, no fresh ProjectBaseline execution.",
+    "Assertions":  [
+                       {
+                           "Name":  "One resource and three automation definitions",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "All initial resource and automation quantities are zero",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Minimum contents count matches",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Unique minimum content: resource-0001",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Resource has no outgoing references",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Unique minimum content: automation-0001",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Typed resource reference: automation-0001",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Unique minimum content: automation-0002",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Typed resource reference: automation-0002",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Unique minimum content: automation-0003",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Typed resource reference: automation-0003",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Memory invalid content rejected: DuplicateContent",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Memory invalid content rejected: ReferenceMissing",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Memory invalid content rejected: ExpectedResource",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Memory invalid content rejected: InvalidPeriod",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Memory invalid content rejected: InvalidPrice",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Memory invalid content rejected: InvalidCount",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Memory invalid content rejected: NumericRange",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Source values preserved by invalid fixtures",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Nine taps insufficient; ten taps exactly sufficient",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0001: -1/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0001: 0/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0001: 1/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0002: -1/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0002: 0/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0002: 1/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0003: -1/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0003: 0/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Boundary automation-0003: 1/1000 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Ten seconds isolated: automation-0001",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Ten seconds isolated: automation-0002",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Ten seconds isolated: automation-0003",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "First-purchase path: 5, 38.5, 164.5 seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Independent trajectory balances match literal expectations",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Repeated purchase growth target reachable within seven seconds",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Two owned instances production rate doubles in a fixed state",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Split elapsed 999/1000 plus 1/1000 reaches the same first boundary",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Large balance retains three sevenths exactly in numerator/denominator form",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Initial/fractional reference values and three-kind batch fit policy limits",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 1 is complete",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 2 is complete",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 3 remains pending",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 4 remains pending",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 5 remains pending",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 6 remains pending",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 7 remains pending",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 8 remains pending",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Step 9 remains pending",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Preserved baseline: SourceHashes",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Preserved baseline: ToolHashes",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Preserved baseline: Inputs",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Static check: StaticProject",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Static check: RuleDocuments",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Static check: Architecture",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Static check: FeatureGraph",
+                           "Passed":  true
+                       }
+                   ],
+    "Errors":  [
+
+               ],
+    "UnityExecutedByAI":  false,
+    "NUnitExecutedByAI":  false,
+    "BuildExecutedByAI":  false,
+    "SceneOperationsByAI":  false,
+    "UnitTestsAdded":  false,
+    "ManualWorkRequired":  false
+}

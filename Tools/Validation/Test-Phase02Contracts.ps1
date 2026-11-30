@@ -1,11 +1,12 @@
 param(
     [string]$ProjectRoot=(Join-Path $PSScriptRoot '../..'),
-    [string]$Phase3ManifestPath='Tools/Validation/Phase03Verification.json'
+    [string]$Phase3ManifestPath='Tools/Validation/Phase03Verification.json',
+    [string]$Roadmap2ManifestPath='Tools/Validation/Roadmap02Verification.json'
 )
 $ErrorActionPreference='Stop'
 $ProjectRoot=[IO.Path]::GetFullPath($ProjectRoot)
 $errors=[Collections.Generic.List[string]]::new(); $inventory=[Collections.Generic.List[object]]::new()
-$phaseOne=0; $phaseTwo=0; $phaseThree=0
+$phaseOne=0; $phaseTwo=0; $phaseThree=0; $roadmapTwoPhaseOne=0
 try {
     $manifest=[IO.File]::ReadAllText((Join-Path $ProjectRoot 'Tools/Validation/Phase02Verification.json')) | ConvertFrom-Json
     if ($manifest.schemaVersion -ne 1) {throw 'Unsupported verification manifest'}
@@ -16,7 +17,12 @@ try {
     foreach ($suite in $phaseThreeManifest.suites) {
         if ($suite.phase -ne 3 -or $suite.step -lt 1) {throw 'Phase 3 suites require phase 3 and a positive step'}
     }
-    $suites=@($manifest.suites)+@($phaseThreeManifest.suites)
+    $roadmapTwoPath=[IO.Path]::GetFullPath((Join-Path $ProjectRoot $Roadmap2ManifestPath))
+    if (!$roadmapTwoPath.StartsWith($ProjectRoot.TrimEnd('\','/')+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetExtension($roadmapTwoPath) -cne '.json') {throw 'Roadmap 2 manifest must be project-local JSON'}
+    $roadmapTwoManifest=[IO.File]::ReadAllText($roadmapTwoPath) | ConvertFrom-Json
+    if ($roadmapTwoManifest.schemaVersion -ne 1 -or $roadmapTwoManifest.suites -isnot [array]) {throw 'Unsupported Roadmap 2 verification manifest'}
+    foreach ($suite in $roadmapTwoManifest.suites) {if ($suite.roadmap -ne 2 -or $suite.phase -ne 1 -or $suite.step -lt 1) {throw 'Roadmap 2 suites require explicit roadmap 2, phase 1 and positive step'}}
+    $suites=@($manifest.suites)+@($phaseThreeManifest.suites)+@($roadmapTwoManifest.suites)
     $raw=& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-CSharpAnalysis.ps1') -ProjectRoot $ProjectRoot
     if ($LASTEXITCODE -ne 0) {throw 'CSharpAnalysis failed; cannot inventory unbound sources'}
     $analysis=($raw -join "`n") | ConvertFrom-Json
@@ -48,8 +54,9 @@ try {
         }
         if ($count -lt 1) {throw 'Empty statically enumerated test method'}
         $fullName='MorakMorak.Tests.EditMode.'+$method.Class+'.'+$method.Method
-        $inventory.Add([pscustomobject]@{Name=$fullName;File=$method.File;Phase=$suite[0].phase;Step=$suite[0].step;Contract=$suite[0].contract;PlannedCases=$count})
-        if ($suite[0].phase -eq 1) {$phaseOne+=$count} elseif ($suite[0].phase -eq 2) {$phaseTwo+=$count} else {$phaseThree+=$count}
+        $roadmap=if ($suite[0].roadmap -eq 2) {2} else {1}
+        $inventory.Add([pscustomobject]@{Name=$fullName;File=$method.File;Roadmap=$roadmap;Phase=$suite[0].phase;Step=$suite[0].step;Contract=$suite[0].contract;PlannedCases=$count})
+        if ($roadmap -eq 2) {$roadmapTwoPhaseOne+=$count} elseif ($suite[0].phase -eq 1) {$phaseOne+=$count} elseif ($suite[0].phase -eq 2) {$phaseTwo+=$count} else {$phaseThree+=$count}
     }
     foreach ($suite in $suites) {if (@($inventory | Where-Object {$_.File -ceq $suite.file}).Count -eq 0) {throw ('Missing suite '+$suite.file)}}
     if ($phaseOne -ne 389) {throw ('Phase 1 baseline changed: '+$phaseOne)}
@@ -63,5 +70,5 @@ try {
     }
     if (Test-Path -LiteralPath (Join-Path $ProjectRoot 'Library/MorakMorakFeatureMutation.json')) {throw 'Active feature mutation backup exists; restore before normal validation'}
 } catch {$errors.Add($_.Exception.Message)}
-[pscustomobject]@{Phase1PlannedCases=$phaseOne;Phase2PlannedCases=$phaseTwo;Phase3PlannedCases=$phaseThree;TotalPlannedCases=($phaseOne+$phaseTwo+$phaseThree);Methods=@($inventory.ToArray());Mutations=@($manifest.mutations)+@($phaseThreeManifest.mutations);Errors=@($errors.ToArray());ActualDiscovered=$null;ActualExecuted=$null;NUnitExecuted=$false;Scope='Roslyn AST inventory across Phase 1/2/3 and reviewed static source-provider counts only. Names/counts are not executed NUnit, behavioral coverage or mutation detection evidence.'} | ConvertTo-Json -Depth 9
+[pscustomobject]@{Phase1PlannedCases=$phaseOne;Phase2PlannedCases=$phaseTwo;Phase3PlannedCases=$phaseThree;Roadmap2Phase1PlannedCases=$roadmapTwoPhaseOne;TotalPlannedCases=($phaseOne+$phaseTwo+$phaseThree+$roadmapTwoPhaseOne);Methods=@($inventory.ToArray());Mutations=@($manifest.mutations)+@($phaseThreeManifest.mutations);Errors=@($errors.ToArray());ActualDiscovered=$null;ActualExecuted=$null;NUnitExecuted=$false;Scope='Roslyn AST inventory; Roadmap 1 historical suites and Roadmap 2 new suites are counted separately. Names/counts are not executed NUnit, behavioral coverage or mutation detection evidence.'} | ConvertTo-Json -Depth 9
 if ($errors.Count) {exit 1}

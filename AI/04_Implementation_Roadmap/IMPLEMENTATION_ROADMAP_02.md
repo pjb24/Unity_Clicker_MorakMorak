@@ -16,11 +16,11 @@
 
 [이전 단계](IMPLEMENTATION_ROADMAP_01.md)의 완료 조건 충족.
 
-Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다. 실제 GameSession/상태·기록·시간의 단일 게시 루트와 명령 핸들러를 도입할 때 현재 Applied 표식의 ExecuteFeature/ExecuteItem을 연결한다. 실제 서비스/실행 연결 없이 제품 지원에 테스트 대역을 등록하지 않는다. Roadmap 01은 [Phase 3 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)까지 완료했다. 이제 이 로드맵의 계획을 작성할 수 있으며 실제 구현은 아직 시작하지 않았다. 구성/테마 Current의 소유·세대·자원 수명과 실행 허용 경계를 인계하고, 테마별 이미지/사운드 실데이터·이펙트/사전 제작 UI·Object 교체의 추가 설계·작업 순서를 계획에서 정한다.
+Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다. 실제 GameSession/상태·기록·시간의 단일 게시 루트와 명령 핸들러를 도입할 때 현재 Applied 표식의 ExecuteFeature/ExecuteItem을 연결한다. 실제 서비스/실행 연결 없이 제품 지원에 테스트 대역을 등록하지 않는다. Roadmap 01은 [Phase 3 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)까지 완료했다. 이 로드맵은 Phase 1 정책 정의/검증을 완료했고 실제 플레이 구현은 Phase 2에 착수한다. 구성/테마 Current의 소유·세대·자원 수명과 실행 허용 경계를 인계하고, 테마별 이미지/사운드 실데이터·이펙트/사전 제작 UI·Object 교체의 추가 설계·작업 순서를 계획에서 정한다.
 
 # 개발 단계
 
-Phase 1의 [실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md) 작성을 마쳤다. Step 1~9의 실제 수행과 Phase 1~3 구현/검증은 대기이다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
+Phase 1의 [실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md) Step 1~9를 완료했다. [Phase 1 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_19_Phase01Completion.md)에 따라 콘텐츠/수치·구매/생산·입력/UI 정책과 실제 정책 데이터/검증·사용자 컴파일/전체 EditMode 1,198개 성공을 대조했다. Phase 1만 완료하며 [Phase 2 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/20261130_20_Roadmap02Phase02Plan.md)을 작성했고 다음은 그 Step 1 선행 조사/구현 계약 확정이다. 실제 명령/세션/UI·표현 T1~T4와 Android 검증은 Phase 2~3에서 수행한다.
 
 ## Phase 1: 프로토타입 범위와 기본 정책
 
@@ -36,12 +36,12 @@ Phase 1의 [실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase0
 
 ### 완료 조건
 
-- [ ] 첫 플레이 검증에 필요한 콘텐츠와 수치가 관련 문서에 정의되어 있다.
-- [ ] 미정 정책 때문에 기본 구매·생산 동작이 모호하지 않다.
+- [x] 첫 플레이 검증에 필요한 콘텐츠와 수치가 관련 문서에 정의되어 있다.
+- [x] 미정 정책 때문에 기본 구매·생산 동작이 모호하지 않다.
 
 ### 상태
 
-실행 계획 작성 완료·실제 수행 대기 — [Step 1~9 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md). 정책 결정·검증 코드/Unit Test 준비와 사용자 실행·최종 대조를 구분한다.
+완료 — Step 1~9와 두 완료 조건을 [최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_19_Phase01Completion.md)로 확인했다. 추가 수동 작업은 없으며 실제 플레이/표현 구현·Android 검증은 후속 Phase이다. 기존 GUID 6건은 별도 추적한다.
 
 ## Phase 2: 자원·탭·자동화 구현
 
@@ -55,16 +55,18 @@ Phase 1의 [실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase0
 - 중앙 탭 구역과 즉각적인 입력 피드백을 제공한다.
 - 반복 구매·가격 증가와 종류별 자동 생산을 구현한다.
 - 향후 업적·통계·보너스에 필요한 획득 원인과 구매·생산 기록을 수집할 기반을 마련한다.
+- [Step 5](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_14_Step05InputPresentation.md)의 T1~T4를 별도 Task로 나누어 공통 Player UI/입력→실제 이미지/음성→확장 schema/역할·타입→이펙트/사전 제작 UI·Object 교체 순서로 준비·구현·검증한다. T3의 세부 계약을 먼저 확정하고 Phase 3 진입 전에 필요한 Editor/사용자 증거를 확보한다.
 
 ### 완료 조건
 
 - [ ] 탭→자원 획득→구매→자동 생산의 흐름을 확인했다.
 - [ ] 자원 부족 구매와 상하단 정보 UI 입력이 잘못 처리되지 않는다.
 - [ ] 기능 On/Off에 따라 실제 입력·구매·생산이 제어된다.
+- [ ] Step 5의 T1~T4에 따른 공통 Player UI·테마 실데이터/확장 계약·이펙트/사전 제작 UI·Object 교체의 필수 구현과 Editor 검증 증거를 확보했다. Android 통합은 Phase 3에서 확인한다.
 
 ### 상태
 
-대기
+계획 준비 완료·구현 대기 — [Phase 2 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/20261130_20_Roadmap02Phase02Plan.md)에 Step 1~18과 정적/Unit Test·사용자 검증을 정리했다. T1~T4는 별도 계획으로 분리했고 모든 실행 Step/완료 조건은 대기이다. 다음은 Step 1 선행 조사/구현 계약 확정이다.
 
 ## Phase 3: 플레이와 Android 조기 검증
 
@@ -91,25 +93,11 @@ Phase 1의 [실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase0
 
 ## 진행 중인 작업
 
-없음.
+Phase 1 완료. 콘텐츠/정책·검증 코드/테스트·사용자 컴파일/1,198개 성공과 인수인계 대조 완료. Phase 2~3은 대기이다.
 
 ## 다음 작업
 
-[Phase 1 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md)의 Step 1 선행 조사/범위·미정 목록 정리. 이번 계획 작성만으로 실제 수행을 시작하거나 Phase 1을 완료하지 않는다.
-
-## 보류된 작업
-
-없음.
-
-## 완료된 단계
-
-없음. 로드맵 문서 작성은 구현 단계 완료로 계산하지 않는다.
-
-# 구현 우선순위
-
-1. 프로토타입 범위와 기본 정책
-2. 자원·탭·자동화 구현
-3. 플레이와 Android 조기 검증
+[Phase 2 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/20261130_20_Roadmap02Phase02Plan.md)의 Step 1 선행 조사/구현 계약 확정. 총 18개 Step과 T1~T4 별도 계획을 따르며 모든 구현은 대기이다. 새 코드와 동시에 Unit Test를 작성하고 AI 정적 검증 후 필요한 사용자 실행만 요청한다.
 
 # 완료 기준
 

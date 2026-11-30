@@ -1,0 +1,12 @@
+사용자 보고 수신일: 2026-11-30 (Asia/Seoul)
+대상: JSON 깊이 경계 테스트 수정 후 Unity 실행
+
+1. Unity Script Compilation 성공함.
+2. Unity Script Compilation에 대한 예상치 못한 Error와 Warning 없음을 확인함.
+3. Edit Mode 테스트 1198개 시도 및 성공함.
+4. Edit Mode 테스트 관련한 예상치 못한 Error와 Warning 없음을 확인함.
+
+대조: 정적 예정 1,198개와 사용자 실행/성공 1,198개 일치.
+XML·별도 발견/건너뜀 수·실행 Unity 버전은 이번 보고에 미제공.
+프로젝트 선언 Unity 버전은 6000.3.5f2이며 실제 실행 버전 보고와 구분한다.
+AI는 Unity·빌드·Test Runner·Scene 작업을 실행하지 않음.

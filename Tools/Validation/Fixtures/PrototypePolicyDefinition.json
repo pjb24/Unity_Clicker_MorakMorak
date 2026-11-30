@@ -1,0 +1,13 @@
+{
+  "prototypePolicySchema": 1,
+  "policyRevision": 1,
+  "scope": "prototype-definition",
+  "resource": {"id":"resource-0001","displayName":"자원","initialAmount":"0","tapAmount":"1"},
+  "automations": [
+    {"id":"automation-0001","displayName":"자동화 1","resourceId":"resource-0001","basePrice":"10","growthRatio":"6/5","production":"1","periodSeconds":"1","initialCount":"0"},
+    {"id":"automation-0002","displayName":"자동화 2","resourceId":"resource-0001","basePrice":"100","growthRatio":"6/5","production":"10","periodSeconds":"2","initialCount":"0"},
+    {"id":"automation-0003","displayName":"자동화 3","resourceId":"resource-0001","basePrice":"1000","growthRatio":"6/5","production":"100","periodSeconds":"5","initialCount":"0"}
+  ],
+  "input": {"trigger":"PointerUp","pointerMode":"FirstUntilAllReleased","holdMode":"NoRepeat","cancelOnExit":true,"cancelOnLayoutChange":true,"maximumMovement":"12","successSeconds":"3/25","amountLabelSeconds":"2/5"},
+  "layout": {"minimumWidth":"280","minimumHeight":"384","topMinimum":"64","centerMinimum":"160","bottomMinimum":"160","rowMinimum":"80","touchMinimum":"48","topWeight":"18/100","centerWeight":"44/100","bottomWeight":"38/100"}
+}

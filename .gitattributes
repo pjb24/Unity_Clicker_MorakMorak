@@ -5,16 +5,43 @@
 /Assets/MorakMorak/**/*.asmdef text eol=lf
 /Assets/MorakMorak/Configuration/**/*.json text eol=lf
 /Assets/MorakMorak/Authoring/**/*.json text eol=lf
+/Assets/MorakMorak/Policies/**/*.json text eol=lf
 /Assets/MorakMorak/Generated/Presentation/**/*.json text eol=lf
 /Assets/MorakMorak/Generated/Presentation/current-package.txt -text
 /Tools/Validation/*.ps1 text eol=lf
 /Tools/Validation/*.json text eol=lf
+/Tools/Validation/Fixtures/PrototypePolicyDefinition.json text eol=lf
 /AI/00_Project/*.json text eol=lf
 
 # Historical evidence is byte-preserved, including intentional mixed history.
 /AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/*.json -text
 /AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/*.txt -text
 /AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261129_03_Phase03PlanValidation.json text eol=crlf
+
+# Roadmap 02 task evidence and scripts are hashed as original bytes.
+# Preserve BOMs and intentional LF/CRLF mixtures instead of renormalizing them.
+/AI/90_Tasks/DevelopmentPlanning/Roadmap02/**/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/AI/90_Tasks/DevelopmentPlanning/Roadmap02/**/*.txt -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/AI/90_Tasks/DevelopmentPlanning/Roadmap02/**/*.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/AI/90_Tasks/DevelopmentPlanning/Roadmap02/**/*.ps1 -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/AI/90_Tasks/Documentation/VersionControl/20261130_25_* -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# Definition hashes recorded by the Roadmap 02 Phase 1 handover.
+/AI/02_Systems/GameConfiguration.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+/AI/02_Systems/GamePresentation.md text eol=crlf
+/AI/02_Systems/GameState.md text eol=lf
+/AI/02_Systems/GameSession.md text eol=crlf
+/AI/02_Systems/ProgressRecords.md text eol=lf
+/AI/03_Features/Resource.md text eol=lf
+/AI/03_Features/TapResource.md text eol=lf
+/AI/03_Features/AutomationPurchase.md text eol=lf
+/AI/03_Features/AutomaticProduction.md text eol=lf
+
+# Existing fixture bytes are also included in the Roadmap 02 input hashes.
+/Tools/Validation/Fixtures/IdentifierPolicyCases.json text eol=crlf
+/Tools/Validation/Fixtures/NumericPolicyCases.json text eol=lf
+/Tools/Validation/Fixtures/TimePolicyCases.json text eol=lf
+/Tools/Validation/Fixtures/PresentationDemo/*.json text eol=crlf
 
 # Preserve the recorded endings of existing hashed inputs. Do not regenerate
 # this list from a checkout with different endings; validate original hashes.

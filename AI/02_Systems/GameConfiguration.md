@@ -31,6 +31,90 @@ Infrastructure의 정의 로더에서 받은 파생 게임·콘텐츠·밸런스
 
 ## 기능 구성 원본과 변환 경계
 
+### Roadmap 02 첫 프로토타입 콘텐츠 정의
+
+이 절은 Step 2~5에서 결정한 프로토타입 정의/기본값의 설명이다. Step 6부터 변경 가능한 값의 단일 편집 원본은 [PrototypePolicy.json](../../Assets/MorakMorak/Policies/PrototypePolicy.json)이며 아래 표는 그 기본 프로필을 설명한다. 별도 prototypePolicySchema 1의 실제 정책 입력이고 제품 구성/실행 공급이나 기존 definitionSchema 확장이 아니다. 불변 값/검증·읽기 코드를 준비했으며 실제 게임 조립·제작자 수치 UI는 Phase 2에서 연결한다. 기존 editor-demo의 구성/빈 contents·생성 패키지는 보존한다.
+
+| contentId | 표시 이름 | 종류 | 소비/생산 자원 참조 | 초기 가격 | 개체당 회당 생산량 | Period(정확한 초) | 초기 보유 수량 |
+|---|---|---|---|---|---|---|---|
+| resource-0001 | 자원 | resource | 해당 없음 | 해당 없음 | 해당 없음 | 해당 없음 | 0 |
+| automation-0001 | 자동화 1 | automation | resource-0001 | 10 | 1 | 1 | 0 |
+| automation-0002 | 자동화 2 | automation | resource-0001 | 100 | 10 | 2 | 0 |
+| automation-0003 | 자동화 3 | automation | resource-0001 | 1000 | 100 | 5 | 0 |
+
+- 자동화는 정확히 3종이다. 숫자 셀은 정확한 정수값(분모 1)이며 가격은 해당 종류의 **첫 1개 구매 가격**이다. 단위 시간당 1개 생산율은 각각 1, 5, 20이다. 회당 생산량과 초당 환산량을 혼동하지 않는다. 수량은 비음수 정수이고 모든 자동화는 초기 0개이다.
+- 표의 가격/생산량/Period는 첫 프로토타입의 **변경 가능한 기본 설정값**이다. 자동화 종류별 초기 가격을 코드 상수나 ID별 분기에 고정하지 않고 제작자용 콘텐츠/밸런스 데이터에서 읽는다. 종류별 가격 증가 배율 등 조정 매개변수도 아래 가격 설정과 같은 경계에 둔다. 기본값 변경을 위해 C# 수정·재컴파일을 요구하지 않는다.
+- 제작자가 Unity의 콘텐츠/밸런스 편집 UI에서 종류별 이름이 붙은 가격·생산량·주기 필드를 수정하고 검증/저장할 수 있도록 한다. 원본 형식·버전/공급·검증은 Step 6, 해당 편집 UI와 실제 소비 연결은 Phase 2 구현 계획에 포함한다. 현재 제작자 창이 이 수치 편집을 이미 지원한다는 뜻은 아니다. 편집 UI와 런타임은 동일한 검증/설정 원본을 사용하며 코드/JSON 양쪽에 같은 값을 수동 관리하지 않는다.
+- 값 변경 후에는 새 설정에서 가격 조회·구매 비교/차감·표시·생산 계산이 일치해야 한다. 잘못된 값은 기존 유효 설정을 보존하고 진단한다. 기존 초기화 전 Apply·동작 변경의 contentRevision/호환 계약을 유지하며 실행 중 즉시 변경 기능은 추가하지 않는다. 아래 성장 시간선과 고정 기대값은 표의 기본 설정 전용 수용 사례이다. 다른 설정에 같은 가격/성장 시간을 강제하지 않으며 밸런스 기준을 변경하면 해당 기대값도 별도 재계산한다.
+- 모든 종류는 새 게임부터 목록에 노출하며 조건부 해금·업적·구매 한도·강화/보너스는 이번 프로토타입에 적용하지 않는다. 노출은 실행 허용이 아니다. 단건 구매에는 실제 Resource/AutomaticProduction/AutomationPurchase와 해당 항목이 사용 가능하고, 최신 요청/세션이 유효하며, 정확한 잔액이 그 시점 가격 이상이어야 한다. 반복 가격/인덱스와 상세 실패 우선순위는 AutomationPurchase의 단건 정책을 따른다.
+- `resource-0001`은 탭 획득·모든 구매 차감·자동 생산 지급의 동일 대상이다. 유효 탭당 초기 1과 초기 잔액 0은 기존 Resource/TapResource 계약을 유지한다. 표시 이름은 테마가 덮어쓸 수 있는 중립 기본 문구이며 ID/밸런스는 테마에 속하지 않는다.
+- 위 ID는 첫 프로토타입 **정의 내부의 정식 contentId**로 지정한다. 등록된 resource/automation 카테고리를 쓰고 각 카테고리의 이 정의 내 신규 번호를 0001부터 순차 배정했다. 해당 정의의 제품 콘텐츠/삭제 이력은 아직 없으며 기존 예시/오류 fixture의 ID를 제품 발급 이력으로 취급하지 않는다. 이 절은 전역 gameId/themeId·제품 registry 발급이 아니다. Phase 2의 실제 제품 소유 gameId 발급 시 기존 배포/삭제 이력·충돌을 먼저 대조하며 같은 ID의 다른 의미로 재사용하지 않는다. 예시 game-0001/0002를 제품 소유자로 묵시 승격하지 않는다.
+- 정의 내 유일 ID는 자원 1개+자동화 3개이다. 최소 식별자 계약으로 표현할 참조 관계는 아래와 같다. 이 JSON 조각은 전체 제품 구성/새 schema가 아니며 가격/생산/Period 필드를 기존 contents에 넣지 않는다.
+
+```json
+[
+  {"id":"resource-0001","references":[]},
+  {"id":"automation-0001","references":[{"id":"resource-0001","expectedKind":"resource"}]},
+  {"id":"automation-0002","references":[{"id":"resource-0001","expectedKind":"resource"}]},
+  {"id":"automation-0003","references":[{"id":"resource-0001","expectedKind":"resource"}]}
+]
+```
+
+### 관찰 목표와 Step 3~4의 인수 조건
+
+유효 탭을 0.5초마다 1회(첫 탭 t=0.5초), 각 종류 첫 1개만 구매하며 구매 조작은 추가 Simulation 시간을 소비하지 않는 **계산상 기준 경로**를 사용한다. 모든 기능이 실제 허용되고 효과·정지·백그라운드·오프라인이 없는 새 게임이 사전조건이다. 관찰 구간은 t=0~180초이다. 이는 입력 속도 제한이나 플레이어 성능 측정값이 아니다.
+
+| 관찰 목표 | 수학적 기준/수용 범위 | 후속 대조 |
+|---|---|---|
+| 첫 구매 가능 | 9탭 잔액 9는 부족, 10탭 잔액 10으로 첫 종류 1개. 기준 t=5초 | Step 3 정확 비교/차감 |
+| 최초 생산 관찰 | 첫 구매 후 1 Period 이내에 첫 지급을 관찰하는 목표. 첫 구매 후 진행 0·즉시 지급 없음이라는 시나리오에서는 t=6초 첫 지급 | Step 4에서 개체별 진행 0·즉시 지급 없음으로 채택 |
+| 두 번째 종류 첫 구매 | t=40초 이내. 아래 기준 생산 시작 가정에서 t=38.5초 | Step 4 시간선 대조 완료·Phase 2 실제 전이 대기 |
+| 세 번째 종류 첫 구매 | t=180초 이내. 같은 가정에서 t=164.5초, 구매 후 잔액 8 | Step 4 시간선 대조 완료·Phase 2 실제 전이 대기 |
+| 반복 구매의 초기 접근성 | 첫 종류의 두 번째 단건 가격은 10 초과·20 이하를 성장 목표로 둔다. 최초 구매 후 같은 탭+생산 가정에서 7초 이내에 잔액 21을 만들 수 있음 | Step 3에서 기본 배율 6/5·다음 가격 12로 충족. 사용자 설정 변경 시 재계산 |
+| 복수 보유의 증가 관찰 | 첫 종류 2개·진행 0·추가 구매 없는 고정 상태에서 1초당 총 2 지급이라는 집계 목표 | Step 4 개체별 주기/동일 진행 수량 합산으로 채택 |
+
+Step 4에서 [AutomaticProduction](../03_Features/AutomaticProduction.md)의 개체별 독립 주기·구매 시 진행 0/즉시 지급 없음·기존 진행 보존·무소유 시간 제외 정책을 확정했다. Step 2의 성장 계산 가정을 채택했으므로 첫 종류별 1개씩 구매하는 기준 경로와 잔액은 유지된다. 진행값이 다른 동종 개체는 분리하고 같은 진행만 수량으로 묶는다. Off/정지/OS 중단과 실패 보존도 해당 Feature를 따른다. 반복 가격은 이 첫 종류 1개씩 경로의 계산에 사용하지 않는다. 이후 정책/밸런스를 바꾸면 기대값도 재계산한다.
+
+첫 종류 1개만 보유하고 구매 후 10초간 추가 탭/구매 없이 관찰하면 10회·자원 10, 남은 진행 0을 기대한다. 같은 조건에서 2/3번째 종류를 각각 단독 1개 보유하면 10초간 5회·50, 2회·200이다. 실제 초기 콘텐츠는 위 정수 표만 사용한다. 분수 가격/Period·대규모 잔액·수치 한계 사례는 정책 검증 fixture/후속 수용 사례이며 새 콘텐츠 종류가 아니다.
+
+정확 산술·고정 시나리오와 선택 근거는 [Step 2 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_11_Step02Content.md)에 연결한다. 현재 단계는 재미·터치·화면·Android 성능의 실행 검증 완료가 아니다.
+
+생산 시작/동종 집계는 위 Feature의 공통 정책이며 첫 프로토타입에서 개별/공유 주기를 선택하는 임의 flag를 추가하지 않는다. 종류별 생산량/Period는 기존 요구대로 데이터에서 편집한다. 진행 그룹 표현/파서·교차 조건은 Step 6/Phase 2, 영속 진행 schema/호환은 Roadmap 03에 인계한다.
+
+### 종류별 가격 설정
+
+가격식/인덱스·정확 비교/실패 규칙의 원본은 [AutomationPurchase](../03_Features/AutomationPurchase.md)이다. 아래는 변경 가능한 **기본 프로필**이며 기존 콘텐츠 표의 초기 가격을 basePrice로 사용한다.
+
+| 자동화 contentId | growthRatio 기본값 |
+|---|---|
+| automation-0001 | 6/5 |
+| automation-0002 | 6/5 |
+| automation-0003 | 6/5 |
+
+- 제작자 편집 필드는 종류별 `초기 가격(basePrice)`·`가격 증가 배율(growthRatio)`이다. 둘 다 정확 수치로 저장/표시하고, 배율은 1 초과를 검증한다. 입력은 1.2 같은 십진값이나 6/5 같은 분수도 지원한다. 종류별 값을 독립적으로 변경할 수 있고 전역 1.2 상수나 contentId별 코드 분기를 두지 않는다.
+- 새 정의를 작성할 때 기본 프로필로 필드를 채울 수 있으나 저장/읽기 입력의 필수값 누락을 무음 기본값으로 보정하지 않는다. basePrice/growthRatio 변경은 동작 변경이므로 기존 contentRevision/호환 검토와 초기화 전 Apply 계약을 따른다. 테마 변경으로 가격을 바꾸지 않는다.
+- 기본 배율의 첫 세 가격(n=0/1/2)은 첫 종류 (10, 12, 72/5), 두 번째 (100, 120, 144), 세 번째 (1000, 1200, 1440)이다. 첫 종류 n=3은 432/25이다. 기본 관찰 목표의 두 번째 단건 가격 (10,20]를 만족한다.
+- 대체 설정 검증 예제는 basePrice=25·growthRatio=3/2에서 25, 75/2, 225/4, basePrice=3/2·growthRatio=5/4에서 3/2, 15/8, 75/32이다. 이는 실제 기본 콘텐츠 추가나 고정 가격 강제가 아닌 설정 반영 수용 사례이다.
+- Step 6의 정책 파일/불변 값·검증기와 Phase 2의 Unity 제작자 편집·실제 구매/조회/표시가 같은 설정을 소비하도록 인계한다. 기존 definitionSchema 1 contents/테마 schema/제품 지원은 변경하지 않는다.
+
+### Step 6 실제 정책 입력/버전·검증·공급 경계
+
+- 실제 원본은 `Assets/MorakMorak/Policies/PrototypePolicy.json` 한 곳이다. prototypePolicySchema 1·policyRevision 1·scope=`prototype-definition`이며 별도 gameId/themeId·제품 지원 발급이 아니다. root는 정확히 prototypePolicySchema/policyRevision/scope/resource/automations/input/layout이다. 기존 definitionSchema/saveSchema·테마/manifest에는 새 필드를 추가하지 않는다.
+- schema/revision은 1~Int32.MaxValue의 JSON 정수 토큰이다. 수치 값은 모두 **문자열**로 정확 파싱한다. 금액/배율/Period는 기존 유리수 문법을 재사용하고 수량/레이아웃 최소 크기는 정수 조건을 추가한다. 가격/생산/Period·이동 한계/표시 시간·높이/비율은 양수, growthRatio>1, 초기 자원 0·탭당 1을 지킨다. 자동화 초기 수량은 비음수 정수이며 실제 기본값은 모두 0이다.
+- resource는 id/displayName/initialAmount/tapAmount, automation은 id/displayName/resourceId/basePrice/growthRatio/production/periodSeconds/initialCount를 가진다. 정의 내 중복 ID·타입이 다른 참조·정의에 없는 자원 참조·미정/누락 필드·0주기·분수 수량·수치 예산 초과를 진단한다. 공백만인 이름·NUL·줄바꿈을 거부하고 최대 128 UTF-16 단위이다.
+- input의 trigger/pointerMode/holdMode는 PointerUp/FirstUntilAllReleased/NoRepeat, cancelOnExit/cancelOnLayoutChange는 bool true로 고정한다. 조정 수치는 maximumMovement/successSeconds/amountLabelSeconds이며 초 단위 피드백 시간은 최대 5이다. layout은 minimumWidth/minimumHeight/topMinimum/centerMinimum/bottomMinimum/rowMinimum/touchMinimum과 topWeight/centerWeight/bottomWeight이다. 최소 높이 합=minimumHeight, 가중치 합=1, 버튼이 들어갈 최소 폭/중앙/하단/행>=touchMinimum을 검증한다.
+- 정책별 안전 한계는 PrototypePolicyLimits가 소유한다. 문자/값 그래프 문자열 합 262,144·깊이 8·값 노드 4,096·자동화 정의 1~64개·레이아웃 최소 크기/이동 한계 최대 16,384 논리 단위이다. 기존 수치 한계와 **정의 전체의 공유 1,024회 예산**도 유지한다. 이 한계는 초기 보호 범위이고 Android 성능 보증이나 플레이어 구매 수량 상한이 아니다.
+- Infrastructure의 PrototypePolicyJsonCodec은 기존 StrictJson을 재사용하고, PrototypePolicyFileReader는 주입된 IConfigurationStore의 읽기만 사용한다. ConfigurationFileStore가 루트/상대 경로·엄격 UTF-8/기존 최대 4 MiB 파일 읽기 경계를 소유하고 정책 codec이 별도의 문자/깊이 한계를 적용한다. 새로운 무제한 파일 로더/복제 JSON 파서를 만들지 않는다. 이 어댑터는 쓰기/Apply를 하지 않는다.
+- Core의 PrototypePolicyValidator는 FeatureCatalog/IdentifierPolicy·NumericPolicy와 공통 DefinitionValueBudget을 사용해 읽기 전용 PrototypePolicySnapshot 후보 또는 경로/대상을 포함한 FeatureDiagnostic을 반환한다. 순수 입력은 경로/Unity/파일을 읽지 않는다. 실패에는 부분 후보가 없고 원본/기존 정책을 수정하지 않는다. 컬렉션을 복사해 호출자가 원본을 바꿔도 후보가 변하지 않는다. DTO 생성 자체는 유효/실행 허가가 아니다.
+- PrototypePolicyMath는 공유 NumericBudget을 받는 정확 가격과 단일 진행 그룹의 생산 **투영 계산**만 제공한다. 기존 Power/TimePolicy.AdvanceCycle을 재사용하고 Phase 2가 같은 함수를 사용하도록 인계한다. 지갑/구매·생산 명령/입력 인식기/사실 게시·Off 라우팅·영수증·저장·제품 지원 등록은 구현하지 않는다.
+- policyRevision은 정책 내용 변경 시 증가시키고, 실제 게임 정의에 결합할 때 contentRevision/구성 identity에도 동작 변경을 반영해야 한다. Phase 2는 유효 구성의 contents와 정책 ID/자원 참조를 결합 대조하고 동일 게임/정책 출처를 게시해야 한다. 현재 독립 validator의 성공만으로 이 결합/호환·실행을 승인하지 않는다. 런타임은 주입된 정책 데이터/포트로 공급받으며 AI 경로를 읽지 않는다. editor-demo 패키지에 이 원본을 임의 추가하지 않는다.
+- v1만 읽는다. 미지원 schema는 원본 보존/거부이고 무음 이전/기본값 채움·재저장을 하지 않는다. 실제 제작자 편집/저장·배포 묶음/게임 소유 발급은 Phase 2의 별도 작업이다. 테스트/호스트 오류 fixture는 임시 사본에만 만들며 제품 원본에 등록하지 않는다.
+- 고정 회귀 입력은 Tools/Validation/Fixtures/PrototypePolicyDefinition.json에 테스트 전용으로 분리한다. 실제 정책 공급 검사는 편집된 실제 값을 읽고, 고정 산술 기대값은 회귀 fixture에만 적용한다. 이 fixture는 두 번째 제품 원본/공급이 아니며 런타임/제작자 편집에 사용하지 않는다.
+
+코드/검증의 작성 상태와 Unity 실행 대기는 [Step 6 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_15_Step06PolicyValidation.md)을 따른다.
+
+### 기존 기능 구성 JSON 계약
+
 - 기능 구성의 제작자 원본은 UTF-8 JSON의 기존 `definitionSchema: 1` 객체이다. 필수 필드는 `definitionSchema`, `gameId`, `contentRevision`, `themeId`, `featureFlags`, `contents`이며 기존 이름·타입·의미를 유지한다. `featureFlags` 항목은 `id`와 bool `requested`이다. 부분 목록 허용과 기반 고정값은 [FeatureConfiguration](../03_Features/FeatureConfiguration.md)을 따른다.
 - Phase 2는 새 제품 콘텐츠·게임·테마를 발급하지 않는다. themeId는 기존 ID 검증만 수행하며 샘플 테마 ID의 존재를 실제 테마 지원으로 표시하지 않는다. 빈 contents도 ID 계약상 허용하며 실제 플레이 가능한 정의를 뜻하지 않는다.
 - 중복 JSON 키·필수 필드/타입 오류·미등록 ID·중복 ID·잘못된 참조·지원하지 않는 schema를 거부한다. v1에 정의되지 않은 속성은 `UnknownConfigurationField`로 거부하여 읽기/재저장 시 손실을 방지한다. 기존 IdentifierPolicy는 최소 구조 검사이므로 제품 로더의 엄격 파싱과 기반 Off 검사 성공까지 보증하지 않는다.

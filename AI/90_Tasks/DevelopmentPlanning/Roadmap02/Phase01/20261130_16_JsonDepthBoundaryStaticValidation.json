@@ -1,0 +1,34 @@
+{
+    "Date":  "2026-11-30",
+    "Scope":  "Test-only JSON boundary correction; no Unity, compiler, NUnit or Scene execution",
+    "UserReportedFailure":  "JsonCharacterAndDepthBounds_RejectBeforeSemanticValidation: NullReferenceException at PrototypePolicyCodecTests.cs:47",
+    "UserReportedFailedCount":  1,
+    "UserReportedTotal":  null,
+    "CSharp":  {
+                   "ExitCode":  0,
+                   "Sources":  148,
+                   "Assemblies":  7,
+                   "Errors":  [
+
+                              ],
+                   "Warnings":  [
+
+                                ]
+               },
+    "Inventory":  {
+                      "ExitCode":  0,
+                      "NewPlanned":  109,
+                      "TotalPlanned":  1198,
+                      "Errors":  [
+
+                                 ],
+                      "NUnitExecuted":  false
+                  },
+    "TestSourceSHA256":  "2B0D8A0FAA9CF729A5B5DE287A986D5916FAAAD0F17C3D27F93901D127B05F59",
+    "Documents":  [
+                      "StaticProject exit 0",
+                      "RuleDocuments exit 0",
+                      "Architecture exit 0"
+                  ],
+    "ActualRerun":  "Pending user Unity EditMode Run All"
+}

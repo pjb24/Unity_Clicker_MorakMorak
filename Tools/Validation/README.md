@@ -4,6 +4,10 @@
 
 ## 통합 실행
 
+현재 프로젝트 검증의 진입점은 아래 `Invoke-Validation.ps1`이다. `AI/90_Tasks`의 날짜별 `*Audit.ps1`은 당시 Step 상태/입력 지문을 대조한 이력용 스크립트이며, 이후 Step이 완료된 최신 상태에서 일괄 재실행하는 CI 목록이 아니다. 과거 결과 JSON/사용자 원문은 원형을 보존하고 현재 검사와 구분한다.
+
+Roadmap 02의 Task/감사 파일과 인수인계에서 해시를 기록한 정의 문서는 `.gitattributes`로 원본 바이트 또는 파일별 줄바꿈을 고정한다. 이 파일을 일괄 LF/CRLF 변환하거나 과거 감사 JSON을 재생성하면 기록된 SHA256을 무효화할 수 있다. 형상 관리 정리와 체크아웃 변환 검증은 [정리 기록](../../AI/90_Tasks/Documentation/VersionControl/20261130_25_StagedCleanup.md)을 따른다.
+
 프로젝트 루트에서 실행한다. Bypass는 자식 PowerShell 프로세스에만 적용하며 시스템 실행 정책을 변경하지 않는다.
 
 ```powershell
@@ -32,6 +36,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-Vali
 | Test-FeatureGraph.ps1 | 실제 FeatureDependencies.json·전체 등록 노드·문서 부모/추가/기반 대응·중복/참조/순환·결정적 순서/경로 비용 검사 |
 | Test-FeatureGraphTools.ps1 | 임시 정상/오류 그래프의 CLI 진단/종료 코드·문서 불일치 검출·예산 경계·입력 보존 검사; 제품 C#/NUnit 실행 아님 |
 | Test-FeatureConfiguration.ps1 | 실제 Configuration 폴더의 구성 JSON 발견·엄격 구문/중복 키·필드/ID/참조/기반·현재 제품 빈 지원의 정적 확인 |
+| Test-PrototypePolicy.ps1 | 별도 Policies/PrototypePolicy.json의 schema/정확 수치·ID/참조·입력/레이아웃 교차 조건 검사. 게임 구성/지원 활성화 아님 |
+| Test-PrototypePolicyTools.ps1 | 임시 정상/오류 정책의 CLI 종료 코드·필드 진단·원본 보존. 실제 C#/NUnit 실행 아님 |
 | Test-PresentationPackage.ps1 | Authoring 입력 분류·현재/보관 배포 사본·원본/산출물 SHA256·추가/누락/미반영·host JSON 검사 |
 | Test-Phase02Contracts.ps1 | Roslyn AST의 NUnit 메서드/사례와 계약/결함 대응·Phase 1 회귀 목록·활성 결함 상태 확인 |
 | Test-FeaturePreparationTools.ps1 | 임시 구성의 정상/오류 CLI와 임시 소스의 결함 적용/정확 복원·재적용/중간 편집 거부 검사 |
@@ -60,7 +66,7 @@ GUID 해석은 해당 식별자의 존재만 확인한다. fileID·타입·렌�
 
 사용자의 수동 결함 작업은 **Unity GUI 우선**이다. `MorakMorak > Feature Tests > Mutation Tools`에서 상태 확인·3종 중 하나 적용·원본 복원을 클릭한다. 테스트 이름/기대 실패와 작업 결과를 복사할 수 있다. 이 창은 기존 PowerShell 백엔드를 숨겨진 프로세스로 사용하며 Unity/Test Runner를 자동 실행하지 않는다. 아래 CLI는 백엔드/자동화 참고이며 사람이 직접 입력할 필요는 없다. 현재 GUI 변경의 사용자 확인 상태는 [Step 9 후속 기록](../../AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261127_12_Step09EditorUsability.md)을 따른다.
 
-통합 실행은 16종 검사이다. 자식 검사는 JSON 객체와 `Errors` 배열을 반환해야 한다. 빈 출력/null/배열/필수 오류 배열 누락/비정상 종료·누락 스크립트는 신규 도구 실패이며 종료 코드 0으로 숨기지 않는다.
+통합 실행은 18종 검사이다. 자식 검사는 JSON 객체와 `Errors` 배열을 반환해야 한다. 빈 출력/null/배열/필수 오류 배열 누락/비정상 종료·누락 스크립트는 신규 도구 실패이며 종료 코드 0으로 숨기지 않는다.
 
 구성 검사는 `Assets/MorakMorak/Configuration`의 하위 `.json`을 실제로 발견하고 고정 그래프 파일만 제외한다. 현재 제품 구성은 0개여서 `NoProductDefinitions`를 보고한다. 제품 구성은 이 검사 루트에 두며, 외부의 작성 중 파일은 다음처럼 명시적으로 검사한다. `DefinitionPath`는 프로젝트 안의 JSON만 허용한다.
 
@@ -86,7 +92,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-Feat
 
 ### Phase 3 Step 8 통합/결함 대응
 
-통합 검사는 현재 **16종**이며 `PresentationTools`를 포함한다. `Test-PresentationTools.ps1`은 실제 입력/패키지를 검증된 `.utmp` 사본으로 복사해 정상·의도된 오류, 분류/전체성·원본/payload hash·schema/역할/ID·에셋 출처/종류와 진단 경로를 검사한다. sprite/audio 선언의 provenance가 각각 png/wav인지도 확인한다. 파일 확장자/hash·GUID 존재는 실제 Unity 객체 타입/디코딩/렌더링 성공의 증거가 아니다. 이 검사는 native 에셋/Scene을 생성하거나 실행하지 않는다.
+통합 검사는 현재 **18종**이며 `PresentationTools`를 포함한다. `Test-PresentationTools.ps1`은 실제 입력/패키지를 검증된 `.utmp` 사본으로 복사해 정상·의도된 오류, 분류/전체성·원본/payload hash·schema/역할/ID·에셋 출처/종류와 진단 경로를 검사한다. sprite/audio 선언의 provenance가 각각 png/wav인지도 확인한다. 파일 확장자/hash·GUID 존재는 실제 Unity 객체 타입/디코딩/렌더링 성공의 증거가 아니다. 이 검사는 native 에셋/Scene을 생성하거나 실행하지 않는다.
 
 Phase03Verification에는 11개 suite의 Step/계약과 새 결함 5개를 등록했다. Phase02Contracts는 기존 Phase 1/2 782개와 새 Phase 3를 분리해 현재 예정 **1,089개·306개 메서드**를 AST/검토 provider로 계산한다. Phase 3 307개에는 Step 8의 Off 반환 요청/격리 콜백·낡은 A 요청/새 B 후보 회귀 2개와 Step 9 제작자 지연 작업 회귀 4개가 포함된다. 수정 전 1,085개 성공은 사용자 보고로 확인했고, 수정 후 새 4개/최종 전체 실행은 미확인이다.
 
@@ -113,3 +119,9 @@ Step 8의 사용자 기본 컴파일·389개 성공에 이어 20261127 결함 3�
 C# 분석은 설치된 Unity 6000.3.5f2의 Mono Roslyn·.NET 4.8 참조와 NUnit 메타데이터를 사용한다. Windows PowerShell에서 분석 라이브러리를 구동하기 위해 설치된 Visual Studio의 System.Numerics.Vectors DLL도 읽으며 설치 경로가 다르면 `-UnityEditorPath`·`-VectorsAssemblyPath`로 지정한다. 의존성이 없으면 실패를 보고하며 통과로 숨기지 않는다. DLL 출력·컴파일러 프로세스·Unity·테스트 코드를 실행하지 않는 정적 타입 분석이다. 실제 Unity 컴파일·IL2CPP 검증을 뜻하지 않는다.
 
 Scene 확인이 필요한 후속 작업에서는 사용자가 해당 Scene을 열고 Missing Script/참조 누락, 카메라·표현 연결, Build Profiles의 Scene 목록을 직접 확인한다. 대상 Scene·확인 항목·Console 오류·결과를 해당 작업 Task에 기록한다. 이 절차 안내는 Scene 검증 완료 증거가 아니다.
+
+## Roadmap 02 프로토타입 정책
+
+실제 정책 원본은 Assets/MorakMorak/Policies/PrototypePolicy.json이며 기존 Configuration 정의나 editor-demo package에 합치지 않는다. Test-PrototypePolicy는 기존 엄격 JSON/정확 수치 호스트 라이브러리를 재사용하고 Test-PrototypePolicyTools는 격리 사본의 정상/오류·종료 코드·필드 진단/원본 보존을 검증한다. 호스트 검증은 실제 Runtime parser/validator의 NUnit 실행을 대신하지 않는다.
+
+Roadmap02Verification.json의 새 suite는 Test-Phase02Contracts의 Roadmap2Phase1PlannedCases로 별도 집계한다. 기존 Roadmap 01 Phase 1/2/3의 389/393/307개와 과거 사용자 1,089개 성공에 새 코드 성공을 합산하지 않는다. 실제 Unity 컴파일·EditMode 실행은 사용자 수행이다.

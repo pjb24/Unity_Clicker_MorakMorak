@@ -1,0 +1,261 @@
+{
+    "Date":  "2026-11-30",
+    "Task":  "Roadmap02.Phase01.Step01",
+    "Status":  "KnownFindingsOnly",
+    "ExitCode":  1,
+    "Step01Complete":  true,
+    "Phase01Complete":  false,
+    "Baseline":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFixAudit.json",
+    "Preservation":  {
+                         "SourceHashes":  {
+                                              "Checked":  136,
+                                              "Changed":  [
+
+                                                          ]
+                                          },
+                         "ToolHashes":  {
+                                            "Checked":  25,
+                                            "Changed":  [
+
+                                                        ]
+                                        },
+                         "Inputs":  {
+                                        "Checked":  10,
+                                        "Changed":  [
+
+                                                    ]
+                                    }
+                     },
+    "Scripts":  136,
+    "Assemblies":  7,
+    "NewSources":  [
+
+                   ],
+    "FeatureIds":  {
+                       "Resource":  "feature-0005",
+                       "TapResource":  "feature-0006",
+                       "AutomaticProduction":  "feature-0007",
+                       "AutomationPurchase":  "feature-0008"
+                   },
+    "DemoContents":  [
+                         {
+                             "GameId":  "game-0001",
+                             "Contents":  0
+                         },
+                         {
+                             "GameId":  "game-0002",
+                             "Contents":  0
+                         }
+                     ],
+    "ProductSupportRegistrations":  0,
+    "ProductSupportRevision":  1,
+    "Package":  "package-32870c59d9cb1eab",
+    "TaskSections":  13,
+    "CompletedSubsteps":  [
+                              "1-1",
+                              "1-2",
+                              "1-3"
+                          ],
+    "PendingSteps":  [
+                         2,
+                         3,
+                         4,
+                         5,
+                         6,
+                         7,
+                         8,
+                         9
+                     ],
+    "StaticChecks":  [
+                         {
+                             "Check":  "StaticProject",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "MarkdownFiles":  151,
+                                             "RelativeLinks":  1455,
+                                             "ActualAssemblies":  7,
+                                             "Asmrefs":  0,
+                                             "ProjectOwnedScripts":  136,
+                                             "SourceExceptionsApplied":  0,
+                                             "ProductDefinitions":  "See FeatureConfiguration check for actual authored JSON discovery and schema/reference results; policy fixtures are not product content."
+                                         }
+                         },
+                         {
+                             "Check":  "RuleDocuments",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "RequiredDocuments":  8,
+                                             "CheckedSections":  85,
+                                             "CheckedLinks":  74
+                                         }
+                         },
+                         {
+                             "Check":  "Architecture",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "Systems":  10,
+                                             "PlannedAssemblies":  8,
+                                             "PrimaryFeatureMappings":  30,
+                                             "CheckedTemplateSections":  130
+                                         }
+                         },
+                         {
+                             "Check":  "NumericPolicy",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "PolicySchema":  1,
+                                             "Representation":  "ReducedBigIntegerRational",
+                                             "Cases":  88,
+                                             "Passed":  88,
+                                             "ExpectedErrorCases":  28,
+                                             "Failed":  0,
+                                             "OperandPreservationChecks":  83,
+                                             "HostElapsedMilliseconds":  328,
+                                             "Runtime":  "4.0.30319.42000",
+                                             "Scope":  "Host .NET/PowerShell reference model, not product Unit Test, Unity/IL2CPP, or Android performance."
+                                         }
+                         },
+                         {
+                             "Check":  "TimePolicy",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "TimeSchema":  1,
+                                             "Cases":  89,
+                                             "Passed":  89,
+                                             "ExpectedErrorCases":  28,
+                                             "InputPreservationChecks":  89,
+                                             "Failed":  0,
+                                             "HostElapsedMilliseconds":  449,
+                                             "Scope":  "Fixed-input .NET/PowerShell reference model; no real sleeping, Unity, lifecycle callback or device verification."
+                                         }
+                         },
+                         {
+                             "Check":  "IdentifierPolicy",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "PolicySchema":  3,
+                                             "FeatureRegistryEntries":  30,
+                                             "Cases":  204,
+                                             "Passed":  204,
+                                             "ExpectedErrorCases":  138,
+                                             "InputPreservationChecks":  204,
+                                             "Failed":  0,
+                                             "ProductContentStatus":  "Not present; design fixtures only",
+                                             "Scope":  "Host reference model only; no product NUnit, Unity, Scene or physical save verification."
+                                         }
+                         },
+                         {
+                             "Check":  "FeatureGraph",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "GraphPath":  "Assets/MorakMorak/Configuration/FeatureDependencies.json",
+                                             "ProfilePath":  "AI/00_Project/IDENTIFIER_POLICY.json",
+                                             "DocumentationCompared":  true,
+                                             "Nodes":  30,
+                                             "Edges":  30,
+                                             "StructuralPathTokens":  161,
+                                             "Scope":  "Host graph/data/document checks only; no C# or Unity/NUnit execution"
+                                         }
+                         },
+                         {
+                             "Check":  "FeatureConfiguration",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "DefinitionFiles":  0,
+                                             "ProductSupport":  "Current explicit empty product registration verified statically; registrations are not feature catalog entries.",
+                                             "Status":  "NoProductDefinitions",
+                                             "Scope":  "Host schema/reference/duplicate checks only; graph/document checks are separate. Runtime codec/evaluation/item requirements and IO behavior require NUnit. No product configuration files are invented."
+                                         }
+                         },
+                         {
+                             "Check":  "PresentationPackage",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "Scope":  "Actual authored/generated non-Scene provenance, strict host JSON and source classification. Native asset content/types and rendering still require C# and user Unity results."
+                                         }
+                         },
+                         {
+                             "Check":  "Phase02Contracts",
+                             "ExitCode":  0,
+                             "KnownFindings":  0,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "Phase1PlannedCases":  389,
+                                             "Phase2PlannedCases":  393,
+                                             "Phase3PlannedCases":  307,
+                                             "TotalPlannedCases":  1089,
+                                             "NUnitExecuted":  false,
+                                             "Scope":  "Roslyn AST inventory across Phase 1/2/3 and reviewed static source-provider counts only. Names/counts are not executed NUnit, behavioral coverage or mutation detection evidence."
+                                         }
+                         },
+                         {
+                             "Check":  "ProjectBaseline",
+                             "ExitCode":  1,
+                             "KnownFindings":  6,
+                             "Errors":  [
+
+                                        ],
+                             "Summary":  {
+                                             "DirectPackages":  52,
+                                             "LockedPackages":  65,
+                                             "MatchedCachePackages":  65,
+                                             "ProjectScripts":  136,
+                                             "ProjectAssemblies":  7,
+                                             "ProjectPrefabs":  0,
+                                             "NonSceneMetaCount":  193,
+                                             "ReferenceSourceCount":  27
+                                         }
+                         }
+                     ],
+    "NewFindingCount":  0,
+    "KnownFindingCount":  6,
+    "PriorUserEvidence":  "Roadmap01 report04: 1089 passed; report06: all passed after restoration, exact final count unreported. No new NUnit execution.",
+    "UnityExecutedByAI":  false,
+    "NUnitExecutedByAI":  false,
+    "BuildExecutedByAI":  false,
+    "SceneOperationsByAI":  false,
+    "UnitTestsAdded":  false,
+    "ManualWorkRequired":  false,
+    "Scope":  "Read-only source/data audit and host checks. Summary only; detailed output in ignored .utmp/roadmap02-step01. Six known GUID findings retain exit code 1.",
+    "Errors":  [
+
+               ]
+}

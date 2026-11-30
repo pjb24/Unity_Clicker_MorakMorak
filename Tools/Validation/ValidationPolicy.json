@@ -40,6 +40,9 @@
                       "AI/00_Project/TIME_POLICY.json",
                       "AI/00_Project/IDENTIFIER_POLICY.json",
                       "Tools/Validation/ValidationPolicy.json",
+                      "Assets/MorakMorak/Policies/PrototypePolicy.json",
+                      "Tools/Validation/Roadmap02Verification.json",
+                      "Tools/Validation/Fixtures/PrototypePolicyDefinition.json",
                       "Tools/Validation/KnownFindings.json",
                       "Assets/MorakMorak/Configuration/FeatureDependencies.json"
                   ],

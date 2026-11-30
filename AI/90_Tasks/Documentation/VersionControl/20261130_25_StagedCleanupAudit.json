@@ -1,0 +1,56 @@
+{
+    "Date":  "2026-11-30",
+    "Task":  "StagedCleanup.BytePreservation",
+    "Status":  "Completed",
+    "OriginalStagedFiles":  87,
+    "CurrentStagedFiles":  90,
+    "OriginalFilesRetained":  true,
+    "IntentionalExistingWorkingEdits":  [
+                                            ".gitattributes",
+                                            "AI/90_Tasks/README.md",
+                                            "Tools/Validation/README.md"
+                                        ],
+    "RuntimeToolHashesPreserved":  188,
+    "OwnerDefinitionHashesPreserved":  9,
+    "PriorEvidenceChainPreserved":  true,
+    "FilteredPaths":  238,
+    "AutocrlfSettings":  [
+                             "true",
+                             "false",
+                             "input"
+                         ],
+    "CheckoutByteComparisons":  714,
+    "CheckoutByteMismatches":  [
+
+                               ],
+    "Checks":  [
+                   {
+                       "Check":  "StaticProject",
+                       "ExitCode":  0,
+                       "Errors":  [
+
+                                  ]
+                   },
+                   {
+                       "Check":  "RuleDocuments",
+                       "ExitCode":  0,
+                       "Errors":  [
+
+                                  ]
+                   },
+                   {
+                       "Check":  "Architecture",
+                       "ExitCode":  0,
+                       "Errors":  [
+
+                                  ]
+                   }
+               ],
+    "StagedWhitespaceExitCode":  0,
+    "ManualWorkRequired":  false,
+    "CommitCreated":  false,
+    "Scope":  "Original hashes plus index-to-checkout Git filter bytes; no checkout/reset, history regeneration, Unity/compiler/Test Runner/build or Scene operations. New report must be staged after generation.",
+    "Errors":  [
+
+               ]
+}

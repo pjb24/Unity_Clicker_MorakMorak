@@ -6,12 +6,18 @@
 
 ## 현재 개발 상태
 
-**현재 상태(20261130 Step 10 최종 대조): Roadmap 01 Phase 1~3 완료.** [Phase 3 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)에 따라 두 테마/두 구성의 실제 공급·공통 표현·제작자 편집과 기능 판정/실행 허용 기반을 확인했다. 정상 1,089개(보고 04)·새 결함 5종 실패(보고 05)·복원 후 전체 성공(보고 06)과 원본 지문/정적 증거를 대조했다. Roadmap 02 [Phase 1 실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md) 작성 완료·Step 1~9 수행 대기이며 실제 게임/진행 저장·이펙트/일반 UI·Object 교체 전체는 미구현이다. 아래 과거 보고의 대기 상태는 이 최종 상태로 대체한다.
+Roadmap 02 [Phase 2 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/20261130_20_Roadmap02Phase02Plan.md)을 작성했다. 상태/정책 공급·탭/구매/생산·세션/시계/제품 지원·UI/표현 확장·정적/회귀/사용자 검증·최종 인수인계를 Step 1~18로 분해했다. T1~T4는 별도 실행 계획이며 모든 구현 Step은 대기이다. 다음은 Step 1 선행 조사/구현 계약 확정이다. 이번에는 계획/문서만 변경했고 새 Unit Test나 실제 Unity 실행을 하지 않았다. 아래 Phase 2 계획 작성 대기 상태는 이 결과로 대체한다.
+
+Roadmap 01 Phase 1~3은 [최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)까지 완료했다. **Roadmap 02 Phase 1도 [Step 9 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_19_Phase01Completion.md)에 따라 Step 1~9와 두 완료 조건을 완료했다.** Phase 2 실행 Task 계획 작성도 완료했고 다음은 그 Step 1이며 Roadmap 02 전체·Phase 2~3은 미완료이다.
+
+콘텐츠/편집 가능한 수치·가격/구매·독립 생산 주기/중단·입력/UI·정책 데이터/검증을 확정했고 실제 정책/순수 계산 테스트를 준비했다. 깊이 경계 테스트 수정 후 사용자 컴파일 성공·전체 EditMode 1,198개 실행/성공과 예상 밖 Error/Warning 없음을 확인했다. 현재 입력 지문 보존으로 같은 실행 증거를 재사용하며 추가 필수 수동 작업은 없다. XML·별도 발견/건너뜀 수·실행 Unity 버전은 미제공으로 유지한다.
+
+실제 제품 명령/원자 게시·지원 등록·상태/사실 기록/시간·정책 공급과 Unity 제작자 수치 UI·표현 T1~T4는 Phase 2 인수 대상이다. 현재 제품 지원은 revision 1/빈 목록이며 실제 게임/진행 저장·전체 테마 교체 구현 완료로 표시하지 않는다. Android 통합은 Phase 3, 저장/오프라인은 Roadmap 03이고 기존 GUID 6건은 열린 조사로 유지한다. 아래 과거 대기 상태는 이 최종 대조 결과로 대체한다.
 
 ## 프로젝트 구조
 
 - 공통 게임 로직에 테마와 파생 게임별 기능 구성을 적용하는 방향을 채택했다. 표현 데이터와 게임 동작 설정은 구분한다. 정의의 원본은 [Architecture](ARCHITECTURE.md)이다.
-- Roadmap 01은 Phase 1(20261127)·Phase 2(20261129)·[Phase 3/Step 1~10(20261130)](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md) 완료이다. Roadmap 02 Phase 1 실행 계획 작성 완료·Step 1~9 수행 대기이다. 실제 구현은 미착수이다.
+- Roadmap 01은 Phase 1(20261127)·Phase 2(20261129)·[Phase 3/Step 1~10(20261130)](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md) 완료이다. Roadmap 02 Phase 1/Step 1~9 완료이며 Phase 2 실행 계획 작성도 완료했고 다음은 그 Step 1이다. 정책 값/검증·순수 계산을 준비했으며 실제 게임 명령/세션/UI는 미착수이다.
 - Phase 1의 설계·구현·검증 증거 대조와 후속 단계별 미정 정책/시작 조건은 [Step 9 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261126_14_Step09Phase01Review.md)를 따른다. 기본 컴파일·389개 성공과 결함 3종 검출·원본 복원 후 389개 성공을 사용자 보고로 확인했다. 다음 단계는 이 인수인계의 시작 조건을 따른다.
 
 ## 프로젝트 규칙
@@ -26,7 +32,7 @@
 
 ## 시스템
 
-- 논리 System 10개·예정 어셈블리 8개, 실제 asmdef 7개·C# 136개이다. 현재 NUnit 예정 1,089개(389+393+307)와 사용자 보고 04의 정상 1,089개 성공·보고 06의 복원 후 전체 성공을 구분한다. 기존 GUID 6건은 별도 추적하며 증거/인수인계는 [최종 대조](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)를 따른다.
+- 논리 System 10개·예정 어셈블리 8개, 현재 실제 asmdef 7개·C# 148개이다. Roadmap 01 기준 소스 136개에 정책/테스트 소스 12개를 추가했다. 현재 NUnit 정적 예정은 기존 1,089개(389+393+307)+Roadmap 02 신규 109개=1,198개이다. 수정 후 전체 1,198개 실행/성공을 사용자 보고로 확인했다. 사용자 보고 04의 정상 1,089개 성공·보고 06의 복원 후 전체 성공은 선행 소스의 증거로 구분한다. 기존 GUID 6건은 별도 추적하며 증거/인수인계는 [최종 대조](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)를 따른다.
 - 구현 범위는 카탈로그/구성 검증·단일 의존 그래프·기능/항목 판정·불변 후보/적용·수명/revision/호환·실행 허용과 구성 JSON/파일·Scene 독립 제작자 창이다. 실제 GameSession/상태·기록·시간의 단일 게시 루트·생산/구매 핸들러는 Roadmap 02, 진행 저장/원장/복원/이전·Android 내구성은 Roadmap 03 책임이다. 구성 전용 workspace를 전체 게임 세션으로 바꾸어 보고하지 않는다.
 - 제품 지원은 CreateProductSupport의 명시적 빈 목록이다. 검사 루트의 실제 제품 구성/콘텐츠는 없으며 테스트/예시를 제품으로 취급하지 않는다. 후속 실제 핸들러/필수 서비스 조립 때 같은 Applied의 ExecuteFeature/ExecuteItem을 연결하고 지원 revision을 증가시킨다. 판정/정책·테스트 코드 존재만으로 지원 등록하지 않는다.
 - Phase 3의 테마/선택 계약·실제 공급·두 테마/두 구성·조립/공통 Unity 뷰·제작자 편집과 회귀/결함 대응을 준비하고 사용자 실행/수정 확인과 최종 대조를 마쳤다. [Step 1~10 기록](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)을 따른다. 기존 ID/schema·제품 지원/대역 격리를 유지한다.
@@ -36,6 +42,8 @@
 - [Step 9 제작자 후속 수정](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFix.md): 파일 대화상자/문서 작업을 IMGUI 종료 후 delayCall로 실행하고 대기 중복/재진입·닫기 취소/편집 보존을 처리한다. JSON/진단은 화면 너비로 자동 줄바꿈하며 LF 정리는 원문의 줄 끝 형식만 바꾼다. 사용자 1,085개 성공은 수정 전 기준이고 [보고 04](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_04_Step09UserReport04.txt)로 수정 후 컴파일/1,089개 성공·예상 밖 오류/경고 없음과 저장/열기·wrap 해소를 확인했다. 새 결함 5종 검출과 복원 후 전체 성공도 보고 05~06으로 확인했다. 이미 성공한 검증은 반복 요구하지 않는다.
 
 ## 기능
+
+- 자동화의 초기 가격·가격 증가 조정값과 생산량/주기는 변경 가능한 제작자 설정 데이터로 관리한다. Step 2의 수치는 기본 프로필이며 코드 상수로 고정하지 않는다. Unity 제작자 UI에서 종류별 값을 편집/검증/저장하고 동일한 설정을 실제 계산에 공급할 요구는 [GameConfiguration](../02_Systems/GameConfiguration.md)에 반영했다. 설정/검증은 Phase 1 Step 3·6, 편집 UI/실제 소비 구현은 Phase 2에 인계한다.
 
 - 선택 기능 기본 Off·필수 기반 On 고정·명시/누락 flag 보존·UTF-8 JSON schema 1·초기화 Apply/라이브 변경 거부·Unknown/변경된 진행의 호환 검토/데이터 보존 계약을 유지한다. 원본은 [FeatureConfiguration](../03_Features/FeatureConfiguration.md)·[GameConfiguration](../02_Systems/GameConfiguration.md)·[FeatureAvailability](../02_Systems/FeatureAvailability.md)이다. Theme의 선택/중립/오류 정책은 GamePresentation에 확정했으며 실제 공급은 Step 3, Apply 조립은 Phase 3 Step 5, 공통 Unity 뷰/호스트 코드는 Step 6에서 준비했다. 최소 호스트의 사용자 실행/회귀는 Step 9에서 확인했고 실제 게임 구현은 후속 로드맵 책임이다.
 - 제작자 창은 JSON 줄바꿈·메시지/원인/경로 선택·전체 복사·예시 시작 템플릿·Undo/dirty·현재 후보/적용 구분을 제공한다. 다른 이름 저장의 기존 대상은 읽기 version과 명시적 덮어쓰기 동의로 저장하고 외부 변경은 거부한다. 구성 잠금은 FileShare.None/DeleteOnClose·using으로 소유 핸들과 파일을 함께 정리한다. 기존 잔여 lock은 해당 JSON의 다음 저장에서 회수하며 다른 소유자의 활성 잠금이나 사용자 파일을 일괄 삭제하지 않는다.

@@ -9,7 +9,7 @@ $baseRoot = Join-Path $fixtureRoot 'base'
 $utf8 = [Text.UTF8Encoding]::new($false)
 $sourcePolicy = [IO.File]::ReadAllText((Join-Path $toolDirectory 'ValidationPolicy.json')) | ConvertFrom-Json
 $script:fixtureGuid = 0
-$runnerChecks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','PresentationPackage','PresentationTools','Phase02Contracts','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
+$runnerChecks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','PrototypePolicy','PrototypePolicyTools','PresentationPackage','PresentationTools','Phase02Contracts','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
 function Write-FixtureText([string]$Root, [string]$Relative, [string]$Text) {
     $path = Join-Path $Root $Relative
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null

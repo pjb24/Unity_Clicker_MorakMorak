@@ -1,0 +1,398 @@
+{
+    "Date":  "2026-11-30",
+    "Task":  "Roadmap02.Phase01.Step05",
+    "Status":  "PassedWithinScope",
+    "Step05Complete":  true,
+    "Phase01Complete":  false,
+    "CompletedSubsteps":  [
+                              "5-1",
+                              "5-2",
+                              "5-3"
+                          ],
+    "PendingSteps":  [
+                         6,
+                         7,
+                         8,
+                         9
+                     ],
+    "InputOwner":  "AI/03_Features/TapResource.md",
+    "PresentationOwner":  "AI/02_Systems/GamePresentation.md",
+    "LayoutMinimumLogicalSize":  [
+                                     280,
+                                     384
+                                 ],
+    "MinimumRegionHeights":  [
+                                 64,
+                                 160,
+                                 160
+                             ],
+    "ExtraHeightWeights":  [
+                               18,
+                               44,
+                               38
+                           ],
+    "GestureDistanceLimit":  12,
+    "FutureInputAcceptanceCases":  18,
+    "FutureThemeTasks":  [
+                             "T1",
+                             "T2",
+                             "T3",
+                             "T4"
+                         ],
+    "ThemeImplementationPhase":  "Roadmap02.Phase02 before Phase03 mobile integration",
+    "Preservation":  {
+                         "SourceHashes":  {
+                                              "Checked":  136,
+                                              "Changed":  [
+
+                                                          ]
+                                          },
+                         "ToolHashes":  {
+                                            "Checked":  25,
+                                            "Changed":  [
+
+                                                        ]
+                                        },
+                         "Inputs":  {
+                                        "Checked":  10,
+                                        "Changed":  [
+
+                                                    ]
+                                    }
+                     },
+    "Baseline":  "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFixAudit.json",
+    "Scripts":  136,
+    "Assemblies":  7,
+    "StaticChecks":  [
+                         {
+                             "Check":  "StaticProject",
+                             "ExitCode":  0,
+                             "Errors":  [
+
+                                        ]
+                         },
+                         {
+                             "Check":  "RuleDocuments",
+                             "ExitCode":  0,
+                             "Errors":  [
+
+                                        ]
+                         },
+                         {
+                             "Check":  "Architecture",
+                             "ExitCode":  0,
+                             "Errors":  [
+
+                                        ]
+                         },
+                         {
+                             "Check":  "FeatureGraph",
+                             "ExitCode":  0,
+                             "Errors":  [
+
+                                        ]
+                         }
+                     ],
+    "Assertions":  [
+                       {
+                           "Name":  "Minimum heights sum to minimum supported height",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Extra-height weights sum to 100 percent",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Fixed layout 280x384",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Exact full-height allocation 384",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Minimum regions preserved 384",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Fixed layout 360x480",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Exact full-height allocation 480",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Minimum regions preserved 480",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Fixed layout 360x640",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Exact full-height allocation 640",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Minimum regions preserved 640",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Fixed layout 360x750",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Exact full-height allocation 750",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Minimum regions preserved 750",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Fixed layout 480x800",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Exact full-height allocation 800",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Minimum regions preserved 800",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Undersized layout cannot accept central input 279,640",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Undersized layout cannot accept central input 360,383",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Undersized layout cannot accept central input 0,640",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Undersized layout cannot accept central input 360,0",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Undersized layout cannot accept central input -1,640",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge 0,0,Info",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge 10000,11007,Info",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge 10000,11008,Central",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge 35999,38271,Central",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge 10000,38272,PurchaseArea",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge 10000,63999,PurchaseArea",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge 36000,20000,None",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge 0,64000,None",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Half-open geometry edge -1,20000,None",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Opaque overlay wins over central geometric area",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Fixed safe-inset/scale example gives 360x750 logical area",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Squared displacement boundary 12,0",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Squared displacement boundary 0,-12",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Squared displacement boundary -12,0",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Squared displacement boundary 0,12",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Squared displacement boundary 8,8",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Squared displacement boundary 9,8",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Squared displacement boundary 13,0",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Return to origin does not remove maximum excursion beyond threshold",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Preservation SourceHashes",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Preservation ToolHashes",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Preservation Inputs",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "No product/test source or assembly additions",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Completed step 1",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Completed step 2",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Completed step 3",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Completed step 4",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Completed step 5",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Pending step 6",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Pending step 7",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Pending step 8",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Pending step 9",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 작업 정보",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 작업 목적",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 작업 대상",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 작업 전 상태",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 조사 내용",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 작업 내용",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 영향 범위",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 검증 내용",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 검증 결과",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 후속 작업",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 관련 문서",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 관련 작업 기록",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Task section 작성 완료 기준",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Static check StaticProject",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Static check RuleDocuments",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Static check Architecture",
+                           "Passed":  true
+                       },
+                       {
+                           "Name":  "Static check FeatureGraph",
+                           "Passed":  true
+                       }
+                   ],
+    "Errors":  [
+
+               ],
+    "PriorKnownFindings":  6,
+    "PriorKnownFindingSource":  "20261130_10_Step01Audit.json",
+    "KnownFindingsRechecked":  false,
+    "UnitTestsAdded":  false,
+    "PointerStateMachineExecuted":  false,
+    "ActualPickingExecuted":  false,
+    "ThemeEffectsOrPrefabExecuted":  false,
+    "UnityExecutedByAI":  false,
+    "NUnitExecutedByAI":  false,
+    "BuildExecutedByAI":  false,
+    "SceneOperationsByAI":  false,
+    "ManualWorkRequired":  false,
+    "Scope":  "Static geometry/reference arithmetic and document/status/source-preservation checks. Input event sequences, command 0/1 counts, subscriptions, feedback, schema v2 and actual visual/audio/prefab lifecycles are future acceptance requirements, not executed Unity behavior."
+}

@@ -21,7 +21,7 @@ Implementation Roadmap 영역에 존재하는 문서의 역할과 책임을 정�
 
 각 문서의 개발 단계는 Phase 1부터 시작하는 내부 작업 순서이다. 전체 단계 번호는 문서 번호 01~08을 따른다.
 
-Roadmap 01은 Phase 1(20261127)·Phase 2(20261129)·[Phase 3(20261130) 최종 대조](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)를 마쳐 완료했다. Roadmap 02의 [Phase 1 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_07_Roadmap02Phase01Plan.md)을 작성했고 다음은 Step 1 조사/정책 목록 정리이다. 실제 수행/구현은 미착수이다. 완료 범위는 최소 테마/기능 구성 기반·공통 미리보기/제작자 편집·실행 허용 경계이다. 실제 게임/진행 저장·이펙트/일반 UI·Object 교체 전체는 후속 책임이며 기존 GUID 6건은 열린 조사로 유지한다.
+Roadmap 01은 Phase 1~3의 [최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)를 마쳐 완료했다. Roadmap 02도 [Phase 1 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_19_Phase01Completion.md)에 따라 Step 1~9와 두 완료 조건을 완료했다. 콘텐츠/수치·구매/생산·입력/UI 정책 및 검증과 사용자 컴파일/전체 EditMode 1,198개 성공을 확인했다. [Phase 2 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/20261130_20_Roadmap02Phase02Plan.md)을 작성했고 다음은 Step 1 선행 조사/구현 계약 확정이다. Step 1~18과 T1~T4 별도 계획의 모든 실행 작업은 대기이며 구현과 동시에 Unit Test를 작성하고 정적 검증을 우선한다. 실제 명령/세션/UI·제품 지원 활성화·표현 T1~T4는 Phase 2, Android 검증은 Phase 3, 저장/오프라인은 Roadmap 03에 인계한다. Roadmap 02 전체는 미완료이고 기존 GUID 6건은 열린 조사로 유지한다. 현재 추가 필수 수동 작업은 없다.
 
 개발 인원·투입 시간·목표 일정은 정해지지 않았으므로 날짜와 소요 기간을 확정하지 않는다.
 

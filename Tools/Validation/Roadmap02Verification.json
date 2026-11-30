@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "suites": [
+    {"file":"PrototypePolicyValidatorTests.cs","roadmap":2,"phase":1,"step":6,"contract":"Actual prototype definition and alternate exact settings; schema/ID/reference/ranges/budget; detached immutable values and diagnostic paths. Unity execution pending."},
+    {"file":"PrototypePolicyMathTests.cs","roadmap":2,"phase":1,"step":6,"contract":"Reused exact price and cycle projections, fixed fractional expectations, split equivalence, large amounts and shared budget; no wallet/session command execution."},
+    {"file":"PrototypePolicyCodecTests.cs","roadmap":2,"phase":1,"step":6,"contract":"Reused strict JSON tokens/duplicate fields/depth, actual read-only policy supply and IO errors; no Apply, save writes or product registration."}
+  ]
+}
