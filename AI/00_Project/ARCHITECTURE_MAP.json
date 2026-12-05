@@ -69,7 +69,8 @@
                                               "MorakMorak.Core",
                                               "MorakMorak.Application",
                                               "MorakMorak.Infrastructure",
-                                              "MorakMorak.Presentation"
+                                              "MorakMorak.Presentation",
+                                              "MorakMorak.Bootstrap"
                                           ]
                        },
                        {
@@ -81,7 +82,9 @@
                                               "MorakMorak.Core",
                                               "MorakMorak.Application",
                                               "MorakMorak.Infrastructure",
-                                              "MorakMorak.Presentation"
+                                              "MorakMorak.Presentation",
+                                              "MorakMorak.Bootstrap",
+                                              "MorakMorak.Editor"
                                           ]
                        }
                    ],

@@ -4,9 +4,11 @@ using UnityEngine;
 
 namespace MorakMorak.Presentation
 {
-    public sealed class PreparedUnityThemeAssets : IPreparedThemeAssets
+    public sealed class PreparedUnityThemeAssets : IPreparedThemeAssetsV2
     {
-        private readonly ThemeAssetCatalog _catalog;
+        private readonly UnityEngine.Object _catalog;
+        private readonly System.Func<bool> _validity;
+        public ThemeAssetCatalogSnapshot Catalog { get; }
         private readonly bool _hasCatalog;
         private readonly Dictionary<string, UnityEngine.Object> _assets;
         private bool _disposed;
@@ -24,7 +26,7 @@ namespace MorakMorak.Presentation
         {
             get
             {
-                if (_disposed || _hasCatalog && _catalog == null)
+                if (_disposed || _hasCatalog && _catalog == null || _validity != null && !_validity())
                 {
                     return false;
                 }
@@ -41,13 +43,14 @@ namespace MorakMorak.Presentation
             }
         }
 
-        internal PreparedUnityThemeAssets(ThemeDefinitionSnapshot theme, ThemeAssetCatalog catalog, Dictionary<string, UnityEngine.Object> assets)
+        internal PreparedUnityThemeAssets(ThemeDefinitionSnapshot theme, UnityEngine.Object catalog, Dictionary<string, UnityEngine.Object> assets, ThemeAssetCatalogSnapshot descriptor = null, System.Func<bool> validity = null)
         {
             ThemeId = theme.ThemeId;
             ThemeRevision = theme.Revision;
             _catalog = catalog;
             _hasCatalog = catalog != null;
             _assets = new Dictionary<string, UnityEngine.Object>(assets, System.StringComparer.Ordinal);
+            Catalog = descriptor; _validity = validity;
         }
 
         public Sprite GetSprite(string role)
@@ -61,6 +64,8 @@ namespace MorakMorak.Presentation
             UnityEngine.Object asset;
             return IsValid && role != null && _assets.TryGetValue(role, out asset) ? asset as AudioClip : null;
         }
+        public UnityEngine.Object GetAsset(string role)
+        { UnityEngine.Object asset; return IsValid && role != null && _assets.TryGetValue(role, out asset) ? asset : null; }
 
         public void Dispose()
         {

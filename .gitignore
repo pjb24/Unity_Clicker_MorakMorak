@@ -127,3 +127,20 @@ InitTestScene*.unity*
 # Retired generated package; current-package.txt selects the retained package.
 /Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d/
 /Assets/MorakMorak/Generated/Presentation/package-5ca7844e2bc1e51d.meta
+
+# Local AI history and verbose execution output (durable phase evidence is kept).
+/.local/
+/AI/90_Tasks/**/*.json
+!/AI/90_Tasks/**/Evidence.json
+/AI/90_Tasks/**/*.ps1
+/AI/90_Tasks/**/*.js
+/AI/90_Tasks/**/*.txt
+# Completed Phase2 granular notes are local history; keep the plan/summary/reference.
+/AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/202612*
+
+# Local manual theme exports; source assets and licenses remain versioned.
+/Assets/MorakMorak/ThemeExports/
+/Assets/MorakMorak/ThemeExports.meta
+
+# Local one-off theme authoring trial (product themes live under Assets).
+/theme-0001-test.json

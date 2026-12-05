@@ -23,7 +23,7 @@ namespace MorakMorak.Tests.EditMode
         {
             if (!implemented)
             {
-                return ImplementedFeatureRegistry.CreateProductSupport();
+                return ImplementedFeatureRegistry.CreatePreviewSupport();
             }
 
             List<FeatureSupportInput.Registration> registrations = new List<FeatureSupportInput.Registration>();

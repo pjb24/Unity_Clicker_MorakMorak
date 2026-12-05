@@ -9,6 +9,7 @@ namespace MorakMorak.Core
     public sealed class NumericPolicy
     {
         private readonly NumericBudget _budget;
+        internal NumericBudget Budget { get { return _budget; } }
         private static readonly CultureInfo Culture = CultureInfo.InvariantCulture;
         public NumericPolicy(NumericBudget budget)
         {

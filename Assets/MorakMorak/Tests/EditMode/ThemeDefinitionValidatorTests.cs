@@ -59,7 +59,7 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(input.ContainsKey(field), Is.False);
         }
 
-        [TestCase("themeSchema", 2, "UnsupportedThemeSchema")]
+        [TestCase("themeSchema", 3, "UnsupportedThemeSchema")]
         [TestCase("themeSchema", true, "InvalidVersion")]
         [TestCase("themeSchema", "1", "InvalidVersion")]
         [TestCase("themeRevision", 0, "InvalidVersion")]

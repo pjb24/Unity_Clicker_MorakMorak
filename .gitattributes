@@ -172,3 +172,6 @@
 /Tools/Validation/Test-TimePolicy.ps1 text eol=crlf
 /Tools/Validation/Test-ValidationTools.ps1 text eol=crlf
 /Tools/Validation/ValidationPolicy.json text eol=crlf
+
+# Step 3 immutable package bytes include the updated identifier metadata.
+/Assets/MorakMorak/Generated/Presentation/package-dbc6d8170cff8511/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

@@ -111,3 +111,12 @@ Core의 순수 판정이다. 기능 의존 그래프와 어셈블리 참조 그�
 
 이 문서는 책임·경계·값 계약만 관리한다. 기능 동작은 관련 Feature 문서, 조합·상태 소유권·예정 어셈블리는 [Architecture](../00_Project/ARCHITECTURE.md)를 따른다. 작업 결과와 검증 증거는 Task에서 관리한다.
 
+
+## Phase 2 Step 6 실행 사전 검사
+
+FeatureConfigurationWorkspace.CheckFeature/CheckItem은 기존 ExecuteFeature/ExecuteItem과 같은 내부 검사를 재사용하는 부작용 없는 admission이다. 실제 핸들러 실행/게임 게시 영수증으로 승격하지 않는다. GameSession은 입력 전 admission과 실제 도메인 진입의 최종 Execute를 구분하고 같은 private Applied를 유지한다. 순서/진단·실패 보존과 테스트는 [Step 6 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다.
+## Step 8 제품 지원 revision 2
+
+ImplementedFeatureRegistry.CreateProductSupport는 FeatureConfiguration(0001)·Resource(0005)·TapResource(0006)·AutomaticProduction(0007)·AutomationPurchase(0008)의5개를 등록한다. 같은 제품 조립에서 private 구성 workspace·자원 조회·실제 Tap/Purchase/Tick과 실행 게이트를 연결한다. Conditions(0027)는 필수 Requested 기본값을 유지하지만 실제 공통 조건 서비스가 없어 NotImplemented로 남는다. 현재 네 기본 게임 기능의 정의된 의존성은 모두 지원하며, 미구현 Conditions 소비 기능은 활성화하지 않는다. 정의되지 않은 전역 차단이나 임의 AND/OR 조건 정책을 추가하지 않는다.
+
+CreatePreviewSupport는 revision1/빈 목록으로 고정하여 editor-demo package와 구성 제작자 미리보기에 제품 핸들러를 공급하지 않는다. 기존 미지원 테스트도 명시 preview 입력으로 격리했다. 제품 조립은 테스트 지원/등록 인수를 받지 않고 실제 제품 registry만 사용한다. [Step 8 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다.

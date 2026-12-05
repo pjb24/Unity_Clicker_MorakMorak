@@ -1,0 +1,263 @@
+{
+    "schemaVersion":  1,
+    "status":  "design-only",
+    "themeSchema":  2,
+    "catalogSchema":  2,
+    "packageSchema":  2,
+    "selectionSchema":  1,
+    "themeFields":  [
+                        "themeSchema",
+                        "themeId",
+                        "themeRevision",
+                        "roles"
+                    ],
+    "roleFields":  [
+                       "key",
+                       "kind",
+                       "value"
+                   ],
+    "catalogFields":  [
+                          "catalogSchema",
+                          "themeId",
+                          "themeRevision",
+                          "entries",
+                          "effectSettings"
+                      ],
+    "entryFields":  [
+                        "key",
+                        "kind",
+                        "reference",
+                        "dependencies"
+                    ],
+    "referenceFields":  [
+                            "guid",
+                            "fileId",
+                            "typeName",
+                            "sha256"
+                        ],
+    "effectFields":  [
+                         "key",
+                         "durationMs",
+                         "maxConcurrent",
+                         "space"
+                     ],
+    "roles":  [
+                  {
+                      "key":  "title",
+                      "kind":  "text",
+                      "required":  true,
+                      "since":  1
+                  },
+                  {
+                      "key":  "action-label",
+                      "kind":  "text",
+                      "required":  true,
+                      "since":  1
+                  },
+                  {
+                      "key":  "background",
+                      "kind":  "color",
+                      "required":  true,
+                      "since":  1
+                  },
+                  {
+                      "key":  "foreground",
+                      "kind":  "color",
+                      "required":  true,
+                      "since":  1
+                  },
+                  {
+                      "key":  "accent",
+                      "kind":  "color",
+                      "required":  true,
+                      "since":  1
+                  },
+                  {
+                      "key":  "action-icon",
+                      "kind":  "sprite",
+                      "required":  false,
+                      "since":  1
+                  },
+                  {
+                      "key":  "action-sound",
+                      "kind":  "audio",
+                      "required":  false,
+                      "since":  1
+                  },
+                  {
+                      "key":  "purchase-icon",
+                      "kind":  "sprite",
+                      "required":  false,
+                      "since":  2
+                  },
+                  {
+                      "key":  "purchase-sound",
+                      "kind":  "audio",
+                      "required":  false,
+                      "since":  2
+                  },
+                  {
+                      "key":  "tap-surface",
+                      "kind":  "ui-template",
+                      "required":  false,
+                      "since":  2
+                  },
+                  {
+                      "key":  "automation-row",
+                      "kind":  "ui-template",
+                      "required":  false,
+                      "since":  2
+                  },
+                  {
+                      "key":  "scene-decoration",
+                      "kind":  "object-prefab",
+                      "required":  false,
+                      "since":  2
+                  },
+                  {
+                      "key":  "tap-success-effect",
+                      "kind":  "effect-prefab",
+                      "required":  false,
+                      "since":  2
+                  },
+                  {
+                      "key":  "purchase-success-effect",
+                      "kind":  "effect-prefab",
+                      "required":  false,
+                      "since":  2
+                  }
+              ],
+    "types":  {
+                  "sprite":  "UnityEngine.Sprite",
+                  "audio":  "UnityEngine.AudioClip",
+                  "ui-template":  "UnityEngine.UIElements.VisualTreeAsset",
+                  "object-prefab":  "UnityEngine.GameObject",
+                  "effect-prefab":  "UnityEngine.GameObject"
+              },
+    "dependencyTypes":  {
+                            "sprite":  [
+                                           "UnityEngine.Texture2D"
+                                       ],
+                            "audio":  [
+
+                                      ],
+                            "ui-template":  [
+                                                "UnityEngine.UIElements.StyleSheet",
+                                                "UnityEngine.Sprite",
+                                                "UnityEngine.Texture2D"
+                                            ],
+                            "object-prefab":  [
+                                                  "UnityEngine.Material",
+                                                  "UnityEngine.Texture2D",
+                                                  "UnityEngine.Mesh",
+                                                  "UnityEngine.Sprite",
+                                                  "UnityEngine.GameObject"
+                                              ],
+                            "effect-prefab":  [
+                                                  "UnityEngine.Material",
+                                                  "UnityEngine.Texture2D",
+                                                  "UnityEngine.Mesh",
+                                                  "UnityEngine.Sprite",
+                                                  "UnityEngine.GameObject"
+                                              ]
+                        },
+    "uiElements":  [
+                       "UnityEngine.UIElements.VisualElement",
+                       "UnityEngine.UIElements.Label",
+                       "UnityEngine.UIElements.Image"
+                   ],
+    "prefabComponents":  [
+                             "UnityEngine.Transform",
+                             "UnityEngine.SpriteRenderer",
+                             "UnityEngine.MeshFilter",
+                             "UnityEngine.MeshRenderer",
+                             "UnityEngine.ParticleSystem",
+                             "UnityEngine.ParticleSystemRenderer"
+                         ],
+    "spaces":  [
+                   "panel-local",
+                   "anchor-local"
+               ],
+    "ports":  [
+                  "IPreparedThemeDecoration",
+                  "IThemeDecorationHost",
+                  "IThemeEffectOutput",
+                  "IThemeEffectLease"
+              ],
+    "limits":  {
+                   "themeCharacters":  65536,
+                   "themeBytes":  262144,
+                   "themeDepth":  8,
+                   "themeValueNodes":  4096,
+                   "v1Roles":  7,
+                   "v2Roles":  14,
+                   "catalogCharacters":  131072,
+                   "catalogBytes":  524288,
+                   "catalogDepth":  12,
+                   "catalogValueNodes":  16384,
+                   "catalogEntries":  64,
+                   "keyCharacters":  64,
+                   "textCharacters":  256,
+                   "entryDependencies":  16,
+                   "totalDependencies":  256,
+                   "styleSheetsPerTemplate":  4,
+                   "uiNodes":  128,
+                   "uiDepth":  8,
+                   "uiSourceBytes":  65536,
+                   "prefabObjects":  128,
+                   "prefabDepth":  8,
+                   "prefabComponents":  256,
+                   "renderers":  32,
+                   "materialSlots":  32,
+                   "particleSystems":  8,
+                   "particles":  512,
+                   "effectDurationMinMs":  1,
+                   "effectDurationMaxMs":  2000,
+                   "effectConcurrentPerRole":  8,
+                   "effectConcurrentPerView":  16,
+                   "manifestCharacters":  262144,
+                   "manifestBytes":  1048576,
+                   "manifestDepth":  8,
+                   "manifestValueNodes":  32768,
+                   "manifestEntries":  4096,
+                   "assetBytes":  16777216,
+                   "packageBytes":  67108864
+               },
+    "runtimeUiCreationAllowed":  false,
+    "runtimePoolGrowthAllowed":  false,
+    "liveThemeApplyAllowed":  false,
+    "implicitV1UpgradeAllowed":  false,
+    "unknownFieldsAllowed":  false,
+    "sharedOriginalDestructionAllowed":  false,
+    "manifestV2EntryFields":  [
+                                  "kind",
+                                  "key",
+                                  "sourcePath",
+                                  "sourceSha256",
+                                  "payloadPath",
+                                  "payloadSha256",
+                                  "documentSchema"
+                              ],
+    "manifestCatalogKind":  "theme-assets",
+    "uiRoot":  {
+                   "name":  "theme-decoration-root",
+                   "class":  "theme-decoration"
+               },
+    "uiAttributes":  [
+                         "name",
+                         "class",
+                         "picking-mode",
+                         "text",
+                         "enable-rich-text"
+                     ],
+    "readonlyUiBindings":  {
+                               "theme-action-label":  "UnityEngine.UIElements.Label",
+                               "theme-action-icon":  "UnityEngine.UIElements.Image",
+                               "theme-content-name":  "UnityEngine.UIElements.Label",
+                               "theme-owned-text":  "UnityEngine.UIElements.Label",
+                               "theme-price-text":  "UnityEngine.UIElements.Label",
+                               "theme-production-text":  "UnityEngine.UIElements.Label",
+                               "theme-reason-text":  "UnityEngine.UIElements.Label"
+                           },
+    "customShaderOrFontAllowed":  false
+}

@@ -38,7 +38,8 @@ namespace MorakMorak.Contracts
             List<ThemeRoleValue> references = new List<ThemeRoleValue>();
             foreach (ThemeRoleValue role in copy.Values)
             {
-                if (role.Kind == ThemeRoleKind.Sprite || role.Kind == ThemeRoleKind.Audio)
+                if (role.Kind == ThemeRoleKind.Sprite || role.Kind == ThemeRoleKind.Audio || role.Kind == ThemeRoleKind.UiTemplate
+                    || role.Kind == ThemeRoleKind.ObjectPrefab || role.Kind == ThemeRoleKind.EffectPrefab)
                 {
                     references.Add(role);
                 }

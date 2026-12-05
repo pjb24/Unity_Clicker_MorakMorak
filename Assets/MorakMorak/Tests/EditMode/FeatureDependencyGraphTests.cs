@@ -165,7 +165,7 @@ namespace MorakMorak.Tests.EditMode
         {
             FeatureCatalog catalog = Catalog();
             Dictionary<string, object> configuration = new Dictionary<string, object>{{"definitionSchema", 1}, {"gameId", "game-0001"}, {"contentRevision", 1}, {"themeId", "theme-0001"}, {"featureFlags", new object[0]}, {"contents", new object[0]}};
-            FeatureValidationResult<FeatureConfigurationSnapshot> selection = new FeatureConfigurationValidator(catalog).Validate(configuration, ImplementedFeatureRegistry.CreateProductSupport(), new FeatureItemRequirement[0], 1, 1);
+            FeatureValidationResult<FeatureConfigurationSnapshot> selection = new FeatureConfigurationValidator(catalog).Validate(configuration, ImplementedFeatureRegistry.CreatePreviewSupport(), new FeatureItemRequirement[0], 1, 1);
             Assert.That(selection.IsValid, Is.True);
             Assert.That(selection.Value.Features["feature-0005"].Requested, Is.False);
             Assert.That(selection.Value.Features["feature-0006"].Requested, Is.False);

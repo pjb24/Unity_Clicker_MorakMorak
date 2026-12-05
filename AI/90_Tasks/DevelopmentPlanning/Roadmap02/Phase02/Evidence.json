@@ -1,0 +1,1903 @@
+{
+  "schemaVersion": 1,
+  "roadmap": 2,
+  "phase": 2,
+  "status": "Complete",
+  "lastUpdated": "2026-12-05",
+  "summary": "Phase2 final acceptance evidence; repeated intermediate logs are local-only.",
+  "userVerification": {
+    "normalEditModeAttempted": 2117,
+    "normalEditModePassed": 2117,
+    "compilationSucceeded": true,
+    "unexpectedCompilationErrors": false,
+    "unexpectedCompilationWarnings": false,
+    "unexpectedTestErrors": false,
+    "unexpectedTestWarnings": false,
+    "toolbarConfirmed": true,
+    "normalGameplay": "Bound=True Blocked=False; tap/purchase/production observed",
+    "featureOff": "0006 tap refused;0008 purchase blocked;0007 dependent purchase blocked",
+    "editedPrice": "11 observed and spent11; original10 restored",
+    "discovered": "Not separately reported",
+    "skipped": "Not separately reported",
+    "userEditorVersion": "Not provided",
+    "xml": "Not provided; raw original report retained below",
+    "perMutationImmediateRestorePass": "Not separately reported; final whole suite verifies restored named cases"
+  },
+  "conditions": [
+    {
+      "id": "C1",
+      "condition": "탭→자원→구매→자동 생산 흐름",
+      "status": "SatisfiedWithinPhase2Scope",
+      "boundary": "Editor prototype and exact transition/session/lifetime contracts. No Android execution claim.",
+      "subrequirements": [
+        {
+          "id": "C1a",
+          "definition": [
+            "AI/03_Features/TapResource.md",
+            "AI/03_Features/AutomationPurchase.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md"
+          ],
+          "productCall": "PrototypeProductComposition → SessionLifecycleBinding → GameSession.Tap/Purchase/Tick → transitions → Publish",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/PrototypeProductCompositionTests.cs",
+          "testMethod": "ProductTapPurchaseAndTick_ReachDomainExactlyThroughTheComposedBinding",
+          "assertions": "9탭 부족구매 거절,10번째 탭 후 구매:잔액0/보유1/다음가격12.1000ms Tick 뒤 잔액1·TapCount10·ProductionAcquired1·PurchaseSpent10·revision12."
+        },
+        {
+          "id": "C1b",
+          "definition": [
+            "AI/03_Features/AutomaticProduction.md",
+            "AI/03_Features/AutomationPurchase.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md"
+          ],
+          "productCall": "GameSession.Input/Settle → AutomationPurchaseTransition → AutomaticProductionTransition",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/AutomaticProductionTransitionTests.cs",
+          "testMethod": "PurchaseBetweenSegments_PreservesKindProgressAndPaysAllUnitsAtNextBoundary",
+          "assertions": "진행2/5에 추가구매해도 남은3/5에서2개 생산,그룹1/수량2/진행0/완료unit-cycle2.다음2/5는 미지급·진행2/5."
+        },
+        {
+          "id": "C1c",
+          "definition": [
+            "AI/03_Features/AutomaticProduction.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md"
+          ],
+          "productCall": "GameSession candidate → AutomaticProductionTransition → 성공시에만 Publish",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/AutomaticProductionTransitionTests.cs",
+          "testMethod": "LaterGroupOverflow_DiscardsWholeCandidateAndCanRetryExactPrefix",
+          "assertions": "4096자리 후속 생산 후보가 duration2에서 NumericLimitExceeded:입력 잔액/앞선 진행/receipt보존.같은prefix를1/2로 재시도하면 성공·head-consumed1/2."
+        },
+        {
+          "id": "C1d",
+          "definition": [
+            "AI/03_Features/AutomaticProduction.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md"
+          ],
+          "productCall": "SessionLifecycleHost → SessionLifecycleBinding → GameSessionLifecycle → GameSession",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/GameSessionLifecycleTests.cs",
+          "testMethod": "SuspendResume_ExcludesWallAndBackgroundCounterButRetainsRunningPrefix",
+          "assertions": "400ms Suspend·중복Suspend/Tick은 clock 추가읽기 없음.중단 탭 거절,복귀 wall100초 제외/미지급.다음 유효 구간만 합산해 simulation1/잔액1."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "condition": "부족 구매·상하단 정보 UI 오처리 없음",
+      "status": "SatisfiedWithinPhase2Scope",
+      "boundary": "Exact affordability, input/scroll/capture contracts and previously reported real UI checks; no exhaustive device/resolution claim.",
+      "subrequirements": [
+        {
+          "id": "C2a",
+          "definition": [
+            "AI/03_Features/AutomationPurchase.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md"
+          ],
+          "productCall": "GameSession.Purchase → PrototypePolicyMath.Price → AutomationPurchaseTransition",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/AutomationPurchaseTransitionTests.cs",
+          "testMethod": "ExactBoundary_RejectsOnlyShortage",
+          "assertions": "index2가격72/5:14399/1000 거절,72/5 성공 잔액0,14401/1000 성공 잔액1/1000.원본 잔액/index보존."
+        },
+        {
+          "id": "C2b",
+          "definition": [
+            "AI/03_Features/AutomationPurchase.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md"
+          ],
+          "productCall": "GameSession.ReadGameplay → PlayerGameplayView.Render → Controller.Refresh;입력은gesture",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/PlayerGameplayControllerTests.cs",
+          "testMethod": "UnityTree_RenderUsesExactAffordabilityAndNeverSendsAnInput",
+          "assertions": "가격1001/100·잔액10이면 표시가10이어도 구매 비활성.Refresh는 root동일.탭 후 활성·구매 뒤 잔액99/100/다시 비활성."
+        },
+        {
+          "id": "C2c",
+          "definition": [
+            "AI/03_Features/TapResource.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md"
+          ],
+          "productCall": "PlayerGameplayView pointer capture → PlayerGameplayController.Up → gesture lock",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/PlayerGameplayControllerTests.cs",
+          "testMethod": "CapturedScrollViewportUp_ReleasesTheFirstPointerLockBeforeTheNextTap",
+          "assertions": "정보영역 Down·Scroll viewport/content capture의 Up 뒤 UpCount1/잔액0.다음 새 탭 잔액1/UpCount2.두 capture 변형."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "condition": "기능 On/Off가 실제 입력/구매/생산 제어",
+      "status": "SatisfiedWithinPhase2Scope",
+      "boundary": "User tap/purchase Off and dependent purchase block under production Off; owned-production suppression established by executed tests, not by idle UI with zero ownership.",
+      "subrequirements": [
+        {
+          "id": "C3a",
+          "definition": [
+            "AI/03_Features/TapResource.md",
+            "AI/03_Features/AutomationPurchase.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md",
+            "AI/02_Systems/FeatureAvailability.md",
+            "AI/02_Systems/GameConfiguration.md"
+          ],
+          "productCall": "ProductComposition → implemented support/config → GameSession.Check/ExecuteFeature/Item",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/PrototypeProductCompositionTests.cs",
+          "testMethod": "ExplicitOff_PreservesRequestedFlagsAndBlocksItsActualCommand",
+          "assertions": "0005/0006 Off 탭,0007/0008 Off 구매가 FeatureUnavailable.clock읽기/root불변.Requested=false/Supported=true/Available=false."
+        },
+        {
+          "id": "C3b",
+          "definition": [
+            "AI/03_Features/AutomaticProduction.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md",
+            "AI/02_Systems/FeatureAvailability.md",
+            "AI/02_Systems/GameConfiguration.md"
+          ],
+          "productCall": "GameSession.Observe/Advance → production gate → time-only settlement",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/GameSessionTimeTests.cs",
+          "testMethod": "ProductionOff_AdvancesTimeWithoutPayingOrChangingProgress",
+          "assertions": "보유1/production=false에서0→2000ms 뒤 simulation2,생산수입0/진행0."
+        },
+        {
+          "id": "C3c",
+          "definition": [
+            "AI/03_Features/TapResource.md",
+            "AI/03_Features/AutomationPurchase.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md",
+            "AI/02_Systems/FeatureAvailability.md",
+            "AI/02_Systems/GameConfiguration.md"
+          ],
+          "productCall": "GameSession.Input → availability reject → observation/handler 이전 반환",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/GameSessionTests.cs",
+          "testMethod": "BlockedInput_StopsBeforeObservationAndNumericHandler",
+          "assertions": "tap/purchase/resource/item 차단에서 FeatureUnavailable 또는 FeatureItemUnavailable,sourceReads0/NumericBudget.Operations0/root동일."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "condition": "T1~T4 필수 구현/Editor 증거 확보",
+      "status": "SatisfiedWithinPhase2Scope",
+      "boundary": "Step13 authoring, Step14 lifetime/contracts and Step15 actual supply/T4 completion; same assets/configuration restored, Editor help/layout changes observed or statically verified.",
+      "subrequirements": [
+        {
+          "id": "C4a",
+          "definition": [
+            "AI/03_Features/AutomationPurchase.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md"
+          ],
+          "productCall": "Policy authoring → validate/roundtrip → file store → product policy reader",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/PrototypePolicyAuthoringTests.cs",
+          "testMethod": "EditValidateSaveReopen_UsesExactChangedSettingsAndRetainsOtherFields",
+          "assertions": "base25·growthRatio3/2·production2/3·periodSeconds3/2 저장 후 index2가격225/4,입력/레이아웃12/384 보존,reopen revision/다른 자동화가격100 보존."
+        },
+        {
+          "id": "C4b",
+          "definition": [
+            "AI/03_Features/AutomationPurchase.md",
+            "AI/02_Systems/GameSession.md",
+            "AI/02_Systems/GamePresentation.md",
+            "AI/00_Project/ThemeSchemaV2.md"
+          ],
+          "productCall": "PlayerGameplayHost → PlayerThemeMediaLoader → sealed catalog/PlayerGameplayPresentation → prepared slots/lifetime",
+          "testSource": "Assets/MorakMorak/Tests/EditMode/PlayerActualThemeCompositionTests.cs",
+          "testMethod": "ActualPurchase_RejectsInsufficientBalanceThenRoutesExactlyOneOwnedUnitToItsContentEffect",
+          "assertions": "Warm/Cool 실제 공급에서 부족구매 거절,같은Controller 준비탭,보유1 단건구매/해당content effect.준비sequence 중복 수정 후 사용자8개 성공."
+        }
+      ]
+    }
+  ],
+  "faultExperiments": [
+    {
+      "id": "P2UnaffordablePriceClamp",
+      "test": "MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.ExactBoundary_RejectsOnlyShortage",
+      "caseSelector": "balance=\"14399/1000\", succeeds=false",
+      "intendedAssertion": {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ConfigurationTestData.cs",
+        "Sha256": "43b1d2802d3431e52258a7f7006aba2a3f57065e13ea786ad5944e10466a902f",
+        "Text": "Assert.That(result.IsValid, Is.False);"
+      },
+      "status": "Observed intended assertion failure"
+    },
+    {
+      "id": "P2PriceUsesZeroIndex",
+      "test": "MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.RepeatedPurchases_UseCurrentIndexAndCommitAllFactsTogether",
+      "caseSelector": "단일[Test]의두번째구매",
+      "intendedAssertion": {
+        "Path": "Assets/MorakMorak/Tests/EditMode/AutomationPurchaseTransitionTests.cs",
+        "Sha256": "7f0e7a7f420c20f0d33c96e139eabda4da031cd8f17a6e86b280f634d53a8019",
+        "Text": "Assert.That(candidate.Spent.ToString(), Is.EqualTo(cost));"
+      },
+      "status": "Observed intended assertion failure"
+    },
+    {
+      "id": "P2ResetSharedProgress",
+      "test": "MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.AdditionalPurchase_JoinsTheExistingKindCycleWithoutPayout",
+      "caseSelector": "progress=\"2/5\"",
+      "intendedAssertion": {
+        "Path": "Assets/MorakMorak/Tests/EditMode/AutomationPurchaseTransitionTests.cs",
+        "Sha256": "7f0e7a7f420c20f0d33c96e139eabda4da031cd8f17a6e86b280f634d53a8019",
+        "Text": "Assert.That(groups[0].Progress, Is.EqualTo(GameplayTransitionTestData.N(progress)));"
+      },
+      "status": "Observed intended assertion failure"
+    },
+    {
+      "id": "P2DropExactCyclePayout",
+      "test": "MorakMorak.Tests.EditMode.AutomaticProductionTransitionTests.ExactCycleBoundaryAndLongInterval_UseQuotientAndRemainder",
+      "caseSelector": "duration=\"1\", amount=\"1/1\", progress=\"0/1\", smallCycles=1",
+      "intendedAssertion": {
+        "Path": "Assets/MorakMorak/Tests/EditMode/AutomaticProductionTransitionTests.cs",
+        "Sha256": "c83c3a3d3a8dded704ee40958cea50c528b4080d9d591095321cdd68bc96ea54",
+        "Text": "Assert.That(result.Gameplay.Acquired.ToString(), Is.EqualTo(amount));"
+      },
+      "status": "Observed intended assertion failure"
+    },
+    {
+      "id": "P2PublishFailedCandidate",
+      "test": "MorakMorak.Tests.EditMode.GameSessionTests.SharedBudgetFailureBeforePublication_LeavesRootAndNotificationsUntouched",
+      "caseSelector": "단일[Test]의target.Tap(0,limited)",
+      "intendedAssertion": {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameSessionTests.cs",
+        "Sha256": "56ed0ba0f3458020bd9d53a19c72e8db567753291ba9ded2450abd672dae9d2e",
+        "Text": "Assert.That(target.Session.Current, Is.SameAs(before));"
+      },
+      "status": "Observed intended assertion failure"
+    },
+    {
+      "id": "P2IgnoreTapFeatureGate",
+      "test": "MorakMorak.Tests.EditMode.GameSessionTests.BlockedInput_StopsBeforeObservationAndNumericHandler",
+      "caseSelector": "kind=\"tap\"",
+      "intendedAssertion": {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameSessionTestData.cs",
+        "Sha256": "6eb9a99104bbd5118383b878b26bb76b1f816ba43c04a71a60e3c5b1b7d0089f",
+        "Text": "Assert.That(result.IsSuccessful, Is.False);"
+      },
+      "status": "Observed intended assertion failure"
+    },
+    {
+      "id": "P2AllowDuplicateSequence",
+      "test": "MorakMorak.Tests.EditMode.GameSessionTests.FailedAdmittedCommand_ConsumesSequenceButAllowsExplicitNewSequenceRetry",
+      "caseSelector": "단일[Test]의부족구매0직후Tap(0)",
+      "intendedAssertion": {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameSessionTestData.cs",
+        "Sha256": "6eb9a99104bbd5118383b878b26bb76b1f816ba43c04a71a60e3c5b1b7d0089f",
+        "Text": "Assert.That(result.IsSuccessful, Is.False);"
+      },
+      "status": "Observed intended assertion failure"
+    },
+    {
+      "id": "P2LoseDecorationCurrent",
+      "test": "MorakMorak.Tests.EditMode.ThemeDecorationCoordinatorTests.PublicationFailurePreservesPhysicalAndLogicalCurrentAndSkippedGenerationIsSafe",
+      "caseSelector": "throws=false",
+      "intendedAssertion": {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeDecorationCoordinatorTests.cs",
+        "Sha256": "d9b6b0f5f2773e492b5dff8de66686484537af340cd4def00e39113084be13b1",
+        "Text": "Assert.That(_coordinator.Current, Is.SameAs(old));"
+      },
+      "status": "Observed intended assertion failure"
+    }
+  ],
+  "rawUserFaultAndFinalTestReport": "P2UnaffordablePriceClamp\n```\nExactBoundary_RejectsOnlyShortage(\"14399/1000\",False,\"0\") (0.054s)\n---\n  Expected: False\n  But was:  True\n\n---\nat MorakMorak.Tests.EditMode.ConfigurationTestData.Error[T] (MorakMorak.Contracts.FeatureValidationResult`1[T] result, System.String code) [0x00001] in Assets\\MorakMorak\\Tests\\EditMode\\ConfigurationTestData.cs:76\nat MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.ExactBoundary_RejectsOnlyShortage (System.String balance, System.Boolean succeeds, System.String remaining) [0x00093] in Assets\\MorakMorak\\Tests\\EditMode\\AutomationPurchaseTransitionTests.cs:66\n```\n\nP2PriceUsesZeroIndex\n```\nRepeatedPurchases_UseCurrentIndexAndCommitAllFactsTogether (0.011s)\n---\n  String lengths are both 4. Strings differ at index 1.\n  Expected: \"12/1\"\n  But was:  \"10/1\"\n  ------------^\n\n---\nat MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.RepeatedPurchases_UseCurrentIndexAndCommitAllFactsTogether () [0x000b1] in Assets\\MorakMorak\\Tests\\EditMode\\AutomationPurchaseTransitionTests.cs:21\n```\n\nP2ResetSharedProgress\n```\nAdditionalPurchase_JoinsTheExistingKindCycleWithoutPayout(\"2/5\") (0.014s)\n---\n  Expected: <2/5>\n  But was:  <0/1>\n\n---\nat MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.AdditionalPurchase_JoinsTheExistingKindCycleWithoutPayout (System.String progress) [0x000a2] in Assets\\MorakMorak\\Tests\\EditMode\\AutomationPurchaseTransitionTests.cs:119\n```\n\n```\nAdditionalPurchase_JoinsTheExistingKindCycleWithoutPayout(\"999/1000\") (0.011s)\n---\n  Expected: <999/1000>\n  But was:  <0/1>\n\n---\nat MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.AdditionalPurchase_JoinsTheExistingKindCycleWithoutPayout (System.String progress) [0x000a2] in Assets\\MorakMorak\\Tests\\EditMode\\AutomationPurchaseTransitionTests.cs:119\n```\n\nP2DropExactCyclePayout\n```\nExactCycleBoundaryAndLongInterval_UseQuotientAndRemainder(\"1\",\"1/1\",\"0/1\",1) (0.009s)\n---\n  String lengths are both 3. Strings differ at index 0.\n  Expected: \"1/1\"\n  But was:  \"0/1\"\n  -----------^\n\n---\nat MorakMorak.Tests.EditMode.AutomaticProductionTransitionTests.ExactCycleBoundaryAndLongInterval_UseQuotientAndRemainder (System.String duration, System.String amount, System.String progress, System.Int32 smallCycles) [0x00050] in Assets\\MorakMorak\\Tests\\EditMode\\AutomaticProductionTransitionTests.cs:20\n```\n\n```\nExactCycleBoundaryAndLongInterval_UseQuotientAndRemainder(\"1000000000000000000000000000000\",\"1000000000000000000000000000000/1\",\"0/1\",0) (0.006s)\n---\n  Expected string length 33 but was 3. Strings differ at index 0.\n  Expected: \"1000000000000000000000000000000/1\"\n  But was:  \"0/1\"\n  -----------^\n\n---\nat MorakMorak.Tests.EditMode.AutomaticProductionTransitionTests.ExactCycleBoundaryAndLongInterval_UseQuotientAndRemainder (System.String duration, System.String amount, System.String progress, System.Int32 smallCycles) [0x00050] in Assets\\MorakMorak\\Tests\\EditMode\\AutomaticProductionTransitionTests.cs:20\n```\n\nP2PublishFailedCandidate\n```\nSharedBudgetFailureBeforePublication_LeavesRootAndNotificationsUntouched (0.070s)\n---\n  Expected: same as <MorakMorak.Contracts.SessionReadSnapshot>\n  But was:  <MorakMorak.Contracts.SessionReadSnapshot>\n\n---\nat MorakMorak.Tests.EditMode.GameSessionTests.SharedBudgetFailureBeforePublication_LeavesRootAndNotificationsUntouched () [0x000cc] in Assets\\MorakMorak\\Tests\\EditMode\\GameSessionTests.cs:189\n```\n\nP2IgnoreTapFeatureGate\n```\nBlockedInput_StopsBeforeObservationAndNumericHandler(\"tap\") (0.092s)\n---\n  Expected: False\n  But was:  True\n\n---\nat MorakMorak.Tests.EditMode.GameSessionTestData.Error (MorakMorak.Contracts.GameSessionResult result, System.String code) [0x00001] in Assets\\MorakMorak\\Tests\\EditMode\\GameSessionTestData.cs:70\nat MorakMorak.Tests.EditMode.GameSessionTests.BlockedInput_StopsBeforeObservationAndNumericHandler (System.String kind) [0x0009b] in Assets\\MorakMorak\\Tests\\EditMode\\GameSessionTests.cs:67\n```\n\n```\nBlockedInput_StopsBeforeObservationAndNumericHandler(\"resource\") (0.007s)\n---\n  Expected: False\n  But was:  True\n\n---\nat MorakMorak.Tests.EditMode.GameSessionTestData.Error (MorakMorak.Contracts.GameSessionResult result, System.String code) [0x00001] in Assets\\MorakMorak\\Tests\\EditMode\\GameSessionTestData.cs:70\nat MorakMorak.Tests.EditMode.GameSessionTests.BlockedInput_StopsBeforeObservationAndNumericHandler (System.String kind) [0x0009b] in Assets\\MorakMorak\\Tests\\EditMode\\GameSessionTests.cs:67\n```\n\nP2AllowDuplicateSequence\n```\nFailedAdmittedCommand_ConsumesSequenceButAllowsExplicitNewSequenceRetry (0.015s)\n---\n  Expected: False\n  But was:  True\n\n---\nat MorakMorak.Tests.EditMode.GameSessionTestData.Error (MorakMorak.Contracts.GameSessionResult result, System.String code) [0x00001] in Assets\\MorakMorak\\Tests\\EditMode\\GameSessionTestData.cs:70\nat MorakMorak.Tests.EditMode.GameSessionTests.FailedAdmittedCommand_ConsumesSequenceButAllowsExplicitNewSequenceRetry () [0x0002c] in Assets\\MorakMorak\\Tests\\EditMode\\GameSessionTests.cs:97\n```\n\nP2LoseDecorationCurrent\n```\nPublicationFailurePreservesPhysicalAndLogicalCurrentAndSkippedGenerationIsSafe(False) (0.084s)\n---\n  Expected: same as <MorakMorak.Application.PreparedThemeDecoration>\n  But was:  null\n\n---\nat MorakMorak.Tests.EditMode.ThemeDecorationCoordinatorTests.PublicationFailurePreservesPhysicalAndLogicalCurrentAndSkippedGenerationIsSafe (System.Boolean throws) [0x00042] in Assets\\MorakMorak\\Tests\\EditMode\\ThemeDecorationCoordinatorTests.cs:194\n```\n\n`MorakMorak → Feature Tests → Mutation Tools` 창에서 `현재 상태 확인 / 목록 다시 읽기`와 `원본으로 복원` 버튼은 스크롤되는 대상에서 제외하고 스크롤하여도 항상 상단부에 보여지도록 배치한다.\n- 결함을 적용했다가 복원할 때마다 아래, 위로 이동하는 것이 불편하다.\n\n---\n\n결함 테스트 종료 후 복원하여\n\n1. Unity Script Compilation 성공함.\n2. Unity Script Compilation에 대한 예상치 못한 Error와 Warning 없음을 확인함.\n3. Edit Mode 테스트 2117개 시도 및 성공함.\n4. Edit Mode 테스트 관련한 예상치 못한 Error와 Warning 없음을 확인함.",
+  "sourceSnapshot": {
+    "sourceAndAssemblyFiles": [
+      {
+        "Path": "Assets/MorakMorak/Editor/FeatureConfigurationWindow.cs",
+        "Sha256": "50cbd6e54b964f39222e63e6ba2112b1a9c4dc63ae02b3019913a3c129822ab0"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/FeatureMutationWindow.cs",
+        "Sha256": "93a3a98705404d2767a1ab808d0bcc43c5e0ff211aa5ae4abd5ff9fcbe7ac61b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/MorakMorak.Editor.asmdef",
+        "Sha256": "d38cfda13589b7d857785c0a9d694d7c6783c4fcf849e24acbf79eff6117a22a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/PlayerGameplayHostEditor.cs",
+        "Sha256": "c2aab66e2351726e895d8d7b64e6f8520864374d2209eae5bc05faf9af2fdd15"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/PolicyMutationMenu.cs",
+        "Sha256": "3e85177bdf563d3e8237768e58a74dacc0aaa64de58e77890431e1329bb92acf"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/PresentationAuthoringWindow.cs",
+        "Sha256": "b314dc03192405ee4454f6511f4a0043ddac1a7d09d632f44eaf2235ec254549"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/PresentationPackageV2Exporter.cs",
+        "Sha256": "a8879b43806fa44d92a31d1587f990352bc9b7f1abce775cca199da09f82fc04"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/PresentationPreviewWindow.cs",
+        "Sha256": "21103ec1d44eb3484448e10f5cc6cfc2df58a49a6ba4d419608988e448c4fd8c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/PrototypePolicyWindow.cs",
+        "Sha256": "5caf1e85020479d691dda31971ccc8afaf6f95dc947a4e06a0e1e593af4fbf85"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/PrototypeProductTools.cs",
+        "Sha256": "6d599bd5773c8cc206052b9e2e63562b27eba02fc9b89ecb25c9ee8fbd14634e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/PrototypeThemeSupplyAuthoring.cs",
+        "Sha256": "b1548c3619e9a8f8aba02fac1ad03b37c39049c3ee786a8f90982489954be5c1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/ThemeAssetCatalogV2Editor.cs",
+        "Sha256": "f6fee5268bbe925aa2f38b1c6cd6fe1f2a65591e754ae453076c33b53722b0ed"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/ThemeCatalogV2SourceChanges.cs",
+        "Sha256": "597151136404096a214a6f9d4afb5555b12a48a29f13d2fea22a4bc9411135a7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/ThemeCatalogV2Validation.cs",
+        "Sha256": "f359b4875107f8111a397231444e17841022b9652c5faf874e90c0cfc0f94651"
+      },
+      {
+        "Path": "Assets/MorakMorak/Editor/ThemeDocumentWindow.cs",
+        "Sha256": "f5eab74eadb4bdfedd0c8548c0c6d9bb06667b10407b2a7014095425501345e1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/AppliedFeatureConfiguration.cs",
+        "Sha256": "2a1747b7ce321cadb58e66f327c3b5682a4aa001963cba68301a4b7470b5ba2d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/AppliedPresentationComposition.cs",
+        "Sha256": "443689f14020b721289852b009ae77bba1bdf109fbcc6ab7734186dc9ddfae2c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ClockCaptureState.cs",
+        "Sha256": "0b413d97643719cb03a9d782ed82a0939fd2416ca12765e13e6b1f58ae140f21"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ConfigurationBundleIdentity.cs",
+        "Sha256": "bab9c98b07909eb6be2cc8422c1e8256bde902d83969b74a5ff0d0a903a63064"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ConfigurationRepository.cs",
+        "Sha256": "1542213d1825b4d97a5ec5b4f7ff0fbd1b8703b4f1420104453fd1f161def7db"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ConfigurationRestoreContext.cs",
+        "Sha256": "60bec51416a5a4b8bf6e59933a070e40db0b51abd3ad959264b4750a15b95da5"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ConfigurationRevisionRules.cs",
+        "Sha256": "69cbc552e693c7f10310c001e60558cba6a325ef9dbde8956313bb9205217666"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/FeatureConfigurationEditorModel.cs",
+        "Sha256": "94d2877ac31a853a52b702a6aefdffab0c85ef99c09d24d25583833b572b7244"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/FeatureConfigurationRow.cs",
+        "Sha256": "83003262092daecad1822737083cb866caeb43116f784108c7c940f1cff0c773"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/FeatureConfigurationWorkspace.cs",
+        "Sha256": "f40c169dab38239af4caa30abccc4ef8010c99da3385abf9e29f0d1371cb4431"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/GameSession.cs",
+        "Sha256": "30090539523c3ccec1f6042fe2bf5b14f99bb9d2c56e03d439e7581371987903"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/GameSessionLifecycle.cs",
+        "Sha256": "40e751e7e259998498b71056df6e0ecd301cd4e8fc05b231f52a50c5b85ab75e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ISessionBindingHost.cs",
+        "Sha256": "65eb9dfc15e1949ebcb4c8229f3ed9cb3e10e59d5d3bd34cb4953686d05a1e84"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/MorakMorak.Application.asmdef",
+        "Sha256": "fb0723c3441f5b2dfee7fc6de6d8ddeb2daa3164eeed734196cd38bc5f11560e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PendingTimeState.cs",
+        "Sha256": "7bdda5e7f9a583f099676e9f732a0ba7f7e89a595f4fb5971bbc185ea604375e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PreparedFeatureConfiguration.cs",
+        "Sha256": "a8fcdfa2c0a22fa910d4d57d549ccd9c2cef36e0fcbb60421d1b1a46b055ba1b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PreparedPresentationComposition.cs",
+        "Sha256": "9e20a79f5eb4b57859972ae9f210eef3838b0e61b71fcaa75a3b683a190f17b8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PreparedPresentationPackage.cs",
+        "Sha256": "0f08fc67807b1a99255025eb82a5cb7f6d77277701bf81d375f2d3aba9a940f3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PreparedPresentationResources.cs",
+        "Sha256": "5773d33c3a9c14166fb1c2a3b4f5a3e5033ac824e7fff092854bd92ebf442bc9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PreparedThemeDecoration.cs",
+        "Sha256": "a3af5ed32d1d8f589bf227c425b35e8d7582bcab54c97133b84c336083d339e4"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PresentationCompositionDraft.cs",
+        "Sha256": "e5db80ecd3c7dc3dcb0c64bc302d36a720a8844d94dd4435722c6be28d64a283"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PresentationCompositionWorkspace.cs",
+        "Sha256": "33b55797892a0ff47d34afeec73ae64ff43a1ef0662bbc8186dc0de3334fea41"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PresentationDisplayPlan.cs",
+        "Sha256": "15b28d8e529560043ff94d2cdaa9858142e7ef195d1941acb78b0c431c891863"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PresentationDocumentEditorModel.cs",
+        "Sha256": "10e1a1139962dc8ab882a43a77d5fc955fd27aac715d5b6fbcfafe0dae59dbdc"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PresentationPackageLoader.cs",
+        "Sha256": "f9dc763baf1c386f571c8b25600f285a005ca58807c7187dac2dde4e32add394"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PresentationPreviewController.cs",
+        "Sha256": "f4350ed0587dd4edd32b7f6a3cad22891252950ca87a214ce97ef97d9ba34c86"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PrototypeGameDefinitionLoader.cs",
+        "Sha256": "0c06aab1853bebe5b323aa5d239383deba622b9dcdcb7594b08f2c65a8ffbaf6"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/PrototypePolicyEditorModel.cs",
+        "Sha256": "c2229520bd27609ff2f69d286e9402c1b29b16304dd427a398ce67b99d9b0156"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/SessionBindingInput.cs",
+        "Sha256": "c3a3dddaae531a64b7a829695251e0b39c244123a41bc0ee4120f98cefbf25c2"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/SessionLifecycleBinding.cs",
+        "Sha256": "c3a3fdf9a08e2d5c00787965a792cebb1f90de82ab75c6dac3d38429c881a842"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/SessionSnapshot.cs",
+        "Sha256": "4ba3a3565778f04b842b6a5f24608e929e02bdb1415a550e4c5ec627077731fc"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeDecorationCoordinator.cs",
+        "Sha256": "bd1b8f3e51c2b723c16dcc00652d6e3fd3e3a0463016b5c3e72d0739997cb888"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeDecorationLifetime.cs",
+        "Sha256": "40cbf652792e1edb3dd8c397fd8430d7e7e461bf919bb53c0de718dbd5223e6f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeDecorationRequest.cs",
+        "Sha256": "050ff4a4cb026b471422f13fd7ed7b9f84ac93834e0ad72920e288cfe42141c6"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeDecorationRequestState.cs",
+        "Sha256": "d9cbaae8bfea4707611236f282762007228cf0a8b3ae0709c703b9177c4f2b42"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeDocumentWorkspace.cs",
+        "Sha256": "6a164860c5658671d88895f5e966eebf2d1d74005b580850d835c6539afea83b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeEffectCoordinator.cs",
+        "Sha256": "905449365a5294582e5b600c55f67e394cd7a23c562d84bc995a1a377c080dfa"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeEffectLease.cs",
+        "Sha256": "962e2008b918d7857122c9dbb33c5cc80e57f1713297103a1f0ff098f0f9e3af"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeEffectLeaseState.cs",
+        "Sha256": "b72a23a45a6c5cfd41afe332d30a3c9535744116a5455eb86b4ee7db62ba1c51"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Application/ThemeEffectLifetime.cs",
+        "Sha256": "e1d937befb52c561a67f9ba09daec7110508d6cfa22b28cb84a8ece9bb4a3339"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Bootstrap/MorakMorak.Bootstrap.asmdef",
+        "Sha256": "3db2329d7887f0070b9ac464b51bfe121d3fc65d0a5522c6e1431370adf6a7a9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs",
+        "Sha256": "e1ab771fafa6f1b3076b3e4cd4d6ef4ab31abf81db90c450c846cefab2b83d2a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Bootstrap/PlayerThemeMediaLoader.cs",
+        "Sha256": "1badcaa6500aff8f7fe3fedc7d22f30e7d69af7c3add055aeff02534f334c858"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Bootstrap/PrototypeGameBootstrap.cs",
+        "Sha256": "7a9e7f125cb7f5f65598891327911ccc34aae4e239fe99a563dd96af1c0757ba"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Bootstrap/PrototypeProductComposition.cs",
+        "Sha256": "e1feeefd1c5393ba8506f919db52d5788bd8f1f67988b55482cd866747843f7c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Bootstrap/PrototypeProductController.cs",
+        "Sha256": "49c9b0696d60bd92164756877674cf99aec34053fe7cfe58ed08831bde29b464"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Bootstrap/SessionLifecycleHost.cs",
+        "Sha256": "12932330266fbb11a9610419a4880f41e4508a6fdefb19666ba04c44721db2e3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/AutomationFacts.cs",
+        "Sha256": "57fbc067261077545d9a12161c7a0934b0d456cc271a38eb3db5118e589ab2bc"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/AutomationQuery.cs",
+        "Sha256": "80d04224c1afc7dde90066915bbfcab7bca11a7a09196503decf1d29af54c3a7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/AutomationState.cs",
+        "Sha256": "0e344607385c1641f07131db018219b5bb4ffa5cded51748b3054f514e754272"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ConfigurationDraft.cs",
+        "Sha256": "ba709d2ab2671af5a40f8e91b2f7cb957d65063e105149eb98e9aff94e975ae3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ConfigurationFileSnapshot.cs",
+        "Sha256": "008bbfef46ac6755d56be4e4d9d3888697ecef513d38405346104e6c40e91121"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ConfigurationJsonNumber.cs",
+        "Sha256": "521b46de1a4724c8489809c70eba465601330d83248dfb5a853eca872eea09ff"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ConfigurationLifetime.cs",
+        "Sha256": "3609aa788de662f3d0a657b8d696c31c8f2238594b2dbadac6690ae3aaada38f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/DerivedPresentationSnapshot.cs",
+        "Sha256": "c47bc34c3adeb1046f766deefc055c3164dedaaa61dbdf3e75f32c6e40834d3b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ExactValue.cs",
+        "Sha256": "41a1cb816c9d925d8cf9ebc2b0f42abafc4543f0515d9977fc5cfe7e755076dd"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FactDelta.cs",
+        "Sha256": "926f0551059d9a66419af9a33f63a8174a43aac293adf388e77ca06a39862321"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FactSnapshot.cs",
+        "Sha256": "ab142c40ae8a802d746b00d4831da85eaa92bdd58fc67daf5fbfb8fa4bd9edf0"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureAvailabilitySnapshot.cs",
+        "Sha256": "da6b3fbef8827083f11f2f5af0a0fd0057f1b298c6f50e7248560972f99aad31"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureAvailabilityState.cs",
+        "Sha256": "72c3ed5b3d5aca435ef9ecb057656a680e8a194384fa0b0a0b3c32cb5de90ff6"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureBlockReason.cs",
+        "Sha256": "cb1dda9edf4b667ccbc6b21e81f0f880e95d1519555940cc2a0696774663948c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureBlockReasonKind.cs",
+        "Sha256": "3bc711b9d01b55c9bea7621d236228b5bc5de236ef76fdcb2dc17d7e0285c478"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureConfigurationSnapshot.cs",
+        "Sha256": "a392031644dded64c1551ac40022f01291db86fc09fb9c906b1e11c466087f6c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureDefinition.cs",
+        "Sha256": "217b5189dc81cf935b6a2cf4785ca8105ff384070e8a757220e1fd441498374f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureDependency.cs",
+        "Sha256": "3e68e276d3d738f770bcfdafcb49d2585f38b9fcf8c5b14cb6371221a8328920"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureDiagnostic.cs",
+        "Sha256": "69b9378de30aeaf0bd302bb7711356e124d207fe38d780644c5e08e28fccc394"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureEvaluationStamp.cs",
+        "Sha256": "2ab50dd45642a4ea9978501b8d6dded3d3e358f438e340693c58a20d48547b3b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureExecutionReceipt.cs",
+        "Sha256": "f02dd1fe54ce57c662643e295527a6659d971a251ef85be7433ab5646912c240"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureItemAvailabilityState.cs",
+        "Sha256": "4e407b39044a079fb715de5460897c6e4dc3d630a2b5bc16d799df66df0c2d2f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureItemRequirement.cs",
+        "Sha256": "8513a738a6bd992bef4a4595a55deaf981be6ee102f7c612f466e3a05fb4b616"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeaturePathSet.cs",
+        "Sha256": "7bd23c865fb2a2b8181d8ca21d9a406cb23c52e31d4f9adb3453fae61c843bff"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureRequirementKind.cs",
+        "Sha256": "48abfa89b35b7a6f6cb0cce81ffc1d5856a46260046fccc94d714cf737737909"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureRevisionStamp.cs",
+        "Sha256": "17e77de41370ac116a9fc6a976d7130d9a74757022e8cd586146a8b9dfd00e32"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureSelection.cs",
+        "Sha256": "b477906f6cfa8ad484b19913f686425d4b3af5e7a57ac935b514a85b814c65ab"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureSupportInput.cs",
+        "Sha256": "5770d331ee6efc303fcd1d1c1f90f3711f3e3528a8ff0fe555b32d512a9cab1d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/FeatureValidationResult.cs",
+        "Sha256": "1e3478a17b02b369ac8926046566f61d0ec3aaec787f5e7f574e431e72f74b5f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameplayFact.cs",
+        "Sha256": "50c586156ae625ea2b80779776cfb5e4780784b4fec8af7d43fc10ad379477ab"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameplayFactKind.cs",
+        "Sha256": "24930ce763ea06919a856ecc3249fe0c48cda614c927d45a420f36bdc3e03680"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameplayQuerySnapshot.cs",
+        "Sha256": "16f8c8ba3bc8a64f98ef0c03ce6b136d5d77456b0f0639c3e3681dd5162797cf"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameplaySnapshot.cs",
+        "Sha256": "7abf11cbb20ad61efb26a1c64d04b2bbfcdccf332cdbafec2afada9554a3b250"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameplayStamp.cs",
+        "Sha256": "0782f16237a0d8bd5821be6dde6c7f3e307e96ff6dfc441ea1ba85699788a88a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameplayStateLimits.cs",
+        "Sha256": "7b28eeaadfe138d72b012e0b8b7b2110571f1304dfef013fbe961bdc2bc8e4fb"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameplayTimeRoute.cs",
+        "Sha256": "5d39b648e602280a89a35e42bb46131c5d23f466a56aa29cfae6085f558e057d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameplayTimeSegment.cs",
+        "Sha256": "c65e8807e64120ef66e01affbbf45413cda77bf99e02fb6415d394e46a0ace7c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameSessionResult.cs",
+        "Sha256": "b89114f5f1914be30289dd9484fcc8f65f0b6c4aa261e2bd16cb3ebed0878d96"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameStateSnapshot.cs",
+        "Sha256": "e893db1081e1dbd2a53a18a4a511bf8d81f50cb474561973ecc7da3fec05fead"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/GameTransitionCandidate.cs",
+        "Sha256": "4dd6903c1defba40bf58a04f54ec170b04632598798720638f7193469f023d34"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IClockSource.cs",
+        "Sha256": "b5b01a1bea350a488ce68804c46889af16cc8a630c22df45e8ea38b99a03dd1d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IConfigurationCodec.cs",
+        "Sha256": "ae8f0f6c4d40d868834a13b42e2846089dea7874b727522f042adbe0fc380ff7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IConfigurationStore.cs",
+        "Sha256": "22926bde1da208b47cb39bad36cbdca40c6f17fce17d46732495f19353efb6c8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IGameplayQuerySource.cs",
+        "Sha256": "181d44e9947d2b32cfbdc2ea7eecf22cd0db7177cd5c0fc218b7e5e28671a512"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IMonotonicClockSource.cs",
+        "Sha256": "5d3023380332c7b15d217fdfc7e13a4de96c1472bd0a615b5c5f80caf174d23a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPreparedPresentationView.cs",
+        "Sha256": "db16d7ab9c6041c4c3676f7f21b1b89205ebeb2f693c3ddb22a2497950eee28d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPreparedThemeAssets.cs",
+        "Sha256": "2ed9103f9689d4929cd83d073674862df9de9539fe4641b2e14209d8f366b592"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPreparedThemeAssetsV2.cs",
+        "Sha256": "de00d255c2f01d2e028652d656777894928feff6361836dfeb5852869ce6a449"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPreparedThemeDecoration.cs",
+        "Sha256": "85091c2e7b4129507a6de5cabffd95f2016271e03d326675e2609ffd672688ef"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPresentationDataCodec.cs",
+        "Sha256": "75bef9e71e208e8b287d159d999ad9061e99cc691085e74a75c172b413a86e48"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPresentationPackageSource.cs",
+        "Sha256": "6f7d0a51eb28c2ef5e0ea0b353efda9ffcb89fd532b8c923c044cc09f71e1ad7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPresentationViewFactory.cs",
+        "Sha256": "15aa191df476f86c517e1d3bb38581e02a3fbfb4408bd75d89f41804b789ebaa"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPrototypePolicyCodec.cs",
+        "Sha256": "3961067db8ad776dbc38bd542d3af560d8753f39aa5203d1b7d6d8430c301da2"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IPrototypePolicySource.cs",
+        "Sha256": "37380710fb2d588b3b14bb5dce678c743cad7baf108c111a96debc770381dad2"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IRawConfigurationStore.cs",
+        "Sha256": "3e3d354850bc3846c6a124610bb1e324e18639d92bb863d0417a8dafcb04c3e8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IThemeAssetResolver.cs",
+        "Sha256": "36063f7fe252663c821f0e1ff9040e3a3a6f30a90796c25d218e45c9e6573e64"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IThemeDecorationHost.cs",
+        "Sha256": "c67caa57d1ee13848e7f1a709734d04b00a81ca4001ee30e07ded293025eb838"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IThemeEffectLease.cs",
+        "Sha256": "01285e16ec9f69f16c15cda7e220d65bef1f292d293f90db16b84e560ed9d7cc"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/IThemeEffectOutput.cs",
+        "Sha256": "30510e60e3e946aa3f65fbf167e46b22f1cd662a4838334e9e566a105c3cc53b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/MonotonicClockSample.cs",
+        "Sha256": "afc24d59e98325e19fb5bf35814610f86dd3d95a60cbef56cace5ae91eeb2221"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/MorakMorak.Contracts.asmdef",
+        "Sha256": "d80a9be0184e56f9c5c3cb287ac5711d7feb569d165cbdb7e96f7d5ea18080fb"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/NumericBudget.cs",
+        "Sha256": "2fceafcbe781b7c11124e9533656a389ed4581c1530c2e3306ffb5839a443880"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PolicyException.cs",
+        "Sha256": "e3f9293b8e499c674313f6e2fea2374a2a6dd73d82afe8094d48e00e5c1251b9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PresentationDataLimits.cs",
+        "Sha256": "a18872f81b16cab6dda3209a6a69799c6eb1ae3b9102319c072b7c3f0ddd18c1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PresentationDocumentKind.cs",
+        "Sha256": "4f0dd2d5d9ae7b999d894e683593808466ca8ca9cdd0b352061cb65253a05363"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PresentationPackageEntry.cs",
+        "Sha256": "87e458cf8e796c891e294f6fe4690fc0b9d82e6210f508acb1d2e2c2285b4cd9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PresentationPackageFile.cs",
+        "Sha256": "5ecc704951124170899c0720a9a35c4b74571e6f3c2a2545dd28f02959f0aa49"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PresentationPackageManifest.cs",
+        "Sha256": "d527a46de9de5dee94afc9e9387178d1da2153adc0f71c82a0ec68182bc7e68e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PresentationRelativePath.cs",
+        "Sha256": "acefcaa05a85cbc0679394e873d59085638dfc35abd32e4a898062844b0df3c4"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ProductionAdvanceCommand.cs",
+        "Sha256": "bc36a1851843993e4de9210d4e331ca9f9964fd7726fe601aef69f1b7b581fa9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ProductionGroup.cs",
+        "Sha256": "cc2478a22d4dceb2f5e8dc8841062f7ef80e1829e0cc771c9ba37bf1abac0db1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ProductionTransitionCandidate.cs",
+        "Sha256": "de9adbf09393d5ed812df904383118c7046c4dc6839290f5899e4f1bb1ad0050"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PrototypeGameDefinition.cs",
+        "Sha256": "61ad90d039cbf2a87626d2767705379889650dfa14fd24bc1746174722be7f63"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PrototypePolicyDocument.cs",
+        "Sha256": "0b475433d877d2d3e760b83c135839ca6f8d828bfedf4674c8e09706887d6a23"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PrototypePolicyEditRow.cs",
+        "Sha256": "b09f197049b41da20897a5bd350081c77f624bedee362d3c7b5e49721f17d885"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PrototypePolicyLimits.cs",
+        "Sha256": "b286d154ea69c9c9598f0f4bb7cc66b0d948fbd3c5420b56695f782dc923b681"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PrototypePolicySnapshot.cs",
+        "Sha256": "c38086d900fe1e7eb2a8053ee869dc0c5259cbb33de6513545cfdf088a5825c2"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PrototypeProductionProjection.cs",
+        "Sha256": "085780931ef4507b85e178939671482252088c2e604c4e258bb28c83e8fe45d9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/PurchaseAutomationCommand.cs",
+        "Sha256": "1c924293bc48e6a4bad1b92f69c7c274647ca3e96c2d34bb9450d704a4af06e7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/SessionInputToken.cs",
+        "Sha256": "2eb30f39f6c9021273067578d8d5945299236477569af0174d448e89ba1b24bf"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/SessionLifecycleSnapshot.cs",
+        "Sha256": "97fbf15342e35b3f785c8dde579e5d269011ad7d58057380573d2179a40331b5"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/SessionReadSnapshot.cs",
+        "Sha256": "d65da0b45e0c693092dee726be24fdb4fe46a8c863aa2652e9bebb6f94756321"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/SessionTimeState.cs",
+        "Sha256": "443706e7b51869013ff8d6eb987b0be4290bf41c06595d74a3aaccfb244e8b40"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/TapCommand.cs",
+        "Sha256": "1acec8e4028d0306d3e2831c3c4b5aaac6756687ad9b6f2414e81dbcf3c040b9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeAssetCatalogSnapshot.cs",
+        "Sha256": "1c7832fc78e9504b89606358df1983b5369f973b3579edffa7d2cd16812483b2"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeDefinitionSnapshot.cs",
+        "Sha256": "4ab8b6fe5c4f48c690dd0d9a27ccae3dabca51db653a567425443e4be24421fb"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeEffectRequest.cs",
+        "Sha256": "3a976b0c46d0651ac7d9fa7f9ca0628e9a48bbeb9017eff97f3c316f8d8d6d02"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemePresentationState.cs",
+        "Sha256": "d296a7e36c408ac3457c8222ec3d43d269b67a0a414d27b9499fd9b6bdb91d42"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeRgba.cs",
+        "Sha256": "a5997fb5a0bc6e4c5946d1ea0754e2f1430407105f0d4abf26bbc56f1586d4cd"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeRoleKind.cs",
+        "Sha256": "30a33269873a8bb3941169f6349b9f798f4c374def5fa2f07f7e5e9f7c231306"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeRoleValue.cs",
+        "Sha256": "dfeeabd173b65f282050ea4c215f86cb13e03f4da5a164c02f2725b8472b6889"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeSelectionMode.cs",
+        "Sha256": "963d776bb1e667cea9c94101adb5d501e4cc16189fb20ad4ccc3497b91066152"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeSelectionSnapshot.cs",
+        "Sha256": "7b2e8b4e5cad3e50d8ff7efee94416ad1ccef153b619aab96da3b31358336fe6"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/ThemeV2Limits.cs",
+        "Sha256": "bf5d3d9bc29b878f3d334015b29c14304b1d8f8ef817d042a2893f3dd1d95af3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Contracts/UtcBoundarySample.cs",
+        "Sha256": "74ae29454677bd07bda51d6d2ffc2d7ca5c04fe9a2ed837a8515ad44c77885f0"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/AutomaticProductionTransition.cs",
+        "Sha256": "58b29595a48256fc24aa233e6aded1dde0ecfe20c1c372713a44cf98f59dfa01"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/AutomationPurchaseTransition.cs",
+        "Sha256": "217625cfd899c1e30184f583beb7d01de81877325e98cc844579921b049512d8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/DefinitionValueBudget.cs",
+        "Sha256": "18692d5b9ce80442e20229582de44046d88cac8d05a45a13d9d0c648a369153e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
+        "Sha256": "44cf61a23e8432f00c070b252d531cb9170e7406f1880a7cab722587a4cd5443"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/FeatureCatalog.cs",
+        "Sha256": "5f3fce4ccb339283e55141c7b81048aa17d3607c7ed16c30d4d9f82fe8277977"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/FeatureConfigurationValidator.cs",
+        "Sha256": "675330977291d75c51676b74ca2430b57b826a751585e64f86b9f9101b95e4a4"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/FeatureDependencyGraph.cs",
+        "Sha256": "104adf67e9b7d858df7765eb3ed42dd27108d100bc0e79542aaac3b66b106be6"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/FeatureGraphLimits.cs",
+        "Sha256": "22ca57dd16314a53eca68f55caf6a50b16429374c990777291b8b4d557ff81fb"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/FeatureInputReader.cs",
+        "Sha256": "f24a876c4282d7a24daf0ccd33634f5d5658f49cb9400c5f306434aa1032f84e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/FeatureItemRequirementBuilder.cs",
+        "Sha256": "66cfb3e58e16e9cb31a74dd59ee620560759c9d626b348ac96e87be5358f981f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/GameplayModelRules.cs",
+        "Sha256": "63a46eea29db32d9840b9f6e1a3214ff8d8cd521c6a31c127cfbeb305951ebf9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/GameplayQuery.cs",
+        "Sha256": "3f38c346d4d8994f02a1477277dc440435893423121dd38dceaefcbb875bbe7f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/GameplayStateValidator.cs",
+        "Sha256": "70613fe59089df13dbc0c711ed5db1e7394216762fb57652c006493dc6591dbe"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/GameplayTransitionRules.cs",
+        "Sha256": "8f2ff2f64eadb0950b8bab7f73f2d2eb878ce59efe490c1aade7bb6c606cca41"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/IdentifierCatalog.cs",
+        "Sha256": "0eb14cb5f10464201603bd818dd8e33ce0914d4d8ff188cab70be9e2baaa4da2"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/IdentifierPolicy.cs",
+        "Sha256": "80162bfa62eab697cf4beaa14b95d5248b47d4582b09d79314d53d3ef7903fa7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ImplementedFeatureRegistry.cs",
+        "Sha256": "2d1e2c62538bb1d424936123f775bc15ce0fa80afb67ae5b6146c95884195444"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/MorakMorak.Core.asmdef",
+        "Sha256": "9e1055f36db37fc0b35778f28ff8ee454be126a8ccfba52852d0fe111b5c0826"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/NumericPolicy.cs",
+        "Sha256": "88bb2b2b981bb5768950e38cac1dc16e4479f610aaece97fa312f19183590f4d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/PresentationPackageValidator.cs",
+        "Sha256": "88d5ec3197f479d0a736bb0fcdfd1f0eaf000ed447c102f007ce62359247d586"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ProductGameRegistry.cs",
+        "Sha256": "97a9a8c3c71959943002e6326465128b87aa01f1e935618911c579c75145669d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ProgressRecordModel.cs",
+        "Sha256": "6cff47d6a1264ffda53a0d27661e3b5f0669ffab5ce81a606c744ccf1276f7fa"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/PrototypeGameDefinitionValidator.cs",
+        "Sha256": "37cb6162b1da9d8e6f723765968049c515c473b9c7ed904d97be81a6b69f289d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/PrototypePolicyIdentity.cs",
+        "Sha256": "cc0d38465d899dc67ed1c469af21b0be605f0af26cdafd55f132afee7f59ef03"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/PrototypePolicyMath.cs",
+        "Sha256": "753646298b506cc31f9d4dad5bd010ae6410b640e4181616e7898448e205439b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/PrototypePolicyValidator.cs",
+        "Sha256": "cd0d9b1d955f182f0b11b90cbc9e9962112ba938365b33468e1760373d531673"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/SessionTimeModel.cs",
+        "Sha256": "c84c1ba04d3c17ba987cb47666e5be229e3a4d8277f7a8c2a1e1464e45642586"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/TapResourceTransition.cs",
+        "Sha256": "7c6d0304e327c3268a7450adaa170eb7925290cb9285f5c7a88695d709552411"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ThemeAssetCatalogValidator.cs",
+        "Sha256": "eecbd19c8fd09429d92944eab06c51a268021d0867098955b8fb4458fa30d44e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ThemeCatalog.cs",
+        "Sha256": "1b00d3e976550c9fc2f738a95974b03d267a4821d156957c91273e22ee5eb8ef"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ThemeDefinitionValidator.cs",
+        "Sha256": "99d3bfa8bb2daa98d0f04fa8525ddce0305205f14bacee9bcd19854a80d4f05a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ThemeSelectionResolver.cs",
+        "Sha256": "5e3a0fa430d85034dcb5c96825d5bef81c91003e1c628ff3e9af57e73ae1f474"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ThemeSelectionValidator.cs",
+        "Sha256": "48de302fdd8db7980ddcce57018c71bb04a7c95c2936d27ae27d474f1db4aefb"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ThemeValidationLimits.cs",
+        "Sha256": "e87684e718fc8ceb4a6c004f1de2f494be5cf01a1de230de082245f91bead67a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ThemeValueReader.cs",
+        "Sha256": "71c2bf9a25e7c23202339eb7a419318180a4ce4e4c047502a22576943bdf9d0b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/TimePolicy.cs",
+        "Sha256": "769a0c480e7b812e33492e6aebdde0173537d09a685e68897d2bc8528e455345"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/ConfigurationFileStore.cs",
+        "Sha256": "b6fcf8001d8c08fe86fc3b4c02792ea4d14c9d2436b0e08d9c0c2c07a6f023b6"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/ConfigurationJsonCodec.cs",
+        "Sha256": "3e7c5058d8a5a3e630891094dadf85f5de654755b836264f5b20b2066248b0d6"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/MorakMorak.Infrastructure.asmdef",
+        "Sha256": "24d1ba9caf787bcf706036a1fbb290593446eaecd841d715b2a28fd829f0bb13"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/NumericSavePolicy.cs",
+        "Sha256": "df08277d19b21969f1526720efb193d3f3a1de0fe2901a2838fbcb06dbc01cb9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/PresentationDataCodec.cs",
+        "Sha256": "e505650228afc39c8126fefb403d8f1989bfdc6b2cc4d90578e8e0c166f821ea"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/PresentationPackageFileSource.cs",
+        "Sha256": "ea2fa5d35dd427ad615378995f9883be944dec8f4612465492aedfa5d68a3519"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/PresentationPackageOverlaySource.cs",
+        "Sha256": "2aceadcac08ef8dfaa834938bc4151c9bda75f088b1e6fbae99095665ba844ee"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/PrototypePolicyFileReader.cs",
+        "Sha256": "74fd536f505ad1cd43ee6ac25af554a8f84d132927fb1029133abc37edcf07f9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/PrototypePolicyJsonCodec.cs",
+        "Sha256": "567001747aa67024691000a418a693f22efd53d540305ab8dea4142243021fba"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/StopwatchClockSource.cs",
+        "Sha256": "a2df034730f852539c34d618e0668ba494bc1f38bc2892d7e7639b7ebfff2af7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Infrastructure/StrictJson.cs",
+        "Sha256": "1e5ef46a636b090d4c6e2712611a127c113631671ce7349fe780d39fd4abcf78"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/AudioSourcePresentationFeedback.cs",
+        "Sha256": "b626dbdbcfbe7200f339d2edd42f3dfc23f78d8b0b8e188a79e839622b357883"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/IPlayerThemeEffectFeedback.cs",
+        "Sha256": "f00b6006215a5a34d70e7d354e8af8b9539820879f7eee259b51c09a9b681296"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/IUnityPresentationFeedback.cs",
+        "Sha256": "8667ece102131eb46ae40331552d423e3ace6ba7aac5f1bc34455600590bf221"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/IUnityPresentationFeedbackFactory.cs",
+        "Sha256": "c8da4a0d1d173f27fb90a04816e7a2fc2a2572a030760c5b908cf19ba19f712f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/MorakMorak.Presentation.asmdef",
+        "Sha256": "8aa483b05ad56bac462362ff13e5c8adab3f22d2defbd73e80c7c01cbdcf259b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/NumberFormatter.cs",
+        "Sha256": "27244e4f4e2cec9a04e44be943096eeb687536f464457a201240a81f5aabc6b4"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerEffectPosition.cs",
+        "Sha256": "eb2531f27022db9502a693c270e7f2fe61b04f5e4997fa3482948469d2affd94"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerGameplayController.cs",
+        "Sha256": "6ae9bd55a62677710f4bc2fcd0fb775931f5abea99ef3b981d4b8762b93f3c0f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerGameplayPresentation.cs",
+        "Sha256": "a64964a3d4685925194309c92b5baacc8b0d7fb93915882ee7468d676f43c53b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerGameplayView.cs",
+        "Sha256": "d228f727c686e46ab1a49e3b9304e05de342d4392fe0f7ec0314e221001db1d0"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerLayout.cs",
+        "Sha256": "dfbe99135af09074bceaaad10856d64f89aa29a4e317327bcad89790e8984f33"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerPointerModel.cs",
+        "Sha256": "b685104a068af687dcf26c6b923f0d7a5db7a7f9b0288db5fc27e2a6578bcb52"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerPresentationBindings.cs",
+        "Sha256": "d91226119f63c8e3df1d2565b9789916858097dd1bccfd35bf441a7019cdff40"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerPresentationLifetime.cs",
+        "Sha256": "dd35111137cc0e3ea28c5d0e820b261ac20dd530e706c6b4f404edc60ff8b3c8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerPresentationPreparer.cs",
+        "Sha256": "cd5df039d6f1dbda174645f29ac24943f7f5ac8e6eeea9e8ea0ef75620297321"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerThemeMedia.cs",
+        "Sha256": "8561f8859b5874796237e6133a70273efa8abbea811678741fe0000a6057f1d8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PlayerThemeSource.cs",
+        "Sha256": "ce86d1fdb328b24a2c18ff4db43db3154e079cfb8c13b66b24600c29dab71304"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PreparedPlayerPresentation.cs",
+        "Sha256": "8ec536b07400e0da4aaeef5727694575740c3700c19fd346090b69370499b606"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PreparedUnityThemeAssets.cs",
+        "Sha256": "5778f916b4fff976f1a10dd35ccd61f4c256037fd9c1b6aea1bfa730e6230b86"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/PrototypePolicyTextAssetSource.cs",
+        "Sha256": "0795ddd1b2802146c2309f3c31b4726f1d64d5debb925c1d1474a03273cd47b8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/TextAssetPackageSource.cs",
+        "Sha256": "716b0926cb615ea8b54be9762ad76f6414849a8ac58f6a843490415e70e88af4"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/ThemeAssetCatalog.cs",
+        "Sha256": "a6cd9df3810bfc6abeff6d9f1e186d774912fc07f2316a16c64cef5ad107e528"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/ThemeAssetCatalogV2.cs",
+        "Sha256": "b3f6a2c8a65add3bd6bc84f03c56b73947b07af4c4587b10c14cd249bef0eb88"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/ThemePrefabRules.cs",
+        "Sha256": "f55c07400096ac8a2b7da6519119521f5a0a14688573151e4da1633823b9bc97"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/UnityAnchorThemeEffectOutput.cs",
+        "Sha256": "8c48bd8a13e67608929e71d81d18a2cdfd679a6d4ece5de2df7ffb569eccd0e5"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/UnityPresentationViewFactory.cs",
+        "Sha256": "a0f623d1027398e85e269475903b9ad9c303d38dc745cd5f957dde6d25c5ebd0"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/UnityThemeAssetResolver.cs",
+        "Sha256": "2eaff93e99659add47c15d75e419000c1bc574fe748b9d1185abc2df0925dfd7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/UnityThemeDecorationHost.cs",
+        "Sha256": "c3fcd0cae8250416dd50a159b929b0172dd75ab703a2e68f116d391db8432fd5"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/UnityThemeEffectOutput.cs",
+        "Sha256": "09595723c6c32772b5c3b7ed20a219112363e764dc90414aa65b476cf3084fe3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/UnityThemeObjectDecorationHost.cs",
+        "Sha256": "4095588e3b9cf849aec56d5a8b283dc538f0b9658d9defa55aec46da502e6329"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/UnityThemeUiDecorationHost.cs",
+        "Sha256": "500d3da67ee188e6d2f8968db054059c4411318e1ed9d1946355ffd5b3762ad1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Presentation/VersionedUnityThemeAssetResolver.cs",
+        "Sha256": "8d703caa4ba03f6bb5a38ab9888744b63497637891d6a344cd15abdeacd4f627"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/AutomaticProductionTransitionTests.cs",
+        "Sha256": "c83c3a3d3a8dded704ee40958cea50c528b4080d9d591095321cdd68bc96ea54"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/AutomationPurchaseTransitionTests.cs",
+        "Sha256": "7f0e7a7f420c20f0d33c96e139eabda4da031cd8f17a6e86b280f634d53a8019"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ConfigurationAdmissionTests.cs",
+        "Sha256": "b2dcb0bdf6adc61ef163e779c939050b24e8dc5bf9fa42d320d15847decbd3ed"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ConfigurationJsonCodecTests.cs",
+        "Sha256": "e95b17f69b40ae572f2377126c54c84f704d9a5235fc9c7cb759c8d364474645"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ConfigurationStorageTests.cs",
+        "Sha256": "fe72fc28753c1ed8d00e1268a55e086b167eee7babf8289f0d0984525ea47bf1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ConfigurationTestData.cs",
+        "Sha256": "43b1d2802d3431e52258a7f7006aba2a3f57065e13ea786ad5944e10466a902f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/DemoPresentationDataTests.cs",
+        "Sha256": "1af611d753ebf24553e36bfd01d3bd0d0992aff100f6e80cd69eb7aeeedbf1a9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/FailurePreservationTests.cs",
+        "Sha256": "249b6baac5527d7f5ef8ef33b039c9d1b3d7066794a795d7376e60e5a70bc0a9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/FeatureAvailabilityEvaluatorTests.cs",
+        "Sha256": "0ca1943f165c1cdb0e9c3a452688aa38ab0e89fd0a4fb27a64e50810fd74d5ca"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/FeatureConfigurationEditorModelTests.cs",
+        "Sha256": "b5d5455550ec21a5f9f78424efbc41653d67871700ba1942f44e77d692d7f5b8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/FeatureConfigurationTests.cs",
+        "Sha256": "296d367b85f719f554a75ab7c709e6e6b44dd75a6e55df96307e560f6d1f12f8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/FeatureConfigurationWorkspaceTests.cs",
+        "Sha256": "665b56f5c6e329ff694b594b72b7f1813e71a1f40becac89ea1414efc65efc4b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/FeatureDependencyGraphTests.cs",
+        "Sha256": "cb1fa23210c1bbf7765e16f2bf08dbb0c306cd70906a84d73e3866b8a80cee28"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/FeatureItemAvailabilityTests.cs",
+        "Sha256": "fd8c36eab8e75f7d19da0c99b038820d712e8fe8fa56c2f603ca77861e4d1ae0"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/FixtureJson.cs",
+        "Sha256": "49e15bd08a8e4aa971bad6bef28aa749180a1d145666855bbb3b0def146bb3ee"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameplayModelTestData.cs",
+        "Sha256": "500b243eb84709e467e7b657dae075a16511ec6cd5c002bcf1f7bb31a5a0370d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameplayQueryTests.cs",
+        "Sha256": "117c4f10b7ea2ae8ed1787bf96a150e174c71ad716c544a4823d91f1e4154029"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameplayStateTests.cs",
+        "Sha256": "a6e2b558fb9906b493742a931bfae331576f5c046c2d9579cd1f467d3cd6e697"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameplayTransitionTestData.cs",
+        "Sha256": "c47d9f5e489f2f8747d6d71e4fa252676487876330df2f3c7fd35fd449ccfc53"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameplayValidationMemoTests.cs",
+        "Sha256": "d76580f76d4864de42241291cd7d0b6ea01d8e0b05c46c92d1b2f1692aef2253"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameSessionLifecycleTests.cs",
+        "Sha256": "1455251cdd2bc9a7165bb72ff747cb2e20b9c64dd857d3fe5d7a4215b97de3b1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameSessionTestData.cs",
+        "Sha256": "6eb9a99104bbd5118383b878b26bb76b1f816ba43c04a71a60e3c5b1b7d0089f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameSessionTests.cs",
+        "Sha256": "56ed0ba0f3458020bd9d53a19c72e8db567753291ba9ded2450abd672dae9d2e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/GameSessionTimeTests.cs",
+        "Sha256": "e6bdcafa2d684ec391d5784fec5222a41e7b7399715b0748dec7c72ae1450af3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/IdentifierPolicyTests.cs",
+        "Sha256": "1163a09cc4a8814ae0f125ca7c94817cc9cdb973192bfc0efd25ff3b21feb272"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/LifecycleTestData.cs",
+        "Sha256": "8dad31f52402f9139df95c547c82728360d6d7d259e4e02ecbb86be59946fd43"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/MorakMorak.Tests.EditMode.asmdef",
+        "Sha256": "8f16e6e973b7da166604d34da34d5e3d72e992620f68d0d661e7159c23a1b092"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/NumericPolicyTests.cs",
+        "Sha256": "48873b4f9989f2348b5be5f39f80fa685417f60424b436e36967353ddba61bfc"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/Phase03RegressionTests.cs",
+        "Sha256": "72f58dbb60df35db45f39c43333247638b48f29ee868f00159bc61bff46f52c1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerActualThemeCompositionTests.cs",
+        "Sha256": "95fb3d8bc4806654bf6d0694aed28eabdebc8325de13686d302e4a2b2e997e8e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerGameplayControllerTests.cs",
+        "Sha256": "407a214ffdec00211459037e4b32c4e46761090caa577ae64b5da5632c04e23a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerGameplayHostBindingTests.cs",
+        "Sha256": "1a0fb4e1330b91832f940168488414c5e4ed36640969419d81b29f0e82cb0890"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerGameplayPresentationTests.cs",
+        "Sha256": "fec8669ce894f0945bb6d3f45ba75ed57a0b6e8d83b66c27b02f97e5112761aa"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerLayoutTests.cs",
+        "Sha256": "37b1eaefbca5b59a25b130cca92178088c8d5b556571148864d491f8a8237125"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerPointerModelTests.cs",
+        "Sha256": "baf5048827a706ae17146b974dd3da4024c0f512db6d8c40a69a99fb7d1d6830"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerPresentationBindingsTests.cs",
+        "Sha256": "e61a67956871b8a46a90c2dbecf442d74bc18c4c9b4e835ce95f3fcea43e9448"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerPresentationCancellationIntegrationTests.cs",
+        "Sha256": "d301952e0d422c01cd734f6849d0d0d18a4ad613ba5d99e598a3b3adcf399d59"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerPresentationLifetimeTests.cs",
+        "Sha256": "80cb79f00af88664d412a2590015212e872a55cda7d79acbe74d6689de3583c9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerPresentationPreparationTests.cs",
+        "Sha256": "3b132e76af0b45d495c72a3c4febdc4f5407b00c1d9797c26541451d64d60bca"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerPresentationResourceIntegrationTests.cs",
+        "Sha256": "2463e362be5c5e5a366026c8277fb4a17338591a60ad678e02a4d7f4ea185eae"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerThemeDecorationAssetsTests.cs",
+        "Sha256": "f09826c3d1c3fa21c2019a420ac5dbfc247b42b35b848e42322c632c83698c0b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerThemeEffectAssetsTests.cs",
+        "Sha256": "32ca2d665ac9dc9061033d21f564802c004cfc43dd30822055d5ff27de67bc35"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerThemeEffectFeedbackTests.cs",
+        "Sha256": "cd617321775539f2ebaf2c7abffd16a1bb4d574d51b46c2bdceb3894b17a374e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerThemeMediaTests.cs",
+        "Sha256": "e3acc61ffcb2e44f73548af1dea150994c24a15b8eb17a040a559b071588c447"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PlayerThemeObjectAssetsTests.cs",
+        "Sha256": "d6da432af2fb3686cffe019f335cf8e6ddc8985ae4125b05d1505ca82da8e9c7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PolicyCases.cs",
+        "Sha256": "cab9170ccd06427b35cac1f3d4ecc7a2025fad6d04d759d9ff7aa1bebfc983f2"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PresentationAuthoringTests.cs",
+        "Sha256": "141d3f36fedf02229cc4e103ff113d86670a64fcc2a617a22d15b9d06c953c28"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PresentationAuthoringWindowTests.cs",
+        "Sha256": "f35457a69af05624aed9118f5f5bcac182e8329ca3f1672f7101770c6166de2b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PresentationCodecTests.cs",
+        "Sha256": "1365473ca13a09e04a6ff0249d57588a34cdd7de9339107e747d947942826c73"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PresentationCompositionTests.cs",
+        "Sha256": "b939e01dafff9e0bec102118c2da5259567b0a6f5c50e19eb4f5fe8d2f5a2c84"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PresentationPackageLoaderTests.cs",
+        "Sha256": "6f2fa44362f18e577221e242ee3933f2cf431916fc54fa2e5b977e96b3c593cf"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PresentationPackageTestData.cs",
+        "Sha256": "7f928bff3107c1384cbed0eab8d600ea963518748f26f8ef85ff9d16576e5810"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PresentationPackageV2Tests.cs",
+        "Sha256": "ede88526d85f9bde74429fb8cccb20b32122e0c527380d08e349577029c6fef8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PresentationPreviewTests.cs",
+        "Sha256": "10d51aee47ccf144e851c5ebe8a17ba48ea7d4a7896320def4e62aaa7370af5d"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ProductCompositionTestData.cs",
+        "Sha256": "d7ca24d14805085c26916bb2bd8184c4cf8a5e0483d66880bf2b5e7c93ce2c5a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ProductDomainTestData.cs",
+        "Sha256": "8674bbc3f5a404b68f5e7fcf9616dfb897a98b42586c1e7539f0c0bd6b6edf8b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ProductionTransitionTestData.cs",
+        "Sha256": "326fe2c57718dc264522cc6bac7f269901fb7698b75ba831125fb05519b36ac5"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ProgressRecordModelTests.cs",
+        "Sha256": "808fba9dafe2e32c8165832760303725de77bfb5c45082b1b826d15ff626ded8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypeDomainFailureIntegrationTests.cs",
+        "Sha256": "0973d1e33c176644b60890fdf879a03344b8782d701a49926952d7c8e5d8ee4b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypeGameDefinitionTests.cs",
+        "Sha256": "12384f22afd375fe2f487791c5a54a13a43d266b950afb3c034a73fc41aab2cd"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypeGrowthIntegrationTests.cs",
+        "Sha256": "03c5d27662c4010c175b7d25325a909ffbb4c5ca842c08c35725f54286ce0984"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypePolicyAuthoringTests.cs",
+        "Sha256": "6f10a0d4e8426fb88d0bd2a79c7db2118cc9e4b321c00c5e11228abbdf9b4a3c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypePolicyCodecTests.cs",
+        "Sha256": "2b0d8a0faa9cf729a5b5de287a986d5916faaad0f17c3d27f93901d127b05f59"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypePolicyMathTests.cs",
+        "Sha256": "e7334cdedfd40367282c4ae1c9a7f796536f1d6484bfb4b29bebee3c86e7a336"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypePolicySourceTests.cs",
+        "Sha256": "37e88ad6de673da540dcb46e90bc7fc0ff6ba7fb18105d56f28d60d5f4b59626"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypePolicyTestData.cs",
+        "Sha256": "90d79a8ffa1706fa75bab952d87601ab8422da4a5e52256b34ffdbe97a83028f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypePolicyValidatorTests.cs",
+        "Sha256": "77f9afb318ff615999d773d393bb962a05794e9e780a584e97bb6a6261a3a9e0"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypeProductCompositionTests.cs",
+        "Sha256": "99f5088f85f8079e409483458d387aa26428027a8f41a3d51e69dafd050c86fd"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypeProductControllerTests.cs",
+        "Sha256": "87fa1c64b4ce718857b23948657e15ed6b2ea2dcb8b7640e8e77564b7fe32875"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypeSupplyTestData.cs",
+        "Sha256": "25ceb6571a33075e56d49294f38ece01872803cf231fa5732ec972809fa0c92a"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/PrototypeThemeSupplyAuthoringTests.cs",
+        "Sha256": "8583797b67b2bbdbdc591aefd7aea594c97abc790afe24077abce46e262312a7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/SessionLifecycleBindingTests.cs",
+        "Sha256": "3037807cc6f9483c595f7748f6e91495824733e8b1b37757de2d7cb795f3aa0f"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/SessionTimeModelTests.cs",
+        "Sha256": "7084bb61a3be959b3d1eb09f6496571fea6bc89510d2f37895b511daae7af701"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/StopwatchClockSourceTests.cs",
+        "Sha256": "0c734fe2bf922611c5c2bed2c9336fe53ff19783478cbf9b59e81f865aea9f71"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/TapResourceTransitionTests.cs",
+        "Sha256": "30e82359ddf639b5001a1c1a73010a3d2767683b62e6a2fa4d43da08c72036ca"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeDecorationCoordinatorTests.cs",
+        "Sha256": "d9b6b0f5f2773e492b5dff8de66686484537af340cd4def00e39113084be13b1"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeDecorationLifetimeTests.cs",
+        "Sha256": "ff48035a1a696c995cd04f5f439fdce040565823ab6b2538698f78f04c5e0601"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeDefinitionValidatorTests.cs",
+        "Sha256": "559f836c9a491b54d6b3cd99ec258b66316f20fb0c840567e8b473438933d749"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeDocumentWorkspaceTests.cs",
+        "Sha256": "9e76b97eb959d16e24a84d541adfd290c17aea04fa30d6dfdf2b52d2a91536c5"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeEffectCoordinatorTests.cs",
+        "Sha256": "cc21f01d53310978a5b44bee56a2cf7017c830c6f4aedfc732e99440cca56a71"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeEffectLifetimeTests.cs",
+        "Sha256": "9752e40c303576694613e63d2fbb47c218e64e621f1bf6130544d9ccdd5f5e1c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeSchemaV2Tests.cs",
+        "Sha256": "b5de91f25cc8254e7550151fe545bfb371b389296855c403d79f1ce29d9fdf3c"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeSelectionResolverTests.cs",
+        "Sha256": "f8c2c0158dbd587fbf5113b9bb44f5ccc1b1dd548a7eea563f78ef3ce5b594cc"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeTestData.cs",
+        "Sha256": "c936bd983c0ab166bdd2296971aa493321429e88e565d7eb4e1620363bc0ae28"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeV2AssetSupplyTests.cs",
+        "Sha256": "59f04882ad4af5ef8ecab2dd968cfbe021e243b55c8099dd036f63fbe9a5fea7"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/ThemeV2TestData.cs",
+        "Sha256": "cea4680d0ec0766b86051052918d572a5075240bac1a5c7a7316ff64e7df2d2e"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/TimePolicyTests.cs",
+        "Sha256": "1a1d7bb9272a2303baebc7f4a74c4f8a542592b050971f18f5a1e90d610929a9"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/UnityAnchorThemeEffectOutputTests.cs",
+        "Sha256": "4e1ad70fb5be217afd9dd9a3534fafca3df420dff7eaa88c13f8b0af16c92c7b"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/UnityThemeAssetResolverTests.cs",
+        "Sha256": "fa69321f520d1a0bd652de28e875e2e084ec7352fdd630ae64330f8f51ce2f63"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/UnityThemeDecorationHostTests.cs",
+        "Sha256": "9555d5f9482f6deb355ea829ba66bade25f8aa991e7db72b7b2b225c54278141"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/UnityThemeEffectOutputTests.cs",
+        "Sha256": "1db157f505dabab9f231d118e155d333d7a4b5af079d7b7ffefe2a2946f7f8b6"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/UnityThemeObjectDecorationHostTests.cs",
+        "Sha256": "2e20a54d1511453b85adcc5188c1a87b4fcbdd8d7bb49fca3439c4ac0296b4d3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Tests/EditMode/UnityThemeUiDecorationHostTests.cs",
+        "Sha256": "7eda9a1550ab942a981e78123cdfcec693f4687885a59a007af4ef4efd96e6e4"
+      }
+    ],
+    "keyFiles": [
+      {
+        "Path": "Assets/MorakMorak/Policies/IdentifierProfile.json",
+        "Sha256": "28ba63851561a9d7eab60e697ae1072b0a060c2c8ff1db0b76857b72b3017704"
+      },
+      {
+        "Path": "Assets/MorakMorak/Policies/ProductGameRegistry.json",
+        "Sha256": "9d102062521d22a421eb9acf2afd1a7db3105b606303ee8a79a15b1b3ae726f8"
+      },
+      {
+        "Path": "Assets/MorakMorak/Policies/PrototypePolicy.json",
+        "Sha256": "8dc6bd8024df92f0eab9386339ec1084ec480ce911bf1bdd3ade6964dcdaff89"
+      },
+      {
+        "Path": "Assets/MorakMorak/Configuration/FeatureDependencies.json",
+        "Sha256": "676ca97853aee518d2006037127fc250be8cb7a673fda2adec185e7450d90cf3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Configuration/PrototypeGame.json",
+        "Sha256": "adee11167f6eaf370f9f290a12f7b65058ff9e847eb3518a200c27e084aa097e"
+      },
+      {
+        "Path": "Assets/MorakMorak/UI/PlayerGameplay.uxml",
+        "Sha256": "6c087dca1cca3766c3163b6463f6c05859992271e3b69c9344a6550460140458"
+      },
+      {
+        "Path": "Assets/MorakMorak/UI/PlayerGameplay.uss",
+        "Sha256": "0de987cb7ca64a65ba3a794f8748e0c9ff28e658fdaea55bb040c864a2d33741"
+      },
+      {
+        "Path": "Assets/MorakMorak/Art/ThemeMediaV2/theme-0001.json",
+        "Sha256": "c72e62d535386d5fe09ff2e50c74a2dff2c3a7ec787f32ddfc6651c94ff14e30"
+      },
+      {
+        "Path": "Assets/MorakMorak/Art/ThemeMediaV2/theme-0002.json",
+        "Sha256": "38ee2ae0fe9e061eb47b43cab6f7fa36cefddfb9b1d91d90261e8a5406fe5559"
+      },
+      {
+        "Path": "Assets/MorakMorak/Art/ThemeMediaV2/warm-catalog-v2.json",
+        "Sha256": "226386ffd6f2d4d010969289fc2d749284cfb90b9d7e479f6f33a4e022453bfc"
+      },
+      {
+        "Path": "Assets/MorakMorak/Art/ThemeMediaV2/cool-catalog-v2.json",
+        "Sha256": "577f00e2ad7a42e38a9bcb97b1d03c5b240756b4f2b1fb86c40c5fa01b63e037"
+      },
+      {
+        "Path": "Assets/MorakMorak/Art/ThemeMediaV2/warm-catalog-v2.asset",
+        "Sha256": "aa1b8cc4fdbdf8f8f4019f304884dd6eacc4f4e2e6109f439aaf22a6fb6dfae3"
+      },
+      {
+        "Path": "Assets/MorakMorak/Art/ThemeMediaV2/cool-catalog-v2.asset",
+        "Sha256": "1d394a00bd785ea328dc4044dc9751556965b0a587c964f73d4636de99962c84"
+      },
+      {
+        "Path": "Assets/MorakMorak/Authoring/Selections/off.json",
+        "Sha256": "bc4c774bd4e548c8e67d3c1ebe1700e6cea5de3f6062330a4d2d4b84a3e806cc"
+      },
+      {
+        "Path": "Assets/MorakMorak/Authoring/Selections/warm.json",
+        "Sha256": "9ba4752420fb1189ed11e35e6582036d96d28258a55c7a365e89ff1c31ba8c73"
+      },
+      {
+        "Path": "Assets/MorakMorak/Authoring/Selections/cool.json",
+        "Sha256": "2f5d0d0942dece0802c0ebbc7f547216662a411356b4da26ca55498e6932ae80"
+      },
+      {
+        "Path": "Assets/MorakMorak/Runtime/Core/ImplementedFeatureRegistry.cs",
+        "Sha256": "2d1e2c62538bb1d424936123f775bc15ce0fa80afb67ae5b6146c95884195444"
+      },
+      {
+        "Path": "ProjectSettings/ProjectVersion.txt",
+        "Sha256": "9a4ede3e010664f2ae56de34837a483463dded928dfd0d8cfdad13bd59ca2472"
+      }
+    ],
+    "configuration": {
+      "Path": "Assets/MorakMorak/Configuration/PrototypeGame.json",
+      "GameId": "game-0003",
+      "DefinitionSchema": 1,
+      "ContentRevision": 1,
+      "ThemeId": "theme-0001",
+      "FeatureFlags": [
+        {
+          "id": "feature-0005",
+          "requested": true
+        },
+        {
+          "id": "feature-0006",
+          "requested": true
+        },
+        {
+          "id": "feature-0007",
+          "requested": true
+        },
+        {
+          "id": "feature-0008",
+          "requested": true
+        }
+      ]
+    },
+    "policy": {
+      "Path": "Assets/MorakMorak/Policies/PrototypePolicy.json",
+      "Schema": 1,
+      "Revision": 47,
+      "Resource": {
+        "displayName": "자원",
+        "id": "resource-0001",
+        "initialAmount": "0/1",
+        "tapAmount": "1/1"
+      },
+      "Automations": [
+        {
+          "basePrice": "10/1",
+          "displayName": "자동화 1",
+          "growthRatio": "6/5",
+          "id": "automation-0001",
+          "initialCount": "0",
+          "periodSeconds": "1/1",
+          "production": "1/1",
+          "resourceId": "resource-0001"
+        },
+        {
+          "basePrice": "100/1",
+          "displayName": "자동화 2",
+          "growthRatio": "6/5",
+          "id": "automation-0002",
+          "initialCount": "0",
+          "periodSeconds": "2/1",
+          "production": "10/1",
+          "resourceId": "resource-0001"
+        },
+        {
+          "basePrice": "1000/1",
+          "displayName": "자동화 3",
+          "growthRatio": "6/5",
+          "id": "automation-0003",
+          "initialCount": "0",
+          "periodSeconds": "5/1",
+          "production": "100/1",
+          "resourceId": "resource-0001"
+        }
+      ],
+      "Input": {
+        "amountLabelSeconds": "2/5",
+        "cancelOnExit": true,
+        "cancelOnLayoutChange": true,
+        "holdMode": "NoRepeat",
+        "maximumMovement": "12/1",
+        "pointerMode": "FirstUntilAllReleased",
+        "successSeconds": "3/25",
+        "trigger": "PointerUp"
+      },
+      "Layout": {
+        "bottomMinimum": "160/1",
+        "bottomWeight": "19/50",
+        "centerMinimum": "160/1",
+        "centerWeight": "11/25",
+        "minimumHeight": "384/1",
+        "minimumWidth": "280/1",
+        "rowMinimum": "80/1",
+        "topMinimum": "64/1",
+        "topWeight": "9/50",
+        "touchMinimum": "48/1"
+      }
+    },
+    "versions": {
+      "IdentifierPolicySchema": 3,
+      "GraphSchema": 1,
+      "GraphRevision": 1,
+      "RegistrySchema": 1,
+      "RegistryRevision": 1,
+      "ProductSupportRevision": 2
+    },
+    "themes": [
+      {
+        "Definition": "Assets/MorakMorak/Art/ThemeMediaV2/theme-0001.json",
+        "ThemeId": "theme-0001",
+        "ThemeSchema": 2,
+        "ThemeRevision": 4,
+        "Roles": 11,
+        "Descriptor": "Assets/MorakMorak/Art/ThemeMediaV2/warm-catalog-v2.json",
+        "CatalogSchema": 2,
+        "Entries": 5,
+        "EffectSettings": [
+          {
+            "key": "success-effect",
+            "space": "anchor-local",
+            "durationMs": 700,
+            "maxConcurrent": 4
+          }
+        ],
+        "TypedCatalog": "Assets/MorakMorak/Art/ThemeMediaV2/warm-catalog-v2.asset"
+      },
+      {
+        "Definition": "Assets/MorakMorak/Art/ThemeMediaV2/theme-0002.json",
+        "ThemeId": "theme-0002",
+        "ThemeSchema": 2,
+        "ThemeRevision": 4,
+        "Roles": 11,
+        "Descriptor": "Assets/MorakMorak/Art/ThemeMediaV2/cool-catalog-v2.json",
+        "CatalogSchema": 2,
+        "Entries": 5,
+        "EffectSettings": [
+          {
+            "key": "success-effect",
+            "space": "anchor-local",
+            "durationMs": 700,
+            "maxConcurrent": 4
+          }
+        ],
+        "TypedCatalog": "Assets/MorakMorak/Art/ThemeMediaV2/cool-catalog-v2.asset"
+      }
+    ],
+    "projectEditorRecord": "m_EditorVersion: 6000.3.5f2\nm_EditorVersionWithRevision: 6000.3.5f2 (3fa8bc678cb0)\n",
+    "actualUserEditorVersion": "Not provided; project version record is not the reported execution environment"
+  },
+  "staticSummary": {
+    "checksReconciled": 22,
+    "newFindings": 0,
+    "knownFindings": 6,
+    "strictComposedExitCode": 1,
+    "scope": "Preserved static/host/metadata evidence, not a new whole runner or NUnit invocation during cleanup"
+  },
+  "knownFindings": [
+    {
+      "id": "legacy-renderer-guid-e5c6678ed2aaa91408dd3df699057aae",
+      "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: e5c6678ed2aaa91408dd3df699057aae",
+      "status": "open",
+      "owner": "Project asset reference review",
+      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+    },
+    {
+      "id": "legacy-renderer-guid-03cfc4915c15d504a9ed85ecc404e607",
+      "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 03cfc4915c15d504a9ed85ecc404e607",
+      "status": "open",
+      "owner": "Project asset reference review",
+      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+    },
+    {
+      "id": "legacy-renderer-guid-53a11f4ebaebf4049b3638ef78dc9664",
+      "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 53a11f4ebaebf4049b3638ef78dc9664",
+      "status": "open",
+      "owner": "Project asset reference review",
+      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+    },
+    {
+      "id": "legacy-renderer-guid-8f96cd657dc40064aa21efcc7e50a2e7",
+      "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 8f96cd657dc40064aa21efcc7e50a2e7",
+      "status": "open",
+      "owner": "Project asset reference review",
+      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+    },
+    {
+      "id": "legacy-renderer-guid-57d7c4c16e2765b47a4d2069b311bffe",
+      "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 57d7c4c16e2765b47a4d2069b311bffe",
+      "status": "open",
+      "owner": "Project asset reference review",
+      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+    },
+    {
+      "id": "legacy-renderer-guid-24ec0e140fb444a44ab96ee80844e18e",
+      "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 24ec0e140fb444a44ab96ee80844e18e",
+      "status": "open",
+      "owner": "Project asset reference review",
+      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
+    }
+  ],
+  "boundaries": {
+    "scene": "Not inspected by AI; user-confirmed existing connection and authored setup specification",
+    "android": "Not verified; Phase3 pending",
+    "roadmap02Complete": false
+  },
+  "evidenceRetention": "Intermediate reports/scripts/step notes preserved under ignored .local/task-history; future work re-captures current input fingerprints when needed."
+}

@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="ThemeDecoration.uss" />
+    <ui:VisualElement name="theme-decoration-root" class="theme-decoration theme-warm" picking-mode="Ignore">
+        <ui:Label name="theme-variant-name" text="Warm" class="theme-variant-name" picking-mode="Ignore" enable-rich-text="false" />
+    </ui:VisualElement>
+</ui:UXML>

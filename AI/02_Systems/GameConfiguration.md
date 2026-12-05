@@ -232,7 +232,40 @@ JSON 저장은 기존 ConfigurationFileStore의 엄격 구문/UTF-8·version 검
 
 미리보기는 등록 payload만 대체하는 메모리 overlay→공통 loader/검증/Prepare→명시 Apply를 사용한다. 임시 hash는 편집본을 가리키며 실제 디스크 원본 저장의 증명이 아니다. 원본 저장/배포 pointer 갱신과 적용 표식을 분리한다. 실제 GUI/저장/재열기·전체 NUnit 실행은 Step 9 대기이며 [작성/정적 기록](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_02_Step07Authoring.md)을 따른다.
 
+## Roadmap 02 Phase 2 실행 계약
+
+Step 3/8의 공급 결합 계약이며 기존 schema 1/원본은 이번 정의 작업에서 변경하지 않는다.
+
+- 예정 `PrototypeGameDefinition`은 검증된 FeatureConfigurationSnapshot+PrototypePolicySnapshot+게임 소유/출처를 묶는 Contracts 값이다. Core의 `PrototypeGameDefinitionValidator`가 유효 콘텐츠 집합을 정책 자원 1종+정책 자동화 목록과 **완전 일치** 대조한다. 자원 참조/expectedKind도 같은 정의 안에서 일치해야 한다. 자동화 수/값은 실제 정책에서 읽으며 기본 3종을 ID별 분기로 고정하지 않는다. 빈 editor-demo contents를 제품 정의로 승인하지 않는다.
+- 항목 요구는 동일 결합 정의에서 파생한다. Resource/자원 항목, TapResource/자원 항목, AutomaticProduction/각 자동화 항목, AutomationPurchase/각 자동화 항목을 만든다. 각각 `(ownerFeatureId, contentId, areaKey=null, additionalFeatureIds=빈 목록)`이며 전체 의존은 기존 FeatureDependencies 그래프가 담당한다. Tap 실행은 ExecuteFeature와 검증된 자원 대상, 구매/생산은 각 ExecuteItem을 사용한다. 종류별 항목을 누락/중복하거나 정책과 다른 참조로 조립하면 `PrototypeContentMismatch`/`PrototypeItemMismatch`로 실패한다. 기존 PurchaseTarget builder는 AutoPurchase/PurchaseLimit용이므로 프로토타입 단건 구매에 오용하지 않는다.
+- 결합 identity는 gameId·contentRevision·기존 graph/support/식별자 정책 revision과 별도로 prototypePolicySchema/policyRevision·정규 정책 내용 identity·공급 출처의 바이트 SHA256을 식별한다. 기존 FeatureRevisionStamp.PolicyRevision은 기능/식별자 정책 revision이므로 프로토타입 policyRevision으로 덮어쓰지 않는다. 의미 identity는 정규 ExactValue와 Ordinal ID/필드를 사용하고 원본 바이트 hash와 구분한다.
+- 정책 의미가 달라지면 policyRevision과 소유 게임 contentRevision을 함께 증가시킨다. 같은 policyRevision의 다른 의미/하향은 `PrototypePolicyRevisionConflict`/`StalePrototypePolicyRevision`, contentRevision을 유지한 밸런스 변경은 `ConfigurationRevisionConflict`이다. 기존 ConfigurationBundleIdentity가 밸런스를 포함하지 않는 부분을 이 **추가 결합 검사**로 보완한다. 단순 공백/정규화만의 바이트 차이는 추적하되 동일 의미를 동작 변경으로 오인하지 않는다. 진짜 의미 변경은 정의의 해당 필드 계약을 따른다.
+- 정책·콘텐츠·기능/지원·테마 후보가 모두 유효한 초기화에서만 Apply한다. 진행이 있는 다른 정책/구성은 CompatibilityReviewRequired이며 기존 root/pending/원본을 보존한다. schema 변화나 미지원 버전을 무음 변환하지 않는다.
+- 실제 공급은 Bootstrap이 명시적으로 주입한 `IPrototypePolicySource.Read()`(예정 Contracts, 파싱 입력+원본 version/hash 결과)와 기존 구성/테마 포트를 쓴다. Infrastructure가 기존 IConfigurationStore/PrototypePolicyFileReader/PrototypePolicyJsonCodec을 재사용한다. read-only reader는 지금 version을 버리므로 Step 3의 어댑터가 ConfigurationFileSnapshot.Version을 함께 보존하도록 보완한다. Application/Core는 Assets/AI 경로나 TextAsset/파일 API를 알지 않는다.
+- Editor는 기존 파일 store의 엄격 UTF-8·크기·경로·expectedVersion/원자 교체를 재사용한다. ConfigurationFileStore.Commit의 ConfigurationJsonCodec.Parse는 **구문 검사**이므로 정책 JSON도 저장 가능하나 정책 의미 검증의 대체가 아니다. Step 3에서 정책 codec Encode/재파싱→동일 Core validator→정규 의미 왕복 검사→Commit을 연결하고 버전/dirty/취소/실패 보존을 제공한다. 기존 구성 전용 Encode/PresentationDocumentEditorModel을 정책 편집기로 그대로 사용하지 않는다.
+- 배포는 프로토타입 전용 명시 입력 묶음(구성/정책 TextAsset과 기존 프로필/그래프·테마/선택 입력)에서 같은 검증기를 호출한다. 현재 editor-demo manifest의 document kind/scope에 정책을 임의 추가하거나 product라고 이름만 바꾸지 않는다. 첫 Player 공급은 주입 TextAsset 어댑터와 동일 바이트/version 대응으로 만들고 기존 패키지 exporter는 보존한다. 필요 이상 새 패키지 schema를 선행 구현하지 않는다.
+- 제품 gameId/테마 영구 발급은 Step 3의 실제 공급 작성 시 기존 프로필/배포/삭제 이력을 대조하고 식별자 계약에 분류/발급 근거를 남긴 뒤 한다. Step 1 당시 `gameRegistryStatus=product-registry-not-created`였으며 Step 3의 실제 발급은 아래 절을 따른다. themeIds는 예시로 유지하고 예시 game-0001/0002·theme-0001/0002를 묵시 승격하지 않는다. Theme Off는 기존 중립 선택으로 실행할 수 있고 두 테마 실제 데이터/제품 등록은 T2에서 명시 처리한다. 프로필에 새 분류가 필요하면 해당 reader/호스트/회귀를 함께 갱신한다.
+
+## Roadmap 02 Phase 2 Step 3 실제 공급·편집
+
+- 실제 제품 구성 원본은 `Assets/MorakMorak/Configuration/PrototypeGame.json`이며 기존 definitionSchema 1을 그대로 사용한다. 콘텐츠/항목과 별도 `Policies/PrototypePolicy.json`을 Core PrototypeGameDefinitionValidator로 결합한다. 원본 누락·잘못된 참조/버전·정책 실패는 후보 없는 오류이며 Application PrototypeGameDefinitionLoader.Current를 바꾸지 않는다. 이 Current는 초기화용 공급 값이고 실제 GameSession/Applied 게시가 아니다.
+- `Policies/ProductGameRegistry.json`의 별도 registrySchema 1/revision 1에 예시 game-0001/0002를 reserved로 보존하고 모락모락 프로토타입 제품 소유 game-0003을 active로 등록했다. ID 발급 근거/버전 호환은 Identifier Policy의 Step 3 절을 따른다. 현재 themeIds는 여전히 예시뿐이다. 제품 정의의 표현 선택은 명시 Off로 공급하며 schema 1 필수 themeId의 theme-0001은 구문상 키일 뿐 제품 테마 발급/실자원 사용이 아니다. Configured/Explicit 제품 테마는 T2에서 실제 등록 후 연결한다.
+- IPrototypePolicySource.Read는 파싱 입력·텍스트·키·원본 바이트 SHA256 version을 반환한다. 기존 ConfigurationFileStore의 version 인코딩은 Base64이며 FileReader/주입 TextAsset 어댑터도 같은 바이트에 같은 Base64 SHA256을 제공한다. 의미 identity는 정규 ExactValue/Ordinal 항목의 별도 SHA256이다. BOM/줄 끝/분수 표기 변경과 실제 값 변경을 구분한다. 해시는 출처 추적이지 서명/실행 권한이 아니다.
+- 기존 PrototypePolicyFileReader.Read(key)는 유지하고 새 Read()/ReadDocument에서 version을 보존한다. Presentation의 PrototypePolicyTextAssetSource는 주입 TextAsset/codec만 사용한다. 실제 제품 조립은 Step 8에서 같은 정책 snapshot·구성/항목·definition identity를 상태/명령/조회에 전달한다. runtime은 AI 경로나 Editor 파일 경로를 읽지 않는다.
+- policyRevision 하락/동일 revision의 의미 충돌과 contentRevision 하락/같은 revision의 동작 변경을 거부한다. 기존 FeatureRevisionStamp.PolicyRevision은 식별자 정책 revision이며 프로토타입 policyRevision과 구분한다. 같은 supportRevision의 다른 구현 목록도 거부한다. 진행이 있거나 출처가 불명확한 변경은 CompatibilityReviewRequired다. 이전 정의 없는 새 게임은 단일 입력 묶음을 검증하며, 이전 적용/저장과의 호환 근거를 추정하지 않는다. 초기화 외 수명과 재진입은 공급 호출 전 거부한다. 실행 중 실제 적용 허용은 후속 세션 경계에서도 다시 검사한다.
+- 항목 요구는 정책에서 자원/탭 각1개와 자동화별 생산/구매 각1개를 파생해 같은 구성 validator에 넣는다. 종류/수치는 ID 분기나 별도 GUI 상수로 복제하지 않는다. 완전 contents 일치와 자원 참조를 대조하며 빈 데모 contents를 제품으로 취급하지 않는다.
+- PrototypePolicyEditorModel은 문자열 수치 초안과 마지막 저장 원본/version·최근 유효 후보·dirty·32개/4MiB Undo/Redo·관측 최대 revision을 분리한다. Edit/Undo/Redo는 revision을 증가시키고 상한에서는 거부한다. 검증/저장은 기존 validator→codec Encode/재파싱→동일 의미 왕복 검증→기존 store의 CAS/lock/임시 파일 원자 교체를 사용한다. 실패/재진입/닫기·잘못된 재열기는 초안/저장 기준을 보존한다. 진행 데이터/현재 게임을 Apply하지 않는다.
+- Editor의 `MorakMorak > Configuration > Prototype Balance`는 종류 이름/ID와 B/r/생산량/초 필드, 검증/저장/재열기·Undo/Redo·선택/복사 가능한 JSON/진단을 제공한다. IO/모델 작업은 IMGUI 뒤 delayCall로 직렬 수행하고 닫기/Play 전환은 대기 저장을 취소한다. 저장 안 된 입력과 version 기준만 도메인 재로드에 복원하며 적용/실행 표식을 복원하지 않는다.
+- 정책 저장은 구성 파일의 contentRevision을 암묵 수정하지 않는다. 의미 변경 후 기존 구성보다 큰 contentRevision으로 게임 구성도 명시 저장하고 새 초기화에서 같은 정책과 결합 검증한다. 이전 유효 공급이 있으면 정책만 바뀐 같은 contentRevision 입력은 거부/보존한다. 여러 원본 파일 저장을 하나의 디스크 거래라고 주장하지 않는다. GUI의 안내/구성 편집기 링크를 사용하고 실패한 조합을 기본값/데모로 대체하지 않는다.
+- 작성/정적 검증·수동 절차는 [Step 3 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다. 실제 GUI·전체 NUnit은 Step 9/17의 사용자 실행 증거로 남긴다. 실제 핸들러/세션·제품 지원 활성화는 Step 4~8이다.
+
 # 문서 작성 원칙
 
 이 문서는 책임·경계·값 계약만 관리한다. 기능 동작은 관련 Feature 문서, 조합·상태 소유권·예정 어셈블리는 [Architecture](../00_Project/ARCHITECTURE.md)를 따른다. 작업 결과와 검증 증거는 Task에서 관리한다.
 
+
+## Step 8 배포 입력과 초기화
+
+정책/구성/그래프/제품 registry 원본은 유지하고 런타임에서 AI 경로를 열지 않도록 Policies/IdentifierProfile.json을 정규 LF 사본으로 공급한다. 권한 있는 원본은 AI/00_Project/IDENTIFIER_POLICY.json 한 곳이며 사본은 수동 이중 편집하지 않는다. Editor 메뉴 MorakMorak > Configuration > Refresh Runtime Identifier Profile이 동일 검증/정규화로 갱신하고 Test-PrototypeGame이 일치/고의 stale fixture를 검사한다. editor-demo package/원본은 변경하지 않았다.
+
+제품 Bootstrap의 입력은 이 사본·FeatureDependencies·ProductGameRegistry·PrototypeGame·PrototypePolicy의 TextAsset 다섯 개이다. bytes의 엄격 UTF-8/BOM/길이를 검사하고 기존 codec/바인딩을 소비한다. 라이브 설정/flag Apply는 거부하며 정책 제작자 저장이 실행 중 snapshot을 교체하지 않는다. [Step 8 사용자 Scene 연결](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다.

@@ -57,6 +57,16 @@
 - 미리보기 테마 표시 이름은 `Warm`/`Cool`로 정하며 의미 있는 제품 테마를 확정한 것으로 취급하지 않는다. 두 원본은 프로젝트 작성 문구/색만 사용하고 외부 에셋 권리를 가정하지 않는다. Theme Off는 등록 ID가 아니며 새 featureId·theme-0000을 발급하지 않는다.
 - 배포 카탈로그는 기존 프로필의 검증된 생성 사본이다. 수동으로 별도의 themeIds/featureRegistry를 작성하지 않는다. 테마 schema/revision·역할·대체 규칙은 [GamePresentation](../02_Systems/GamePresentation.md), 선택/패키지와 공급 출처는 [GameConfiguration](../02_Systems/GameConfiguration.md)을 따른다.
 
+## Roadmap 02 Phase 2 Step 3 제품 게임 발급
+
+제품 소유 ID의 원본은 [ProductGameRegistry.json](../../Assets/MorakMorak/Policies/ProductGameRegistry.json)이다. 별도 registrySchema 1/revision 1·reuseDeletedNumbers=false와 entries(id/scope/status)를 사용한다. 기존 프로필/Authoring/배포와 문서 이력을 대조해 game-0001/0002는 editor-demo/reserved로 유지하고 다음 신규 번호 game-0003을 모락모락 프로토타입 product/active로 발급했다. 현재 저장/출시/삭제 이력이 없다는 워크스페이스 근거이며 외부 출시 이력을 자동 검증했다는 주장은 아니다. 이후 삭제도 tombstone으로 남기고 번호를 재사용하지 않는다.
+
+identifierPolicySchema 3의 ID 형식/카테고리/featureRegistry/themeIds는 유지한다. 선택적 메타데이터 productGameRegistry 경로와 gameRegistryStatus=prototype-product-registry-v1을 추가했다. 기존 v3 catalog reader는 추가 메타데이터를 무시하여 과거 editor-demo 프로필과 호환되고, 제품 공급은 별도 버전 검증된 ProductGameRegistry를 필수 주입받는다. 프로필의 발견 경로를 runtime 파일 자동 접근으로 사용하지 않는다. 동일 schema의 definition/정책/테마 필드를 확장한 것이 아니다.
+
+theme-0001/0002는 여전히 design-examples-only다. 제품 초기 표현은 명시 Theme Off이며 definitionSchema 1의 필수 themeId 키를 제품 테마로 승격하지 않는다. 실제 제품 테마/실데이터는 T2 발급 절차에서 별도 처리한다. 설정 데이터 발급은 실제 Feature 구현 지원이 아니므로 지원 registry revision1/빈 목록은 유지한다.
+
+프로필 바이트 변경은 기존 명시 exporter로 새 editor-demo 공급 snapshot을 생성했다. 이전 package/사용자 결과/감사 바이트를 보존하고 새 package만 current pointer로 선택했다. 새 package의 원본 바이트는 .gitattributes의 -text 규칙으로 보존한다. 제품 정책/구성을 기존 editor-demo manifest에 넣거나 제품 scope로 바꾸지 않았다. [Step 3 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)에 발급/정적 근거와 사용자 확인 대기를 남긴다.
+
 # 게임별 데이터와 저장 키
 
 - 저장 소유자는 `(gameId, slotId)`이다. 콘텐츠별 키는 `(gameId, slotId, contentId)`이며 각각 별도 필드로 전달한다. 화면 이름·themeId·contentRevision·버전을 소유 키에 포함하지 않는다. 테마·revision 변경으로 새 저장을 만들지 않는다.

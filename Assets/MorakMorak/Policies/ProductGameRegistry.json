@@ -1,0 +1,10 @@
+{
+  "registrySchema": 1,
+  "revision": 1,
+  "reuseDeletedNumbers": false,
+  "entries": [
+    {"id":"game-0001","scope":"editor-demo","status":"reserved"},
+    {"id":"game-0002","scope":"editor-demo","status":"reserved"},
+    {"id":"game-0003","scope":"product","status":"active"}
+  ]
+}

@@ -39,15 +39,22 @@ namespace MorakMorak.Tests.EditMode
             ConfigurationFileStore store = new ConfigurationFileStore(_root);
             string first = ConfigurationTestData.Definition(1, false);
             FeatureValidationResult<ConfigurationFileSnapshot> created = store.Commit("authoring/game.json", first, null);
-            Assert.That(created.IsValid, Is.True);
-            Assert.That(store.Read("authoring/game.json").Value.Text, Is.EqualTo(first));
+            Assert.That(created.IsValid, Is.True, StoreFailure("Create", created.Error));
+            var read = store.Read("authoring/game.json");
+            Assert.That(read.IsValid, Is.True, StoreFailure("Read created file", read.Error));
+            Assert.That(read.Value.Text, Is.EqualTo(first));
             string second = ConfigurationTestData.Definition(2);
             FeatureValidationResult<ConfigurationFileSnapshot> saved = store.Commit("authoring/game.json", second, created.Value.Version);
-            Assert.That(saved.IsValid, Is.True);
+            Assert.That(saved.IsValid, Is.True, StoreFailure("Replace existing file", saved.Error));
             Assert.That(saved.Value.Version, Is.Not.EqualTo(created.Value.Version));
-            Assert.That(new ConfigurationFileStore(_root).Read("authoring/game.json").Value.Text, Is.EqualTo(second));
+            var reopened = new ConfigurationFileStore(_root).Read("authoring/game.json");
+            Assert.That(reopened.IsValid, Is.True, StoreFailure("Read replaced file", reopened.Error));
+            Assert.That(reopened.Value.Text, Is.EqualTo(second));
             Assert.That(Directory.GetFiles(Path.Combine(_root, "authoring"), "*.tmp"), Is.Empty);
         }
+
+        private static string StoreFailure(string operation, FeatureDiagnostic error)
+        { return error == null ? operation : operation + ": " + error.Code + " | " + error.Field + " | " + error.Details; }
 
         [Test]
         public void FileStore_StaleVersionAndCreateOverExisting_RejectWithoutOverwrite()

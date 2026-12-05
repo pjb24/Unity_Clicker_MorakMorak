@@ -120,9 +120,9 @@ namespace MorakMorak.Tests.EditMode
         [Test]
         public void Codec_UnsupportedKindsAndVersionedWrites_DoNotSilentlyDowngrade()
         {
-            ThemeTestData.Error(_codec.Parse(PresentationDocumentKind.ThemeAssets, "{}"), "UnsupportedPresentationDocumentKind");
+            Assert.That(_codec.Parse(PresentationDocumentKind.ThemeAssets, "{}").IsValid, Is.True);
             ThemeTestData.Error(_codec.Decode((PresentationDocumentKind)99, new byte[0]), "UnsupportedPresentationDocumentKind");
-            ThemeTestData.Error(_codec.EncodeTheme(new ThemeDefinitionSnapshot(2, "theme-0001", 1, new ThemeRoleValue[0])), "UnsupportedThemeSchema");
+            ThemeTestData.Error(_codec.EncodeTheme(new ThemeDefinitionSnapshot(3, "theme-0001", 1, new ThemeRoleValue[0])), "UnsupportedThemeSchema");
             ThemeTestData.Error(_codec.EncodeSelection(new ThemeSelectionSnapshot(2, ThemeSelectionMode.Off, null, true)), "UnsupportedThemeSelectionSchema");
             ThemeTestData.Error(_codec.EncodeSelection(new ThemeSelectionSnapshot(1, ThemeSelectionMode.Off, "theme-0001", true)), "InvalidThemeSelection");
         }

@@ -81,7 +81,7 @@ namespace MorakMorak.Editor
                     throw new InvalidOperationException(Diagnostic(graph.Error));
                 }
 
-                _model = new FeatureConfigurationEditorModel(_catalog, graph.Value, ImplementedFeatureRegistry.CreateProductSupport(), codec, new FeatureItemRequirement[0]);
+                _model = new FeatureConfigurationEditorModel(_catalog, graph.Value, ImplementedFeatureRegistry.CreatePreviewSupport(), codec, new FeatureItemRequirement[0]);
                 _model.RestoreEditorDraft(_draft, _saved, _hasSaved, _fileVersion);
                 _initializationError = null;
                 _operation = _model.Text.Length == 0 ? "새 초안을 누르면 시작 템플릿을 제공합니다. 예시 ID는 실제 발급한 ID로 교체하세요." : "편집 초안 복원. 적용 상태는 복원하지 않습니다. 필요하면 검증 후 다시 적용하세요.";

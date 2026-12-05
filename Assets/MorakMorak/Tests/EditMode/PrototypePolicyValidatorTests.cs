@@ -25,7 +25,7 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(result.Production, Is.EqualTo(PrototypePolicyTestData.Number((string)row["production"])));
             Assert.That(policy.Layout["topWeight"], Is.EqualTo(PrototypePolicyTestData.Number((string)PrototypePolicyTestData.Object(input, "layout")["topWeight"])));
             Assert.That(policy.Input["successSeconds"], Is.EqualTo(PrototypePolicyTestData.Number((string)PrototypePolicyTestData.Object(input, "input")["successSeconds"])));
-            Assert.That(ImplementedFeatureRegistry.CreateProductSupport().Registrations.Count, Is.EqualTo(0));
+            Assert.That(ImplementedFeatureRegistry.CreateProductSupport().Registrations.Count, Is.EqualTo(5));
         }
 
         [TestCase("prototypePolicySchema")]

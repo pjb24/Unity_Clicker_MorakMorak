@@ -42,7 +42,7 @@
       "path":"Assets/MorakMorak/Runtime/Core/FeatureAvailabilityEvaluator.cs",
       "from":"if (!selection.IsImplementationSupported)",
       "to":"if (!selection.IsImplementationSupported && !selection.Requested)",
-      "test":"MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable",
+      "test":"MorakMorak.Tests.EditMode.FeatureAvailabilityEvaluatorTests.Evaluation_AllOnWithExplicitUnavailableFixture_IsValidButEveryFeatureUnavailable",
       "expected":"요청 On인 미구현의 차단 원인/경로가 누락되어 정확 배열 단언이 실패해야 한다. IsAvailable 자체는 값 계약의 별도 지원 검사로 false를 유지한다."
     }
   ]

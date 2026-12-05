@@ -8,6 +8,7 @@ namespace MorakMorak.Application
 {
     public sealed class PreparedPresentationPackage
     {
+        public IReadOnlyDictionary<string, ThemeAssetCatalogSnapshot> AssetCatalogs { get; }
         public PresentationPackageManifest Manifest
         {
             get;
@@ -38,7 +39,7 @@ namespace MorakMorak.Application
             get;
         }
 
-        internal PreparedPresentationPackage(PresentationPackageManifest manifest, FeatureCatalog catalog, FeatureDependencyGraph graph, ThemeCatalog themes, IDictionary<string, FeatureConfigurationSnapshot> configurations, IDictionary<string, ThemeSelectionSnapshot> selections)
+        internal PreparedPresentationPackage(PresentationPackageManifest manifest, FeatureCatalog catalog, FeatureDependencyGraph graph, ThemeCatalog themes, IDictionary<string, FeatureConfigurationSnapshot> configurations, IDictionary<string, ThemeSelectionSnapshot> selections, IDictionary<string, ThemeAssetCatalogSnapshot> assetCatalogs = null)
         {
             Manifest = manifest;
             Catalog = catalog;
@@ -46,6 +47,7 @@ namespace MorakMorak.Application
             Themes = themes;
             Configurations = new ReadOnlyDictionary<string, FeatureConfigurationSnapshot>(new SortedDictionary<string, FeatureConfigurationSnapshot>(configurations, StringComparer.Ordinal));
             Selections = new ReadOnlyDictionary<string, ThemeSelectionSnapshot>(new SortedDictionary<string, ThemeSelectionSnapshot>(selections, StringComparer.Ordinal));
+            AssetCatalogs = new ReadOnlyDictionary<string, ThemeAssetCatalogSnapshot>(new SortedDictionary<string, ThemeAssetCatalogSnapshot>(assetCatalogs ?? new Dictionary<string, ThemeAssetCatalogSnapshot>(), StringComparer.Ordinal));
         }
 
         public FeatureValidationResult<DerivedPresentationSnapshot> Resolve(string gameId, string selectionKey = null)
@@ -85,7 +87,16 @@ namespace MorakMorak.Application
 
         public FeatureValidationResult<PreparedPresentationResources> PreparePresentation(string gameId, string selectionKey, IThemeAssetResolver resolver)
         {
-            return PrepareResolved(Resolve(gameId, selectionKey), resolver);
+            var plan = Resolve(gameId, selectionKey);
+            var result = PrepareResolved(plan, resolver);
+            if (result.IsValid && plan.Value.Theme != null && plan.Value.Theme.Schema == 2 && plan.Value.Theme.AssetReferences.Count > 0)
+            {
+                ThemeAssetCatalogSnapshot expected;
+                var v2 = result.Value.Assets as IPreparedThemeAssetsV2;
+                if (!AssetCatalogs.TryGetValue(plan.Value.Theme.ThemeId, out expected) || v2 == null || v2.Catalog == null || v2.Catalog.Fingerprint != expected.Fingerprint)
+                { result.Value.Dispose(); return FeatureValidationResult<PreparedPresentationResources>.Failure(new FeatureDiagnostic("ThemeAssetIdentityMismatch", "catalog")); }
+            }
+            return result;
         }
 
         internal static FeatureValidationResult<PreparedPresentationResources> PrepareResolved(FeatureValidationResult<DerivedPresentationSnapshot> plan, IThemeAssetResolver resolver)
@@ -117,6 +128,12 @@ namespace MorakMorak.Application
             }
 
             IPreparedThemeAssets assets = result.Value;
+            if (plan.Value.Theme.Schema == 2 && plan.Value.Theme.AssetReferences.Count > 0)
+            {
+                var extended = assets as IPreparedThemeAssetsV2;
+                if (extended == null || extended.Catalog == null || extended.Catalog.ThemeId != plan.Value.Theme.ThemeId || extended.Catalog.ThemeRevision != plan.Value.Theme.Revision)
+                { assets.Dispose(); return FeatureValidationResult<PreparedPresentationResources>.Failure(new FeatureDiagnostic("ThemeAssetIdentityMismatch", "catalog")); }
+            }
             if (!assets.IsValid || assets.ThemeId != plan.Value.Theme.ThemeId || assets.ThemeRevision != plan.Value.Theme.Revision)
             {
                 assets.Dispose();

@@ -66,9 +66,9 @@ GUID 해석은 해당 식별자의 존재만 확인한다. fileID·타입·렌�
 
 사용자의 수동 결함 작업은 **Unity GUI 우선**이다. `MorakMorak > Feature Tests > Mutation Tools`에서 상태 확인·3종 중 하나 적용·원본 복원을 클릭한다. 테스트 이름/기대 실패와 작업 결과를 복사할 수 있다. 이 창은 기존 PowerShell 백엔드를 숨겨진 프로세스로 사용하며 Unity/Test Runner를 자동 실행하지 않는다. 아래 CLI는 백엔드/자동화 참고이며 사람이 직접 입력할 필요는 없다. 현재 GUI 변경의 사용자 확인 상태는 [Step 9 후속 기록](../../AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261127_12_Step09EditorUsability.md)을 따른다.
 
-통합 실행은 18종 검사이다. 자식 검사는 JSON 객체와 `Errors` 배열을 반환해야 한다. 빈 출력/null/배열/필수 오류 배열 누락/비정상 종료·누락 스크립트는 신규 도구 실패이며 종료 코드 0으로 숨기지 않는다.
+통합 실행은 20종 검사이다. 자식 검사는 JSON 객체와 `Errors` 배열을 반환해야 한다. 빈 출력/null/배열/필수 오류 배열 누락/비정상 종료·누락 스크립트는 신규 도구 실패이며 종료 코드 0으로 숨기지 않는다.
 
-구성 검사는 `Assets/MorakMorak/Configuration`의 하위 `.json`을 실제로 발견하고 고정 그래프 파일만 제외한다. 현재 제품 구성은 0개여서 `NoProductDefinitions`를 보고한다. 제품 구성은 이 검사 루트에 두며, 외부의 작성 중 파일은 다음처럼 명시적으로 검사한다. `DefinitionPath`는 프로젝트 안의 JSON만 허용한다.
+구성 검사는 `Assets/MorakMorak/Configuration`의 하위 `.json`을 실제로 발견하고 고정 그래프 파일만 제외한다. 현재 제품 구성은 1개이며 strict schema/reference 검증과 별도 PrototypeGame 결합 검사를 수행한다. 제품 구성은 이 검사 루트에 두며, 외부의 작성 중 파일은 다음처럼 명시적으로 검사한다. `DefinitionPath`는 프로젝트 안의 JSON만 허용한다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-FeatureConfiguration.ps1 -DefinitionPath .utmp/authoring-example.json
@@ -92,7 +92,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-Feat
 
 ### Phase 3 Step 8 통합/결함 대응
 
-통합 검사는 현재 **18종**이며 `PresentationTools`를 포함한다. `Test-PresentationTools.ps1`은 실제 입력/패키지를 검증된 `.utmp` 사본으로 복사해 정상·의도된 오류, 분류/전체성·원본/payload hash·schema/역할/ID·에셋 출처/종류와 진단 경로를 검사한다. sprite/audio 선언의 provenance가 각각 png/wav인지도 확인한다. 파일 확장자/hash·GUID 존재는 실제 Unity 객체 타입/디코딩/렌더링 성공의 증거가 아니다. 이 검사는 native 에셋/Scene을 생성하거나 실행하지 않는다.
+통합 검사는 현재 **20종**이며 `PresentationTools`를 포함한다. `Test-PresentationTools.ps1`은 실제 입력/패키지를 검증된 `.utmp` 사본으로 복사해 정상·의도된 오류, 분류/전체성·원본/payload hash·schema/역할/ID·에셋 출처/종류와 진단 경로를 검사한다. sprite/audio 선언의 provenance가 각각 png/wav인지도 확인한다. 파일 확장자/hash·GUID 존재는 실제 Unity 객체 타입/디코딩/렌더링 성공의 증거가 아니다. 이 검사는 native 에셋/Scene을 생성하거나 실행하지 않는다.
 
 Phase03Verification에는 11개 suite의 Step/계약과 새 결함 5개를 등록했다. Phase02Contracts는 기존 Phase 1/2 782개와 새 Phase 3를 분리해 현재 예정 **1,089개·306개 메서드**를 AST/검토 provider로 계산한다. Phase 3 307개에는 Step 8의 Off 반환 요청/격리 콜백·낡은 A 요청/새 B 후보 회귀 2개와 Step 9 제작자 지연 작업 회귀 4개가 포함된다. 수정 전 1,085개 성공은 사용자 보고로 확인했고, 수정 후 새 4개/최종 전체 실행은 미확인이다.
 
@@ -120,8 +120,88 @@ C# 분석은 설치된 Unity 6000.3.5f2의 Mono Roslyn·.NET 4.8 참조와 NUnit
 
 Scene 확인이 필요한 후속 작업에서는 사용자가 해당 Scene을 열고 Missing Script/참조 누락, 카메라·표현 연결, Build Profiles의 Scene 목록을 직접 확인한다. 대상 Scene·확인 항목·Console 오류·결과를 해당 작업 Task에 기록한다. 이 절차 안내는 Scene 검증 완료 증거가 아니다.
 
+## Roadmap 02 Phase 2 상태/사실 모델 검증
+
+Step 2의 GameplayStateTests/ProgressRecordModelTests/GameplayQueryTests는 Roadmap02Verification.json의 roadmap=2/phase=2/step=2로 등록한다. Test-Phase02Contracts는 Roadmap2Phase1PlannedCases와 Roadmap2Phase2PlannedCases를 분리하고 기존 1,198개 사용자 성공을 신규 실행으로 재분류하지 않는다. 이번 추가는 상태/사실 후보/기본 조회이며 제품 지원/명령/세션 게시가 아니다. 실제 NUnit은 미실행이고 Step 9 사용자 증거로 대조한다.
+
+Test-Roadmap02InventoryTools.ps1을 19번째 통합 검사에 추가했다. 격리된 manifest/metadata stub으로 Phase 1 단독/Phase 1+2 집계와 잘못된 phase/누락/타입/roadmap/step·중복 suite의 종료 코드/입력 보존을 검증한다. fixture는 실제 C#/NUnit을 실행하지 않으며 전체 상태/계산의 동작 검증을 대신하지 않는다.
+
+## Roadmap 02 Phase 2 정책 공급/수치 편집
+
+현재 제품 구성은 Configuration/PrototypeGame.json 한 개이며 Policies/ProductGameRegistry.json의 game-0003과 같은 정책의 콘텐츠를 결합한다. 실제 지원은 여전히 빈 목록이다. Test-PrototypeGame.ps1을 20번째 통합 검사로 추가해 실제 registry/구성/정책과 정상·오류 CLI9건의 종료 코드/원본 보존을 검사한다. 정책 단독 도구와 C# validator/NUnit의 증거를 구분한다.
+
+Step 3의 세 suite는 roadmap=2/phase=2/step=3으로 등록했다. 현재 Phase 2 정적 예정115개(73+42)·전체1,313개이며 실제 컴파일/Unit Test 실행은 미확인이다. 기존1,198개 성공을 수정된 codec/reader의 현재 실행 성공으로 취급하지 않는다. Unity GUI 절차/원본 보존·설정 변경과 실제 공급 대조는 Step 3 Task와 Step 9/17에서 확인한다.
+
+프로필 v3의 새 제품 registry 발견 메타데이터 때문에 editor-demo snapshot을 명시 exporter로 갱신했다. 현재 pointer는 package-dbc6d8170cff8511이며 이전 package는 보관한다. 새 package는 원본 바이트/줄 끝을 .gitattributes로 보존한다. 제품 구성/정책을 editor-demo manifest로 승격하지 않았고 제품 TextAsset 공급은 Bootstrap의 명시 주입을 사용한다.
+
 ## Roadmap 02 프로토타입 정책
 
 실제 정책 원본은 Assets/MorakMorak/Policies/PrototypePolicy.json이며 기존 Configuration 정의나 editor-demo package에 합치지 않는다. Test-PrototypePolicy는 기존 엄격 JSON/정확 수치 호스트 라이브러리를 재사용하고 Test-PrototypePolicyTools는 격리 사본의 정상/오류·종료 코드·필드 진단/원본 보존을 검증한다. 호스트 검증은 실제 Runtime parser/validator의 NUnit 실행을 대신하지 않는다.
 
-Roadmap02Verification.json의 새 suite는 Test-Phase02Contracts의 Roadmap2Phase1PlannedCases로 별도 집계한다. 기존 Roadmap 01 Phase 1/2/3의 389/393/307개와 과거 사용자 1,089개 성공에 새 코드 성공을 합산하지 않는다. 실제 Unity 컴파일·EditMode 실행은 사용자 수행이다.
+Roadmap02Verification.json의 새 suite는 Test-Phase02Contracts의 Roadmap2Phase1PlannedCases로 집계하고 Phase 2는 Roadmap2Phase2PlannedCases로 별도 집계한다. 기존 Roadmap 01 Phase 1/2/3의 389/393/307개와 과거 사용자 1,089개 성공에 새 코드 성공을 합산하지 않는다. 실제 Unity 컴파일·EditMode 실행은 사용자 수행이다.
+
+## Roadmap 02 Phase 2 탭/구매 전이
+
+Step 4의 TapResourceTransitionTests/AutomationPurchaseTransitionTests를 roadmap=2/phase=2/step=4에 등록했다. 신규36개로 Phase 2 정적 예정151개·전체1,349개이며 실제 NUnit은 미실행이다. C#194개·asmdef7개의 구문/metadata 타입 검사를 수행한다. 통합 검사20개의 수는 유지한다. 순수 후보/기록 검증과 실제 세션 게시·실행 허가/피드백은 구분한다. 정책/구성/제품 registry와 데모 package 원본은 Step 4에서 변경하지 않는다.
+## Roadmap 02 Phase 2 생산/시간 전이
+
+Step 5의 AutomaticProductionTransitionTests/SessionTimeModelTests를 roadmap=2/phase=2/step=5로 등록했다. 신규42개로 현재 Phase 2 정적 예정193개·전체1,391개이며 실제 NUnit은 미실행이다. 현재 C#204개·asmdef7개이며 통합 검사20개를 유지한다. 영수증/부분 소비·그룹별 정확 생산·차단/정지/중단과 전체 후보 실패 보존을 다룬다. 상태/기록/시간의 실제 게시·시계·원시 UTC/오프라인 승인은 이 순수 계산의 증거와 구분한다.
+## Roadmap 02 Phase 2 원자 GameSession
+
+Step 6의 GameSessionTests/GameSessionTimeTests/ConfigurationAdmissionTests를 roadmap=2/phase=2/step=6에 등록했다. 신규36개로 현재 Phase 2 정적 예정229개·전체1,427개이며 실제 NUnit은 미실행이다. 현재 C#214개·asmdef7개·통합 검사20개를 유지한다. 기존 workspace의 공통 사전 검사/최종 dispatch, root/관측 경계·정산 실패 재시도·게시 전 공유 예산 실패·알림/재진입·중복/소유/수명을 다룬다. 기존 workspace/정의 재검사/시간 값 검사 소스의 변경 후 전체 실제 회귀는 Step 9에서 대조한다.
+## Roadmap 02 Phase 2 시계/수명 어댑터
+
+Step 7의 StopwatchClockSourceTests/GameSessionLifecycleTests/SessionLifecycleBindingTests를 roadmap=2/phase=2/step=7로 등록했다. 신규30개로 현재 Phase 2 정적 예정259개·전체1,457개이며 실제 NUnit은 미실행이다. 현재 C#227개·asmdef8개·통합 검사20개다. 동적으로 asmdef를 발견하는 기존 분석/참조 검사가 Bootstrap의 기존 계획 간선을 대조한다.
+
+ValidationPolicy.sourceExceptions의 세 항목은 Infrastructure/StopwatchClockSource.cs에서 격리된 GetTimestamp/Frequency/UtcNow 읽기의 정확 line/token만 허용한다. ClockException/StaleException host fixture와 다른 계층의 DirectClock 실패 검사를 유지한다. SourceException은 실제 공급자 실행 성공 증거가 아니다. 테스트는 고정 reader/표본만 사용하며 실제 시계·Unity 수명/Scene 확인은 사용자 Step 9/17이다.
+## Roadmap 02 Phase 2 제품 조립/지원
+
+Step 8의 PrototypeProductCompositionTests/PrototypeProductControllerTests는 roadmap=2/phase=2/step=8이다. 신규26개로 현재 Phase 2 예정285개·전체1,483개이며 실제 NUnit은 미실행이다. C#236개·asmdef8개·통합 검사20개를 유지한다. Bootstrap의 기존 계획 참조와 Test→Bootstrap 실제/설계 간선을 대조한다.
+
+Test-FeatureConfiguration은 제한된 C# literal 형식의 product revision2/5개 등록과 preview revision1/빈 목록을 명시 검토한 패턴으로 검사한다. 버전·ID·중복·구현 키/형식 변경은 ProductSupportStaticReviewRequired다. Test-FeaturePreparationTools의 고의 revision 변경 실패를 유지한다. 이 정적 패턴은 실제 핸들러 실행의 증거가 아니다.
+
+Test-PrototypeGame은 Assets/MorakMorak/Policies/IdentifierProfile.json과 canonical AI profile의 LF 정규화 일치를 검사한다. CLI fixture는 기존9개에 stale 사본1개를 추가한10개다. 원본/사본 수정은 Editor의 Refresh Runtime Identifier Profile로 수행하며 현재 사본 일치 검증은 AI가 정적으로 처리한다. editor-demo package는 재생성하지 않는다.
+
+기존 미지원 평가 테스트는 명시 빈 preview fixture로 바꾸고 AllowUnimplementedOn mutation의 대상 메서드도 그 이름으로 유지했다. 과거1,198개 사용자 성공을 변경된 loader/workspace/지원·테스트 fixture의 현재 성공으로 재사용하지 않는다. 실제 제품 조립 NUnit/컴파일은 Step 9 사용자 근거로 대조한다.
+## Roadmap 02 Phase 2 통합 회귀/첫 사용자 실행 대기
+
+Step 9의 PrototypeGrowthIntegrationTests/PrototypeDomainFailureIntegrationTests를 roadmap=2/phase=2/step=9에 등록했다. 신규11개로 현재 Phase 2 예정296개·전체1,494개이며 실제 NUnit은 미실행이다. C#239개·asmdef8개·통합 검사20개다. 5/6/38.5/164.5초/잔액8, 단독10초의10/50/200 지급은 독립 고정 기대값이며 metadata 목록이 이를 실행 성공으로 만들지 않는다.
+
+Step 9 감사는 9-1/9-2 준비 완료와 9-3 사용자 대기를 별도 상태로 기록한다. 실제 Unity 버전·컴파일/Console·전체 발견/실행/성공/실패/건너뜀·XML 또는 사용자 원문, 정책 편집 GUI/Scene 연결 근거가 없으면 Step 9 전체를 완료하지 않는다. 사용자는 CLI를 실행할 필요가 없다. 실제 결과 수신 후 AI가 XML/현재 소스 지문·정적 결과를 대조하고 오류를 수정한다.
+## Roadmap 02 Phase 2 Step 10 T1 Player UI
+
+PlayerPointerModel/PlayerLayout/PlayerGameplayController의 3개 suite를 roadmap2/phase2/step10으로 등록했다. 신규45개, Phase2 예정341개, 전체 예정1,539개이며 실제 NUnit 실행 개수가 아니다. 현재 C#247개/asmdef8개이고 새 참조 간선은 없다. Step 9 사용자1,494개 성공은 이전 소스 증거다. Unity/Emit/컴파일러/빌드/Test Runner/Scene 작업은 AI가 수행하지 않는다. 실제 UIDocument/PlayerGameplayHost 연결·화면/포인터/구매/스크롤/수명 확인은 Step 10 기록의 사용자 절차와 실행 결과로 대조한다.
+
+## 20261202 authored Player UI
+
+PlayerGameplay.uxml/uss are the authored product UI. Runtime adapters only query/bind existing elements; missing roles fail without a generated fallback. Current planned inventory is 1,544 (Step10 50, Phase2 346), C#247/asmdef8. Actual Unity import/UI/NUnit remains pending. The current scoped audit is AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Evidence.json; the 20261201 Step10 source fingerprints/counts are historical.
+
+20261202 captured Player input fix: 5 actual Editor-panel pointer/capture regression cases authored in PlayerGameplayControllerTests. Current planned total1,549 / Phase2 351 / Step10 55; not executed by AI. The captured target must receive Move/Up/Cancel directly on Unity6000.3. Runtime UI remains authored UXML/USS, with no tree generation.
+
+20261202 scroll capture followup: reported failing next-tap case now covers viewport/contentContainer separately; action-matched capture-out and stable target-only callbacks. Current planned inventory1,553 / Phase2 355 / Step10 59; actual user rerun pending. Existing1,549 aggregate is prior-source evidence.
+
+20261202 purchase-budget fix: validator-instance/request-budget/exact-immutable-pair memoization removes repeated successful validation work without increasing/resetting the1024 limit. GameplayValidationMemoTests and actual-panel staggered purchases add5 authored cases. Current source248/asmdef8, planned total1,558 / Phase2 360 / Step10 64. NUnit and Play rerun pending.
+
+20261202 unified automation cycle: first ownership starts one cycle per kind, additional purchases retain its progress and increase quantity for the next shared completion. Multiple cycles for one kind are rejected. Expanded purchase/state cases and product-session boundary cases add6 planned tests: total1,564 / Phase2 366 / Step10 64, C#248/asmdef8. Earlier source counts are historical. Actual Unity compilation, NUnit and Play verification remain pending.
+
+20261202 Step11 T2 external CC0 media: `Test-PlayerThemeMedia.ps1` adds archive/member byte equality, two PNG/Ogg header/import metadata and theme/catalog source mapping checks. The aggregate now runs21 checks. PlayerThemeMediaTests adds12 planned cases: total1576 / Phase2 378 / Step11 12, C#251/asmdef8. Actual import/compile/EditMode/image/audio is user verification. Source ZIPs, licenses and unchanged-file hashes are preserved under Tools/AssetSources/Kenney and Assets/MorakMorak/Art/ThemeMedia.
+
+20261202 Step12 design: `Test-ThemeSchemaV2Design.ps1` adds the22nd aggregate check. It compares48 synthetic descriptor/operation examples,30 boundary probes and8 compatibility combinations with independent golden expectations; Mono.Cecil reads17 installed Unity metadata types without executing Unity APIs. Four raw codec and two raw-byte save/export fixtures are deferred to Step13 production tests. These86 host design cases are not NUnit or proof of production v2 support. No product sources/assets changed; C#252/asmdef8 and planned NUnit1576 remain unchanged. Profile: AI/00_Project/THEME_SCHEMA_V2.json; contract: AI/00_Project/ThemeSchemaV2.md.
+
+## 20261202 Step13 versioned theme supply
+
+v1/v2 production readers, catalog2 and package2 verification, detached Theme Documents authoring, raw UTF-8 preservation and explicit new-target exports are implemented. Samples use Assets/MorakMorak/Art/ThemeMediaV2. Existing PowerShell presentation discovery/export remains a v1-only compatibility tool; use the new Editor window/C# exporter for package2, outside Generated/Authoring legacy discovery roots. ThemeSchemaV2Design remains an independent design model, not a runtime execution check. New NUnit suites are inventoried under roadmap2/phase2/step13; actual Unity compilation/tests/GUI/v2 media verification are user work. Test assemblies explicitly reference the Editor validators/exporter. No runtime visual-tree creation or Scene edits were introduced.
+
+## Roadmap 02 Phase 2 mutation backend
+
+`Roadmap02Phase02Mutations.json`에는 현재 게임 실험 7개와 공통 장식 Current 손실 1개, 총 8개가 등록돼 있다.실제적용/실패검출은준비완료후Step17사용자절차다.새항목은`id/path/sourceSha256/from/to/test/expected`를필수로사용하고선택`caseSelector`를허용한다.CLI와metadata분석은`FeatureMutation.Manifest.ps1`의같은strictJSON/허용runtime경로/원본hash/유일anchor규칙을소비한다.GUI의상태/목록재읽기·편집충돌차단/timeout PID보존과실제조작의검증범위는[GUI연결기록](../../AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을따른다.원본byte/BOM/EOL을복원하고중간편집·손상백업이면덮어쓰지않는다.`Inspect`는None/활성source상태와복원차단을읽기전용으로표시한다.
+
+기존GUI는CLI Inspect의SchemaVersion1/Mutations와상태를사용하며별도manifest/고정개수/ID목록을읽지않는다.GUI는 legacy 8개와 새 8개를 자동 표시하며지금새ID를적용할필요는없다.격리host검증은기존`Test-FeaturePreparationTools.ps1`에연결한`FeatureMutation.BackendFixtures.ps1`이수행한다.검증fixture는임시목록에만synthetic ID를등록하고실제C#은주석만메모리에서바인딩한다.AI는실제품source에Apply하지않고사용자는준비후Step17의GUI절차를따른다.[구현/검증](../../AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을참조한다.
+
+등록항목사본검사는`FeatureMutation.RegisteredFixtures.ps1`이담당한다.기본은사본적용/복원,`-MetadataOnly`는메모리type검사다.`-MutationFilter "id1,id2"`로변경된항목만선택하고기존근거는재사용한다.Phase02Contracts도같은공유목록의sourcepin/anchor/테스트등록을검증한다.[구매3개준비](../../AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)의예측실패와실제NUnit미실행을구분한다.
+
+[생산 경계·게시 원자성 2개 준비](../../AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md): 신규 항목만 MutationFilter로 사본 8개·메모리 분석 2개를 검증했다. 기존 3개는 지문 일치로 근거를 재사용하며 실제 NUnit 검출은 Step17이다.
+
+[게임 실험 7개 준비 index](../../AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md): 기능 차단/중복 명령 신규 2개는 사본 8개·메모리 분석 2개 성공. 기존 5개는 지문 일치로 근거를 재사용한다. 다음16-9, 실제 NUnit 검출은Step17이다.
+
+[장식 Current 손실 실험 준비](../../AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md): 신규1개 사본4개·메모리 분석1개 성공, 기존 게임7개는 지문 일치로 근거 재사용. 확정8개 모두 준비 완료이며 실제 NUnit 검출은Step17이다. 최종 인계는16-10이다.

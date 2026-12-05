@@ -68,19 +68,21 @@ namespace MorakMorak.Infrastructure
             }
         }
 
-        public FeatureValidationResult<string> EncodeTheme(ThemeDefinitionSnapshot theme)
+        public FeatureValidationResult<string> EncodeTheme(ThemeDefinitionSnapshot theme, bool readable = false)
         {
-            if (theme == null || theme.Schema != 1)
+            if (theme == null || theme.Schema != 1 && theme.Schema != 2)
             {
                 return Fail<string>("UnsupportedThemeSchema", "theme.themeSchema");
             }
 
-            StringBuilder text = new StringBuilder("{\"themeSchema\":1,\"themeId\":");
+            StringBuilder text = new StringBuilder(readable ? "{\n  \"themeSchema\": " : "{\"themeSchema\":").Append(theme.Schema).Append(readable ? ",\n  \"themeId\": " : ",\"themeId\":");
             StrictJson.Quote(text, theme.ThemeId);
-            text.Append(",\"themeRevision\":").Append(theme.Revision.ToString(CultureInfo.InvariantCulture)).Append(",\"roles\":[");
+            text.Append(readable ? ",\n  \"themeRevision\": " : ",\"themeRevision\":").Append(theme.Revision.ToString(CultureInfo.InvariantCulture)).Append(readable ? ",\n  \"roles\": [" : ",\"roles\":[");
             bool first = true;
             foreach (ThemeRoleValue role in theme.Roles.Values)
             {
+                if (theme.Schema == 1 && role.Kind != ThemeRoleKind.Text && role.Kind != ThemeRoleKind.Color && role.Kind != ThemeRoleKind.Sprite && role.Kind != ThemeRoleKind.Audio)
+                { return Fail<string>("ThemeRoleKindMismatch", "theme.roles"); }
                 if (!first)
                 {
                     text.Append(',');
@@ -102,20 +104,23 @@ namespace MorakMorak.Infrastructure
                     case ThemeRoleKind.Audio:
                         kind = "audio";
                         break;
+                    case ThemeRoleKind.UiTemplate: kind = "ui-template"; break;
+                    case ThemeRoleKind.ObjectPrefab: kind = "object-prefab"; break;
+                    case ThemeRoleKind.EffectPrefab: kind = "effect-prefab"; break;
                     default:
                         return Fail<string>("ThemeRoleKindMismatch", "theme.roles");
                 }
 
-                text.Append("{\"key\":");
+                text.Append(readable ? "\n    {\n      \"key\": " : "{\"key\":");
                 StrictJson.Quote(text, role.Key);
-                text.Append(",\"kind\":");
+                text.Append(readable ? ",\n      \"kind\": " : ",\"kind\":");
                 StrictJson.Quote(text, kind);
-                text.Append(",\"value\":");
+                text.Append(readable ? ",\n      \"value\": " : ",\"value\":");
                 StrictJson.Quote(text, role.Value);
-                text.Append('}');
+                text.Append(readable ? "\n    }" : "}");
             }
 
-            text.Append("]}");
+            text.Append(readable ? (first ? "]\n}\n" : "\n  ]\n}\n") : "]}");
             return CheckedEncoding(PresentationDocumentKind.Theme, text.ToString());
         }
 
@@ -194,6 +199,11 @@ namespace MorakMorak.Infrastructure
                     characters = PresentationDataLimits.SelectionCharacters;
                     bytes = PresentationDataLimits.SelectionBytes;
                     depth = PresentationDataLimits.SelectionDepth;
+                    return true;
+                case PresentationDocumentKind.ThemeAssets:
+                    characters = ThemeV2Limits.CatalogCharacters;
+                    bytes = ThemeV2Limits.CatalogBytes;
+                    depth = ThemeV2Limits.CatalogDepth;
                     return true;
                 case PresentationDocumentKind.Manifest:
                     characters = PresentationDataLimits.ManifestCharacters;

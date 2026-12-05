@@ -119,7 +119,7 @@ namespace MorakMorak.Tests.EditMode
         }
 
         [Test]
-        public void Evaluation_AllOnWithCurrentEmptyProductSupport_IsValidButEveryFeatureUnavailable()
+        public void Evaluation_AllOnWithExplicitUnavailableFixture_IsValidButEveryFeatureUnavailable()
         {
             FeatureCatalog catalog = Catalog();
             FeatureConfigurationSnapshot configuration = ActualConfiguration(catalog, new Dictionary<string, bool>(), true);
@@ -137,7 +137,7 @@ namespace MorakMorak.Tests.EditMode
             }
 
             Assert.That(Describe(result.Features["feature-0003"]), Is.EqualTo(new[]{"feature-0003|NotImplemented|feature-0003", "feature-0005|NotImplemented|feature-0003>feature-0007>feature-0005", "feature-0007|NotImplemented|feature-0003>feature-0007", "feature-0030|NotImplemented|feature-0003>feature-0030"}));
-            Assert.That(ImplementedFeatureRegistry.CreateProductSupport().Registrations, Is.Empty);
+            Assert.That(ImplementedFeatureRegistry.CreatePreviewSupport().Registrations, Is.Empty);
         }
 
         [Test]
@@ -446,7 +446,7 @@ namespace MorakMorak.Tests.EditMode
             }
 
             Dictionary<string, object> definition = new Dictionary<string, object>{{"definitionSchema", 1}, {"gameId", "game-0001"}, {"contentRevision", 1}, {"themeId", "theme-0001"}, {"featureFlags", flags.ToArray()}, {"contents", new object[0]}};
-            FeatureValidationResult<FeatureConfigurationSnapshot> result = new FeatureConfigurationValidator(catalog).Validate(definition, product ? ImplementedFeatureRegistry.CreateProductSupport() : new FeatureSupportInput(1, true, support), new FeatureItemRequirement[0], 1, 1);
+            FeatureValidationResult<FeatureConfigurationSnapshot> result = new FeatureConfigurationValidator(catalog).Validate(definition, product ? ImplementedFeatureRegistry.CreatePreviewSupport() : new FeatureSupportInput(1, true, support), new FeatureItemRequirement[0], 1, 1);
             Assert.That(result.IsValid, Is.True);
             return result.Value;
         }

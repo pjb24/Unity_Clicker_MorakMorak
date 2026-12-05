@@ -1,14 +1,17 @@
 {
-  "name": "MorakMorak.Editor",
-  "rootNamespace": "MorakMorak.Editor",
-  "references": [
-    "MorakMorak.Contracts",
-    "MorakMorak.Core",
-    "MorakMorak.Application",
-    "MorakMorak.Infrastructure",
-    "MorakMorak.Presentation"
-  ],
-  "includePlatforms": ["Editor"],
-  "autoReferenced": true,
-  "noEngineReferences": false
+    "name":  "MorakMorak.Editor",
+    "rootNamespace":  "MorakMorak.Editor",
+    "references":  [
+                       "MorakMorak.Contracts",
+                       "MorakMorak.Core",
+                       "MorakMorak.Application",
+                       "MorakMorak.Infrastructure",
+                       "MorakMorak.Presentation",
+                       "MorakMorak.Bootstrap"
+                   ],
+    "includePlatforms":  [
+                             "Editor"
+                         ],
+    "autoReferenced":  true,
+    "noEngineReferences":  false
 }

@@ -282,7 +282,17 @@ namespace MorakMorak.Application
             return Execute(expected, ownerFeatureId, contentId, areaKey, true, handler);
         }
 
-        private FeatureValidationResult<FeatureExecutionReceipt> Execute(AppliedFeatureConfiguration expected, string featureId, string contentId, string areaKey, bool item, Action handler)
+        public FeatureValidationResult<FeatureExecutionReceipt> CheckFeature(AppliedFeatureConfiguration expected, string featureId)
+        {
+            return CheckExecution(expected, featureId, null, null, false, true);
+        }
+
+        public FeatureValidationResult<FeatureExecutionReceipt> CheckItem(AppliedFeatureConfiguration expected, string featureId, string contentId, string areaKey)
+        {
+            return CheckExecution(expected, featureId, contentId, areaKey, true, true);
+        }
+
+        private FeatureValidationResult<FeatureExecutionReceipt> CheckExecution(AppliedFeatureConfiguration expected, string featureId, string contentId, string areaKey, bool item, bool handlerPresent)
         {
             if (_executing)
             {
@@ -299,7 +309,7 @@ namespace MorakMorak.Application
                 return Fail<FeatureExecutionReceipt>("StaleFeatureEvaluation", "execution.evaluation");
             }
 
-            if (handler == null)
+            if (!handlerPresent)
             {
                 return Fail<FeatureExecutionReceipt>("MissingFeatureHandler", "execution.handler");
             }
@@ -344,6 +354,17 @@ namespace MorakMorak.Application
             }
 
             FeatureExecutionReceipt receipt = new FeatureExecutionReceipt(Applied.Availability.Stamp, featureId, contentId, areaKey);
+            return FeatureValidationResult<FeatureExecutionReceipt>.Success(receipt);
+        }
+
+        private FeatureValidationResult<FeatureExecutionReceipt> Execute(AppliedFeatureConfiguration expected, string featureId, string contentId, string areaKey, bool item, Action handler)
+        {
+            FeatureValidationResult<FeatureExecutionReceipt> admission = CheckExecution(expected, featureId, contentId, areaKey, item, handler != null);
+            if (!admission.IsValid)
+            {
+                return admission;
+            }
+            FeatureExecutionReceipt receipt = admission.Value;
             _executing = true;
             try
             {

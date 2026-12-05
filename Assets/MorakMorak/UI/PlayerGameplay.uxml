@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:Template name="WarmTapDecoration" src="Themes/WarmTapDecoration.uxml" />
+    <ui:Template name="CoolTapDecoration" src="Themes/CoolTapDecoration.uxml" />
+    <Style src="PlayerGameplay.uss" />
+    <ui:VisualElement name="morak-player" class="player-root">
+        <ui:VisualElement name="player-top" class="player-top">
+            <ui:Label name="player-balance" text="자원  0" class="player-balance" />
+            <ui:Label name="player-production" text="초당 생산  0" class="player-production" />
+        </ui:VisualElement>
+        <ui:VisualElement name="player-tap" class="player-tap">
+            <ui:VisualElement name="player-decoration" class="player-decoration" picking-mode="Ignore">
+                <ui:VisualElement name="theme-tap-slot" class="theme-decoration-slot" picking-mode="Ignore" focusable="false">
+                    <ui:Instance template="WarmTapDecoration" name="theme-tap-warm" class="theme-tap-instance" picking-mode="Ignore" focusable="false" style="display: none;" />
+                    <ui:Instance template="CoolTapDecoration" name="theme-tap-cool" class="theme-tap-instance" picking-mode="Ignore" focusable="false" style="display: none;" />
+                </ui:VisualElement>
+                <ui:Image name="player-action-icon" class="player-action-icon" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="player-action" text="탭하여 획득" class="player-action" picking-mode="Ignore" />
+            <ui:Label name="player-amount" class="player-amount" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:ScrollView name="player-bottom" class="player-bottom" mode="Vertical">
+            <ui:VisualElement name="row-automation-0001" class="player-row">
+                <ui:Label name="info-automation-0001" text="자동화 1  보유 0&#10;가격 10" class="player-row-info" />
+                <ui:Button name="buy-automation-0001" text="구매" class="player-buy" />
+            </ui:VisualElement>
+            <ui:VisualElement name="row-automation-0002" class="player-row">
+                <ui:Label name="info-automation-0002" text="자동화 2  보유 0&#10;가격 100" class="player-row-info" />
+                <ui:Button name="buy-automation-0002" text="구매" class="player-buy" />
+            </ui:VisualElement>
+            <ui:VisualElement name="row-automation-0003" class="player-row">
+                <ui:Label name="info-automation-0003" text="자동화 3  보유 0&#10;가격 1000" class="player-row-info" />
+                <ui:Button name="buy-automation-0003" text="구매" class="player-buy" />
+            </ui:VisualElement>
+            <ui:Label name="player-diagnostic" class="player-diagnostic" />
+        </ui:ScrollView>
+        <ui:VisualElement name="player-overlay" class="player-overlay">
+            <ui:Label text="표시 영역이 너무 작거나 입력이 가려져 있습니다." class="player-overlay-message" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

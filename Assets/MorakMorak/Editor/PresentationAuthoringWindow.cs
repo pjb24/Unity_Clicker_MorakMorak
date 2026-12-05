@@ -150,6 +150,7 @@ namespace MorakMorak.Editor
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
             EditorGUILayout.LabelField("표현/구성 JSON 제작 — 제품 지원은 빈 목록", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox("Feature Settings는 기능 구성 전용입니다. 이 창은 구성·테마·표현 선택을 함께 편집하고 공통 뷰로 미리보기합니다.", MessageType.Info);
+            if (GUILayout.Button("v1/v2 테마 문서·카탈로그·패키지 편집 창")) { ThemeDocumentWindow.OpenWindow(); }
             DrawWrappedText(_operation, 55);
             if (GUILayout.Button("작업/오류 전체 복사"))
             {

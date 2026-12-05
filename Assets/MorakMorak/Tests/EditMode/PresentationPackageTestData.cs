@@ -14,6 +14,7 @@ namespace MorakMorak.Tests.EditMode
         internal string OverrideManifest;
         internal string FailPath;
         internal string Scope = "editor-demo";
+        internal int Schema = 1;
         internal static string ActualRoot()
         {
             string root = Path.GetDirectoryName(UnityEngine.Application.dataPath);
@@ -39,7 +40,10 @@ namespace MorakMorak.Tests.EditMode
                 return;
             }
 
-            Add("identifier-profile", "identifiers", File.ReadAllBytes(Path.Combine(root, "profile.json")));
+            byte[] profileBytes = File.ReadAllBytes(Path.Combine(root, "profile.json"));
+            var profile = (Dictionary<string, object>)new PresentationDataCodec().Decode(PresentationDocumentKind.IdentifierProfile, profileBytes).Value;
+            int profileSchema = Convert.ToInt32(profile["identifierPolicySchema"], System.Globalization.CultureInfo.InvariantCulture);
+            Add("identifier-profile", "identifiers", profileBytes, profileSchema);
             Add("feature-graph", "dependencies", File.ReadAllBytes(Path.Combine(root, "graph.json")));
             string configuration = "{\"definitionSchema\":1,\"gameId\":\"game-0001\",\"contentRevision\":1,\"themeId\":\"theme-0001\",\"featureFlags\":[{\"id\":\"feature-0005\",\"requested\":true},{\"id\":\"feature-0006\",\"requested\":true}],\"contents\":[]}";
             Add("configuration", "game-0001", Encoding.UTF8.GetBytes(configuration));
@@ -58,7 +62,7 @@ namespace MorakMorak.Tests.EditMode
             Add("theme", id, Encoding.UTF8.GetBytes(text));
         }
 
-        internal void Add(string kind, string key, byte[] bytes)
+        internal void Add(string kind, string key, byte[] bytes, int documentSchema = 1)
         {
             PresentationDocumentKind type;
             switch (kind)
@@ -86,7 +90,7 @@ namespace MorakMorak.Tests.EditMode
             string path = kind + "/" + key + ".json";
             string hash = new PresentationDataCodec().Hash(bytes);
             Payloads[path] = (byte[])bytes.Clone();
-            Entries.Add(new PresentationPackageEntry(type, key, "authoring/" + path, hash, path, hash));
+            Entries.Add(new PresentationPackageEntry(type, key, "authoring/" + path, hash, path, hash, documentSchema));
         }
 
         internal string Manifest()
@@ -122,10 +126,10 @@ namespace MorakMorak.Tests.EditMode
                         break;
                 }
 
-                rows.Add("{\"kind\":" + Quote(kind) + ",\"key\":" + Quote(entry.Key) + ",\"sourcePath\":" + Quote(entry.SourcePath) + ",\"sourceSha256\":" + Quote(entry.SourceSha256) + ",\"payloadPath\":" + Quote(entry.PayloadPath) + ",\"payloadSha256\":" + Quote(entry.PayloadSha256) + "}");
+                rows.Add("{\"kind\":" + Quote(kind) + ",\"key\":" + Quote(entry.Key) + ",\"sourcePath\":" + Quote(entry.SourcePath) + ",\"sourceSha256\":" + Quote(entry.SourceSha256) + ",\"payloadPath\":" + Quote(entry.PayloadPath) + ",\"payloadSha256\":" + Quote(entry.PayloadSha256) + (Schema == 2 ? ",\"documentSchema\":" + entry.DocumentSchema : "") + "}");
             }
 
-            return "{\"packageSchema\":1,\"scope\":" + Quote(Scope) + ",\"entries\":[" + string.Join(",", rows) + "]}";
+            return "{\"packageSchema\":" + Schema + ",\"scope\":" + Quote(Scope) + ",\"entries\":[" + string.Join(",", rows) + "]}";
         }
 
         public FeatureValidationResult<PresentationPackageFile> ReadManifest()

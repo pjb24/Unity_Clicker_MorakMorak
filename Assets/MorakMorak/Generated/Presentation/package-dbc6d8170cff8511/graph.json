@@ -1,0 +1,156 @@
+{
+    "graphSchema":  1,
+    "graphRevision":  1,
+    "dependencies":  [
+                         {
+                             "featureId":  "feature-0002",
+                             "requiredFeatureId":  "feature-0005",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0003",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0003",
+                             "requiredFeatureId":  "feature-0030",
+                             "kind":  "Additional"
+                         },
+                         {
+                             "featureId":  "feature-0004",
+                             "requiredFeatureId":  "feature-0005",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0004",
+                             "requiredFeatureId":  "feature-0030",
+                             "kind":  "Additional"
+                         },
+                         {
+                             "featureId":  "feature-0006",
+                             "requiredFeatureId":  "feature-0005",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0007",
+                             "requiredFeatureId":  "feature-0005",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0008",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0009",
+                             "requiredFeatureId":  "feature-0006",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0010",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0011",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0012",
+                             "requiredFeatureId":  "feature-0006",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0013",
+                             "requiredFeatureId":  "feature-0012",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0014",
+                             "requiredFeatureId":  "feature-0012",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0014",
+                             "requiredFeatureId":  "feature-0027",
+                             "kind":  "Foundation"
+                         },
+                         {
+                             "featureId":  "feature-0015",
+                             "requiredFeatureId":  "feature-0006",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0016",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0016",
+                             "requiredFeatureId":  "feature-0027",
+                             "kind":  "Foundation"
+                         },
+                         {
+                             "featureId":  "feature-0017",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0018",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0019",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0022",
+                             "requiredFeatureId":  "feature-0017",
+                             "kind":  "Additional"
+                         },
+                         {
+                             "featureId":  "feature-0022",
+                             "requiredFeatureId":  "feature-0021",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0023",
+                             "requiredFeatureId":  "feature-0007",
+                             "kind":  "Additional"
+                         },
+                         {
+                             "featureId":  "feature-0023",
+                             "requiredFeatureId":  "feature-0021",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0024",
+                             "requiredFeatureId":  "feature-0008",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0025",
+                             "requiredFeatureId":  "feature-0027",
+                             "kind":  "Foundation"
+                         },
+                         {
+                             "featureId":  "feature-0026",
+                             "requiredFeatureId":  "feature-0027",
+                             "kind":  "Foundation"
+                         },
+                         {
+                             "featureId":  "feature-0028",
+                             "requiredFeatureId":  "feature-0005",
+                             "kind":  "Parent"
+                         },
+                         {
+                             "featureId":  "feature-0029",
+                             "requiredFeatureId":  "feature-0008",
+                             "kind":  "Parent"
+                         }
+                     ]
+}

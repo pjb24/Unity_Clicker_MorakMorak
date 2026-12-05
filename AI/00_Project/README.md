@@ -110,6 +110,8 @@ IDENTIFIER_POLICY.json
 
 # 문서 확인 순서
 
+테마/장식·효과 확장 데이터 계약은 [ThemeSchemaV2](ThemeSchemaV2.md)와 [기계 판독 프로필](THEME_SCHEMA_V2.json)을 따른다. Step12 확정 설계이며 Step13에서 reader·작성·typed 공급을 구현한다. 실제 장식/효과 호스트는 Step14~15 범위이고 사용자 검증 상태는 Task에서 확인한다.
+
 새로운 작업을 시작하는 경우 아래 순서로 문서를 확인한다.
 
 ```text

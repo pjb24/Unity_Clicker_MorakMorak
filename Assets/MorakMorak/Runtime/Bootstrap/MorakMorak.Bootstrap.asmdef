@@ -1,0 +1,16 @@
+{
+    "name":  "MorakMorak.Bootstrap",
+    "rootNamespace":  "MorakMorak.Bootstrap",
+    "references":  [
+                       "MorakMorak.Contracts",
+                       "MorakMorak.Core",
+                       "MorakMorak.Application",
+                       "MorakMorak.Infrastructure",
+                       "MorakMorak.Presentation"
+                   ],
+    "includePlatforms":  [
+
+                         ],
+    "autoReferenced":  true,
+    "noEngineReferences":  false
+}

@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="theme-decoration-root" class="theme-decoration">
+        <ui:Image name="theme-action-icon" />
+        <ui:Label name="theme-action-label" text="Cool" enable-rich-text="false" />
+    </ui:VisualElement>
+</ui:UXML>

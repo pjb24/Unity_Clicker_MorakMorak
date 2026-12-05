@@ -1,0 +1,62 @@
+{
+  "themeSchema": 2,
+  "themeId": "theme-0002",
+  "themeRevision": 4,
+  "roles": [
+    {
+      "key": "accent",
+      "kind": "color",
+      "value": "#8CBCE6FF"
+    },
+    {
+      "key": "action-icon",
+      "kind": "sprite",
+      "value": "request-icon"
+    },
+    {
+      "key": "action-label",
+      "kind": "text",
+      "value": "요청 실행"
+    },
+    {
+      "key": "action-sound",
+      "kind": "audio",
+      "value": "request-sound"
+    },
+    {
+      "key": "background",
+      "kind": "color",
+      "value": "#EAF4FFFF"
+    },
+    {
+      "key": "foreground",
+      "kind": "color",
+      "value": "#142C46FF"
+    },
+    {
+      "key": "purchase-success-effect",
+      "kind": "effect-prefab",
+      "value": "success-effect"
+    },
+    {
+      "key": "scene-decoration",
+      "kind": "object-prefab",
+      "value": "scene-object"
+    },
+    {
+      "key": "tap-success-effect",
+      "kind": "effect-prefab",
+      "value": "success-effect"
+    },
+    {
+      "key": "tap-surface",
+      "kind": "ui-template",
+      "value": "tap-decoration"
+    },
+    {
+      "key": "title",
+      "kind": "text",
+      "value": "Cool"
+    }
+  ]
+}

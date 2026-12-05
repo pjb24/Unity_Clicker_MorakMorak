@@ -284,6 +284,8 @@ namespace MorakMorak.Application
                     }
 
                     ThemeDefinitionSnapshot before = _acceptedTheme ?? _package.Themes.Themes[Key];
+                    if (theme.Value.Schema != before.Schema) { return Fail("ExplicitThemeExportRequired", "theme.themeSchema"); }
+                    if (theme.Value.Schema == 2) { return Fail("UseThemeV2AuthoringWorkspace", "theme.themeSchema"); }
                     if (theme.Value.Revision < before.Revision)
                     {
                         return Fail("StaleThemeRevision", "theme.themeRevision");

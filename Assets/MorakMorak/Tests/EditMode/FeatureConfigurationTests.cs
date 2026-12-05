@@ -95,7 +95,7 @@ namespace MorakMorak.Tests.EditMode
             profile["featureRegistry"] = rows.ToArray();
             FeatureCatalog catalog = FeatureCatalog.FromIdentifierProfile(profile).Value;
             FeatureValidationResult<FeatureConfigurationSnapshot> result = new FeatureConfigurationValidator(catalog).Validate(
-                Definition(Flag("feature-0005", true)), ImplementedFeatureRegistry.CreateProductSupport(), new FeatureItemRequirement[0], 1, 2);
+                Definition(Flag("feature-0005", true)), ImplementedFeatureRegistry.CreatePreviewSupport(), new FeatureItemRequirement[0], 1, 2);
             Assert.That(result.IsValid, Is.True);
             Assert.That(result.Value.Features["feature-0005"].Requested, Is.True);
             Assert.That(result.Value.Features["feature-0005"].IsExplicit, Is.True);
@@ -115,7 +115,7 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(result.Value.Features["feature-0005"].IsBlockedByOwnRequirements, Is.False);
             Assert.That(result.Value.Features["feature-0007"].IsImplementationSupported, Is.False);
             Assert.That(result.Value.Revision.SupportRevision, Is.EqualTo(7));
-            Assert.That(ImplementedFeatureRegistry.CreateProductSupport().Registrations, Is.Empty);
+            Assert.That(ImplementedFeatureRegistry.CreatePreviewSupport().Registrations, Is.Empty);
         }
 
         [TestCase("definitionSchema")]
@@ -216,7 +216,7 @@ namespace MorakMorak.Tests.EditMode
         [Test]
         public void Selection_UnknownFeatureError_IncludesValidatedRevisionAndTarget()
         {
-            FeatureValidationResult<FeatureConfigurationSnapshot> result = Validate(Definition(Flag("feature-9999", false)), ImplementedFeatureRegistry.CreateProductSupport());
+            FeatureValidationResult<FeatureConfigurationSnapshot> result = Validate(Definition(Flag("feature-9999", false)), ImplementedFeatureRegistry.CreatePreviewSupport());
             Assert.That(result.Error.TargetId, Is.EqualTo("feature-9999"));
             Assert.That(result.Error.Revision.GameId, Is.EqualTo("game-0001"));
             Assert.That(result.Error.Revision.ContentRevision, Is.EqualTo(1));
@@ -241,7 +241,7 @@ namespace MorakMorak.Tests.EditMode
                 field = "definition.contents[0]";
             }
 
-            AssertError(Validate(definition, ImplementedFeatureRegistry.CreateProductSupport()), "InvalidShape", field);
+            AssertError(Validate(definition, ImplementedFeatureRegistry.CreatePreviewSupport()), "InvalidShape", field);
         }
 
         [TestCase("graph", 0)]
@@ -250,7 +250,7 @@ namespace MorakMorak.Tests.EditMode
         [TestCase("policy", 2147483648L)]
         public void Configuration_InvalidExternalRevision_IsRejected(string kind, object value)
         {
-            FeatureValidationResult<FeatureConfigurationSnapshot> result = _validator.Validate(Definition(), ImplementedFeatureRegistry.CreateProductSupport(),
+            FeatureValidationResult<FeatureConfigurationSnapshot> result = _validator.Validate(Definition(), ImplementedFeatureRegistry.CreatePreviewSupport(),
                 new FeatureItemRequirement[0], kind == "graph" ? value : 1, kind == "policy" ? value : 1);
             AssertError(result, "InvalidVersion", kind == "graph" ? "graphRevision" : "policyRevision");
         }
@@ -270,7 +270,7 @@ namespace MorakMorak.Tests.EditMode
         [TestCase(true)]
         public void Items_MissingCollectionOrNullEntry_IsRejected(bool nullEntry)
         {
-            AssertError(_validator.Validate(Definition(), ImplementedFeatureRegistry.CreateProductSupport(), nullEntry ? new FeatureItemRequirement[] { null } : null, 1, 1),
+            AssertError(_validator.Validate(Definition(), ImplementedFeatureRegistry.CreatePreviewSupport(), nullEntry ? new FeatureItemRequirement[] { null } : null, 1, 1),
                 nullEntry ? "InvalidShape" : "MissingItemRequirements", nullEntry ? "items[0]" : "items");
         }
 
@@ -344,7 +344,7 @@ namespace MorakMorak.Tests.EditMode
             }
 
             Failure(definition, code, "definition.contents[1].references[0]." + field);
-            FeatureDiagnostic diagnostic = Validate(definition, ImplementedFeatureRegistry.CreateProductSupport()).Error;
+            FeatureDiagnostic diagnostic = Validate(definition, ImplementedFeatureRegistry.CreatePreviewSupport()).Error;
             Assert.That(diagnostic.TargetId, Is.EqualTo("automation-0001"));
             Assert.That(diagnostic.CauseId, Is.EqualTo(mutation == "unknown" ? "resource-9999" : "resource-0001"));
         }
@@ -403,7 +403,7 @@ namespace MorakMorak.Tests.EditMode
             FeatureItemRequirement item = keyKind == "content"
                 ? new FeatureItemRequirement("feature-0002", "automation-0001", null, new[] { "feature-0008" })
                 : new FeatureItemRequirement("feature-0028", null, "tap", new[] { "feature-0006" });
-            FeatureValidationResult<FeatureConfigurationSnapshot> result = _validator.Validate(definition, ImplementedFeatureRegistry.CreateProductSupport(), new[] { item }, 1, 1);
+            FeatureValidationResult<FeatureConfigurationSnapshot> result = _validator.Validate(definition, ImplementedFeatureRegistry.CreatePreviewSupport(), new[] { item }, 1, 1);
             Assert.That(result.IsValid, Is.True);
             Assert.That(result.Value.Items.Count, Is.EqualTo(1));
             Assert.That(result.Value.Items[0].AdditionalFeatureIds[0], Is.EqualTo(keyKind == "content" ? "feature-0008" : "feature-0006"));
@@ -424,7 +424,7 @@ namespace MorakMorak.Tests.EditMode
                 mutation == "content" || mutation == "key" ? "automation-9999" : null,
                 mutation == "content" ? null : mutation == "area" ? "other" : "tap",
                 mutation == "nullRequirements" ? null : mutation == "duplicateRequirement" ? new[] { "feature-0006", "feature-0006" } : new[] { mutation == "requirement" ? "feature-9999" : "feature-0006" });
-            FeatureValidationResult<FeatureConfigurationSnapshot> result = _validator.Validate(Definition(), ImplementedFeatureRegistry.CreateProductSupport(), mutation == "duplicateItem" ? new[] { item, item } : new[] { item }, 1, 1);
+            FeatureValidationResult<FeatureConfigurationSnapshot> result = _validator.Validate(Definition(), ImplementedFeatureRegistry.CreatePreviewSupport(), mutation == "duplicateItem" ? new[] { item, item } : new[] { item }, 1, 1);
             AssertError(result, code, field);
         }
 
@@ -513,7 +513,7 @@ namespace MorakMorak.Tests.EditMode
 
         private FeatureConfigurationSnapshot Valid(Dictionary<string, object> definition)
         {
-            FeatureValidationResult<FeatureConfigurationSnapshot> result = Validate(definition, ImplementedFeatureRegistry.CreateProductSupport());
+            FeatureValidationResult<FeatureConfigurationSnapshot> result = Validate(definition, ImplementedFeatureRegistry.CreatePreviewSupport());
             Assert.That(result.IsValid, Is.True);
             return result.Value;
         }
@@ -526,7 +526,7 @@ namespace MorakMorak.Tests.EditMode
         private void Failure(Dictionary<string, object> definition, string code, string field)
         {
             string before = FixtureJson.Snapshot(definition);
-            AssertError(Validate(definition, ImplementedFeatureRegistry.CreateProductSupport()), code, field);
+            AssertError(Validate(definition, ImplementedFeatureRegistry.CreatePreviewSupport()), code, field);
             Assert.That(FixtureJson.Snapshot(definition), Is.EqualTo(before));
         }
 

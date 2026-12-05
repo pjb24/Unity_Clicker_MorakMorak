@@ -1,0 +1,116 @@
+{
+    "catalogSchema": 2,
+    "themeRevision": 4,
+    "themeId": "theme-0001",
+    "entries": [
+        {
+            "key": "request-icon",
+            "kind": "sprite",
+            "reference": {
+                "guid": "ed08f1b1824b484fb8a8cd57a00f3226",
+                "fileId": "21300000",
+                "typeName": "UnityEngine.Sprite",
+                "sha256": "8E10578B82D6D46AFF27A9939F4C1ADCCD1BE6DC93C8302C9E28D281E126AAE2"
+            },
+            "dependencies": [
+                {
+                    "guid": "ed08f1b1824b484fb8a8cd57a00f3226",
+                    "fileId": "2800000",
+                    "typeName": "UnityEngine.Texture2D",
+                    "sha256": "8E10578B82D6D46AFF27A9939F4C1ADCCD1BE6DC93C8302C9E28D281E126AAE2"
+                }
+            ]
+        },
+        {
+            "key": "request-sound",
+            "kind": "audio",
+            "reference": {
+                "guid": "457fde6d7b874afa8e27fe18045e1b88",
+                "fileId": "8300000",
+                "typeName": "UnityEngine.AudioClip",
+                "sha256": "CCFB7FA0CCCDD9FAEC0EB16033C732B1E308D139D80F799161495D58F7ADCDB9"
+            },
+            "dependencies": []
+        },
+        {
+            "key": "scene-object",
+            "kind": "object-prefab",
+            "reference": {
+                "guid": "8453f54bb4b844e8bddc9b43355113a0",
+                "fileId": "100000",
+                "typeName": "UnityEngine.GameObject",
+                "sha256": "82048015C691F59546BE4DA754A021A2358A72CFE6F34806671C9F52DD6C8EA7"
+            },
+            "dependencies": [
+                {
+                    "guid": "429a6454bda5472d9e17eeec1b152ad8",
+                    "fileId": "2100000",
+                    "typeName": "UnityEngine.Material",
+                    "sha256": "9143308350BADA9CEEA117591F4F0FD9E5CE5574EAE4B2BF014A10CA8B51550B"
+                },
+                {
+                    "guid": "ed08f1b1824b484fb8a8cd57a00f3226",
+                    "fileId": "21300000",
+                    "typeName": "UnityEngine.Sprite",
+                    "sha256": "8E10578B82D6D46AFF27A9939F4C1ADCCD1BE6DC93C8302C9E28D281E126AAE2"
+                },
+                {
+                    "guid": "ed08f1b1824b484fb8a8cd57a00f3226",
+                    "fileId": "2800000",
+                    "typeName": "UnityEngine.Texture2D",
+                    "sha256": "8E10578B82D6D46AFF27A9939F4C1ADCCD1BE6DC93C8302C9E28D281E126AAE2"
+                }
+            ]
+        },
+        {
+            "key": "success-effect",
+            "kind": "effect-prefab",
+            "reference": {
+                "guid": "d62c13c566b649db8c1ca4aebb8ab2ad",
+                "fileId": "100000",
+                "typeName": "UnityEngine.GameObject",
+                "sha256": "7A424FDA7BB966D338E2C62E31CEE5EB77AADF405A4581DC9F1D68DCB7328EEC"
+            },
+            "dependencies": [
+                {
+                    "guid": "560a438b8ede45988a9c46e77a025aae",
+                    "fileId": "2100000",
+                    "typeName": "UnityEngine.Material",
+                    "sha256": "B911354E53F402F0C1F3DDF94E338CB6B6E1B951E22B68C3EEB562F38AA6DFD3"
+                },
+                {
+                    "guid": "ed08f1b1824b484fb8a8cd57a00f3226",
+                    "fileId": "2800000",
+                    "typeName": "UnityEngine.Texture2D",
+                    "sha256": "8E10578B82D6D46AFF27A9939F4C1ADCCD1BE6DC93C8302C9E28D281E126AAE2"
+                }
+            ]
+        },
+        {
+            "key": "tap-decoration",
+            "kind": "ui-template",
+            "reference": {
+                "guid": "c0ff99c13c4f4196bfd0210e7b71cb26",
+                "fileId": "9197481963319205126",
+                "typeName": "UnityEngine.UIElements.VisualTreeAsset",
+                "sha256": "A47D0ADB831445022F644FC1201C8D37195DD9D8F8B9E43240199D9868364170"
+            },
+            "dependencies": [
+                {
+                    "guid": "e81ffa441cb642b5a4f9b94dd65e3db7",
+                    "fileId": "7433441132597879392",
+                    "typeName": "UnityEngine.UIElements.StyleSheet",
+                    "sha256": "3B485A9FFC3D637E22A785EA9659659D509830CF41B56444E300BCB15B528905"
+                }
+            ]
+        }
+    ],
+    "effectSettings": [
+        {
+            "key": "success-effect",
+            "space": "anchor-local",
+            "durationMs": 700,
+            "maxConcurrent": 4
+        }
+    ]
+}

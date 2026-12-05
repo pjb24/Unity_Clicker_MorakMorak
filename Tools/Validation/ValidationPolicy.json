@@ -15,7 +15,8 @@
                               "AI/04_Implementation_Roadmap/README.md",
                               "AI/90_Tasks/README.md",
                               "AI/99_Templates/README.md",
-                              "Tools/Validation/README.md"
+                              "Tools/Validation/README.md",
+                              "AI/00_Project/ThemeSchemaV2.md"
                           ],
     "requiredSections":  [
 
@@ -42,9 +43,12 @@
                       "Tools/Validation/ValidationPolicy.json",
                       "Assets/MorakMorak/Policies/PrototypePolicy.json",
                       "Tools/Validation/Roadmap02Verification.json",
+                      "Tools/Validation/Roadmap02Phase02Mutations.json",
                       "Tools/Validation/Fixtures/PrototypePolicyDefinition.json",
                       "Tools/Validation/KnownFindings.json",
-                      "Assets/MorakMorak/Configuration/FeatureDependencies.json"
+                      "Assets/MorakMorak/Configuration/FeatureDependencies.json",
+                      "AI/00_Project/THEME_SCHEMA_V2.json",
+                      "Tools/Validation/Fixtures/ThemeSchemaV2Cases.json"
                   ],
     "sourceRules":  [
                         {
@@ -85,6 +89,26 @@
                         }
                     ],
     "sourceExceptions":  [
-
+                             {
+                                 "path":  "Assets/MorakMorak/Runtime/Infrastructure/StopwatchClockSource.cs",
+                                 "code":  "DirectClockAccess",
+                                 "line":  57,
+                                 "token":  "Stopwatch.GetTimestamp",
+                                 "reason":  "Roadmap02 Phase02 Step07: isolated Infrastructure clock reader implementing IClockSource; no gameplay arithmetic or fallback clock."
+                             },
+                             {
+                                 "path":  "Assets/MorakMorak/Runtime/Infrastructure/StopwatchClockSource.cs",
+                                 "code":  "DirectClockAccess",
+                                 "line":  58,
+                                 "token":  "Stopwatch.Frequency",
+                                 "reason":  "Roadmap02 Phase02 Step07: isolated Infrastructure clock reader implementing IClockSource; no gameplay arithmetic or fallback clock."
+                             },
+                             {
+                                 "path":  "Assets/MorakMorak/Runtime/Infrastructure/StopwatchClockSource.cs",
+                                 "code":  "DirectClockAccess",
+                                 "line":  59,
+                                 "token":  "DateTime.UtcNow",
+                                 "reason":  "Roadmap02 Phase02 Step07: isolated Infrastructure clock reader implementing IClockSource; no gameplay arithmetic or fallback clock."
+                             }
                          ]
 }

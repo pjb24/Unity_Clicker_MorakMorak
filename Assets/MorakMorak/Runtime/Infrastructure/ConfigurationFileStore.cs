@@ -6,7 +6,7 @@ using MorakMorak.Contracts;
 
 namespace MorakMorak.Infrastructure
 {
-    public sealed class ConfigurationFileStore : IConfigurationStore
+    public sealed class ConfigurationFileStore : IRawConfigurationStore
     {
         private readonly string _root;
         private readonly UTF8Encoding _utf8 = new UTF8Encoding(false, true);
@@ -46,7 +46,7 @@ namespace MorakMorak.Infrastructure
                     return Fail("ConfigurationJsonBudgetExceeded", key);
                 }
 
-                return FeatureValidationResult<ConfigurationFileSnapshot>.Success(new ConfigurationFileSnapshot(Decode(bytes), Version(bytes)));
+                return FeatureValidationResult<ConfigurationFileSnapshot>.Success(new ConfigurationFileSnapshot(Decode(bytes), Version(bytes), bytes));
             }
             catch (IOException)
             {
@@ -63,6 +63,17 @@ namespace MorakMorak.Infrastructure
         }
 
         public FeatureValidationResult<ConfigurationFileSnapshot> Commit(string key, string validatedText, string expectedVersion)
+        { return CommitCore(key, validatedText, expectedVersion, null); }
+
+        public FeatureValidationResult<ConfigurationFileSnapshot> CommitRaw(string key, string validatedText, byte[] originalBytes, string expectedVersion)
+        {
+            if (originalBytes == null || originalBytes.Length > ConfigurationJsonCodec.MaximumCharacters * 4) { return Fail("ConfigurationJsonBudgetExceeded", key); }
+            byte[] bytes = (byte[])originalBytes.Clone();
+            try { if (Decode(bytes) != validatedText) { return Fail("InvalidConfigurationEncoding", key); } }
+            catch (DecoderFallbackException) { return Fail("InvalidConfigurationEncoding", key); }
+            return CommitCore(key, validatedText, expectedVersion, bytes);
+        }
+        private FeatureValidationResult<ConfigurationFileSnapshot> CommitCore(string key, string validatedText, string expectedVersion, byte[] originalBytes)
         {
             string path;
             if (!TryPath(key, out path))
@@ -100,7 +111,7 @@ namespace MorakMorak.Infrastructure
                         return Fail("ConfigurationWriteConflict", key, expectedVersion == null ? "새 파일 생성 대상이 이미 존재합니다. 기존 파일을 열거나 명시적으로 덮어쓰기를 선택하세요." : "파일을 읽거나 저장한 뒤 대상 내용이 변경되었습니다. 다시 열어 변경 내용을 확인하세요.");
                     }
 
-                    byte[] bytes = _utf8.GetBytes(validatedText);
+                    byte[] bytes = originalBytes ?? _utf8.GetBytes(validatedText);
                     string version = Version(bytes);
                     temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
                     using (FileStream stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
@@ -130,7 +141,7 @@ namespace MorakMorak.Infrastructure
                     }
 
                     temporary = null;
-                    outcome = FeatureValidationResult<ConfigurationFileSnapshot>.Success(new ConfigurationFileSnapshot(validatedText, version));
+                    outcome = FeatureValidationResult<ConfigurationFileSnapshot>.Success(new ConfigurationFileSnapshot(validatedText, version, bytes));
                 }
             }
             catch (WriteConflict)

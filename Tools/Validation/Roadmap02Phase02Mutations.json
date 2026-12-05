@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "roadmap": 2,
+  "phase": 2,
+  "mutations": [
+    {
+      "id": "P2UnaffordablePriceClamp",
+      "path": "Assets/MorakMorak/Runtime/Core/AutomationPurchaseTransition.cs",
+      "sourceSha256": "217625cfd899c1e30184f583beb7d01de81877325e98cc844579921b049512d8",
+      "from": "                ExactValue price = PrototypePolicyMath.Price(policy, current.PurchaseIndex, budget);",
+      "to": "                ExactValue price = PrototypePolicyMath.Price(policy, current.PurchaseIndex, budget);\n                price = numbers.Compare(source.State.Balance, price) < 0 ? source.State.Balance : price;",
+      "test": "MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.ExactBoundary_RejectsOnlyShortage",
+      "expected": "양수잔액으로가격을낮춘유효구매후보가생겨IsValid=False단언실패예상.단순비교우회뒤음수잔액validator오류를검출성공으로오인하지않음.",
+      "caseSelector": "balance=\"14399/1000\", succeeds=false"
+    },
+    {
+      "id": "P2PriceUsesZeroIndex",
+      "path": "Assets/MorakMorak/Runtime/Core/AutomationPurchaseTransition.cs",
+      "sourceSha256": "217625cfd899c1e30184f583beb7d01de81877325e98cc844579921b049512d8",
+      "from": "                ExactValue price = PrototypePolicyMath.Price(policy, current.PurchaseIndex, budget);",
+      "to": "                ExactValue price = PrototypePolicyMath.Price(policy, BigInteger.Zero, budget);",
+      "test": "MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.RepeatedPurchases_UseCurrentIndexAndCommitAllFactsTogether",
+      "expected": "두번째실제Spent10/1과기대12/1불일치예상.첫구매정상이라setup성공.",
+      "caseSelector": "단일[Test]의두번째구매"
+    },
+    {
+      "id": "P2ResetSharedProgress",
+      "path": "Assets/MorakMorak/Runtime/Core/AutomationPurchaseTransition.cs",
+      "sourceSha256": "217625cfd899c1e30184f583beb7d01de81877325e98cc844579921b049512d8",
+      "from": "                ExactValue progress = current.Owned.IsZero ? ExactValue.Zero : current.Groups[0].Progress;",
+      "to": "                ExactValue progress = ExactValue.Zero;",
+      "test": "MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.AdditionalPurchase_JoinsTheExistingKindCycleWithoutPayout",
+      "expected": "후보진행0과기대2/5불일치예상.",
+      "caseSelector": "progress=\"2/5\""
+    },
+    {
+      "id": "P2DropExactCyclePayout",
+      "path": "Assets/MorakMorak/Runtime/Core/PrototypePolicyMath.cs",
+      "sourceSha256": "753646298b506cc31f9d4dad5bd010ae6410b640e4181616e7898448e205439b",
+      "from": "            TimePolicy.CycleResult cycle = new TimePolicy(numbers).AdvanceCycle(automation.PeriodSeconds, progress, elapsed, previousPeriod);",
+      "to": "            TimePolicy.CycleResult cycle = new TimePolicy(numbers).AdvanceCycle(automation.PeriodSeconds, progress, elapsed, previousPeriod);\n            if (cycle.Completed.Sign > 0 && cycle.Progress.Equals(ExactValue.Zero)) { return new PrototypeProductionProjection(BigInteger.Zero, cycle.Progress, ExactValue.Zero); }",
+      "test": "MorakMorak.Tests.EditMode.AutomaticProductionTransitionTests.ExactCycleBoundaryAndLongInterval_UseQuotientAndRemainder",
+      "expected": "Acquired0/1과기대1/1불일치예상.",
+      "caseSelector": "duration=\"1\", amount=\"1/1\", progress=\"0/1\", smallCycles=1"
+    },
+    {
+      "id": "P2PublishFailedCandidate",
+      "path": "Assets/MorakMorak/Runtime/Application/GameSession.cs",
+      "sourceSha256": "30090539523c3ccec1f6042fe2bf5b14f99bb9d2c56e03d439e7581371987903",
+      "from": "            var game = _states.Validate(candidate.Snapshot.State, candidate.Snapshot.Facts, request.Budget);\n            if (!game.IsValid) { return game.Error; }\n            var checkedTime = _time.Validate(time, request.Budget);\n            if (!checkedTime.IsValid) { return checkedTime.Error; }",
+      "to": "            var game = _states.Validate(candidate.Snapshot.State, candidate.Snapshot.Facts, request.Budget);\n            if (!game.IsValid) { _holder = source.With(root: new SessionSnapshot(source.Root.Applied, source.Root.Definition, candidate.Snapshot, time), pending: time); return game.Error; }\n            var checkedTime = _time.Validate(time, request.Budget);\n            if (!checkedTime.IsValid) { _holder = source.With(root: new SessionSnapshot(source.Root.Applied, source.Root.Definition, candidate.Snapshot, time), pending: time); return checkedTime.Error; }",
+      "test": "MorakMorak.Tests.EditMode.GameSessionTests.SharedBudgetFailureBeforePublication_LeavesRootAndNotificationsUntouched",
+      "expected": "오류반환/알림0은같지만미검증candidate가새root로교체돼동일root단언실패예상.두최종검증실패branch를한연속anchor로변조.",
+      "caseSelector": "단일[Test]의target.Tap(0,limited)"
+    },
+    {
+      "id": "P2IgnoreTapFeatureGate",
+      "path": "Assets/MorakMorak/Runtime/Application/FeatureConfigurationWorkspace.cs",
+      "sourceSha256": "f40c169dab38239af4caa30abccc4ef8010c99da3385abf9e29f0d1371cb4431",
+      "from": "            if (!feature.IsAvailable)",
+      "to": "            if (!feature.IsAvailable && featureId != \"feature-0006\")",
+      "test": "MorakMorak.Tests.EditMode.GameSessionTests.BlockedInput_StopsBeforeObservationAndNumericHandler",
+      "expected": "공유CheckExecution의tap gate만우회하므로입장/최종dispatch가같이통과해tap성공:실패결과단언이깨질것으로예상.",
+      "caseSelector": "kind=\"tap\""
+    },
+    {
+      "id": "P2AllowDuplicateSequence",
+      "path": "Assets/MorakMorak/Runtime/Application/GameSession.cs",
+      "sourceSha256": "30090539523c3ccec1f6042fe2bf5b14f99bb9d2c56e03d439e7581371987903",
+      "from": "                if (entry.HasCommand && sequence <= entry.LastCommand) { return Diagnostic(\"DuplicateGameCommand\", \"command.sequence\"); }",
+      "to": "                if (entry.HasCommand && sequence < entry.LastCommand) { return Diagnostic(\"DuplicateGameCommand\", \"command.sequence\"); }",
+      "test": "MorakMorak.Tests.EditMode.GameSessionTests.FailedAdmittedCommand_ConsumesSequenceButAllowsExplicitNewSequenceRetry",
+      "expected": "같은sequence0tap이성공해DuplicateGameCommand실패결과단언이깨질것으로예상.",
+      "caseSelector": "단일[Test]의부족구매0직후Tap(0)"
+    },
+    {
+      "id": "P2LoseDecorationCurrent",
+      "path": "Assets/MorakMorak/Runtime/Application/ThemeDecorationCoordinator.cs",
+      "sourceSha256": "bd1b8f3e51c2b723c16dcc00652d6e3fd3e3a0463016b5c3e72d0739997cb888",
+      "from": "                if (!_host.TryPublish(candidate.Decoration, expected)) { return Fail(\"ThemeDecorationPublicationFailed\"); }",
+      "to": "                if (!_host.TryPublish(candidate.Decoration, expected)) { Current = null; return Fail(\"ThemeDecorationPublicationFailed\"); }",
+      "test": "MorakMorak.Tests.EditMode.ThemeDecorationCoordinatorTests.PublicationFailurePreservesPhysicalAndLogicalCurrentAndSkippedGenerationIsSafe",
+      "expected": "물리host는이전표시를보존하지만논리Current=null로동일참조단언실패예상.",
+      "caseSelector": "throws=false"
+    }
+  ]
+}

@@ -48,7 +48,49 @@ GameSession의 상태/조회/피드백 값, 실제 기능 상태, 테마 선택 
 
 # 제약 사항
 
+**Step12의 확정 v2 계약은 [ThemeSchemaV2](../00_Project/ThemeSchemaV2.md)와 [기계 판독 프로필](../00_Project/THEME_SCHEMA_V2.json)을 따른다.** 아래 예정 역할의 구체 타입/버전/상한은 이 계약으로 확정했다. Step13에서 v1/v2 reader·카탈로그 검증·typed 공급/제작자 경로를 구현하며 사용자 실행 상태는 해당 Task를 따른다. 실제 장식/효과 호스트는 T4 범위다. 사용자 사전 제작 원칙에 따라 UI/장식 인스턴스·유한 풀은 Play 전에 준비하고 runtime 생성 fallback 없이 기존 슬롯의 표시/바인딩/lease만 전환한다.
+
 Presentation은 Contracts·Application을 참조하며 Core·Infrastructure를 직접 사용하지 않는다. Unity 객체 null 검사는 [Coding Style](../01_Rules/CODING_STYLE.md)을 따른다. 아래 Phase 3 값 계약은 확정 설계이며 구현/실행 완료가 아니다. Scene 연결은 사용자가 수행한다.
+
+## 사전 제작 UI 장식 슬롯 어댑터
+
+Presentation의 UnityThemeUiDecorationHost는 기존 루트·Target(role/contentId/container)·Variant(themeId/Target/TemplateContainer)를 주입받는다. Target은 theme-decoration-slot 표시를 가진 전용 컨테이너이고 동일 물리 슬롯은 한 Host만 소유한다. 호스트 UXML의 Template/Instance로 미리 구성한 인스턴스와 공급 VisualTreeAsset의 templateSource를 대조하며, 테마 내부 중첩 Instance는 허용하지 않는다. 모든 해당 역할/행을 확인한 뒤 picking/초점/rich text를 제한하고 게시에서 표시 상태만 전환한다. 계층/이름/입력/자원 유효성이 달라진 후보는 거부한다. UI 생성/재부모화·게임 명령/공유 원본 또는 빌린 자원 lease 해제는 책임에 포함하지 않는다. UI 전용 단계는 scene-decoration을 명시적으로 거부한다. Object와의 공동 게시 구성은 아래 통합 호스트가 담당한다. 게임 Host 조립·제품 매핑은 후속 작업이며 구현/사용자 검증 상태는 Task를 따른다.
+
+## 사전 배치 Object 장식 슬롯 어댑터
+
+UnityThemeObjectDecorationHost는 host가 Play 전에 제공한 anchor와 Variant(themeId/SourcePrefab/Instance)를 빌린다. SourcePrefab은 typed 공급 원본과 참조가 같아야 하며, 매핑의 신뢰는 호스트 조립 책임이다. 런타임이 Editor prefab 연결 이력을 증명하지 않는다. anchor 직접 자식의 비활성 인스턴스만 준비하고 ThemePrefabRules로 원본/실제 컴포넌트·예산을 확인한다. 구조/자식 활성/컴포넌트 참조를 기록하고 게시 직전 현재 대상도 재검사한다. ParticleSystem은 정지/입자0 상태만 허용하며 이 장식 어댑터에서 Play/Stop을 호출하지 않는다. 활성 root만 전환하며 생성/재부모화/원본·anchor·자원 lease 해제는 하지 않는다. 외부 변경으로 안전 조건을 잃으면 SetActive 정리를 생략하고 CleanupError를 기록한다. Object 단독 public 어댑터는 UI 역할을 명시적으로 거부하며 공동 게시에서는 내부 준비 경계를 사용한다. 제품/Scene 연결은 후속 책임이다.
+
+## UI/Object 통합 게시 호스트
+
+UnityThemeDecorationHost는 사전 제작 슬롯 입력으로 concrete UI/Object 어댑터를 비공개 생성·소유한다. 임의 장식 포트로 두 단계 확정을 구현하지 않는다. 내부 공동 Prepare는 각자 역할을 검증하고 한쪽 실패 시 양쪽 후보를 정리하며 borrowed 자원을 해제하지 않는다. 단독 public Prepare의 상대 역할 거부는 유지한다. 게시에서는 두 CanPublish를 모두 마친 뒤 검증/getter·로드·외부 콜백 없는 CommitPublication을 연속 적용한다. 직렬 메인 스레드 실행·기본 UI 타입/native Object 허용 규칙을 전제로 두 표현과 세대를 함께 바꾸며, 검사 실패는 두 Current 표시를 보존한다. 자식 포트와 무검증 확정 경계는 외부에 노출하지 않는다. Off/한쪽 역할 미선언도 빈 자식을 같이 게시한다. 제품 게임 Host·효과·Scene 연결은 별도 후속 책임이며 실행 검증 상태는 Task를 따른다.
+
+## 제품의 사전 제작 슬롯 연결 설정
+
+PlayerPresentationBindings는 Host의 Inspector에 테마별 UI 이름/role/contentId·Object 원본/인스턴스·효과 key/space/anchor/Rect·Camera/viewport를 저장한다. Resolve는 검증된 선택 테마/borrowed typed 자원·실행 stamp/알려진 content ID를 받아 실제 UI 이름의 유일성/원본/비활성 상태, 모든 선언 역할/행/구매 대상, 공간/원본·중복/중첩 소유를 대조한다. 결과 컬렉션은 사본이며 Unity 참조는 빌린다. UI Inspect의 읽기 전용 경계와 활성 lease 없는 Object/효과 생성자 검사만 사용해 Prepare/Play/표시 정규화·자원 해제를 하지 않는다. Host에는 현재 설정 저장만 연결했으며 실행/입력/이벤트 조립은 후속 작업이다. 실제 연결 필드와 사용자 절차는 Task를 따른다.
+
+## 효과 수명과 출력 lease 조정
+
+Application의 ThemeEffectCoordinator는 게시 세대별 ThemeEffectLifetime을 소유하고 IThemeEffectOutput 포트에서 전달받은 새 출력 lease를 연결한다. 이미 게시된 성공 요청만 받으며 게임 명령/성공 판정은 호출하지 않는다. 새 admission 전에 자연 완료를 관찰하고 논리 시계 관찰 후 만료된 출력을 정리한다. Advance를 입력과 무관하게 poll해야 하며 초점/일시정지/교체/종료에서 CancelAll/Dispose를 호출하는 것은 후속 Host의 책임이다. 중복/낡은 입력·재사용 출력 lease를 거부하고 token은 출력 실패에도 소비한다. 만료/시계 오류/취소/종료에서 소유 출력의 Cancel·Dispose를 한 번씩 시도하며 정리 오류는 진단하고 나머지 정리를 계속한다. borrowed 포트 자체/원본 자원은 해제하지 않는다. 재진입 Play/Advance는 거부하고 작업 중 취소·종료 요청은 반환 전 소진한다. 구체 Unity 유한 풀과 제품 Controller/Host 연결 상태는 Task에서 관리한다.
+
+## anchor-local 사전 배치 효과 출력
+
+Presentation의 UnityAnchorThemeEffectOutput은 validated theme/typed 자원·실행/세대와 최대16개의 사전 연결 Slot(effect key/contentId/원본/anchor/instance/로컬 Rect)을 빌린다. 원본·계층·컴포넌트/Shader·정지 particle 상태와 동일 그룹 배치를 검증하고 native Play/StopEmittingAndClear·root 활성·표시 전용 위치 반환만 수행한다. 입력 token/alias key 동시 용량·lease identity를 확인하며 풀은 생성/증설하지 않는다. 좌표는 양의 anchor 로컬 축/Rect에24bit 이진 소수로 변환하고 회전/scale·게임 값을 바꾸지 않는다. 반환 시 원래 위치를 복원하며 외부 안전 손실은 격리/진단한다. 포트는 자체 시계/coroutine을 만들지 않고 ThemeEffectCoordinator의 독립 poll/deadline·취소와 결합해야 한다. anchor 단독 public 생성자는 panel-local을 계속 거부하며 두 공간 통합은 아래 통합 출력의 내부 공동 생성 경계로 처리한다. 제품 Controller/Host·Scene 연결은 후속 책임이다. 실제 사용자 실행 상태는 Task를 따른다.
+
+## panel-local 좌표 투영과 두 공간 통합 출력
+
+UnityThemeEffectOutput은 효과 key별 PanelFrame(Camera,normalized viewport Rect)을 받아 같은 고정 풀의 token/용량·lease/정리를 두 공간에서 공유한다. Frame은 테마 JSON이 아닌 신뢰하는 호스트 조립 입력이다. 입력 panel 좌표의 원점은 top-left이며 Camera viewport로 Y를 한 번 뒤집어 ray와 anchor 로컬 XY 평면의 교차를 구한다. 기존 z와 인스턴스 구조를 유지하고 panel 모드의 Slot.Area는 투영 허용 로컬 영역이다. anchor 모드 Rect 직접 매핑은 유지한다. 잘못된 Frame·평행/뒤쪽/퇴화/영역 밖 투영은 재생 전에 거부한다. panel lease의 Camera pose/projection/pixelRect/normalized rect·anchor 행렬이 바뀌면 비활성으로 관찰되고 조정자 poll/다음 admission에서 안전하게 정리한다. actual panel 영역과 render Camera/viewport·culling/렌더 순서의 일치 및 입력 정규화/초점·레이아웃 취소는 후속 제품 Host/매핑 책임이며 자동 UIDocument/Scene 검색은 없다. 실행 완료 여부는 Task에서 관리한다.
+
+## 장식 교체 요청의 논리 소유와 단계
+
+Application의 ThemeDecorationLifetime은 실행 문맥별로 Preparing/Prepared/Published/Cancelled/Retired 요청 token과 단조 세대를 관리한다. 준비된 최신 소유 요청만 게시하고, 취소/대체/실패/이전 완료는 Current를 보존한다. tap-surface/automation-row/scene-decoration의 선언 역할만 논리 슬롯으로 수집하며 필수 슬롯 누락은 후보 실패다. Off와 장식이 없는 v1/v2는 빈 슬롯 후보로 취급한다. 모델은 게임 명령/Unity 객체/효과/구독을 호출하지 않으며, 실제 사전 제작 슬롯 확인·물리 게시 직렬화·자원 해제는 후속 호스트가 담당한다. 논리 Retired/Cancelled는 실제 자원 해제 완료를 뜻하지 않는다. 실제 테마/카탈로그의 Core 검증과 자원 준비를 이 상태 모델로 대체하지 않는다.
+
+## 장식 준비와 게시의 공통 조정
+
+Application의 ThemeDecorationCoordinator는 기존 논리 수명 모델과 IThemeAssetResolver/IThemeDecorationHost를 직렬로 연결한다. Core 검증 snapshot의 owner/revision/fingerprint와 실제 준비 lease를 대조하며, Host.Prepare에는 발급 generation을 전달하고 비게시 상태의 새 lease만 인수한다. Host.TryPublish는 현재 게시 generation을 비교하는 원자적 교체 포트이며 false/예외에서 이전 화면을 보존해야 한다. 성공 직후 논리 Current를 반영하고 이전 장식/자원을 각각 정리한다. 재진입은 거부하고 작업 중 종료는 지연 처리하여 부분 소유를 남기지 않는다. Dispose는 각 binding에 한 번만 시도하고 정리 실패는 진단으로 남기며 새 Current를 되돌리지 않는다. 포트 제공자는 자원/장식 lease를 새로 발급하고 원본을 빌려야 하며, 이미 다른 소유자에게 양도한 lease를 재반환하면 안 된다. 현재 공통 조정자만 구현했으며 실제 Unity 슬롯 존재/타입·표시 전환·효과/입력/종료 이벤트 연결은 후속 어댑터/Host가 담당한다.
+
+## 효과 lease의 논리 수명
+
+Application의 ThemeEffectLifetime은 검증된 두 성공 효과 역할 설정을 복사하고, 실행 identity/뷰 세대/증가하는 게시 revision·입력 sequence를 대조한 뒤 토큰을 시계/출력 작업 전에 소비한다. 같은 효과 key의 역할은 설정 용량을 공유하며 전체 활성 lease는16개 이하다. 주입된 IMonotonicClockSource와 기존 Core TimePolicy/NumericPolicy로 정확한 deadline을 관찰하고, 완료/만료/취소는 단 한 번 Active에서 종료 상태로 전이한다. 읽기 실패·epoch/frequency 오류·역행은 선택 효과를 전부 논리 취소하고 새 anchor를 허용하되 토큰 소비 이력은 유지한다. 이는 게임 시간/생산을 변경하지 않는다. 실제 출력 adapter는 입력 없이도 Advance를 관찰하고 수명 이벤트에서 CancelAll/Dispose를 호출하며, 종료된 lease의 실제 인스턴스/풀 반환을 한 번만 수행해야 한다. 현재 실제 재생/이벤트/풀 연결은 후속 호스트 범위다.
 
 ## Roadmap 02 초기 플레이 UI와 입력 경계
 
@@ -212,7 +254,41 @@ Infrastructure의 PresentationPackageOverlaySource는 등록된 구성/테마/�
 
 Authoring의 IMGUI는 표시와 입력 수집만 하고 파일 대화상자/문서·미리보기 변경을 delayCall로 실행한다. 최신 편집 텍스트를 먼저 반영하고 닫기/Play Mode에서 대기 작업을 취소한다. JSON/진단의 자동 줄바꿈은 원문을 변경하지 않는다. LF 정리는 실제 CRLF/CR 줄 끝을 LF로 통일하는 명시 편집으로 Undo/dirty·재검증/저장 경계를 따른다. [사용자 피드백/수정 범위](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_05_Step09AuthoringFix.md)를 따른다. 실제 수정 후 Native GUI 확인은 사용자 증거로 구분한다.
 
+## Roadmap 02 Phase 2 실행 계약
+
+- T1 Player 호스트는 Unity UI Toolkit을 유지한다. Presentation에 예정 `PlayerGameplayView`/순수 포인터 모델을 두고 Bootstrap이 주입한 VisualElement/세션 조회·명령 포트에 연결한다. UIDocument/PanelSettings/Scene 참조는 호스트에서만 연결하며 Core/Application에 전달하지 않는다. 현재 UnityPresentationViewFactory의 Button.clicked/미리보기 트리를 그대로 중앙 탭 처리로 사용하지 않는다.
+- 같은 정책 snapshot의 input/layout 값으로 상/중/하와 포인터 취소를 구성한다. 중앙은 PointerDown/Move/Up/Cancel·capture loss 한 경로, 구매는 대상별 단일 명령 경로를 소유한다. 조회/행 갱신/스크롤은 명령을 보내지 않는다. Up에서 최신 문맥과 단조 입력 sequence를 만들고 전송 전에 소유 입력을 소비한다. 명령 실패/낡음/피드백 실패는 자동 재요청하지 않는다.
+- 명령 포트의 예정 `GameplayCommandResult`는 게임 성공·거절/오류·최종 revision·실제 delta와 게시 후 진단을 구분한다. 조회 포트는 읽기 전용 최신 snapshot, 구독은 명시 해제 가능한 lease이다. UI는 성공 delta에만 필수 시각/선택 테마 효과를 한 번 요청한다.
+- Bootstrap이 세션/뷰의 공동 실행 수명을 소유한다. 비활성 후보 준비→구성/정책/세션 검증→묶음 Current 게시→입력 활성화 순서이며 뷰 준비 실패는 기존 게임을 지우지 않는다. GameSession이 상태 게시, 표현 호스트가 자원/뷰 lease를 담당한다. 같은 Applied를 두 workspace에서 별도로 Apply하지 않는다. Step 8/10에서 기존 composition의 공급/테마 준비와 포트를 재사용하도록 연결하되, 실제 세션 실행 게이트는 한 소유자에게만 둔다. 미리보기 workspace는 별도 데모 문맥으로 보존한다.
+- Disable/교체/Pause/focus 상실은 진행 포인터/눌림을 취소하고 입력 세대를 바꾼다. 뷰 해제는 자기 콜백·전용 트리/피드백/구독만 한 번 정리한다. 실제 이미지/사운드는 T2, v2 역할/효과/교체 계약은 T3~T4이며 이 절에서 미리 구현/완료하지 않는다.
+
 # 문서 작성 원칙
+
+## Roadmap 02 Phase 2 Step 10 구현
+
+PlayerGameplayView는 사전 제작 PlayerGameplay.uxml/uss의 상/중/하 공통 트리와 DecorationSlot을 조회/바인딩하고 PlayerGameplayController/PlayerPointerModel은 첫 포인터·전체 해제·sticky 취소와 Up 최대1회 전달을 담당한다. PlayerLayout은 검증된 동일 정책의 논리 크기만 근사 변환하며 NumberFormatter는 표시 전용이다. 구매 가능 여부는 정확한 분수로 비교하고 명령 성공의 실제 사실 delta만 필수 피드백에 사용한다. 선택 이미지/음성 공급은 T2 책임이다.
+
+Bootstrap의 PlayerGameplayHost에 UIDocument/PrototypeGameBootstrap을 주입한다. 기존 제품 초기화/시계 호스트와 수명을 분리하여 UI만 재연결해도 세션과 명령 번호가 유지된다. 안전 영역/배율/루트 변경·모달(SetModalBlocked)·캡처/초점/중단/disable은 입력과 예약 피드백을 취소한다. 실제 구독은 binding.Subscribe의 해제 가능한 lease 한 개이며 UI는 늦은 콜백/중복 Up/합성 Click/표현 실패를 재실행하지 않는다. 외부 가림은 같은 입력 루트 또는 명시 모달 차단 포트를 사용한다.
+
+[Step 10 수행 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)에 구현/테스트·정적 결과와 실제 Scene 연결/화면/입력 절차를 분리했다. 20261202 사용자의 사전 제작 원칙에 따라 런타임 트리/행 생성은 폐기했다. UIDocument.Source Asset에 PlayerGameplay.uxml을 연결하고 UI Builder에서 미리 확인한다. 정적 스타일과 배치는 USS가 소유하며 Dispose는 authored 트리를 삭제하지 않는다. 최신 근거는 [전환 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다. Step 10/T1은 사용자 컴파일·EditMode1564개 성공·UI 정상 보고로 완료했다. 이후 T2 미디어 변경의 사용자 실행은 별도 대기다.
 
 이 문서는 책임·경계·값 계약만 관리한다. 기능 동작은 관련 Feature 문서, 조합·상태 소유권·예정 어셈블리는 [Architecture](../00_Project/ARCHITECTURE.md)를 따른다. 작업 결과와 검증 증거는 Task에서 관리한다.
 
+
+## 20261202 captured Player input
+
+Unity6000.3 capture dispatch skips ancestor callbacks. PlayerGameplayView therefore registers Move/Up/Cancel on existing capture targets as well as the document root, and handles the target path only for the actual capturing element. Dispose unregisters both paths. This changes event binding, never authored UI structure. PlayerGameplayHost exposes a read-only Log Player Input Snapshot for delivery counts, last outcome, session balance and displayed balance. See [captured input fix](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md). Actual user Play/NUnit verification remains pending.
+
+## 20261202 scroll capture followup
+
+CaptureOut cancellation now matches both pointer and the action of the element losing capture. An old scroll target cannot remove a new tap's capture/input. Move/Up/Cancel use the stable dispatch target; registered targets are processed once at target, with an ancestor fallback for other or disabled targets. Current capture state is not consulted after ScrollView may have released it. See [followup evidence](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md); actual rerun remains pending.
+
+## T2 실제 Player 이미지·효과음 공급
+
+PlayerThemeMediaLoader는 같은 제품 FeatureCatalog와 기존 선택/테마 검증기를 사용하며 게임 구성/정책을 바꾸지 않는다. PlayerGameplayHost는 미리 배치된 전용 AudioSource와 참조 카탈로그를 주입한다. PlayerGameplayView는 UXML의 기존 player-action-icon Image에 Sprite를 바인딩하며 시각 요소를 생성하지 않는다. PlayerGameplayController는 성공한 중앙 탭 게시 뒤에만 PlayerThemeMedia에 같은 실행의 게시 stamp를 전달한다. 구매/실패/취소·차단은 추가 재생이 없다.
+
+PlayerThemeMedia는 prepared 자원/재생 lease만 소유하고 Sprite/AudioClip/카탈로그 원본을 빌린다. 게시 revision을 외부 재생 전에 소비하므로 중복·오래된/다른 실행·해제 후 통지를 재생하지 않는다. 취소/초점/중단/해제는 재생 lease를 해제하고 새 바인딩은 최신 stamp에서 시작한다. 선언 자원 누락/타입 불일치는 준비 실패이며 선택 미선언/Theme Off는 중립이다. 실제 외부 CC0 매핑/사용자 출력 대기는 [Step 11 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다.
+
+## 제품 표현의 최종 조립 책임
+
+PlayerGameplayPresentation은 선택된 준비 문맥의 내부 lease로 구체 장식/효과 어댑터와 수명·Controller/View를 조립하고 소유한다. PlayerGameplayHost는 같은 사전 제작 슬롯의 이전 소유자를 완전히 정리한 뒤 새 세대를 준비/게시하며 입력은 최종 게시 뒤에만 연다. 루트/native 인스턴스의 identity 예약은 정리 중 재진입·동시 소유를 막는 표현 자원 경계이며 게임 상태를 보관하지 않는다. 실패 후 명시적 재시도는 표현만 다시 연결한다. 실제 사용자 확인 상태와 Scene 연결 방법은 [최종 조립 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다.

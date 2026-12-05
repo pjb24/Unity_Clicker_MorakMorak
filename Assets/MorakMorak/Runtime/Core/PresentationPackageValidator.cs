@@ -13,7 +13,7 @@ namespace MorakMorak.Core
                 ThemeValueReader.CheckBudget(value, "package", PresentationDataLimits.ManifestCharacters, PresentationDataLimits.ManifestDepth, PresentationDataLimits.ManifestValueNodes);
                 Dictionary<string, object> root = ThemeValueReader.Object(value, "package", "packageSchema", "scope", "entries");
                 int schema = FeatureInputReader.Version(root["packageSchema"], "package.packageSchema");
-                if (schema != 1)
+                if (schema != 1 && schema != 2)
                 {
                     FeatureInputReader.Fail("UnsupportedPresentationPackageSchema", "package.packageSchema");
                 }
@@ -37,7 +37,10 @@ namespace MorakMorak.Core
                 for (int index = 0; index < rows.Length; index++)
                 {
                     string field = ThemeValueReader.Index("package.entries", index);
-                    Dictionary<string, object> row = ThemeValueReader.Object(rows[index], field, "kind", "key", "sourcePath", "sourceSha256", "payloadPath", "payloadSha256");
+                    Dictionary<string, object> row = schema == 1
+                        ? ThemeValueReader.Object(rows[index], field, "kind", "key", "sourcePath", "sourceSha256", "payloadPath", "payloadSha256")
+                        : ThemeValueReader.Object(rows[index], field, "kind", "key", "sourcePath", "sourceSha256", "payloadPath", "payloadSha256", "documentSchema");
+                    int documentSchema = schema == 1 ? 1 : FeatureInputReader.Version(row["documentSchema"], field + ".documentSchema");
                     string kindText = FeatureInputReader.Text(row["kind"], field + ".kind");
                     PresentationDocumentKind kind = ReadKind(kindText, field + ".kind");
                     string key = FeatureInputReader.Text(row["key"], field + ".key");
@@ -87,7 +90,7 @@ namespace MorakMorak.Core
                         FeatureInputReader.Fail("DuplicatePresentationEntry", field + ".key", key);
                     }
 
-                    entries.Add(identity, new PresentationPackageEntry(kind, key, source, sourceHash, payload, payloadHash));
+                    entries.Add(identity, new PresentationPackageEntry(kind, key, source, sourceHash, payload, payloadHash, documentSchema));
                 }
 
                 if (profiles != 1 || graphs != 1 || configurations < 1)

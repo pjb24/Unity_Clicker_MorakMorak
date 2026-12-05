@@ -1,13 +1,1 @@
-{
-  "prototypePolicySchema": 1,
-  "policyRevision": 1,
-  "scope": "prototype-definition",
-  "resource": {"id":"resource-0001","displayName":"자원","initialAmount":"0","tapAmount":"1"},
-  "automations": [
-    {"id":"automation-0001","displayName":"자동화 1","resourceId":"resource-0001","basePrice":"10","growthRatio":"6/5","production":"1","periodSeconds":"1","initialCount":"0"},
-    {"id":"automation-0002","displayName":"자동화 2","resourceId":"resource-0001","basePrice":"100","growthRatio":"6/5","production":"10","periodSeconds":"2","initialCount":"0"},
-    {"id":"automation-0003","displayName":"자동화 3","resourceId":"resource-0001","basePrice":"1000","growthRatio":"6/5","production":"100","periodSeconds":"5","initialCount":"0"}
-  ],
-  "input": {"trigger":"PointerUp","pointerMode":"FirstUntilAllReleased","holdMode":"NoRepeat","cancelOnExit":true,"cancelOnLayoutChange":true,"maximumMovement":"12","successSeconds":"3/25","amountLabelSeconds":"2/5"},
-  "layout": {"minimumWidth":"280","minimumHeight":"384","topMinimum":"64","centerMinimum":"160","bottomMinimum":"160","rowMinimum":"80","touchMinimum":"48","topWeight":"18/100","centerWeight":"44/100","bottomWeight":"38/100"}
-}
+{"automations":[{"basePrice":"10/1","displayName":"자동화 1","growthRatio":"6/5","id":"automation-0001","initialCount":"0","periodSeconds":"1/1","production":"1/1","resourceId":"resource-0001"},{"basePrice":"100/1","displayName":"자동화 2","growthRatio":"6/5","id":"automation-0002","initialCount":"0","periodSeconds":"2/1","production":"10/1","resourceId":"resource-0001"},{"basePrice":"1000/1","displayName":"자동화 3","growthRatio":"6/5","id":"automation-0003","initialCount":"0","periodSeconds":"5/1","production":"100/1","resourceId":"resource-0001"}],"input":{"amountLabelSeconds":"2/5","cancelOnExit":true,"cancelOnLayoutChange":true,"holdMode":"NoRepeat","maximumMovement":"12/1","pointerMode":"FirstUntilAllReleased","successSeconds":"3/25","trigger":"PointerUp"},"layout":{"bottomMinimum":"160/1","bottomWeight":"19/50","centerMinimum":"160/1","centerWeight":"11/25","minimumHeight":"384/1","minimumWidth":"280/1","rowMinimum":"80/1","topMinimum":"64/1","topWeight":"9/50","touchMinimum":"48/1"},"policyRevision":47,"prototypePolicySchema":1,"resource":{"displayName":"자원","id":"resource-0001","initialAmount":"0/1","tapAmount":"1/1"},"scope":"prototype-definition"}

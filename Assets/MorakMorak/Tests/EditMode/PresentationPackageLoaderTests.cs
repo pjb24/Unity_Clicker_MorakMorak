@@ -87,7 +87,7 @@ namespace MorakMorak.Tests.EditMode
                     expected = "InvalidJson";
                     break;
                 case "future-schema":
-                    source.OverrideManifest = source.Manifest().Replace("\"packageSchema\":1", "\"packageSchema\":2");
+                    source.OverrideManifest = source.Manifest().Replace("\"packageSchema\":1", "\"packageSchema\":3");
                     expected = "UnsupportedPresentationPackageSchema";
                     break;
                 case "explicit-missing":

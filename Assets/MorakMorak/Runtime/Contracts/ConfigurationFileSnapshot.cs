@@ -2,6 +2,8 @@ namespace MorakMorak.Contracts
 {
     public sealed class ConfigurationFileSnapshot
     {
+        private readonly byte[] _originalBytes;
+        public byte[] CopyOriginalBytes() { return _originalBytes == null ? null : (byte[])_originalBytes.Clone(); }
         public string Text
         {
             get;
@@ -12,10 +14,11 @@ namespace MorakMorak.Contracts
             get;
         }
 
-        public ConfigurationFileSnapshot(string text, string version)
+        public ConfigurationFileSnapshot(string text, string version, byte[] originalBytes = null)
         {
             Text = text;
             Version = version;
+            _originalBytes = originalBytes == null ? null : (byte[])originalBytes.Clone();
         }
     }
 }

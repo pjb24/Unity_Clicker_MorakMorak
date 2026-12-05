@@ -1,5 +1,7 @@
 # 프로젝트 구조
 
+Step12의 테마/장식·효과 확장 데이터 계약은 [ThemeSchemaV2](ThemeSchemaV2.md)와 [기계 판독 프로필](THEME_SCHEMA_V2.json)을 따른다. v2 역할·typed 참조/카탈로그·manifest/포트/수명·예산은 확정 설계이며 실제 parser/typed 공급/GUI는 Step13에서 구현하며 사용자 확인 상태는 Task를 따른다. UI 트리/장식 인스턴스·풀은 사전 제작하며 runtime 생성 fallback을 금지한다. Step12 설계 당시에는 어셈블리/제품 코드를 변경하지 않았다. Step13의 EditMode suite는 실제 Editor validator/exporter를 검증하기 위해 Editor 어셈블리 참조를 추가한다.
+
 이 문서는 목표로 하는 프로젝트 구조를 정의한다. 구현 완료 상태를 의미하지 않는다.
 
 - 공통 게임 로직: 테마별 파생 게임에서 재사용하는 클리커 동작을 제공한다.
@@ -40,7 +42,7 @@ GameState는 거대한 MonoBehaviour나 단일 분기 관리자를 요구하지 
 | MorakMorak.Presentation | Contracts, Application |
 | MorakMorak.Bootstrap | Contracts, Core, Application, Infrastructure, Presentation |
 | MorakMorak.Editor | Contracts, Core, Application, Infrastructure, Presentation; Editor 전용 |
-| MorakMorak.Tests.EditMode | Contracts, Core, Application, Infrastructure; 테스트·Editor 전용 |
+| MorakMorak.Tests.EditMode | Contracts, Core, Application, Infrastructure, Presentation, Bootstrap, Editor; 테스트·Editor 전용 |
 
 Contracts에는 값·명령·스냅샷·오류와 외부 포트 인터페이스만 둔다. 기능 구현이나 실제 저장 경로·Unity 객체를 넣지 않는다. Bootstrap은 실제 포트 구현을 조합하는 유일한 조립 지점이며 다른 런타임이 Bootstrap을 역참조하지 않는다.
 
@@ -208,6 +210,36 @@ Step 7의 PresentationAuthoringWindow는 실제 등록 JSON의 편집/검증·�
 
 시간 관측과 처리 완료는 다른 커서이다. GameSession은 관측된 미처리 구간을 보존하고, 게임 상태·기록·시간 게시와 해당 구간 차감을 함께 확정한다. 수치 작업 예산 초과는 시간을 소비한 성공으로 처리하지 않는다. Suspended 구간은 UTC 후보로 한 번만 경계화하고 단조 delta와 중복 적용하지 않는다. 상세한 활성/Simulation 시간 축과 실패 보존은 시간 정책을 따른다.
 
+## Roadmap 02 Phase 2 단일 세션 조립 계약
+
+아래는 Step 1에서 확정한 **후속 구현 경계**이며 현재 파일/서비스의 완료 상태가 아니다. 값/수명 계약의 원본은 [GameSession](../02_Systems/GameSession.md), 정책 결합/출처는 [GameConfiguration](../02_Systems/GameConfiguration.md)을 따른다.
+
+| 조립 영역 | 확정 책임 |
+|---|---|
+| Contracts | 불변 게임/사실/그룹·명령/결과/조회·MonotonicClockSample과 시계/정책/세션 조회·명령 포트. Application/Unity 타입 없음 |
+| Core | 상태/사실/정의 결합 검증과 순수 전이/조회. 기존 NumericPolicy/TimePolicy/PrototypePolicyMath와 요청당 같은 NumericBudget 사용 |
+| Application | GameSession 단일 SessionSnapshot·Applied/실행 게이트/요청 수명·관측/pending/정산 게시, 제작자 정책 편집 모델. Contracts 값과 Core 서비스만 사용 |
+| Infrastructure | 기존 엄격 JSON/원자 구성 파일 store·정책 읽기/쓰기 어댑터, Stopwatch 시계. Contracts 포트 구현으로만 노출 |
+| Presentation | UI Toolkit Player 뷰/포인터/피드백·TextAsset 정책 공급 어댑터·기존 테마 해석/자원/뷰 lease. 게임 수치 연산 없음 |
+| Bootstrap | Step 8에서 실제 asmdef/호스트 추가. 위 포트/정의/실제 핸들러를 조립하고 Update/앱 수명·세션/뷰의 공동 실행 수명 소유 |
+| Editor/Tests | 기존 제작자 창과 격리 테스트 유지. 새 정책 UI/순수 전이·세션·가짜 시계 테스트를 해당 Step에서 추가 |
+
+Bootstrap asmdef는 예정 허용 참조 그대로 Contracts/Core/Application/Infrastructure/Presentation을 참조하고 Unity 연결을 허용한다. 역참조는 없다. Editor/Tests가 Bootstrap 구현을 참조하지 않도록 순수 조립 검증 진입점은 Application에 둔다. Bootstrap의 실제 연결은 별도 정적 참조/등록 대응과 사용자 Editor 증거로 확인한다. 현재 실제 asmdef 7개·설계 맵 8개 예정 노드/간선은 유지하며 Step 8에서 신설 시 실제 검사와 대조한다.
+
+구성 Apply의 유일 소유자는 GameSession이다. 제품 표현 경로는 이미 검증된 동일 Applied/테마 plan을 받아 비활성 자원/뷰를 준비하는 포트를 사용한다. 기존 PresentationCompositionWorkspace가 제품 게임에 두 번째 workspace/Applied를 만들게 하지 않는다. 해당 workspace의 공급/테마 revision/소유/lease 검사 로직을 재사용 가능한 준비 서비스로 분리해 제품 경로와 데모가 공유하도록 Step 8/10에서 확장하고, 기존 미리보기의 Apply/회귀는 보존한다. 제품 묶음 게시 전에는 세션 Running/입력/효과를 열지 않는다. 실패 시 후보만 닫고 이전 실행의 Current를 보존한다.
+
+FeatureConfiguration은 판정/적용 서비스가 실제 게임 조립에 연결되면 지원 등록할 수 있다. Step 8의 기본 실제 게임 등록 후보는 FeatureConfiguration·Resource·TapResource·AutomaticProduction·AutomationPurchase이며 **연결 완료 시에만** supportRevision을 증가시킨다. Conditions는 조건 판정 미구현이면 요청 On 고정/NotImplemented로 유지하고 조건 소비 기능을 차단한다. 초기 프로토타입이 사용하지 않는 기반을 가짜 지원으로 등록하지 않는다. 현재 제품 revision 1/빈 목록은 이번 문서 작업에서 유지한다.
+
+입력/시간은 세션을 경유하고 UI/통계/알림은 같은 게시 snapshot만 읽는다. 정산 전 관측과 정산 완료는 별도 커서이되 한 세션이 소유하며, 새 상태·기록·시간·receipt와 pending prefix 차감은 원자 게시한다. 이번 단계의 메모리 안전 한계/진단은 GameState/GameSession 계약을 따르며 내구 저장/오프라인 승인·새 테마 v2는 각각 Roadmap 03/T3 후속 범위다.
+
+## Roadmap 02 Phase 2 Step 2 실제 작성 범위
+
+Contracts에 불변 상태/그룹·실행 문맥·사실/조회 값을, Core에 GameplayStateValidator/ProgressRecordModel/GameplayQuery를 작성했다. GameplaySnapshot은 같은 revision 상태/사실의 순수 후보 묶음이며 실제 Application SessionSnapshot/게시자가 아니다. 제품 소스/테스트21개를 추가해 현재 C#169개·asmdef7개이고 기존 참조 방향/설계 맵은 유지한다. 제품 지원은 revision1/빈 목록이다. Step 2 구현/정적 검증과 새73개 NUnit의 실제 실행 대기는 [작업 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다. 실제 정책/콘텐츠 결합·핸들러/세션·시계/Bootstrap/Player UI는 후속이다.
+
+## Roadmap 02 Phase 2 Step 3 실제 작성 범위
+
+Contracts의 정책 codec/source·문서/결합 정의, Core의 제품 게임 registry/정규 identity·결합 validator, Application의 초기화용 공급/제작자 편집 모델을 작성했다. Infrastructure는 기존 StrictJson/구성 파일 store를 재사용하고 Presentation은 주입 TextAsset 정책 어댑터, Editor는 지연 IMGUI 수치 창을 소유한다. 현재 C#185개·asmdef7개이며 참조 방향/설계 맵은 유지한다. 공급 Current는 실제 게임 세션/Applied 게시가 아니며 실제 핸들러·시계·Bootstrap/Player UI와 지원 활성화는 후속이다. 작성/정적 근거·새42개 실제 NUnit/GUI 대기는 [Step 3 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다.
+
 # 저장 구조
 
 초기에는 서버 없이 기기에 진행 상태를 저장한다. 기능별 저장 대상은 관련 Feature 문서에서 관리한다.
@@ -250,3 +282,48 @@ Step 8에서 예정 8개 중 Contracts·Core·Application·Infrastructure·Prese
 - [공통 조건 판정](../03_Features/Conditions.md)
 - [업적](../03_Features/Achievements.md)
 - [보유 수량 달성 보너스](../03_Features/MilestoneBonus.md)
+
+## Roadmap 02 Phase 2 Step 4 실제 작성 범위
+
+Contracts에 TapCommand/PurchaseAutomationCommand/GameTransitionCandidate를, Core에 TapResourceTransition/AutomationPurchaseTransition과 내부 공통 검사를 추가했다. 기존 GameplayStateValidator/ProgressRecordModel/PrototypePolicyMath를 같은 예산으로 소비한다. 현재 C#194개·asmdef7개이며 새 참조 간선은 없다. 실제 GameSession/지원 등록은 후속이다. [Step 4 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)의 신규36개 NUnit은 작성/정적 분석만 완료했다.
+## Roadmap 02 Phase 2 Step 5 실제 작성 범위
+
+Contracts에 GameplayTimeRoute/GameplayTimeSegment/SessionTimeState/ProductionAdvanceCommand/ProductionTransitionCandidate, Core에 SessionTimeModel/AutomaticProductionTransition을 추가했다. 기존 정확 TimePolicy/PrototypePolicyMath·상태/기록 검증을 재사용하며 Application의 기존 단일 축 시간 값을 역참조하지 않는다. 신규10개 소스를 포함해 현재 C#204개·asmdef7개이며 새 참조 간선은 없다. 실제 시계/게시/제품 지원은 Step 6~8이다. [Step 5 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)의 신규42개 NUnit은 작성/정적 분석만 완료했다.
+## Roadmap 02 Phase 2 Step 6 실제 작성 범위
+
+Application에 GameSession/SessionSnapshot, Contracts에 읽기 전용 세션/요청 결과·최소 단조 시계 포트/표본을 추가했다. private 구성 workspace의 공통 admission/final Execute와 기존 Core 전이/기록/시간 모델을 조립한다. 기존 결합 정의의 재검사와 최종 시간 값 검증 진입점만 Core에 보완했다. holder 참조 하나가 게임 root·관측/pending·sequence/수명을 소유한다. 현재 C#214개·asmdef7개이며 참조 방향/설계 맵의 간선은 유지한다. 실제 시계/Unity 수명은 Step 7, 제품 Bootstrap/지원 등록은 Step 8이다. [Step 6 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)의 신규36개 NUnit은 미실행이다.
+## Roadmap 02 Phase 2 Step 7 실제 작성 범위
+
+Contracts의 UTC 확장 시계/입력 토큰/수명 읽기 값, Infrastructure의 StopwatchClockSource, Application의 수명·복구/바인딩과 Bootstrap의 최소 SessionLifecycleHost를 작성했다. 신규13개 소스로 현재 C#227개·asmdef8개다. 처음 구현한 Bootstrap asmdef는 기존 설계 맵의 Contracts/Application 간선만 사용하고 이후 제품 조립에 필요한 참조는 Step 8에서 명시 추가한다. 기존 Runtime 계층이 Bootstrap을 역참조하지 않으며 Tests/Editor도 새 참조를 추가하지 않았다.
+
+실제 시계 읽기는 Infrastructure의 정적 예외 세 지점에 한정한다. NUnit은 고정 reader만 주입하며 벽시계 대기·실제 UTC/Counter 읽기·MonoBehaviour/Scene 생성에 의존하지 않는다. 호스트는 코드만 작성했고 Scene 작업과 Unity 실행은 사용자 영역이다. [Step 7 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따르며 제품 지원은 여전히 빈 목록이다.
+## Roadmap 02 Phase 2 Step 8 실제 작성 범위
+
+Bootstrap의 PrototypeProductComposition/Controller/PrototypeGameBootstrap이 기존 Infrastructure codec·시계, Core catalog/graph/registry/정의 validator, Application 세션, Presentation TextAsset 정책 어댑터를 조립한다. Bootstrap asmdef에 기존 설계 맵의 Core/Infrastructure/Presentation 간선을 실제 추가했다. Tests만 Bootstrap 참조를 추가하고 설계 맵의 Test→Bootstrap도 반영했다. 기존 Runtime이 Bootstrap을 역참조하지 않는다. 현재 C#236개·asmdef8개다.
+
+Contracts의 IGameplayQuerySource는 Application 타입을 역참조하지 않는다. ISessionBindingHost는 Application의 binding 설치 계약이며 실제 MonoBehaviour는 Bootstrap이 구현한다. 실패에는 기존 binding 보존, 성공에는 후보 lifetime 이전을 보장한다. 실행 중 Current 재적용/호스트 무단 교체는 거부한다.
+
+제품 지원은 revision2의5개 실제 경로이며 Conditions/선택 기능을 올리지 않는다. 데모 package/제작자 preview는 별도 빈 revision1 지원으로 고정했다. 새 식별자 TextAsset 사본은 canonical profile에서 생성하며 데이터 의미/패키지 hash를 변경하지 않는다. [Step 8 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)의 신규26개 NUnit·현재 전체 실제 회귀와 Scene 연결은 미확인이다.
+## Roadmap 02 Phase 2 Step 9 준비 범위
+
+현재 Step 10의 PlayerPointerModel/PlayerLayout/PlayerGameplayController/PlayerGameplayView는 Presentation, PlayerGameplayHost는 Bootstrap에 배치했다. 기존 Application binding이 세션 명령 번호/게시·입력 취소 lease를 제공하고 Bootstrap이 같은 제품의 정책/조회/binding과 UIDocument를 주입한다. Core 또는 Application이 Unity/뷰를 역참조하지 않는다. 새 런타임5개/테스트3개로 C#247개·asmdef8개, 참조 간선은 유지한다. Step 9의 사용자1,494개 성공은 이전 소스 근거이고 [Step 10](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)의 신규45개·실제 UI/회귀 실행은 대기이다. 아래 Step 9 작성 시점의 개수와 실행 대기는 이력이다.
+
+새 제품 통합 NUnit suite2개·도우미1개로 현재 C#239개·asmdef8개다. 런타임 변경은 기존 binding에 정확 prefix Advance 진입을 전달하는 한 메서드이며 조립/정책/지원/참조 간선은 유지한다. actual 제품 지원2/5, preview1/0, 실제 데이터·패키지를 보존했다. [Step 9 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)의 9-1/9-2는 작성/정적 준비이고 실제 컴파일/전체 NUnit·GUI는 9-3 사용자 실행 대기다.
+
+## 20261202 사전 제작 Player UI
+
+제품 UI 구조/스타일은 Assets/MorakMorak/UI/PlayerGameplay.uxml 및 PlayerGameplay.uss로 사전 제작한다. UIDocument가 원본을 인스턴스화하고 기존 PlayerGameplayView는 필수 요소를 조회/검증/바인딩한다. 런타임 시각 요소 생성/누락 UI 보충/트리 삭제 경로는 제거했다. 새 C#/어셈블리/참조 간선 없이 C#247개·asmdef8개를 유지하며 전체 예정1,544개와 실제 사용자 실행 대기를 구분한다. 후속 Player/테마도 같은 사용자 원칙을 따른다.
+
+## 20261202 purchase-budget validation reuse
+
+Core keeps successful immutable-pair validation proofs per validator and request-budget reference using a bounded weak-key table. NumericPolicy exposes its existing budget internally; no new public service or assembly edge is required. GameplayValidationMemoTests adds one C# test source, bringing the current total to248/asmdef8. The fixed1024-operation policy, runtime authored UI and Scene boundaries remain unchanged. Actual user Play/NUnit verification is pending.
+
+## 20261202 unified automation cycle
+
+Each owned automation kind now has exactly one ProductionGroup with Quantity=Owned. The first purchase starts Progress=0; additional purchases retain that progress and increase quantity for the next shared completion. Core rejects multiple cycles for one kind without implicit conversion. No new assembly/service or UI asset is required. [Current contract and pending verification](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md).
+
+## 20261202 T2 actual theme media
+
+Bootstrap PlayerThemeMediaLoader uses the product's existing FeatureCatalog with the established selection/definition validators and UnityThemeAssetResolver. Optional presentation selection does not change gameplay configuration or policy. Presentation PlayerThemeMedia owns only prepared asset/feedback leases and consumes published tap stamps before external audio. The caller supplies a preplaced dedicated AudioSource. PlayerGameplayView binds a preauthored Image; it creates no visual tree or Scene object. Shared originals are borrowed and never destroyed. C#251/asmdef8 and authored12 new tests; [actual user import/output verification remains pending](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md).
+
+PlayerGameplayHostEditor adds an Editor-only Inspector theme dropdown over the existing serialized selection TextAsset. Editor now references Bootstrap for the CustomEditor target, with matching asmdef/design-map edges. Runtime selection and media are unchanged; C#252/asmdef8. User compile/EditMode1576 and two-theme image/audio results precede this Inspector-only followup. [Evidence and pending GUI confirmation](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md).

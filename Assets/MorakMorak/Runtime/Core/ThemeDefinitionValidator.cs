@@ -31,7 +31,7 @@ namespace MorakMorak.Core
                 ThemeValueReader.CheckBudget(value, field, ThemeValidationLimits.MaximumCharacters, ThemeValidationLimits.MaximumDepth);
                 Dictionary<string, object> root = ThemeValueReader.Object(value, field, "themeSchema", "themeId", "themeRevision", "roles");
                 int schema = FeatureInputReader.Version(root["themeSchema"], field + ".themeSchema");
-                if (schema != 1)
+                if (schema != 1 && schema != 2)
                 {
                     FeatureInputReader.Fail("UnsupportedThemeSchema", field + ".themeSchema");
                 }
@@ -39,7 +39,7 @@ namespace MorakMorak.Core
                 themeId = ThemeValueReader.RegisteredId(root["themeId"], field + ".themeId", _catalog);
                 int revision = FeatureInputReader.Version(root["themeRevision"], field + ".themeRevision");
                 object[] rows = FeatureInputReader.ArrayValue(root["roles"], field + ".roles");
-                if (rows.Length > ThemeValidationLimits.MaximumRoles)
+                if (rows.Length > (schema == 1 ? ThemeValidationLimits.MaximumRoles : ThemeV2Limits.MaximumRoles))
                 {
                     FeatureInputReader.Fail("ThemeRoleBudgetExceeded", field + ".roles");
                 }
@@ -52,7 +52,7 @@ namespace MorakMorak.Core
                     string path = ThemeValueReader.Index(field + ".roles", index);
                     Dictionary<string, object> row = ThemeValueReader.Object(rows[index], path, "key", "kind", "value");
                     string key = FeatureInputReader.Text(row["key"], path + ".key");
-                    ThemeRoleKind expected = RoleKind(key, path + ".key");
+                    ThemeRoleKind expected = RoleKind(key, path + ".key", schema);
                     if (!keys.Add(key))
                     {
                         FeatureInputReader.Fail("DuplicateThemeRole", path + ".key", themeId, key);
@@ -109,8 +109,21 @@ namespace MorakMorak.Core
             }
         }
 
-        private static ThemeRoleKind RoleKind(string key, string field)
+        private static ThemeRoleKind RoleKind(string key, string field, int schema)
         {
+            if (schema == 2)
+            {
+                switch (key)
+                {
+                    case "purchase-icon": return ThemeRoleKind.Sprite;
+                    case "purchase-sound": return ThemeRoleKind.Audio;
+                    case "tap-surface":
+                    case "automation-row": return ThemeRoleKind.UiTemplate;
+                    case "scene-decoration": return ThemeRoleKind.ObjectPrefab;
+                    case "tap-success-effect":
+                    case "purchase-success-effect": return ThemeRoleKind.EffectPrefab;
+                }
+            }
             switch (key)
             {
                 case "title":
@@ -133,7 +146,9 @@ namespace MorakMorak.Core
         private static bool MatchesKind(ThemeRoleKind expected, string value)
         {
             return expected == ThemeRoleKind.Text && value == "text" || expected == ThemeRoleKind.Color && value == "color"
-                || expected == ThemeRoleKind.Sprite && value == "sprite" || expected == ThemeRoleKind.Audio && value == "audio";
+                || expected == ThemeRoleKind.Sprite && value == "sprite" || expected == ThemeRoleKind.Audio && value == "audio"
+                || expected == ThemeRoleKind.UiTemplate && value == "ui-template" || expected == ThemeRoleKind.ObjectPrefab && value == "object-prefab"
+                || expected == ThemeRoleKind.EffectPrefab && value == "effect-prefab";
         }
 
         private static ThemeRgba ReadColor(string text, string field)

@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "roadmap": 2,
+  "phase": 3,
+  "status": "PlanningComplete_AllExecutionPending",
+  "plan": "20261205_07_Roadmap02Phase03Plan.md",
+  "rootSteps": 11,
+  "leafSteps": [
+    {
+      "Id": "1-1",
+      "Parent": 1,
+      "DependsOn": [],
+      "Work": "범위·기기·측정 기준과 원본 기준선을 확정한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "1-2",
+      "Parent": 1,
+      "DependsOn": [],
+      "Work": "Roadmap02 Phase3 회귀 등록·정적 집계 기반을 확장한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "2-1",
+      "Parent": 2,
+      "DependsOn": [
+        "1-1",
+        "1-2"
+      ],
+      "Work": "Android 비Scene 설정을 목표와 대조하고 필요한 값만 정리한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "2-2",
+      "Parent": 2,
+      "DependsOn": [
+        "1-2"
+      ],
+      "Work": "기존 Renderer2D GUID6개의 영향·처리 근거를 확정한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "3-1",
+      "Parent": 3,
+      "DependsOn": [
+        "1-2"
+      ],
+      "Work": "자원·생산률·가격·보유·구매수량 표시를 대조/보완한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "3-2",
+      "Parent": 3,
+      "DependsOn": [
+        "3-1"
+      ],
+      "Work": "사전 제작 UI의 세로 배치·안전영역·크기 경계를 보완한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "4-1",
+      "Parent": 4,
+      "DependsOn": [
+        "3-2"
+      ],
+      "Work": "Android 포인터/터치 공급·구매·스크롤·취소 계약을 대조한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "4-2",
+      "Parent": 4,
+      "DependsOn": [
+        "4-1"
+      ],
+      "Work": "pause/resume·focus·재연결의 시간/입력/표현 수명을 대조한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "5-1",
+      "Parent": 5,
+      "DependsOn": [
+        "1-2"
+      ],
+      "Work": "가격·통합생산·누적 기록의 독립 기준 시나리오를 확정한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "5-2",
+      "Parent": 5,
+      "DependsOn": [
+        "5-1",
+        "3-1",
+        "4-2"
+      ],
+      "Work": "기기에서 수집 가능한 읽기 전용 관측 경로를 준비한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "6",
+      "Parent": 6,
+      "DependsOn": [
+        "2-1",
+        "2-2",
+        "3-2",
+        "4-2",
+        "5-2"
+      ],
+      "Work": "Editor 컴파일·집중 Unit Test·세로 UI 확인을 받는다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "7",
+      "Parent": 7,
+      "DependsOn": [
+        "6"
+      ],
+      "Work": "사용자 Android 빌드·설치·기본 시작을 확인한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "8-1",
+      "Parent": 8,
+      "DependsOn": [
+        "7"
+      ],
+      "Work": "실기기 세로/안전영역·표시·터치를 검증한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "8-2",
+      "Parent": 8,
+      "DependsOn": [
+        "8-1"
+      ],
+      "Work": "실기기 중단/복귀·초점·입력취소를 검증한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "8-3",
+      "Parent": 8,
+      "DependsOn": [
+        "8-2"
+      ],
+      "Work": "실기기 Warm/Cool/Off·장식/효과/오디오를 검증한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "9-1",
+      "Parent": 9,
+      "DependsOn": [
+        "8-3"
+      ],
+      "Work": "실기기 기본 성장·반복구매·누적 관측 결과를 수집한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "9-2",
+      "Parent": 9,
+      "DependsOn": [
+        "9-1"
+      ],
+      "Work": "실제 유효시간/기록/표시와 독립 기대값을 대조한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "10-1",
+      "Parent": 10,
+      "DependsOn": [
+        "9-2"
+      ],
+      "Work": "최종 변경 영향·정적/회귀·필요 결함 검출을 준비한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "10-2",
+      "Parent": 10,
+      "DependsOn": [
+        "10-1"
+      ],
+      "Work": "사용자 최종 NUnit/필요 결함 검출·최신 빌드 일치를 확인한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "11-1",
+      "Parent": 11,
+      "DependsOn": [
+        "10-2"
+      ],
+      "Work": "Phase3 두 완료 조건의 최종 근거를 판정한다",
+      "Status": "Pending"
+    },
+    {
+      "Id": "11-2",
+      "Parent": 11,
+      "DependsOn": [
+        "11-1"
+      ],
+      "Work": "충족 시 Phase3/Roadmap02를 완료하고 Roadmap03에 인계한다",
+      "Status": "Pending"
+    }
+  ],
+  "acceptance": [
+    {
+      "Id": "A",
+      "Condition": "Android에서 기본 흐름을 플레이할 수 있다.",
+      "Status": "Pending",
+      "EvidenceSteps": [
+        "7",
+        "8-1",
+        "8-2",
+        "8-3",
+        "9-1",
+        "9-2",
+        "10-2",
+        "11-1"
+      ]
+    },
+    {
+      "Id": "B",
+      "Condition": "자원·구매 내역·생산 결과가 UI와 일치하며 필수 탭 반응을 확인했다.",
+      "Status": "Pending",
+      "EvidenceSteps": [
+        "3-1",
+        "3-2",
+        "4-1",
+        "4-2",
+        "5-1",
+        "5-2",
+        "6",
+        "8-1",
+        "9-2",
+        "10-2",
+        "11-1"
+      ]
+    }
+  ],
+  "phase2Baseline": {
+    "Complete": true,
+    "UserLatestWholePassed": 2117,
+    "StaticPlannedCases": 2117,
+    "SourceFiles": 321,
+    "Assemblies": 8,
+    "ProductSupportRevision": 2,
+    "ConfigurationRevision": 1,
+    "PolicyRevision": 47,
+    "Themes": "Warm/Cool v2 revision4",
+    "ExistingKnownGuidFindings": 6
+  },
+  "currentAndroidSettingsRaw": {
+    "defaultScreenOrientation": "4",
+    "allowedAutorotateToPortrait": "1",
+    "allowedAutorotateToPortraitUpsideDown": "1",
+    "allowedAutorotateToLandscapeRight": "1",
+    "allowedAutorotateToLandscapeLeft": "1",
+    "androidRenderOutsideSafeArea": "1",
+    "AndroidMinSdkVersion": "25",
+    "AndroidTargetSdkVersion": "0",
+    "AndroidTargetArchitectures": "2",
+    "androidApplicationEntry": "2"
+  },
+  "enumInterpretation": "Not inferred from raw numeric values; verify installed Unity version/API contract in2-1.",
+  "observedImplementation": {
+    "CurrentPurchaseQuantity": "Exactly1 enforced in domain; tooltip only in view, button caption currently 구매",
+    "ExistingDisplay": "Resource, allowed production rate, owned, price",
+    "ExistingLayout": "Authored UXML/USS and policy supported-size gate",
+    "DeviceLogMenu": "Existing Log Player Input Snapshot is UNITY_EDITOR only",
+    "Roadmap2ManifestSupport": "Current contract reader only permits phases1/2;1-2 extends roadmap2/phase3 without mixing Roadmap01 Phase03Verification"
+  },
+  "unresolved": [
+    {
+      "Id": "DeviceProfile",
+      "Owner": "1-1",
+      "Detail": "Device model/OS/API/resolution/safeArea and availability not provided; no device execution completion claim"
+    },
+    {
+      "Id": "AndroidBuildProfile",
+      "Owner": "1-1/2-1",
+      "Detail": "Target API/ABI/backend/graphics/build type/signing for local test chosen from actual device/toolchain; no arbitrary SDK version requirement"
+    },
+    {
+      "Id": "KnownGuids",
+      "Owner": "2-2; actual native/render observations6/7/8-3",
+      "Detail": "Do not remove unresolved GUIDs or suppress registry to turn strict validation green"
+    }
+  ],
+  "phase2Evidence": "../Phase02/Evidence.json",
+  "validation": {
+    "planSections": 13,
+    "dependencyGraphAcyclic": true,
+    "planningDocumentErrors": 0,
+    "unitTestsExecutedByAI": 0,
+    "repositoryDocumentationCleanup": {
+      "date": "2026-12-05",
+      "archivedNewTaskRecords": 561,
+      "stagedFilesBefore": 1158,
+      "stagedFilesAfter": 604,
+      "stagedTaskChangesAfter": 11,
+      "publicDocumentBrokenLinks": 0,
+      "staticProjectErrors": 0,
+      "ruleDocumentErrors": 0,
+      "themeSchemaErrors": 0,
+      "sourceMediaErrors": 0,
+      "unitTestsExecutedByAI": 0,
+      "productOrSceneChanges": false,
+      "policy": "Increment existing phase plan/evidence; verbose per-step reports are local only."
+    },
+    "manualThemeExportRetention": {
+      "date": "2026-12-05",
+      "localOnlyDirectory": "Assets/MorakMorak/ThemeExports",
+      "folderMetadataAlsoIgnored": true,
+      "localFilesPreserved": 43,
+      "productAssetsUnchanged": true,
+      "sceneInspectionPerformed": false
+    },
+    "stagedRetentionReview": {
+      "date": "2026-12-05",
+      "removedLocalOnly": [
+        "theme-0001-test.json"
+      ],
+      "stagedFilesBefore": 561,
+      "stagedFilesAfter": 560,
+      "metaPairsMissing": 0,
+      "themeSourceStagedByteHashesMatched": 15,
+      "currentDemoPackage": "package-dbc6d8170cff8511",
+      "currentDemoPayloadHashesMatched": 10,
+      "retainedReasons": {
+        "codeAndTests": "Current implementation, regression fixtures, assembly contracts and Unity metadata",
+        "productAssets": "Authored UI/theme assets, policy/config inputs and existing product connection assets",
+        "generatedDemoPackage": "Current pointer is consumed by Editor preview/authoring and package validation",
+        "sourceArchives": "Two Kenney ZIPs are required by source-byte/member checks",
+        "documents": "Current contracts/plans, consolidated completion/evidence and third-party notices"
+      },
+      "scopeLimit": "Classification/references/byte integrity, not a new full semantic review of every code method.",
+      "sceneContentNotReviewed": [
+        "Assets/Scenes/SampleScene.unity",
+        "ProjectSettings/SceneTemplateSettings.json"
+      ],
+      "productOrSceneFilesChanged": false
+    }
+  },
+  "next": "1-1"
+}

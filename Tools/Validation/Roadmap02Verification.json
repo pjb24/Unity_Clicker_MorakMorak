@@ -1,8 +1,310 @@
 {
-  "schemaVersion": 1,
-  "suites": [
-    {"file":"PrototypePolicyValidatorTests.cs","roadmap":2,"phase":1,"step":6,"contract":"Actual prototype definition and alternate exact settings; schema/ID/reference/ranges/budget; detached immutable values and diagnostic paths. Unity execution pending."},
-    {"file":"PrototypePolicyMathTests.cs","roadmap":2,"phase":1,"step":6,"contract":"Reused exact price and cycle projections, fixed fractional expectations, split equivalence, large amounts and shared budget; no wallet/session command execution."},
-    {"file":"PrototypePolicyCodecTests.cs","roadmap":2,"phase":1,"step":6,"contract":"Reused strict JSON tokens/duplicate fields/depth, actual read-only policy supply and IO errors; no Apply, save writes or product registration."}
-  ]
+    "schemaVersion":  1,
+    "suites":  [
+                   {
+                       "file":  "PrototypePolicyValidatorTests.cs",
+                       "roadmap":  2,
+                       "phase":  1,
+                       "step":  6,
+                       "contract":  "Actual prototype definition and alternate exact settings; schema/ID/reference/ranges/budget; detached immutable values and diagnostic paths. Unity execution pending."
+                   },
+                   {
+                       "file":  "PrototypePolicyMathTests.cs",
+                       "roadmap":  2,
+                       "phase":  1,
+                       "step":  6,
+                       "contract":  "Reused exact price and cycle projections, fixed fractional expectations, split equivalence, large amounts and shared budget; no wallet/session command execution."
+                   },
+                   {
+                       "file":  "PrototypePolicyCodecTests.cs",
+                       "roadmap":  2,
+                       "phase":  1,
+                       "step":  6,
+                       "contract":  "Reused strict JSON tokens/duplicate fields/depth, actual read-only policy supply and IO errors; no Apply, save writes or product registration."
+                   },
+                   {
+                       "file":  "GameplayStateTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  2,
+                       "contract":  "Immutable state and bounded defensive copies, independent owned/purchase index, one shared cycle per owned kind and exact quantity/progress invariants, identity/reference/count limits and shared budget. NUnit execution pending."
+                   },
+                   {
+                       "file":  "ProgressRecordModelTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  2,
+                       "contract":  "Typed tap/purchase/production facts, exact aggregates and completed unit cycles, same-context candidate checks, replay/malformed/overflow failure preservation without live publication. NUnit execution pending."
+                   },
+                   {
+                       "file":  "GameplayQueryTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  2,
+                       "contract":  "Same-revision read-only gameplay query, exact prices and definition/allowed rates, explicit price/rate errors, independent purchase/production availability. NUnit execution pending."
+                   },
+                   {
+                       "file":  "PrototypeGameDefinitionTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  3,
+                       "contract":  "Actual policy/content/item/product-registry binding, revisions/compatibility/identity, initialization and preserved failures; NUnit pending."
+                   },
+                   {
+                       "file":  "PrototypePolicyAuthoringTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  3,
+                       "contract":  "Structured exact-number drafts, bounded undo/redo, versioned atomic save/reopen, conflicts/reentry/close/restore and lossy round-trip failures; NUnit pending."
+                   },
+                   {
+                       "file":  "PrototypePolicySourceTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  3,
+                       "contract":  "Injected TextAsset/file policy byte versions, strict codec and encoding/size/path errors, atomic policy writes and source preservation; NUnit pending."
+                   },
+                   {
+                       "file":  "TapResourceTransitionTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  4,
+                       "contract":  "Pure exact tap/purchase candidates, current-index pricing, preserved progress, shared budgets and whole state/fact failure preservation; NUnit execution pending."
+                   },
+                   {
+                       "file":  "AutomationPurchaseTransitionTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  4,
+                       "contract":  "Pure exact tap/purchase candidates, current-index pricing, preserved progress, shared budgets and whole state/fact failure preservation; NUnit execution pending."
+                   },
+                   {
+                       "file":  "AutomaticProductionTransitionTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  5,
+                       "contract":  "Exact kind-shared-cycle production and bounded pending receipt prefixes, split equivalence, captured exclusions, no retroactive purchases, atomic state/fact/time failure preservation and shared budget; NUnit execution pending."
+                   },
+                   {
+                       "file":  "SessionTimeModelTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  5,
+                       "contract":  "Exact kind-shared-cycle production and bounded pending receipt prefixes, split equivalence, captured exclusions, no retroactive purchases, atomic state/fact/time failure preservation and shared budget; NUnit execution pending."
+                   },
+                   {
+                       "file":  "GameSessionTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  6,
+                       "contract":  "Session applied/root ownership, shared admission and final dispatch, atomic state/fact/time publication, observation versus settlement, duplicate/reentry/lifetime/notification failure preservation; NUnit execution pending."
+                   },
+                   {
+                       "file":  "GameSessionTimeTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  6,
+                       "contract":  "Session applied/root ownership, shared admission and final dispatch, atomic state/fact/time publication, observation versus settlement, duplicate/reentry/lifetime/notification failure preservation; NUnit execution pending."
+                   },
+                   {
+                       "file":  "ConfigurationAdmissionTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  6,
+                       "contract":  "Session applied/root ownership, shared admission and final dispatch, atomic state/fact/time publication, observation versus settlement, duplicate/reentry/lifetime/notification failure preservation; NUnit execution pending."
+                   },
+                   {
+                       "file":  "StopwatchClockSourceTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  7,
+                       "contract":  "Injected monotonic/UTC clock boundaries, exact lifecycle exclusion/reanchoring, pending preservation and explicit recovery, gesture/binding generations, duplicate/reentrant/late callbacks and owned/borrowed disposal; NUnit execution pending."
+                   },
+                   {
+                       "file":  "GameSessionLifecycleTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  7,
+                       "contract":  "Injected monotonic/UTC clock boundaries, exact lifecycle exclusion/reanchoring, pending preservation and explicit recovery, gesture/binding generations, duplicate/reentrant/late callbacks and owned/borrowed disposal; NUnit execution pending."
+                   },
+                   {
+                       "file":  "SessionLifecycleBindingTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  7,
+                       "contract":  "Injected monotonic/UTC clock boundaries, exact lifecycle exclusion/reanchoring, pending preservation and explicit recovery, gesture/binding generations, duplicate/reentrant/late callbacks and owned/borrowed disposal; NUnit execution pending."
+                   },
+                   {
+                       "file":  "PrototypeProductCompositionTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  8,
+                       "contract":  "Actual product input/support revision 2 composition and query/command ports, fixed isolated clocks, host failure preservation, live Apply rejection, explicit new execution ownership and preview separation; NUnit execution pending."
+                   },
+                   {
+                       "file":  "PrototypeProductControllerTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  8,
+                       "contract":  "Actual product input/support revision 2 composition and query/command ports, fixed isolated clocks, host failure preservation, live Apply rejection, explicit new execution ownership and preview separation; NUnit execution pending."
+                   },
+                   {
+                       "file":  "PrototypeGrowthIntegrationTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  9,
+                       "contract":  "Actual product-session integration with independent Phase1 milestones, solo ten-second production, shared-cycle purchase boundary ordering, exact alternate/repeated purchases, feature/lifetime exclusions and product binding prefix/clock failure retry. NUnit execution pending user evidence."
+                   },
+                   {
+                       "file":  "PrototypeDomainFailureIntegrationTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  9,
+                       "contract":  "Actual product-session integration with independent Phase1 milestones, solo ten-second production, shared-cycle purchase boundary ordering, exact alternate/repeated purchases, feature/lifetime exclusions and product binding prefix/clock failure retry. NUnit execution pending user evidence."
+                   },
+                   {
+                       "file":  "PlayerPointerModelTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  10,
+                       "contract":  "T1 player input I01-I18 first-pointer ownership, sticky cancellation, policy layout, actual session commands/latest stamp, exact feedback, rejection/reentry and detach/rebind; NUnit execution pending user."
+                   },
+                   {
+                       "file":  "PlayerLayoutTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  10,
+                       "contract":  "T1 player input I01-I18 first-pointer ownership, sticky cancellation, policy layout, actual session commands/latest stamp, exact feedback, rejection/reentry and detach/rebind; NUnit execution pending user."
+                   },
+                   {
+                       "file":  "PlayerGameplayControllerTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  10,
+                       "contract":  "T1 actual session commands, ownership/cancellation, exact UI affordability, authored UXML validation/rebind, and real Editor panel captured pointer delivery with balance label refresh, purchase and scroll-lock recovery. Tests authored; user execution pending."
+                   },
+                   {
+                       "file":  "GameplayValidationMemoTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  10,
+                       "contract":  "Request-budget-scoped successful immutable pair validation reuse, observer-budget isolation, exhausted-budget rejection, changed pair and validator/definition isolation. Authored; user NUnit execution pending."
+                   },
+                   {
+                       "file":  "PlayerThemeMediaTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  11,
+                       "contract":  "Actual external CC0 sprite/audio catalogs and product theme loader; tap-only published success, duplicate/foreign/late feedback rejection, failure preservation, neutral/declared errors and authored slot rebind. User NUnit execution pending."
+                   },
+                   {
+                       "file":  "ThemeSchemaV2Tests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  13,
+                       "contract":  "Theme schema v1/v2 production parser, descriptor, raw preservation, explicit export, bounded typed supply and authoring regression. NUnit execution pending."
+                   },
+                   {
+                       "file":  "ThemeDocumentWorkspaceTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  13,
+                       "contract":  "Theme schema v1/v2 production parser, descriptor, raw preservation, explicit export, bounded typed supply and authoring regression. NUnit execution pending."
+                   },
+                   {
+                       "file":  "PresentationPackageV2Tests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  13,
+                       "contract":  "Theme schema v1/v2 production parser, descriptor, raw preservation, explicit export, bounded typed supply and authoring regression. NUnit execution pending."
+                   },
+                   {
+                       "file":  "ThemeV2AssetSupplyTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  13,
+                       "contract":  "Theme schema v1/v2 production parser, descriptor, raw preservation, explicit export, bounded typed supply and authoring regression. NUnit execution pending."
+                   },
+                   {
+                       "file":  "ThemeDecorationLifetimeTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-1 pure decoration request owner/generation/slot state model: prepare/publish, cancellation/supersession, foreign and duplicate tokens, Off/v1/v2, overflow and close preservation. NUnit execution pending; effect leases and Unity host adapters remain deferred."
+                   },
+                   {
+                       "file":  "ThemeEffectLifetimeTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-2 logical effect leases: one-time published input admission, exact injected monotonic deadlines, capacity/alias budgets, end/cancel/dispose, old/foreign token rejection and clock-fault cancellation. Unity output/host/pool integration deferred. NUnit pending."
+                   },
+                   {
+                       "file":  "ThemeDecorationCoordinatorTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-3-1 common decoration coordinator with injected ports: inactive prepare, exact identity/fingerprint and fresh lease ownership, expected-generation atomic publication, failure/cancel preservation, deferred close and exception-safe exact cleanup. Unity adapters deferred. NUnit pending."
+                   },
+                   {
+                       "file":  "UnityThemeUiDecorationHostTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-3-2-1 authored UI Toolkit instance provenance, all-row coverage, inactive preparation, visibility-only publication, hierarchy/input tamper rejection, current preservation and borrowed asset lifetime. Object/composite/Host wiring deferred; NUnit pending."
+                   },
+                   {
+                       "file":  "UnityThemeObjectDecorationHostTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-3-2-2-1 preplaced Object slots: explicit borrowed source identity, inactive prepare, component/hierarchy/particle checks, activation publication, generation/cancel/cleanup/current preservation. UI/Object combined atomic host and product wiring deferred. NUnit pending."
+                   },
+                   {
+                       "file":  "UnityThemeDecorationHostTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-3-2-2-2 concrete combined UI/Object owner: both preflight checks before callback-free commit, partial prepare cleanup, both-current preservation on either failure/tamper, neutral/optional parts, generation and borrowed ownership. Product/effects Host wiring deferred. NUnit pending."
+                   },
+                   {
+                       "file":  "ThemeEffectCoordinatorTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-3-3-1 logical deadline/output lease coordinator: successful published input admission, duplicate consumption, expiry/completion/cancel/close cleanup, fresh output ownership, clock/output failures and serialized reentrancy. Physical Unity pool and Controller/Host lifecycle wiring deferred; NUnit pending."
+                   },
+                   {
+                       "file":  "UnityAnchorThemeEffectOutputTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-3-3-2-1 fixed preplaced anchor-local native effect pool: typed source/settings, safe particle Play/StopClear, normalized placement and return, alias capacity, generation/reuse/quarantine/asset lifetime and actual coordinator deadline. Panel-local and product wiring deferred; NUnit pending."
+                   },
+                   {
+                       "file":  "UnityThemeEffectOutputTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-3-3-2-2 panel-local camera/viewport-to-authored-plane projection plus one shared two-space pool: mixed routing, alias capacity/sequence, projection failure, frame changes/cleanup, deadlines and borrowed lifetime. Legacy anchor-only contract retained; Controller/Host/Scene wiring deferred. NUnit pending."
+                   },
+                   {
+                       "file":  "PlayerPresentationBindingsTests.cs",
+                       "roadmap":  2,
+                       "phase":  2,
+                       "step":  14,
+                       "contract":  "Step14-3-3-3-1 serialized preauthored host slot config and read-only selected-theme resolution: copies, UI/source/name/content completeness, Object/effect/space/Camera validation, cross-owner rejection, Off, Inspector round-trip and zero activation. Product lifecycle/publish wiring deferred; NUnit pending."
+                   }, {"phase":2,"step":14,"contract":"Step14-3-3-3-2 selected-theme candidate context: v1/v2/Off, catalog provenance and authored binding preflight, monotonic generations, fresh asset ownership, borrowed pending media, partial failure/cancel/reentrancy/idempotent cleanup and immutable settings. No product input/events/publication; NUnit pending.","roadmap":2,"file":"PlayerPresentationPreparationTests.cs"},
+{"phase":2,"step":14,"contract":"Step14-3-3-3-3 injected published success feedback: exact amount/content/stamp/generation/sequence; separate panel top-left and input-slot positive-Y coordinates; no feedback for failure/blocked/drag/duplicate/read; independent view/audio/effect errors, stale publication and reentrancy. Final output/lifecycle Host wiring deferred; NUnit pending.","roadmap":2,"file":"PlayerThemeEffectFeedbackTests.cs"},
+{"phase":2,"step":14,"contract":"Step14-3-3-3-4 prepared-context/coordinator lifetime: explicit published activation, frame deadlines without input, focus/pause/modal/session/view geometry/projection/detach/close cancellation, consumed tokens, old-generation isolation, cleanup reentrancy and borrowed context ownership. Final physical output Host composition deferred; NUnit pending.","roadmap":2,"file":"PlayerPresentationLifetimeTests.cs"},
+{"phase":2,"step":14,"contract":"Step14-3-3-3-5 concrete product assembly: exclusive root/native pool ownership, inactive preparation and gated publication, optional UI/Object/combined decoration and actual two-space native effects, exact input routing, v1/v2/Off, ordered teardown, cancellation/failure/retry, root/product/generation rebinding and real authored pointer callbacks. Scene/PlayMode verification pending; no runtime visual creation.","roadmap":2,"file":"PlayerGameplayPresentationTests.cs"},
+{"phase":2,"step":14,"contract":"Step14-4-2 B1/B2: invoke the same private binding advancement used by real Host LateUpdate; selection/typed-media failure suppression, retire-first progress preservation, explicit retry and generation, root/product replacement, epoch/busy cancellation; post-decoration publication cancellation/throw with closed input and fresh acquisition. Environment identity is supplied by a fixture; no Scene/PlayMode execution. NUnit pending.","roadmap":2,"file":"PlayerGameplayHostBindingTests.cs"},
+{"phase":2,"step":14,"contract":"Step14-4-3 C1/C2: real composition overlapping focus+pause/modal gates, partial restore, past published token replay and gameplay/effect separation; injected clock callback retires old owner and publishes/plays same-slot fresh owner before old Advance returns in both spaces; old notifications/deadline cannot stop new output. No new runtime APIs, async feature or Scene operations; NUnit pending.","roadmap":2,"file":"PlayerPresentationCancellationIntegrationTests.cs"}
+, {"phase":2,"step":14,"roadmap":2,"file":"PlayerPresentationResourceIntegrationTests.cs","contract":"Step14-4-4 D1/D2: concrete native-effect stop before audio cleanup with live resolver assets, injected cleanup failure diagnostic and complete release/reacquisition; bounded Warm/Cool/Warm failure/cancel/replacement snapshots preserve shared originals, camera/anchor, exact input and same-slot reservations. No runtime API or Scene changes; NUnit pending."}
+, {"phase":2,"step":15,"roadmap":2,"file":"PlayerThemeDecorationAssetsTests.cs","contract":"Step15-2 actual Warm/Cool UXML instances authored hidden/noninteractive, transparent native stage across idle/press/success with opaque info, real UI-only composition Warm/Cool/Warm/Off preserving node identity and single tap publication. Production extended catalog/native rendering deferred to15-5~7; NUnit pending."}
+, {"phase":2,"step":15,"roadmap":2,"file":"PlayerThemeObjectAssetsTests.cs","contract":"Step15-3 actual Warm/Cool inactive SpriteRenderer Prefabs/materials/CC0 sprite/explicit URP shader import contract and whitelist; test-only real Prefab copies with actual Object host Warm/Cool/Warm/Off, authored instance pose, shared original references and late cleanup isolation. Production catalog/rendering deferred to15-5~7; NUnit pending."}
+, {"phase":2,"step":15,"roadmap":2,"file":"PlayerThemeEffectAssetsTests.cs","contract":"Step15-4 actual Warm/Cool finite ParticleSystem Prefabs/materials and explicit transparent shader/vertex streams; deterministic six-particle simulation, shared four-slot tap/purchase budget,700ms native StopClear/return/reuse and stale-lease isolation with borrowed originals. Production catalog and final rendering deferred to15-5~7; NUnit pending."}
+, {"phase":2,"step":15,"roadmap":2,"file":"PrototypeThemeSupplyAuthoringTests.cs","contract":"Step15-5 actual imported UI/Object/effect Sprite/Audio supply: in-memory five-entry eleven-role plans, genuine local IDs/hash/dependency/URP proof and strict UI validation, stable fresh owner, no persistent writes; explicit user Editor apply builds two production catalogs. Apply/Scene execution not performed by AI."}
+, {"phase":2,"step":15,"roadmap":2,"file":"PlayerActualThemeCompositionTests.cs","contract":"Step15-6 actual loader, product UXML, persistent sealed Warm/Cool v2 catalogs and real Prefab copies: inactive prepare, full UI/Object/audio/effect tap/Off publication, exact purchase/content routing,700ms StopClear, missing slots/cancel/fresh acquisition, same-slot Warm/Cool/Warm/Off and late owner safety. Audio and clock injected; no synthetic descriptor or Scene writes. NUnit pending."}
+]
 }

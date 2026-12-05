@@ -1,0 +1,58 @@
+{
+    "schemaVersion":  1,
+    "retrievedDate":  "2026-12-02",
+    "author":  "Kenney",
+    "license":  "CC0-1.0",
+    "packs":  [
+                  {
+                      "archive":  "kenney_game-icons.zip",
+                      "sourcePage":  "https://kenney.nl/assets/game-icons",
+                      "sha256":  "7A86D8D58E0B851E22004B3C70BF90B003632BBF9AC633424DAA3BB17D9E7E4E",
+                      "licenseFile":  "Assets/MorakMorak/Art/ThemeMedia/GameIcons-LICENSE.txt"
+                  },
+                  {
+                      "archive":  "kenney_interface-sounds.zip",
+                      "sourcePage":  "https://kenney.nl/assets/interface-sounds",
+                      "sha256":  "F2193D072726D6758A5F7871B2DCC54DCCE0D5C35C6F0A62F92549B327C81232",
+                      "licenseFile":  "Assets/MorakMorak/Art/ThemeMedia/InterfaceSounds-LICENSE.txt"
+                  }
+              ],
+    "assets":  [
+                   {
+                       "themeId":  "theme-0001",
+                       "role":  "action-icon",
+                       "path":  "Assets/MorakMorak/Art/ThemeMedia/warm-star.png",
+                       "archive":  "kenney_game-icons.zip",
+                       "archiveMember":  "PNG/White/2x/star.png",
+                       "sha256":  "8E10578B82D6D46AFF27A9939F4C1ADCCD1BE6DC93C8302C9E28D281E126AAE2",
+                       "modified":  false
+                   },
+                   {
+                       "themeId":  "theme-0002",
+                       "role":  "action-icon",
+                       "path":  "Assets/MorakMorak/Art/ThemeMedia/cool-medal.png",
+                       "archive":  "kenney_game-icons.zip",
+                       "archiveMember":  "PNG/White/2x/medal1.png",
+                       "sha256":  "1FC2223C740227F97094A3ED8512B00F26EF58B60830EE1F6CB415DCA2A90BF2",
+                       "modified":  false
+                   },
+                   {
+                       "themeId":  "theme-0001",
+                       "role":  "action-sound",
+                       "path":  "Assets/MorakMorak/Art/ThemeMedia/warm-click.ogg",
+                       "archive":  "kenney_interface-sounds.zip",
+                       "archiveMember":  "Audio/click_001.ogg",
+                       "sha256":  "CCFB7FA0CCCDD9FAEC0EB16033C732B1E308D139D80F799161495D58F7ADCDB9",
+                       "modified":  false
+                   },
+                   {
+                       "themeId":  "theme-0002",
+                       "role":  "action-sound",
+                       "path":  "Assets/MorakMorak/Art/ThemeMedia/cool-click.ogg",
+                       "archive":  "kenney_interface-sounds.zip",
+                       "archiveMember":  "Audio/click_002.ogg",
+                       "sha256":  "ADCD1F4ADC35F1B41BC1B5BBEFEFF7AA44F2F3F0D96D3199B544140C7C1E761C",
+                       "modified":  false
+                   }
+               ]
+}

@@ -163,3 +163,5 @@ Feature 작업은 FEATURE_TASK_TEMPLATE.md를 사용한다.
 ```text
 YYYYMMDD_<그 날 작업 번호>_작업명.md
 ```
+
+Phase 누적 기록은 Tasks 안내에 따라 Completion.md/Evidence.json 등 안정된 이름으로 유지할 수 있다. 작은 변경은 기존 계획/누적 기록을 갱신하며 이 템플릿을 이유로 새 파일을 만들지 않는다.

@@ -67,7 +67,7 @@ try {
     Run-Configuration 'FlagsObjectInsteadOfArray' ($valid.Replace('"featureFlags":[{"id":"feature-0005","requested":false},{"id":"feature-0007","requested":true}]','"featureFlags":{}')) 'InvalidShape' 'definition.featureFlags'
     $supportPath='Assets/MorakMorak/Runtime/Core/ImplementedFeatureRegistry.cs'
     $supportOriginal=[IO.File]::ReadAllText((Join-Path $fixtureRoot $supportPath))
-    Write-Fixture $supportPath ($supportOriginal.Replace('FeatureSupportInput(1, false','FeatureSupportInput(2, false'))
+    Write-Fixture $supportPath ($supportOriginal.Replace('FeatureSupportInput(2, false','FeatureSupportInput(3, false'))
     $raw=& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-FeatureConfiguration.ps1') -ProjectRoot $fixtureRoot
     $report=($raw -join "`n") | ConvertFrom-Json
     Check 'ChangedProductSupportRequiresReview' ($LASTEXITCODE -eq 1 -and $report.Errors[0].Code -ceq 'ProductSupportStaticReviewRequired')
@@ -101,6 +101,14 @@ try {
     Check 'ChangedAnchorDoesNotCreateBackupOrOverwrite' ($mutationExit -eq 1 -and [IO.File]::ReadAllText($target) -ceq 'anchor absent' -and !(Test-Path -LiteralPath (Join-Path $fixtureRoot 'Library/MorakMorakFeatureMutation.json')))
     $result=Run-Mutation 'Inspect'
     Check 'FinalTemporaryMutationStateNone' ($mutationExit -eq 0 -and $result.Mode -ceq 'None')
+    $raw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'FeatureMutation.BackendFixtures.ps1') -ProjectRoot $ProjectRoot)
+    $backendExit=$LASTEXITCODE; $backend=($raw -join "`n") | ConvertFrom-Json
+    foreach ($case in $backend.Results) {Check ('Phase2Backend.'+$case.Name) ([bool]$case.Passed)}
+    Check 'Phase2BackendCompletedWithoutErrors' ($backendExit -eq 0 -and $backend.Cases -gt 0 -and $backend.Errors.Count -eq 0)
+    $raw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'FeatureMutation.RegisteredFixtures.ps1') -ProjectRoot $ProjectRoot)
+    $registeredExit=$LASTEXITCODE; $registered=($raw -join "`n")|ConvertFrom-Json
+    foreach ($case in $registered.Results) {Check ('Registered.'+$case.Name) ([bool]$case.Passed)}
+    Check 'RegisteredCopiesCompletedWithoutErrors' ($registeredExit -eq 0 -and $registered.Errors.Count -eq 0)
 } catch {$errors.Add('ToolFailure: '+$_.Exception.Message)}
 finally {
     $resolved=[IO.Path]::GetFullPath($fixtureRoot)

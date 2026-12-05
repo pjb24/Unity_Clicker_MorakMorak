@@ -78,3 +78,7 @@
 - Up/취소/경계 이동·중복/재진입·다중 포인터·유지 입력에서 명령 0/1회와 실제 지급 결과를 구별한다.
 - 정보/구매/스크롤/모달 입력의 자원 지급 0, 피드백 오류 후 재지급 0과 구독 해제를 확인한다.
 
+
+## Phase 2 Step 4 구현 상태
+
+Core/TapResourceTransition은 같은 실행/예상 revision의 불변 입력에 정책 TapAmount를 정확히 더하고 Tap 사실을 함께 검증한 후보를 반환한다. UI 입력 판정·실행 허가·실제 게시와 구분한다. [Step 4 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따르며 실제 NUnit은 Step 9에서 실행한다.

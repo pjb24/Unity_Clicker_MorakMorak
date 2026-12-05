@@ -71,7 +71,7 @@ namespace MorakMorak.Tests.EditMode
                 { "contents", new object[0] }
             };
             FeatureValidationResult<FeatureConfigurationSnapshot> result = new FeatureConfigurationValidator(catalog).Validate(
-                definition, ImplementedFeatureRegistry.CreateProductSupport(), new FeatureItemRequirement[0], 1, 1);
+                definition, ImplementedFeatureRegistry.CreatePreviewSupport(), new FeatureItemRequirement[0], 1, 1);
             Assert.That(result.IsValid, Is.True);
             return result.Value;
         }

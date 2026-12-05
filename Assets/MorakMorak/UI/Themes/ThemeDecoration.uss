@@ -1,0 +1,18 @@
+/* Authored decoration only: no command nodes and no opaque fill over the native stage. */
+.theme-decoration {
+    position: absolute;
+    left: 8px; top: 8px; right: 8px; bottom: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px;
+}
+.theme-decoration.theme-warm {
+    border-left-color: #E6A15C; border-right-color: #E6A15C; border-top-color: #E6A15C; border-bottom-color: #E6A15C;
+    border-top-left-radius: 24px; border-top-right-radius: 24px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+    color: #FFF4E6;
+}
+.theme-decoration.theme-cool {
+    border-left-color: #8CBCE6; border-right-color: #8CBCE6; border-top-color: #8CBCE6; border-bottom-color: #8CBCE6;
+    border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;
+    color: #EAF4FF;
+}
+.theme-decoration .theme-variant-name { position: absolute; top: 8px; right: 12px; font-size: 12px; }

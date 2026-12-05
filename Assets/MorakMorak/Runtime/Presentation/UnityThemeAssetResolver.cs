@@ -24,6 +24,7 @@ namespace MorakMorak.Presentation
             {
                 return Fail("MissingThemeDefinition", "theme");
             }
+            if (theme.Schema != 1) { return Fail("ThemeCatalogVersionMismatch", "theme.themeSchema"); }
 
             if (_catalogs.Length > PresentationDataLimits.MaximumEntries)
             {

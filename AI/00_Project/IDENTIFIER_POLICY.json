@@ -146,7 +146,8 @@
                      "theme-0002"
                  ],
     "themeRegistryStatus":  "design-examples-only",
-    "gameRegistryStatus":  "product-registry-not-created",
+    "gameRegistryStatus":  "prototype-product-registry-v1",
+    "productGameRegistry":  "Assets/MorakMorak/Policies/ProductGameRegistry.json",
     "identifierPattern":  "\\A(?\u003cprefix\u003e[a-z]+(?:-[a-z]+)*)-(?\u003cnumber\u003e[0-9]{4})\\z",
     "identifierMaxLength":  96,
     "numberDigits":  4,

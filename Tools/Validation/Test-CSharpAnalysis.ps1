@@ -2,7 +2,8 @@ param(
     [string]$ProjectRoot = (Join-Path $PSScriptRoot '../..'),
     [string]$UnityEditorPath = 'C:/Program Files/Unity/Hub/Editor/6000.3.5f2/Editor',
     [string]$VectorsAssemblyPath = 'C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/FSharp/Tools/System.Numerics.Vectors.dll',
-    [ValidateSet('None','DropSmallAddition','LateExpiry','SharedGameKey','ClearChildRequest','IgnoreAdditionalDependency','AllowUnimplementedOn','ThemeOffChangesRequests','AllowThemeBehaviorField','AllowMissingThemeRole','AllowMissingThemeAsset','AcceptStalePresentationRequest')][string]$Mutation = 'None'
+    [string]$Mutation = 'None',
+    [string]$Phase2ManifestPath
 )
 
 # Static syntax/type binding only. Never calls Emit, compiler executables, Unity or tests.
@@ -42,6 +43,11 @@ $nunit = @(Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'Library/PackageCa
     ForEach-Object { Join-Path $_.FullName 'net40/unity-custom/nunit.framework.dll' } | Where-Object { Test-Path -LiteralPath $_ })
 if ($nunit.Count -ne 1) { throw 'Expected one installed NUnit reference; static analysis cannot select an ambiguous cache.' }
 $nunitReference = [Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($nunit[0])
+# Unity supplies this implicit TestAssemblies reference (also visible in its existing Bee response file).
+# Read cached package DLL metadata only; do not load or execute the test framework.
+$testRunnerPath = Join-Path $ProjectRoot 'Library/ScriptAssemblies/UnityEngine.TestRunner.dll'
+$testRunnerReference = $null
+if (Test-Path -LiteralPath $testRunnerPath) { $testRunnerReference = [Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($testRunnerPath) }
 $codeRoot = Join-Path $ProjectRoot 'Assets/MorakMorak'
 $entries = @{}
 foreach ($file in Get-ChildItem -LiteralPath $codeRoot -Recurse -File -Filter '*.asmdef') {
@@ -53,8 +59,9 @@ $warnings = [Collections.Generic.List[string]]::new()
 $sourceCount = 0
 $mutationApplied = $false
 $testMethods = [Collections.Generic.List[object]]::new()
-$featureMutations = ([IO.File]::ReadAllText((Join-Path $ProjectRoot 'Tools/Validation/Phase02Verification.json')) | ConvertFrom-Json).mutations
-$featureMutations = @($featureMutations) + @(([IO.File]::ReadAllText((Join-Path $ProjectRoot 'Tools/Validation/Phase03Verification.json')) | ConvertFrom-Json).mutations)
+. (Join-Path $PSScriptRoot 'FeatureMutation.Manifest.ps1')
+$featureMutations = @(Get-FeatureMutationEntries $ProjectRoot $PSScriptRoot $Phase2ManifestPath)
+if ($Mutation -notin @('None','DropSmallAddition','LateExpiry','SharedGameKey') -and @($featureMutations | Where-Object {$_.id -ceq $Mutation}).Count -ne 1) {throw 'Unknown metadata mutation'}
 $remaining = [Collections.Generic.List[string]]::new()
 foreach ($name in $entries.Keys) { $remaining.Add($name) }
 while ($remaining.Count -gt 0) {
@@ -83,8 +90,10 @@ while ($remaining.Count -gt 0) {
                 $oldText = '"saves/" + gameId + "/" + slotId + "/progress.json"'
                 $newText = '"saves/shared/" + slotId + "/progress.json"'
             }
-            if ($featureMutation.Count -eq 1) { $oldText=$featureMutation[0].from; $newText=$featureMutation[0].to }
-            if ($null -ne $oldText) {
+            if ($featureMutation.Count -eq 1) {
+                $text=([Text.UTF8Encoding]::new($false,$true)).GetString((Get-MutationBytes ([IO.File]::ReadAllBytes($file.FullName)) $featureMutation[0]))
+                $mutationApplied = $true
+            } elseif ($null -ne $oldText) {
                 if ([regex]::Matches($text,[regex]::Escape($oldText)).Count -ne 1) { throw "Mutation source absent or ambiguous: $Mutation" }
                 $text = $text.Replace($oldText,$newText)
                 $mutationApplied = $true
@@ -104,7 +113,10 @@ while ($remaining.Count -gt 0) {
             foreach ($reference in $engineReferences) { $assemblyReferences.Add($reference) }
             if (@($entry.Definition.includePlatforms) -contains 'Editor') { $assemblyReferences.Add($editorReference) }
         }
-        if (@($entry.Definition.optionalUnityReferences) -contains 'TestAssemblies') { $assemblyReferences.Add($nunitReference) }
+        if (@($entry.Definition.optionalUnityReferences) -contains 'TestAssemblies') {
+            $assemblyReferences.Add($nunitReference)
+            if ($null -ne $testRunnerReference) { $assemblyReferences.Add($testRunnerReference) }
+        }
         foreach ($dependency in $entry.Definition.references) {
             $assemblyReferences.Add($entries[$dependency].Compilation.ToMetadataReference([Collections.Immutable.ImmutableArray[string]]::Empty,$false))
         }
@@ -121,7 +133,7 @@ while ($remaining.Count -gt 0) {
 if ($Mutation -ne 'None' -and -not $mutationApplied) { throw 'Requested mutation was not applied' }
 [PSCustomObject]@{
     Assemblies=$entries.Count; Sources=$sourceCount; Errors=@($errors.ToArray()); Warnings=@($warnings.ToArray())
-    Language='CSharp9'; ReferenceProfile='Installed Unity .NET 4.8 API and installed NUnit metadata'
+    Language='CSharp9'; ReferenceProfile='Installed Unity .NET 4.8 API, installed NUnit and available cached Unity TestRunner metadata'
     Mutation=$Mutation; MutationAppliedInMemory=$mutationApplied; NUnitExecuted=$false; TestMethods=@($testMethods.ToArray())
     Scope='Static syntax/type diagnostics only. No Emit, generated DLL, compiler executable, Unity, build or NUnit execution.'
 } | ConvertTo-Json -Depth 5

@@ -5,6 +5,9 @@ namespace MorakMorak.Contracts
         Text,
         Color,
         Sprite,
-        Audio
+        Audio,
+        UiTemplate,
+        ObjectPrefab,
+        EffectPrefab
     }
 }

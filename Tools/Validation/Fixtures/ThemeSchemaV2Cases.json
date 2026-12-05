@@ -1,0 +1,1611 @@
+{
+    "schemaVersion":  1,
+    "scope":  "Design reference model only. Synthetic GUID/hash/manifest examples are not live resources or complete export packages.",
+    "bases":  {
+                  "v1":  {
+                             "theme":  {
+                                           "themeSchema":  1,
+                                           "themeId":  "theme-0001",
+                                           "themeRevision":  1,
+                                           "roles":  [
+                                                         {
+                                                             "key":  "title",
+                                                             "kind":  "text",
+                                                             "value":  "Warm"
+                                                         },
+                                                         {
+                                                             "key":  "action-label",
+                                                             "kind":  "text",
+                                                             "value":  "실행 요청"
+                                                         },
+                                                         {
+                                                             "key":  "background",
+                                                             "kind":  "color",
+                                                             "value":  "#FFF4E6FF"
+                                                         },
+                                                         {
+                                                             "key":  "foreground",
+                                                             "kind":  "color",
+                                                             "value":  "#3B2414FF"
+                                                         },
+                                                         {
+                                                             "key":  "accent",
+                                                             "kind":  "color",
+                                                             "value":  "#E6A15CFF"
+                                                         }
+                                                     ]
+                                       },
+                             "catalog":  null,
+                             "manifest":  {
+                                              "packageSchema":  1,
+                                              "scope":  "product",
+                                              "entries":  [
+                                                              {
+                                                                  "kind":  "identifier-profile",
+                                                                  "key":  "identifiers",
+                                                                  "sourcePath":  "Fixtures/identifier-profile.json",
+                                                                  "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                  "payloadPath":  "identifier-profile.json",
+                                                                  "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                              },
+                                                              {
+                                                                  "kind":  "feature-graph",
+                                                                  "key":  "dependencies",
+                                                                  "sourcePath":  "Fixtures/feature-graph.json",
+                                                                  "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                  "payloadPath":  "feature-graph.json",
+                                                                  "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                              },
+                                                              {
+                                                                  "kind":  "configuration",
+                                                                  "key":  "game-0003",
+                                                                  "sourcePath":  "Fixtures/configuration.json",
+                                                                  "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                  "payloadPath":  "configuration.json",
+                                                                  "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                              },
+                                                              {
+                                                                  "kind":  "theme",
+                                                                  "key":  "theme-0001",
+                                                                  "sourcePath":  "Fixtures/theme.json",
+                                                                  "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                  "payloadPath":  "theme.json",
+                                                                  "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                              }
+                                                          ]
+                                          },
+                             "structure":  {
+                                               "uiElements":  [
+                                                                  "UnityEngine.UIElements.VisualElement",
+                                                                  "UnityEngine.UIElements.Label",
+                                                                  "UnityEngine.UIElements.Image"
+                                                              ],
+                                               "components":  [
+                                                                  "UnityEngine.Transform",
+                                                                  "UnityEngine.SpriteRenderer"
+                                                              ],
+                                               "runtimeUiCreation":  false,
+                                               "particleLoop":  false,
+                                               "particlePlayOnAwake":  false,
+                                               "particleStopAction":  "None",
+                                               "particleSubEmitters":  false
+                                           },
+                             "operation":  {
+                                               "kind":  "Read",
+                                               "explicit":  false,
+                                               "targetSchema":  2,
+                                               "targetExists":  false,
+                                               "cancelled":  false,
+                                               "liveApply":  false
+                                           }
+                         },
+                  "v2minimal":  {
+                                    "theme":  {
+                                                  "themeSchema":  2,
+                                                  "themeId":  "theme-0001",
+                                                  "themeRevision":  1,
+                                                  "roles":  [
+                                                                {
+                                                                    "key":  "title",
+                                                                    "kind":  "text",
+                                                                    "value":  "Warm"
+                                                                },
+                                                                {
+                                                                    "key":  "action-label",
+                                                                    "kind":  "text",
+                                                                    "value":  "실행 요청"
+                                                                },
+                                                                {
+                                                                    "key":  "background",
+                                                                    "kind":  "color",
+                                                                    "value":  "#FFF4E6FF"
+                                                                },
+                                                                {
+                                                                    "key":  "foreground",
+                                                                    "kind":  "color",
+                                                                    "value":  "#3B2414FF"
+                                                                },
+                                                                {
+                                                                    "key":  "accent",
+                                                                    "kind":  "color",
+                                                                    "value":  "#E6A15CFF"
+                                                                }
+                                                            ]
+                                              },
+                                    "catalog":  {
+                                                    "catalogSchema":  2,
+                                                    "themeId":  "theme-0001",
+                                                    "themeRevision":  1,
+                                                    "entries":  [
+
+                                                                ],
+                                                    "effectSettings":  [
+
+                                                                       ]
+                                                },
+                                    "manifest":  {
+                                                     "packageSchema":  2,
+                                                     "scope":  "product",
+                                                     "entries":  [
+                                                                     {
+                                                                         "kind":  "identifier-profile",
+                                                                         "key":  "identifiers",
+                                                                         "sourcePath":  "Fixtures/identifier-profile.json",
+                                                                         "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "payloadPath":  "identifier-profile.json",
+                                                                         "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "documentSchema":  3
+                                                                     },
+                                                                     {
+                                                                         "kind":  "feature-graph",
+                                                                         "key":  "dependencies",
+                                                                         "sourcePath":  "Fixtures/feature-graph.json",
+                                                                         "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "payloadPath":  "feature-graph.json",
+                                                                         "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "documentSchema":  1
+                                                                     },
+                                                                     {
+                                                                         "kind":  "configuration",
+                                                                         "key":  "game-0003",
+                                                                         "sourcePath":  "Fixtures/configuration.json",
+                                                                         "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "payloadPath":  "configuration.json",
+                                                                         "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "documentSchema":  1
+                                                                     },
+                                                                     {
+                                                                         "kind":  "theme",
+                                                                         "key":  "theme-0001",
+                                                                         "sourcePath":  "Fixtures/theme.json",
+                                                                         "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "payloadPath":  "theme.json",
+                                                                         "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "documentSchema":  2
+                                                                     },
+                                                                     {
+                                                                         "kind":  "theme-assets",
+                                                                         "key":  "theme-0001",
+                                                                         "sourcePath":  "Fixtures/theme-assets.json",
+                                                                         "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "payloadPath":  "theme-assets.json",
+                                                                         "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                         "documentSchema":  2
+                                                                     }
+                                                                 ]
+                                                 },
+                                    "structure":  {
+                                                      "uiElements":  [
+                                                                         "UnityEngine.UIElements.VisualElement",
+                                                                         "UnityEngine.UIElements.Label",
+                                                                         "UnityEngine.UIElements.Image"
+                                                                     ],
+                                                      "components":  [
+                                                                         "UnityEngine.Transform",
+                                                                         "UnityEngine.SpriteRenderer"
+                                                                     ],
+                                                      "runtimeUiCreation":  false,
+                                                      "particleLoop":  false,
+                                                      "particlePlayOnAwake":  false,
+                                                      "particleStopAction":  "None",
+                                                      "particleSubEmitters":  false
+                                                  },
+                                    "operation":  {
+                                                      "kind":  "Read",
+                                                      "explicit":  false,
+                                                      "targetSchema":  2,
+                                                      "targetExists":  false,
+                                                      "cancelled":  false,
+                                                      "liveApply":  false
+                                                  }
+                                },
+                  "v2full":  {
+                                 "theme":  {
+                                               "themeSchema":  2,
+                                               "themeId":  "theme-0001",
+                                               "themeRevision":  1,
+                                               "roles":  [
+                                                             {
+                                                                 "key":  "title",
+                                                                 "kind":  "text",
+                                                                 "value":  "Warm"
+                                                             },
+                                                             {
+                                                                 "key":  "action-label",
+                                                                 "kind":  "text",
+                                                                 "value":  "실행 요청"
+                                                             },
+                                                             {
+                                                                 "key":  "background",
+                                                                 "kind":  "color",
+                                                                 "value":  "#FFF4E6FF"
+                                                             },
+                                                             {
+                                                                 "key":  "foreground",
+                                                                 "kind":  "color",
+                                                                 "value":  "#3B2414FF"
+                                                             },
+                                                             {
+                                                                 "key":  "accent",
+                                                                 "kind":  "color",
+                                                                 "value":  "#E6A15CFF"
+                                                             },
+                                                             {
+                                                                 "key":  "action-icon",
+                                                                 "kind":  "sprite",
+                                                                 "value":  "action-icon"
+                                                             },
+                                                             {
+                                                                 "key":  "action-sound",
+                                                                 "kind":  "audio",
+                                                                 "value":  "action-sound"
+                                                             },
+                                                             {
+                                                                 "key":  "purchase-icon",
+                                                                 "kind":  "sprite",
+                                                                 "value":  "purchase-icon"
+                                                             },
+                                                             {
+                                                                 "key":  "purchase-sound",
+                                                                 "kind":  "audio",
+                                                                 "value":  "purchase-sound"
+                                                             },
+                                                             {
+                                                                 "key":  "tap-surface",
+                                                                 "kind":  "ui-template",
+                                                                 "value":  "tap-surface"
+                                                             },
+                                                             {
+                                                                 "key":  "automation-row",
+                                                                 "kind":  "ui-template",
+                                                                 "value":  "automation-row"
+                                                             },
+                                                             {
+                                                                 "key":  "scene-decoration",
+                                                                 "kind":  "object-prefab",
+                                                                 "value":  "scene-decoration"
+                                                             },
+                                                             {
+                                                                 "key":  "tap-success-effect",
+                                                                 "kind":  "effect-prefab",
+                                                                 "value":  "tap-success-effect"
+                                                             },
+                                                             {
+                                                                 "key":  "purchase-success-effect",
+                                                                 "kind":  "effect-prefab",
+                                                                 "value":  "purchase-success-effect"
+                                                             }
+                                                         ]
+                                           },
+                                 "catalog":  {
+                                                 "catalogSchema":  2,
+                                                 "themeId":  "theme-0001",
+                                                 "themeRevision":  1,
+                                                 "entries":  [
+                                                                 {
+                                                                     "key":  "action-icon",
+                                                                     "kind":  "sprite",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000001",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.Sprite",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+
+                                                                                      ]
+                                                                 },
+                                                                 {
+                                                                     "key":  "action-sound",
+                                                                     "kind":  "audio",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000002",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.AudioClip",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+
+                                                                                      ]
+                                                                 },
+                                                                 {
+                                                                     "key":  "purchase-icon",
+                                                                     "kind":  "sprite",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000003",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.Sprite",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+
+                                                                                      ]
+                                                                 },
+                                                                 {
+                                                                     "key":  "purchase-sound",
+                                                                     "kind":  "audio",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000004",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.AudioClip",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+
+                                                                                      ]
+                                                                 },
+                                                                 {
+                                                                     "key":  "tap-surface",
+                                                                     "kind":  "ui-template",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000005",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.UIElements.VisualTreeAsset",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+                                                                                          {
+                                                                                              "guid":  "00000000000000000000000000000069",
+                                                                                              "fileId":  "7433441132597879392",
+                                                                                              "typeName":  "UnityEngine.UIElements.StyleSheet",
+                                                                                              "sha256":  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+                                                                                          }
+                                                                                      ]
+                                                                 },
+                                                                 {
+                                                                     "key":  "automation-row",
+                                                                     "kind":  "ui-template",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000006",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.UIElements.VisualTreeAsset",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+                                                                                          {
+                                                                                              "guid":  "0000000000000000000000000000006a",
+                                                                                              "fileId":  "7433441132597879392",
+                                                                                              "typeName":  "UnityEngine.UIElements.StyleSheet",
+                                                                                              "sha256":  "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+                                                                                          }
+                                                                                      ]
+                                                                 },
+                                                                 {
+                                                                     "key":  "scene-decoration",
+                                                                     "kind":  "object-prefab",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000007",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.GameObject",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+
+                                                                                      ]
+                                                                 },
+                                                                 {
+                                                                     "key":  "tap-success-effect",
+                                                                     "kind":  "effect-prefab",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000008",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.GameObject",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+
+                                                                                      ]
+                                                                 },
+                                                                 {
+                                                                     "key":  "purchase-success-effect",
+                                                                     "kind":  "effect-prefab",
+                                                                     "reference":  {
+                                                                                       "guid":  "00000000000000000000000000000009",
+                                                                                       "fileId":  "11400000",
+                                                                                       "typeName":  "UnityEngine.GameObject",
+                                                                                       "sha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                                                                                   },
+                                                                     "dependencies":  [
+
+                                                                                      ]
+                                                                 }
+                                                             ],
+                                                 "effectSettings":  [
+                                                                        {
+                                                                            "key":  "tap-success-effect",
+                                                                            "durationMs":  400,
+                                                                            "maxConcurrent":  4,
+                                                                            "space":  "panel-local"
+                                                                        },
+                                                                        {
+                                                                            "key":  "purchase-success-effect",
+                                                                            "durationMs":  400,
+                                                                            "maxConcurrent":  4,
+                                                                            "space":  "panel-local"
+                                                                        }
+                                                                    ]
+                                             },
+                                 "manifest":  {
+                                                  "packageSchema":  2,
+                                                  "scope":  "product",
+                                                  "entries":  [
+                                                                  {
+                                                                      "kind":  "identifier-profile",
+                                                                      "key":  "identifiers",
+                                                                      "sourcePath":  "Fixtures/identifier-profile.json",
+                                                                      "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "payloadPath":  "identifier-profile.json",
+                                                                      "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "documentSchema":  3
+                                                                  },
+                                                                  {
+                                                                      "kind":  "feature-graph",
+                                                                      "key":  "dependencies",
+                                                                      "sourcePath":  "Fixtures/feature-graph.json",
+                                                                      "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "payloadPath":  "feature-graph.json",
+                                                                      "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "documentSchema":  1
+                                                                  },
+                                                                  {
+                                                                      "kind":  "configuration",
+                                                                      "key":  "game-0003",
+                                                                      "sourcePath":  "Fixtures/configuration.json",
+                                                                      "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "payloadPath":  "configuration.json",
+                                                                      "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "documentSchema":  1
+                                                                  },
+                                                                  {
+                                                                      "kind":  "theme",
+                                                                      "key":  "theme-0001",
+                                                                      "sourcePath":  "Fixtures/theme.json",
+                                                                      "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "payloadPath":  "theme.json",
+                                                                      "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "documentSchema":  2
+                                                                  },
+                                                                  {
+                                                                      "kind":  "theme-assets",
+                                                                      "key":  "theme-0001",
+                                                                      "sourcePath":  "Fixtures/theme-assets.json",
+                                                                      "sourceSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "payloadPath":  "theme-assets.json",
+                                                                      "payloadSha256":  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                                                                      "documentSchema":  2
+                                                                  }
+                                                              ]
+                                              },
+                                 "structure":  {
+                                                   "uiElements":  [
+                                                                      "UnityEngine.UIElements.VisualElement",
+                                                                      "UnityEngine.UIElements.Label",
+                                                                      "UnityEngine.UIElements.Image"
+                                                                  ],
+                                                   "components":  [
+                                                                      "UnityEngine.Transform",
+                                                                      "UnityEngine.SpriteRenderer"
+                                                                  ],
+                                                   "runtimeUiCreation":  false,
+                                                   "particleLoop":  false,
+                                                   "particlePlayOnAwake":  false,
+                                                   "particleStopAction":  "None",
+                                                   "particleSubEmitters":  false
+                                               },
+                                 "operation":  {
+                                                   "kind":  "Read",
+                                                   "explicit":  false,
+                                                   "targetSchema":  2,
+                                                   "targetExists":  false,
+                                                   "cancelled":  false,
+                                                   "liveApply":  false
+                                               }
+                             }
+              },
+    "cases":  [
+                  {
+                      "name":  "v1-minimal-read",
+                      "base":  "v1",
+                      "patches":  [
+
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "None",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  1
+                                   }
+                  },
+                  {
+                      "name":  "v2-common-minimum",
+                      "base":  "v2minimal",
+                      "patches":  [
+
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "None",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  2
+                                   }
+                  },
+                  {
+                      "name":  "v2-all-fourteen-roles",
+                      "base":  "v2full",
+                      "patches":  [
+
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "None",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  2
+                                   }
+                  },
+                  {
+                      "name":  "future-theme-preserves-original",
+                      "base":  "v2minimal",
+                      "patches":  [
+                                      {
+                                          "value":  3,
+                                          "path":  "theme.themeSchema"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsupportedThemeSchema",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "future-catalog-preserves-current",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  3,
+                                          "path":  "catalog.catalogSchema"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsupportedThemeCatalogSchema",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "future-package-preserves-current",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  3,
+                                          "path":  "manifest.packageSchema"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsupportedPresentationPackageSchema",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "v1-does-not-accept-new-role",
+                      "base":  "v1",
+                      "patches":  [
+                                      {
+                                          "value":  "purchase-icon",
+                                          "path":  "theme.roles.0.key"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnknownThemeRole",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "v2-unknown-role",
+                      "base":  "v2minimal",
+                      "patches":  [
+                                      {
+                                          "value":  "arbitrary-command",
+                                          "path":  "theme.roles.0.key"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnknownThemeRole",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "wrong-role-kind",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "sprite",
+                                          "path":  "theme.roles.9.kind"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeRoleKindMismatch",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "duplicate-role",
+                      "base":  "v2minimal",
+                      "patches":  [
+                                      {
+                                          "value":  "title",
+                                          "path":  "theme.roles.1.key"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "DuplicateThemeRole",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "missing-required-role",
+                      "base":  "v2minimal",
+                      "patches":  [
+                                      {
+                                          "path":  "theme.roles.0",
+                                          "remove":  true
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "MissingThemeRole",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "unknown-theme-field",
+                      "base":  "v2minimal",
+                      "patches":  [
+                                      {
+                                          "value":  "tap",
+                                          "path":  "theme.gameCommand"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnknownThemeField",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "asset-key-conflicting-kinds",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "action-icon",
+                                          "path":  "theme.roles.6.value"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ConflictingThemeAssetReference",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "declared-key-missing",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "missing-icon",
+                                          "path":  "theme.roles.5.value"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "MissingThemeAsset",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "wrong-unity-type",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "UnityEngine.Sprite",
+                                          "path":  "catalog.entries.4.reference.typeName"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeAssetTypeMismatch",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "wrong-catalog-owner",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "theme-0002",
+                                          "path":  "catalog.themeId"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeAssetOwnerMismatch",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "wrong-catalog-revision",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  2,
+                                          "path":  "catalog.themeRevision"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeAssetRevisionMismatch",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "duplicate-asset-key",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "action-icon",
+                                          "path":  "catalog.entries.1.key"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "DuplicateThemeAssetKey",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "zero-file-id",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "0",
+                                          "path":  "catalog.entries.0.reference.fileId"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "InvalidThemeAssetReference",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "fractional-file-id",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "1.5",
+                                          "path":  "catalog.entries.0.reference.fileId"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "InvalidThemeAssetReference",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "bad-source-hash",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "bad",
+                                          "path":  "catalog.entries.0.reference.sha256"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "InvalidThemeAssetReference",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "wrong-dependency-type",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "UnityEngine.AudioSource",
+                                          "path":  "catalog.entries.4.dependencies.0.typeName"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsupportedThemeDependencyType",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "effect-settings-required",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "path":  "catalog.effectSettings.0",
+                                          "remove":  true
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "MissingThemeEffectSettings",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "effect-space-invalid",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "scene-path",
+                                          "path":  "catalog.effectSettings.0.space"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "InvalidThemeEffectSettings",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "effect-minimum-duration",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  1,
+                                          "path":  "catalog.effectSettings.0.durationMs"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "None",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  2
+                                   }
+                  },
+                  {
+                      "name":  "effect-maximum-duration",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  2000,
+                                          "path":  "catalog.effectSettings.0.durationMs"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "None",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  2
+                                   }
+                  },
+                  {
+                      "name":  "effect-duration-over",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  2001,
+                                          "path":  "catalog.effectSettings.0.durationMs"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeEffectBudgetExceeded",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "effect-duration-zero",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  0,
+                                          "path":  "catalog.effectSettings.0.durationMs"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeEffectBudgetExceeded",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "effect-concurrency-over",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  9,
+                                          "path":  "catalog.effectSettings.0.maxConcurrent"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeEffectBudgetExceeded",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "both-effects-exact-view-cap",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  8,
+                                          "path":  "catalog.effectSettings.0.maxConcurrent"
+                                      },
+                                      {
+                                          "value":  8,
+                                          "path":  "catalog.effectSettings.1.maxConcurrent"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "None",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  2
+                                   }
+                  },
+                  {
+                      "name":  "input-widget-forbidden",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "UnityEngine.UIElements.Button",
+                                          "path":  "structure.uiElements.0"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsupportedThemeUiElement",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "script-forbidden",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "MorakMorak.Bootstrap.PrototypeGameBootstrap",
+                                          "path":  "structure.components.0"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsupportedThemeComponent",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "animator-forbidden",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "UnityEngine.Animator",
+                                          "path":  "structure.components.0"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsupportedThemeComponent",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "runtime-ui-creation-forbidden",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  true,
+                                          "path":  "structure.runtimeUiCreation"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "RuntimeThemeUiCreationForbidden",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "particle-loop-forbidden",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  true,
+                                          "path":  "structure.particleLoop"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsafeThemeParticleSettings",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "particle-auto-play-forbidden",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  true,
+                                          "path":  "structure.particlePlayOnAwake"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsafeThemeParticleSettings",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "particle-destroy-action-forbidden",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  "Destroy",
+                                          "path":  "structure.particleStopAction"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsafeThemeParticleSettings",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "v2-payload-in-v1-package",
+                      "base":  "v2minimal",
+                      "patches":  [
+                                      {
+                                          "value":  1,
+                                          "path":  "manifest.packageSchema"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "PresentationPackageVersionMismatch",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "manifest-theme-version-mismatch",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  1,
+                                          "path":  "manifest.entries.3.documentSchema"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "PresentationDocumentVersionMismatch",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "manifest-catalog-version-mismatch",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  1,
+                                          "path":  "manifest.entries.4.documentSchema"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "PresentationDocumentVersionMismatch",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "v1-save-retains-version-and-raw",
+                      "base":  "v1",
+                      "patches":  [
+                                      {
+                                          "value":  "Save",
+                                          "path":  "operation.kind"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "None",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  1
+                                   }
+                  },
+                  {
+                      "name":  "v1-explicit-export-to-v2",
+                      "base":  "v1",
+                      "patches":  [
+                                      {
+                                          "value":  "Export",
+                                          "path":  "operation.kind"
+                                      },
+                                      {
+                                          "value":  true,
+                                          "path":  "operation.explicit"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "None",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  2
+                                   }
+                  },
+                  {
+                      "name":  "implicit-upgrade-forbidden",
+                      "base":  "v1",
+                      "patches":  [
+                                      {
+                                          "value":  "Export",
+                                          "path":  "operation.kind"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ExplicitThemeExportRequired",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "cancelled-export-preserves-everything",
+                      "base":  "v1",
+                      "patches":  [
+                                      {
+                                          "value":  "Export",
+                                          "path":  "operation.kind"
+                                      },
+                                      {
+                                          "value":  true,
+                                          "path":  "operation.explicit"
+                                      },
+                                      {
+                                          "value":  true,
+                                          "path":  "operation.cancelled"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeExportCancelled",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "existing-target-preserved",
+                      "base":  "v1",
+                      "patches":  [
+                                      {
+                                          "value":  "Export",
+                                          "path":  "operation.kind"
+                                      },
+                                      {
+                                          "value":  true,
+                                          "path":  "operation.explicit"
+                                      },
+                                      {
+                                          "value":  true,
+                                          "path":  "operation.targetExists"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeExportTargetExists",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "future-export-target-rejected",
+                      "base":  "v1",
+                      "patches":  [
+                                      {
+                                          "value":  "Export",
+                                          "path":  "operation.kind"
+                                      },
+                                      {
+                                          "value":  true,
+                                          "path":  "operation.explicit"
+                                      },
+                                      {
+                                          "value":  3,
+                                          "path":  "operation.targetSchema"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "UnsupportedThemeSchema",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "revision-exhausted-export-preserved",
+                      "base":  "v1",
+                      "patches":  [
+                                      {
+                                          "value":  2147483647,
+                                          "path":  "theme.themeRevision"
+                                      },
+                                      {
+                                          "value":  "Export",
+                                          "path":  "operation.kind"
+                                      },
+                                      {
+                                          "value":  true,
+                                          "path":  "operation.explicit"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "ThemeRevisionExhausted",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  },
+                  {
+                      "name":  "live-apply-forbidden",
+                      "base":  "v2full",
+                      "patches":  [
+                                      {
+                                          "value":  true,
+                                          "path":  "operation.liveApply"
+                                      }
+                                  ],
+                      "expected":  {
+                                       "diagnostic":  "LiveThemeApplyNotSupported",
+                                       "sourcePreserved":  true,
+                                       "currentPreserved":  true,
+                                       "outputSchema":  0
+                                   }
+                  }
+              ],
+    "budgetProbes":  [
+                         {
+                             "limit":  "uiNodes",
+                             "measured":  127,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "uiNodes",
+                             "measured":  128,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "uiNodes",
+                             "measured":  129,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "uiDepth",
+                             "measured":  7,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "uiDepth",
+                             "measured":  8,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "uiDepth",
+                             "measured":  9,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "themeCharacters",
+                             "measured":  65535,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "themeCharacters",
+                             "measured":  65536,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "themeCharacters",
+                             "measured":  65537,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "themeBytes",
+                             "measured":  262143,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "themeBytes",
+                             "measured":  262144,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "themeBytes",
+                             "measured":  262145,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "catalogEntries",
+                             "measured":  63,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "catalogEntries",
+                             "measured":  64,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "catalogEntries",
+                             "measured":  65,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "entryDependencies",
+                             "measured":  15,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "entryDependencies",
+                             "measured":  16,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "entryDependencies",
+                             "measured":  17,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "totalDependencies",
+                             "measured":  255,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "totalDependencies",
+                             "measured":  256,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "totalDependencies",
+                             "measured":  257,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "particles",
+                             "measured":  511,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "particles",
+                             "measured":  512,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "particles",
+                             "measured":  513,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "assetBytes",
+                             "measured":  16777215,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "assetBytes",
+                             "measured":  16777216,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "assetBytes",
+                             "measured":  16777217,
+                             "expectedAllowed":  false
+                         },
+                         {
+                             "limit":  "packageBytes",
+                             "measured":  67108863,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "packageBytes",
+                             "measured":  67108864,
+                             "expectedAllowed":  true
+                         },
+                         {
+                             "limit":  "packageBytes",
+                             "measured":  67108865,
+                             "expectedAllowed":  false
+                         }
+                     ],
+    "rawCodecFixtures":  [
+                             {
+                                 "expected":  "DuplicateJsonKey",
+                                 "raw":  "{\"themeSchema\":2,\"themeSchema\":1}",
+                                 "name":  "duplicate-json-key"
+                             },
+                             {
+                                 "expected":  "InvalidJson",
+                                 "raw":  "{\"themeSchema\":2,",
+                                 "name":  "malformed-json"
+                             },
+                             {
+                                 "expected":  "InvalidVersion",
+                                 "raw":  "{\"themeSchema\":2.5,\"themeId\":\"theme-0001\",\"themeRevision\":1,\"roles\":[]}",
+                                 "name":  "fractional-version"
+                             },
+                             {
+                                 "expected":  "InvalidJson",
+                                 "raw":  "{\"themeSchema\":2,\"themeId\":\"theme-0001\",\"themeRevision\":1,\"roles\":[{\"key\":\"title\",\"kind\":\"text\",\"value\":\"\\uD800\"}]}",
+                                 "name":  "isolated-surrogate"
+                             }
+                         ],
+    "rawCodecExecution":  "DeferredToStep13StrictCodecNUnit",
+    "compatibilityMatrix":  [
+                                {
+                                    "themes":  [
+                                                   1
+                                               ],
+                                    "name":  "legacy-package",
+                                    "expected":  "None",
+                                    "catalogs":  [
+                                                     1
+                                                 ],
+                                    "package":  1
+                                },
+                                {
+                                    "themes":  [
+                                                   2
+                                               ],
+                                    "name":  "new-theme-old-package",
+                                    "expected":  "PresentationPackageVersionMismatch",
+                                    "catalogs":  [
+                                                     2
+                                                 ],
+                                    "package":  1
+                                },
+                                {
+                                    "themes":  [
+                                                   1,
+                                                   2
+                                               ],
+                                    "name":  "mixed-v1-v2-themes",
+                                    "expected":  "None",
+                                    "catalogs":  [
+                                                     1,
+                                                     2
+                                                 ],
+                                    "package":  2
+                                },
+                                {
+                                    "themes":  [
+                                                   1
+                                               ],
+                                    "name":  "v1-theme-v2-package",
+                                    "expected":  "None",
+                                    "catalogs":  [
+                                                     1
+                                                 ],
+                                    "package":  2
+                                },
+                                {
+                                    "themes":  [
+                                                   2
+                                               ],
+                                    "name":  "future-package",
+                                    "expected":  "UnsupportedPresentationPackageSchema",
+                                    "catalogs":  [
+                                                     2
+                                                 ],
+                                    "package":  3
+                                },
+                                {
+                                    "themes":  [
+                                                   3
+                                               ],
+                                    "name":  "future-theme",
+                                    "expected":  "UnsupportedThemeSchema",
+                                    "catalogs":  [
+                                                     2
+                                                 ],
+                                    "package":  2
+                                },
+                                {
+                                    "themes":  [
+                                                   2
+                                               ],
+                                    "name":  "future-catalog",
+                                    "expected":  "UnsupportedThemeCatalogSchema",
+                                    "catalogs":  [
+                                                     3
+                                                 ],
+                                    "package":  2
+                                },
+                                {
+                                    "themes":  [
+                                                   2
+                                               ],
+                                    "name":  "new-theme-old-catalog",
+                                    "expected":  "ThemeCatalogVersionMismatch",
+                                    "catalogs":  [
+                                                     1
+                                                 ],
+                                    "package":  2
+                                }
+                            ],
+    "rawRoundTripFixtures":  [
+                                 {
+                                     "name":  "unchanged-v1-save-original-utf8",
+                                     "expectedOutputBase64":  "ewogICJ0aGVtZVNjaGVtYSI6IDEsCiAgInRoZW1lSWQiOiAidGhlbWUtMDAwMSIsCiAgInRoZW1lUmV2aXNpb24iOiAxLAogICJyb2xlcyI6IFsKICAgIHsia2V5IjogInRpdGxlIiwgImtpbmQiOiAidGV4dCIsICJ2YWx1ZSI6ICJXYXJtIn0sCiAgICB7ImtleSI6ICJhY3Rpb24tbGFiZWwiLCAia2luZCI6ICJ0ZXh0IiwgInZhbHVlIjogIuyLpO2WiSDsmpTssq0ifSwKICAgIHsia2V5IjogImJhY2tncm91bmQiLCAia2luZCI6ICJjb2xvciIsICJ2YWx1ZSI6ICIjRkZGNEU2RkYifSwKICAgIHsia2V5IjogImZvcmVncm91bmQiLCAia2luZCI6ICJjb2xvciIsICJ2YWx1ZSI6ICIjM0IyNDE0RkYifSwKICAgIHsia2V5IjogImFjY2VudCIsICJraW5kIjogImNvbG9yIiwgInZhbHVlIjogIiNFNkExNUNGRiJ9CiAgXQp9Cg==",
+                                     "expectedSchema":  1,
+                                     "sourceBase64":  "ewogICJ0aGVtZVNjaGVtYSI6IDEsCiAgInRoZW1lSWQiOiAidGhlbWUtMDAwMSIsCiAgInRoZW1lUmV2aXNpb24iOiAxLAogICJyb2xlcyI6IFsKICAgIHsia2V5IjogInRpdGxlIiwgImtpbmQiOiAidGV4dCIsICJ2YWx1ZSI6ICJXYXJtIn0sCiAgICB7ImtleSI6ICJhY3Rpb24tbGFiZWwiLCAia2luZCI6ICJ0ZXh0IiwgInZhbHVlIjogIuyLpO2WiSDsmpTssq0ifSwKICAgIHsia2V5IjogImJhY2tncm91bmQiLCAia2luZCI6ICJjb2xvciIsICJ2YWx1ZSI6ICIjRkZGNEU2RkYifSwKICAgIHsia2V5IjogImZvcmVncm91bmQiLCAia2luZCI6ICJjb2xvciIsICJ2YWx1ZSI6ICIjM0IyNDE0RkYifSwKICAgIHsia2V5IjogImFjY2VudCIsICJraW5kIjogImNvbG9yIiwgInZhbHVlIjogIiNFNkExNUNGRiJ9CiAgXQp9Cg==",
+                                     "operation":  "SaveUnmodified",
+                                     "expectedOriginalPreserved":  true
+                                 },
+                                 {
+                                     "name":  "cancelled-explicit-export-no-output",
+                                     "expectedOutputBase64":  null,
+                                     "expectedSchema":  0,
+                                     "sourceBase64":  "ewogICJ0aGVtZVNjaGVtYSI6IDEsCiAgInRoZW1lSWQiOiAidGhlbWUtMDAwMSIsCiAgInRoZW1lUmV2aXNpb24iOiAxLAogICJyb2xlcyI6IFsKICAgIHsia2V5IjogInRpdGxlIiwgImtpbmQiOiAidGV4dCIsICJ2YWx1ZSI6ICJXYXJtIn0sCiAgICB7ImtleSI6ICJhY3Rpb24tbGFiZWwiLCAia2luZCI6ICJ0ZXh0IiwgInZhbHVlIjogIuyLpO2WiSDsmpTssq0ifSwKICAgIHsia2V5IjogImJhY2tncm91bmQiLCAia2luZCI6ICJjb2xvciIsICJ2YWx1ZSI6ICIjRkZGNEU2RkYifSwKICAgIHsia2V5IjogImZvcmVncm91bmQiLCAia2luZCI6ICJjb2xvciIsICJ2YWx1ZSI6ICIjM0IyNDE0RkYifSwKICAgIHsia2V5IjogImFjY2VudCIsICJraW5kIjogImNvbG9yIiwgInZhbHVlIjogIiNFNkExNUNGRiJ9CiAgXQp9Cg==",
+                                     "operation":  "ExportCancelled",
+                                     "expectedOriginalPreserved":  true
+                                 }
+                             ]
+}

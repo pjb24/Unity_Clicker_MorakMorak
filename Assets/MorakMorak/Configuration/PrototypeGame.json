@@ -1,0 +1,18 @@
+{
+  "definitionSchema": 1,
+  "gameId": "game-0003",
+  "contentRevision": 1,
+  "themeId": "theme-0001",
+  "featureFlags": [
+    {"id":"feature-0005","requested":true},
+    {"id":"feature-0006","requested":true},
+    {"id":"feature-0007","requested":true},
+    {"id":"feature-0008","requested":true}
+  ],
+  "contents": [
+    {"id":"resource-0001","references":[]},
+    {"id":"automation-0001","references":[{"id":"resource-0001","expectedKind":"resource"}]},
+    {"id":"automation-0002","references":[{"id":"resource-0001","expectedKind":"resource"}]},
+    {"id":"automation-0003","references":[{"id":"resource-0001","expectedKind":"resource"}]}
+  ]
+}

@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Template name="Warm" src="Warm.uxml" />
+    <ui:Template name="Cool" src="Cool.uxml" />
+    <ui:Button name="player-command" text="Command" />
+    <ui:VisualElement name="tap-slot" class="theme-decoration-slot">
+        <ui:Instance template="Warm" name="tap-Warm" style="display: none;" />
+        <ui:Instance template="Cool" name="tap-Cool" style="display: none;" />
+    </ui:VisualElement>
+    <ui:VisualElement name="row1-slot" class="theme-decoration-slot">
+        <ui:Instance template="Warm" name="row1-Warm" style="display: none;" />
+        <ui:Instance template="Cool" name="row1-Cool" style="display: none;" />
+    </ui:VisualElement>
+    <ui:VisualElement name="row2-slot" class="theme-decoration-slot">
+        <ui:Instance template="Warm" name="row2-Warm" style="display: none;" />
+        <ui:Instance template="Cool" name="row2-Cool" style="display: none;" />
+    </ui:VisualElement>
+</ui:UXML>
