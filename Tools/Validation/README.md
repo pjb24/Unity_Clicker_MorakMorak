@@ -1,5 +1,9 @@
 # 정적 검증 도구
 
+Roadmap02 Phase3 등록은 기존 `Roadmap02Verification.json`의 `suites`에 실제 작성된 테스트 파일을 추가한다. `roadmap: 2`, `phase: 3`, 양의 정수 `step`(상위 Step 번호), `file`, `contract`를 지정한다. `1-3` 같은 실행 단위는 Phase3 Task에서 연결하며 `step`에 문자열로 넣지 않는다. 실제 suite가 없으면 빈 Phase3 집계 0을 유지하고 예정 항목을 미리 등록하지 않는다.
+
+`Test-Phase02Contracts.ps1`은 `Roadmap2Phase3PlannedCases`를 별도로 출력하고 전체 합계에 포함한다. 기존 `Phase3PlannedCases`는 Roadmap01 값이며 의미를 바꾸지 않는다. Phase1/2/3의 등록을 구분하는 `Test-Roadmap02InventoryTools.ps1`은 정상·오류 입력, CLI 종료 코드와 입력 보존을 격리 사본/metadata로 검사한다. 이 결과는 NUnit 실행 결과가 아니다.
+
 이 폴더의 도구는 Windows PowerShell 5.1과 내장 .NET으로 실행한다. Unity Editor·컴파일러·빌드·Test Runner를 실행하지 않는다. Scene 내용·Scene 메타데이터·Scene 템플릿·빌드 Scene 목록은 읽거나 수정하지 않는다.
 
 ## 통합 실행
@@ -28,6 +32,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-Vali
 |---|---|
 | Test-StaticProject.ps1 | 필수 문서·Feature 필수 섹션·전체 inline 상대 링크·필수 JSON·실제 제품 asmdef/asmref·C# 소스 규칙 |
 | Test-ProjectBaseline.ps1 | manifest/lock·비 Scene meta/GUID·직렬화 에셋 참조·입력 액션 |
+| Test-AndroidPreparation.ps1 | AndroidPreparation.json의6000.3.5f2 로컬프로필과비Scene PlayerSettings·패키지/lock·기본도구파일/버전·기존AVD ARM변환설정대조. 실행호환성은항상미검증으로분리 |
+| Test-AndroidPreparationTools.ps1 | 정상/오류설정·SDK/ABI/backend·도구누락·AVD변환누락·프로필오류의격리호스트fixture,종료코드/입력보존검사 |
 | Test-RuleDocuments.ps1 | 실제 Rules·Memory의 필수 섹션·링크·미완성 안내문 |
 | Test-Architecture.ps1 | 설계 System/어셈블리 그래프·순환·참조 방향·Feature 소유 |
 | Test-NumericPolicy.ps1 | 정확 수치·저장 숫자·표시의 고정 입력 호스트 참조 모델 |
@@ -205,3 +211,17 @@ v1/v2 production readers, catalog2 and package2 verification, detached Theme Doc
 [게임 실험 7개 준비 index](../../AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md): 기능 차단/중복 명령 신규 2개는 사본 8개·메모리 분석 2개 성공. 기존 5개는 지문 일치로 근거를 재사용한다. 다음16-9, 실제 NUnit 검출은Step17이다.
 
 [장식 Current 손실 실험 준비](../../AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md): 신규1개 사본4개·메모리 분석1개 성공, 기존 게임7개는 지문 일치로 근거 재사용. 확정8개 모두 준비 완료이며 실제 NUnit 검출은Step17이다. 최종 인계는16-10이다.
+
+## Roadmap 02 Phase 3 final sensitivity preparation
+
+[Phase3 pinned 목록](Roadmap02Phase03Mutations.json)을 기존 `MorakMorak > Feature Tests > Mutation Tools` 창에 연결한다. Presentation 메뉴가 여는 창도 같다. 검증된 동적 목록에 legacy8+Phase2 8+Phase3 2가 표시되며 새 ID는 `P3SafeAreaYOrigin`, `P3ObservationCadenceBypass`다. 새 GUI/별도 변이 프레임워크는 없다.
+
+Phase3 목록은 schemaVersion1/roadmap2/phase3·P3 ID·sourceSha256·유일 from 앵커를 요구한다. 대상은 Runtime의 Bootstrap/PlayerGameplayHost.cs와 Presentation/PlayerObservationSession.cs 두 파일뿐이며 Phase2/P2 허용 경로와 분리한다. `Phase3ManifestPath`는 격리 fixture용 상대 경로 override이며 경로 탈출/재분석 지점 차단을 유지한다.
+
+안전영역 선택 테스트는 `PlayerSafeAreaTests.HostFrame_FlipsPhysicalYThenProjectsOnceAndAppliesParentCoordinates`다. 비대칭 safeRect(40,120,1280,2100),screen1440x2400에서 정상 입력점은(40,180)/(1320,2280),localRect는(5,35,320,525)다. Y 뒤집기를 생략한 mutant는 첫 점(40,120)이 기대(40,180)과 달라 단언 실패가 예상된다.
+
+관측 선택 테스트는 `PlayerObservationSessionTests.FixedClock_EmitsAtMostOncePerSecondAndNeverCatchesUp`다. 시각0/0/0.999의 세 호출에서 정상 Attempts1,간격검사 우회 mutant는 Attempts3으로 단언 실패가 예상된다. 게임시계/게임상태는 관측 때문에 변경되면 안 된다.
+
+실제 실행은 사용자 Step10-3이다. 기본OFF·정상코드의 컴파일/두 선택 테스트 성공을 먼저 확인하고, 한 결함씩 적용→컴파일 성공→지정 단언 실패→원본 복원→같은 테스트 성공을 확인한다. 테스트 이름/기대 실패는 GUI에서 복사한다. 컴파일/setup 오류·0개/skip은 검출이 아니다. 각 실패 원문과 복원 후 성공을 보고하면 되며 AI는 실제품에 Apply하거나 Unity/TestRunner를 실행하지 않는다.
+
+정적 확인은 기존 `FeatureMutation.BackendFixtures.ps1`·`FeatureMutation.RegisteredFixtures.ps1 -MutationFilter P3SafeAreaYOrigin,P3ObservationCadenceBypass`를 재사용한다. MetadataOnly는 in-memory 타입분석이며 정상 기준선 경고와 정확히 비교해 새 경고를 거부한다. 기존 경고를 숨기거나0개로 보고하지 않는다. 사본 적용/복원·metadata 통과는 실제 NUnit 검출이 아니다. 최종 전체 회귀·원본/검증APK 대응은 Step10-4이며 이 준비에 Scene·빌드·AVD/Logcat 작업은 필요하지 않다.

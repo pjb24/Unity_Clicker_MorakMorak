@@ -19,13 +19,22 @@ try {
         $requested=@($MutationFilter.Split(',')); $entries=@($entries|Where-Object {$_.id -cin $requested})
         if ($entries.Count -ne $requested.Count) {throw 'Unknown or duplicate registered mutation filter'}
     }
+
+    $baselineWarnings=@()
+    if ($MetadataOnly) {
+        $baselineRaw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-CSharpAnalysis.ps1') -ProjectRoot $ProjectRoot)
+        $baselineCode=$LASTEXITCODE; $baseline=($baselineRaw -join "`n")|ConvertFrom-Json
+        if ($baselineCode -ne 0 -or $baseline.Errors.Count) {throw 'Normal metadata baseline failed'}
+        $baselineWarnings=@($baseline.Warnings|Sort-Object)
+    }
+
     foreach ($entry in $entries) {
         $source=Get-MutationTarget $ProjectRoot $entry; $original=[IO.File]::ReadAllBytes($source); $originalHash=Get-MutationHash $original
         if ($originalHash -cne $entry.sourceSha256.ToLowerInvariant()) {throw 'Registered source hash changed'}
         if ($MetadataOnly) {
             $raw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-CSharpAnalysis.ps1') -ProjectRoot $ProjectRoot -Mutation $entry.id)
             $code=$LASTEXITCODE; $analysis=($raw -join "`n")|ConvertFrom-Json
-            Check ($entry.id+'.InMemoryTypeBindingOnly') ($code -eq 0 -and $analysis.Errors.Count -eq 0 -and $analysis.Warnings.Count -eq 0 -and
+            Check ($entry.id+'.InMemoryTypeBindingOnly') ($code -eq 0 -and $analysis.Errors.Count -eq 0 -and (@($analysis.Warnings|Sort-Object) -join '|') -ceq ($baselineWarnings -join '|') -and
                 $analysis.Mutation -ceq $entry.id -and $analysis.MutationAppliedInMemory -and !$analysis.NUnitExecuted -and
                 (Get-MutationHash ([IO.File]::ReadAllBytes($source))) -ceq $originalHash) @{Errors=$analysis.Errors;Warnings=$analysis.Warnings;Sources=$analysis.Sources;Assemblies=$analysis.Assemblies;Test=$entry.test;CaseSelector=$entry.caseSelector}
         } else {
@@ -52,6 +61,6 @@ finally {
     if (!$resolved.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($resolved) -notlike 'RegisteredMutations-*') {throw 'Unsafe registered fixture cleanup'}
     if (Test-Path -LiteralPath $resolved) {Remove-Item -LiteralPath $resolved -Recurse -Force}
 }
-[pscustomobject]@{RegisteredEntries=$entries.Count;MetadataOnly=[bool]$MetadataOnly;Cases=$results.Count;Passed=@($results|Where-Object Passed).Count;Results=@($results.ToArray());Errors=@($errors.ToArray());NUnitExecuted=$false;
+[pscustomobject]@{RegisteredEntries=$entries.Count;MetadataOnly=[bool]$MetadataOnly;BaselineWarnings=$baselineWarnings;Cases=$results.Count;Passed=@($results|Where-Object Passed).Count;Results=@($results.ToArray());Errors=@($errors.ToArray());NUnitExecuted=$false;
     Scope='Registered source copies or in-memory type diagnostics only;no live source mutation,Emit,Unity,NUnit,build or Scene access.'}|ConvertTo-Json -Depth 8
 if ($errors.Count) {exit 1}

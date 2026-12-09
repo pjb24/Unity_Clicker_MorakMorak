@@ -19,13 +19,23 @@ namespace MorakMorak.Presentation
         private readonly Dictionary<string, Button> _buttons = new Dictionary<string, Button>(StringComparer.Ordinal);
         private readonly Dictionary<string, Label> _rows = new Dictionary<string, Label>(StringComparer.Ordinal);
         private readonly HashSet<int> _captured = new HashSet<int>();
+        private readonly Dictionary<int, int> _secondaryPointers = new Dictionary<int, int>();
         private readonly List<VisualElement> _captureReceivers = new List<VisualElement>();
         private IVisualElementScheduledItem _pulseTimer, _amountTimer;
         private object _feedbackToken;
         private string _pressed, _pulse;
         private bool _disposed, _supported, _modal;
         private Rect _safeRect;
+        private bool _hasSafeArea, _safeAreaSupported = true;
+        private object _safeAreaUpdate;
         private PlayerGameplayController _controller;
+        private GameplayQuerySnapshot _renderedQuery;
+        private GameSessionResult _lastUpResult;
+        private string _lastUpAction;
+        private long? _lastUpInputGeneration;
+        private long _lastUpCompletedCount;
+        internal GameplayQuerySnapshot CompletedObservationQuery { get { return _renderedQuery; } }
+        internal long ObservationRenderVersion { get; private set; }
         public VisualElement Root { get; }
         public VisualElement DecorationSlot { get; }
         public long PointerDownCount { get; private set; }
@@ -81,7 +91,7 @@ namespace MorakMorak.Presentation
             if (_disposed || _controller != null) { throw new InvalidOperationException("Player view is already bound or closed."); }
             _controller = controller ?? throw new ArgumentNullException(nameof(controller));
             ApplyMediaIcon();
-            _eventHost.RegisterCallback<PointerDownEvent>(OnDown, TrickleDown.TrickleDown);
+            _eventHost.RegisterCallback<PointerDownEvent>(OnRootDown, TrickleDown.TrickleDown);
             _eventHost.RegisterCallback<PointerMoveEvent>(OnRootMove, TrickleDown.TrickleDown);
             _eventHost.RegisterCallback<PointerUpEvent>(OnRootUp, TrickleDown.TrickleDown);
             _eventHost.RegisterCallback<PointerCancelEvent>(OnRootCancel, TrickleDown.TrickleDown);
@@ -91,6 +101,7 @@ namespace MorakMorak.Presentation
             foreach (var receiver in Root.Query<VisualElement>().ToList())
             {
                 if (ReferenceEquals(receiver, _eventHost)) { continue; }
+                receiver.RegisterCallback<PointerDownEvent>(OnTargetDown, TrickleDown.TrickleDown);
                 receiver.RegisterCallback<PointerMoveEvent>(OnTargetMove, TrickleDown.TrickleDown);
                 receiver.RegisterCallback<PointerUpEvent>(OnTargetUp, TrickleDown.TrickleDown);
                 receiver.RegisterCallback<PointerCancelEvent>(OnTargetCancel, TrickleDown.TrickleDown);
@@ -106,20 +117,30 @@ namespace MorakMorak.Presentation
             // Normal Up/Cancel skips disabled targets; the enabled document ancestor must release the lock.
             return target != null && target.enabledInHierarchy && _captureReceivers.Contains(target);
         }
+        private void OnRootDown(PointerDownEvent evt) { if (!HasTargetReceiver(evt)) { OnDown(evt); } }
         private void OnRootMove(PointerMoveEvent evt) { if (!HasTargetReceiver(evt)) { OnMove(evt); } }
         private void OnRootUp(PointerUpEvent evt) { if (!HasTargetReceiver(evt)) { OnUp(evt); } }
         private void OnRootCancel(PointerCancelEvent evt) { if (!HasTargetReceiver(evt)) { OnCancel(evt); } }
+        private void OnTargetDown(PointerDownEvent evt) { if (ReferenceEquals(evt.currentTarget, evt.target)) { OnDown(evt); } }
         private void OnTargetMove(PointerMoveEvent evt) { if (ReferenceEquals(evt.currentTarget, evt.target)) { OnMove(evt); } }
         private void OnTargetUp(PointerUpEvent evt) { if (ReferenceEquals(evt.currentTarget, evt.target)) { OnUp(evt); } }
         private void OnTargetCancel(PointerCancelEvent evt) { if (ReferenceEquals(evt.currentTarget, evt.target)) { OnCancel(evt); } }
         public void UpdateSafeArea(Rect safeRect)
         {
-            if (_disposed || _safeRect == safeRect) { return; }
-            _safeRect = safeRect; CancelInput();
-            if (_disposed) { return; }
-            Root.style.left = safeRect.x; Root.style.top = safeRect.y;
-            Root.style.width = safeRect.width; Root.style.height = safeRect.height;
+            if (_disposed || _hasSafeArea && _safeRect == safeRect) { return; }
+            _hasSafeArea = true; _safeRect = safeRect;
+            object update = new object(); _safeAreaUpdate = update;
+            bool finite = IsFinite(safeRect.x) && IsFinite(safeRect.y) && IsFinite(safeRect.xMax) && IsFinite(safeRect.yMax);
+            _safeAreaSupported = finite && new PlayerLayout(_policy, safeRect.width, safeRect.height).IsSupported;
+            CancelInput();
+            if (_disposed || !ReferenceEquals(_safeAreaUpdate, update)) { return; }
+            // Invalid native samples must not leak NaN/infinity/negative sizes into authored styles.
+            Rect applied = finite && safeRect.width >= 0 && safeRect.height >= 0 ? safeRect : Rect.zero;
+            Root.style.left = applied.x; Root.style.top = applied.y;
+            Root.style.width = applied.width; Root.style.height = applied.height;
+            ApplyGeometry(); // Reject an unsupported sample before the next geometry/layout callback.
         }
+        private static bool IsFinite(float value) { return !float.IsNaN(value) && !float.IsInfinity(value); }
         public void SetModalBlocked(bool blocked)
         {
             if (_disposed || _modal == blocked) { return; }
@@ -129,7 +150,7 @@ namespace MorakMorak.Presentation
         private void ApplyGeometry()
         {
             var layout = new PlayerLayout(_policy, Root.contentRect.width, Root.contentRect.height);
-            _supported = layout.IsSupported;
+            _supported = _safeAreaSupported && layout.IsSupported;
             // Authored USS owns region geometry; policy supplies only the supported-size gate.
             bool blocked = !_supported || _modal;
             Root.EnableInClassList("player-blocked", blocked);
@@ -153,8 +174,9 @@ namespace MorakMorak.Presentation
             PointerDownCount++;
             string target = Pick(evt.position);
             int id = evt.button == 0 ? evt.pointerId : -(evt.pointerId * 8 + evt.button + 1);
+            if (evt.button != 0) { _secondaryPointers[id] = evt.pointerId; }
             _controller.Down(id, evt.position.x, evt.position.y, target, evt.button == 0);
-            if (target == PlayerPointerModel.TapAction && _controller.IsPressed && _controller.Owns(evt.pointerId))
+            if (evt.button == 0 && target == PlayerPointerModel.TapAction && _controller.IsPressed && _controller.Owns(evt.pointerId))
             {
                 _captured.Add(evt.pointerId); _tap.CapturePointer(evt.pointerId); evt.StopPropagation();
             }
@@ -167,13 +189,21 @@ namespace MorakMorak.Presentation
         {
             if (_disposed || _controller == null) { return; }
             PointerUpCount++;
-            bool captured = _captured.Remove(evt.pointerId);
+            long upCount = PointerUpCount;
+            // Mouse buttons share a pointerId. A secondary Up must not release the primary gesture's capture.
+            bool captured = evt.button == 0 && _captured.Remove(evt.pointerId);
             int id = evt.button == 0 ? evt.pointerId : -(evt.pointerId * 8 + evt.button + 1);
+            if (evt.button != 0) { _secondaryPointers.Remove(id); }
             string action = Pick(evt.position);
             var effectPosition = CaptureEffectPosition(action, evt.position);
+            long? inputGeneration = _controller.Owns(id) ? _controller.PendingInputGeneration : null;
             var result = _controller.Up(id, evt.position.x, evt.position.y, action, effectPosition);
-            LastPointerOutcome = result == null ? "CancelledOrNotOwned" : !result.IsSuccessful ? result.Error.Code
-                : result.InputPublished ? "InputPublished" : "NoInputPublication";
+            if (!_disposed && PointerUpCount == upCount)
+            {
+                _lastUpAction = action; _lastUpResult = result; _lastUpInputGeneration = inputGeneration; _lastUpCompletedCount = upCount;
+                LastPointerOutcome = result == null ? "CancelledOrNotOwned" : !result.IsSuccessful ? result.Error.Code
+                    : result.InputPublished ? "InputPublished" : "NoInputPublication";
+            }
             if (captured) { _tap.ReleasePointer(evt.pointerId); evt.StopPropagation(); }
         }
         public PlayerEffectPosition CaptureEffectPosition(string action, Vector2 panelPosition)
@@ -194,6 +224,14 @@ namespace MorakMorak.Presentation
         {
             if (_disposed || _controller == null) { return; }
             _controller.Release(evt.pointerId);
+            if (_disposed) { return; }
+            // Cancel terminates the whole physical pointer, including synthetic ids for its other buttons.
+            foreach (var pair in new Dictionary<int, int>(_secondaryPointers))
+            {
+                if (pair.Value != evt.pointerId) { continue; }
+                _secondaryPointers.Remove(pair.Key); _controller.Release(pair.Key);
+                if (_disposed) { return; }
+            }
             if (_captured.Remove(evt.pointerId)) { _tap.ReleasePointer(evt.pointerId); }
         }
         private void OnCaptureOut(PointerCaptureOutEvent evt)
@@ -229,6 +267,8 @@ namespace MorakMorak.Presentation
         { if (!_disposed && ReferenceEquals(evt.target, Root)) { CancelInput(); if (_controller != null) { _controller.ClosePresentation(); } } }
         public void Render(GameplayQuerySnapshot query, bool running)
         {
+            _renderedQuery = null; // A failed/partial Render must never retain a completed source marker.
+            ObservationRenderVersion = unchecked(ObservationRenderVersion + 1);
             if (_disposed) { return; }
             ApplyMediaIcon();
             var budget = new NumericBudget();
@@ -247,6 +287,17 @@ namespace MorakMorak.Presentation
                 _buttons[row.ContentId].SetEnabled(running && row.PurchaseAccess.IsAvailable && affordable);
                 _buttons[row.ContentId].tooltip = !row.Price.IsValid ? row.Price.Error.Code : !row.PurchaseAccess.IsAvailable ? "구매 기능이 차단되었습니다." : !affordable ? "재화가 부족합니다." : "1개 구매";
             }
+            _renderedQuery = query;
+        }
+        public PlayerObservation.Display ReadObservationDisplay()
+        {
+            if (_disposed) { return null; }
+            var rows = new List<PlayerObservation.DisplayRow>();
+            foreach (var pair in _buttons)
+            { rows.Add(new PlayerObservation.DisplayRow(pair.Key, _rows[pair.Key].text, pair.Value.text, pair.Value.enabledInHierarchy)); }
+            return new PlayerObservation.Display(_renderedQuery, _balance.text, _production.text, _diagnostic.text,
+                InputBlocked, PointerDownCount, PointerUpCount, LastPointerOutcome, _lastUpAction,
+                _lastUpInputGeneration, _lastUpResult, rows, _lastUpCompletedCount);
         }
         public void SetPressed(string action)
         {
@@ -302,16 +353,19 @@ namespace MorakMorak.Presentation
         {
             if (_disposed) { return; }
             _disposed = true; CancelInputCore(true);
+            _renderedQuery = null;
+            ObservationRenderVersion = unchecked(ObservationRenderVersion + 1);
             if (_controller != null) { _controller.ClosePresentation(); }
             if (_pulseTimer != null) { _pulseTimer.Pause(); }
             if (_amountTimer != null) { _amountTimer.Pause(); }
-            _eventHost.UnregisterCallback<PointerDownEvent>(OnDown, TrickleDown.TrickleDown);
+            _eventHost.UnregisterCallback<PointerDownEvent>(OnRootDown, TrickleDown.TrickleDown);
             _eventHost.UnregisterCallback<PointerMoveEvent>(OnRootMove, TrickleDown.TrickleDown);
             _eventHost.UnregisterCallback<PointerUpEvent>(OnRootUp, TrickleDown.TrickleDown);
             _eventHost.UnregisterCallback<PointerCancelEvent>(OnRootCancel, TrickleDown.TrickleDown);
             _eventHost.UnregisterCallback<PointerCaptureOutEvent>(OnCaptureOut, TrickleDown.TrickleDown);
             foreach (var receiver in _captureReceivers)
             {
+                receiver.UnregisterCallback<PointerDownEvent>(OnTargetDown, TrickleDown.TrickleDown);
                 receiver.UnregisterCallback<PointerMoveEvent>(OnTargetMove, TrickleDown.TrickleDown);
                 receiver.UnregisterCallback<PointerUpEvent>(OnTargetUp, TrickleDown.TrickleDown);
                 receiver.UnregisterCallback<PointerCancelEvent>(OnTargetCancel, TrickleDown.TrickleDown);
@@ -319,6 +373,7 @@ namespace MorakMorak.Presentation
             _captureReceivers.Clear();
             Root.UnregisterCallback<GeometryChangedEvent>(OnGeometry);
             Root.UnregisterCallback<DetachFromPanelEvent>(OnDetach);
+            _secondaryPointers.Clear();
             _controller = null; Root.SetEnabled(false); Root.AddToClassList("player-inactive");
             _icon.sprite = null;
         }

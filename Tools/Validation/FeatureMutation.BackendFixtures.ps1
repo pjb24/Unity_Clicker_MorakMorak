@@ -8,6 +8,7 @@ $results=[Collections.Generic.List[object]]::new(); $errors=[Collections.Generic
 $utf8=[Text.UTF8Encoding]::new($false)
 $sourceRelative='Assets/MorakMorak/Runtime/Core/PrototypePolicyMath.cs'
 $manifestRelative='Tools/Validation/CaseMutations.json'
+$phase3ManifestRelative='Tools/Validation/CasePhase3Mutations.json'
 $originalBytes=[byte[]](@(239,187,191)+@($utf8.GetBytes("alpha`r`nomega`r`n")))
 $cli=Join-Path $PSScriptRoot 'Invoke-FeatureMutation.ps1'
 function Write-Bytes([string]$Path,[byte[]]$Bytes) {
@@ -23,11 +24,12 @@ function New-Case([string]$Name) {
         id='P2SyntheticFixture';path=$sourceRelative;sourceSha256=(Get-MutationHash $originalBytes);from='alpha';to='beta';
         test='MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.ExactBoundary_RejectsOnlyShortage';expected='Synthetic host fixture only'
     })}
+    Write-Bytes (Join-Path $root $phase3ManifestRelative) ($utf8.GetBytes('{"schemaVersion":1,"roadmap":2,"phase":3,"mutations":[]}'))
     return $case
 }
 function Read-Model($Case) {return ([IO.File]::ReadAllText($Case.Manifest) | ConvertFrom-Json)}
 function Run-Case($Case,[string]$Mode,[string]$Id='P2SyntheticFixture') {
-    $raw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File $cli -ProjectRoot $Case.Root -Phase2ManifestPath $manifestRelative -Mode $Mode -Mutation $Id)
+    $raw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File $cli -ProjectRoot $Case.Root -Phase2ManifestPath $manifestRelative -Phase3ManifestPath $phase3ManifestRelative -Mode $Mode -Mutation $Id)
     $code=$LASTEXITCODE
     $report=($raw -join "`n") | ConvertFrom-Json
     return [pscustomobject]@{Code=$code;Report=$report}
@@ -43,6 +45,18 @@ function Reject($Case,[string]$Message,[string]$Id='P2SyntheticFixture') {
         (($run.Report.Errors -join ' ') -match [regex]::Escape($Message)) -and
         (Get-MutationHash ([IO.File]::ReadAllBytes($Case.Target))) -ceq (Get-MutationHash $before) -and
         (Get-MutationHash ([IO.File]::ReadAllBytes($Case.Manifest))) -ceq $manifestBefore -and !(Test-Path -LiteralPath $Case.State)) $run.Report.Errors
+}
+
+function New-Phase3Case([string]$Name,[string]$Path='Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs') {
+    $case=New-Case ('Phase3-'+$Name)
+    $model=Read-Model $case; $model.mutations=@(); Save-Model $case $model
+    $case.Manifest=Join-Path $case.Root $phase3ManifestRelative; $case.Target=Join-Path $case.Root $Path
+    Write-Bytes $case.Target $originalBytes
+    Save-Model $case @{schemaVersion=1;roadmap=2;phase=3;mutations=@(@{
+        id='P3SyntheticFixture';path=$Path;sourceSha256=(Get-MutationHash $originalBytes);from='alpha';to='beta';
+        test='MorakMorak.Tests.EditMode.PlayerSafeAreaTests.HostFrame_FlipsPhysicalYThenProjectsOnceAndAppliesParentCoordinates';expected='Synthetic Phase3 only'
+    })}
+    return $case
 }
 $junction=$null
 try {
@@ -131,6 +145,60 @@ try {
     Reject $case 'reparse points'
     [IO.Directory]::Delete($junction); $junction=$null
 
+
+    foreach ($path in @('Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs','Assets/MorakMorak/Runtime/Presentation/PlayerObservationSession.cs')) {
+        $case=New-Phase3Case ([IO.Path]::GetFileNameWithoutExtension($path)) $path
+        $inspect=Run-Case $case 'Inspect' 'P3SyntheticFixture'
+        Check ('Phase3.Inspect.'+[IO.Path]::GetFileName($path)) ($inspect.Code -eq 0 -and $inspect.Report.Mode -ceq 'None' -and
+            $inspect.Report.Phase2MutationCount -eq 0 -and $inspect.Report.Phase3MutationCount -eq 1 -and
+            @($inspect.Report.Mutations|Where-Object id -ceq 'P3SyntheticFixture').Count -eq 1)
+        $apply=Run-Case $case 'Apply' 'P3SyntheticFixture'; $mutated=[IO.File]::ReadAllBytes($case.Target)
+        Check ('Phase3.Apply.'+[IO.Path]::GetFileName($path)) ($apply.Code -eq 0 -and $apply.Report.OriginalSha256 -ceq (Get-MutationHash $originalBytes) -and
+            $mutated[0] -eq 239 -and $utf8.GetString($mutated).Contains("beta`r`nomega`r`n"))
+        $duplicate=Run-Case $case 'Apply' 'P3SyntheticFixture'
+        Check ('Phase3.Duplicate.'+[IO.Path]::GetFileName($path)) ($duplicate.Code -eq 1 -and (Test-Path -LiteralPath $case.State) -and
+            (Get-MutationHash ([IO.File]::ReadAllBytes($case.Target))) -ceq (Get-MutationHash $mutated))
+        Write-Bytes $case.Target ($utf8.GetBytes('beta user edit')); $edited=Get-MutationHash ([IO.File]::ReadAllBytes($case.Target))
+        $restore=Run-Case $case 'Restore' 'P3SyntheticFixture'
+        Check ('Phase3.EditedRestore.'+[IO.Path]::GetFileName($path)) ($restore.Code -eq 1 -and (Test-Path -LiteralPath $case.State) -and
+            (Get-MutationHash ([IO.File]::ReadAllBytes($case.Target))) -ceq $edited)
+        Write-Bytes $case.Target $mutated; $restore=Run-Case $case 'Restore' 'P3SyntheticFixture'; $inspect=Run-Case $case 'Inspect' 'P3SyntheticFixture'
+        Check ('Phase3.ExactRestore.'+[IO.Path]::GetFileName($path)) ($restore.Code -eq 0 -and $restore.Report.RestoredExactBytes -and
+            (Get-MutationHash ([IO.File]::ReadAllBytes($case.Target))) -ceq (Get-MutationHash $originalBytes) -and
+            $inspect.Report.Mode -ceq 'None' -and !$inspect.Report.BackupExists)
+    }
+    $invalidPhase3=@(
+        @{Name='WrongPhase';Message='Invalid Roadmap';Edit={$phase3CaseValue.phase=2}},
+        @{Name='StringPhase';Message='Invalid Roadmap';Edit={$phase3CaseValue.phase='3'}},
+        @{Name='WrongPrefix';Message='Invalid pinned';Edit={$phase3CaseValue.mutations[0].id='P2SyntheticFixture'}},
+        @{Name='MissingPin';Message='Invalid pinned';Edit={$phase3CaseValue.mutations[0].PSObject.Properties.Remove('sourceSha256')}},
+        @{Name='UnknownField';Message='Invalid pinned';Edit={$phase3CaseValue.mutations[0]|Add-Member -NotePropertyName ManifestPhase -NotePropertyValue 2}},
+        @{Name='CoreTarget';Message='Invalid mutation target';Edit={$phase3CaseValue.mutations[0].path='Assets/MorakMorak/Runtime/Core/PrototypePolicyMath.cs'}},
+        @{Name='OtherPresentation';Message='Invalid mutation target';Edit={$phase3CaseValue.mutations[0].path='Assets/MorakMorak/Runtime/Presentation/PlayerGameplayView.cs'}},
+        @{Name='OtherBootstrap';Message='Invalid mutation target';Edit={$phase3CaseValue.mutations[0].path='Assets/MorakMorak/Runtime/Bootstrap/SessionLifecycleHost.cs'}},
+        @{Name='DuplicateId';Message='Duplicate or ineffective';Edit={$phase3CaseValue.mutations=@($phase3CaseValue.mutations[0],$phase3CaseValue.mutations[0])}}
+    )
+    foreach ($entry in $invalidPhase3) {
+        $case=New-Phase3Case $entry.Name; $phase3CaseValue=Read-Model $case; & $entry.Edit; Save-Model $case $phase3CaseValue
+        Reject $case $entry.Message 'P3SyntheticFixture'
+    }
+    $case=New-Case 'Phase2CannotUsePhase3Target'; $model=Read-Model $case
+    $model.mutations[0].path='Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs'; Save-Model $case $model; Reject $case 'Invalid mutation target'
+    $case=New-Phase3Case 'HashDrift'; Write-Bytes $case.Target ($utf8.GetBytes('alpha user edit')); Reject $case 'source hash changed' 'P3SyntheticFixture'
+    foreach ($entry in @(@{Name='MissingAnchor';Text='omega'},@{Name='DuplicateAnchor';Text='alpha alpha'})) {
+        $case=New-Phase3Case $entry.Name; Write-Bytes $case.Target ($utf8.GetBytes($entry.Text)); $model=Read-Model $case
+        $model.mutations[0].sourceSha256=Get-MutationHash ([IO.File]::ReadAllBytes($case.Target)); Save-Model $case $model
+        Reject $case 'anchor changed or ambiguous' 'P3SyntheticFixture'
+    }
+    $case=New-Phase3Case 'DuplicateJsonKey'
+    Write-Bytes $case.Manifest ($utf8.GetBytes('{"schemaVersion":1,"schemaVersion":1,"roadmap":2,"phase":3,"mutations":[]}'))
+    Reject $case 'DuplicateJsonProperty' 'P3SyntheticFixture'
+    $case=New-Phase3Case 'ManifestTraversal'
+    $raw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File $cli -ProjectRoot $case.Root -Phase2ManifestPath $manifestRelative -Phase3ManifestPath '../outside.json' -Mode Apply -Mutation P3SyntheticFixture)
+    $code=$LASTEXITCODE; $report=($raw -join "`n")|ConvertFrom-Json
+    Check 'Phase3.OverrideCannotEscapeRoot' ($code -eq 1 -and ($report.Errors -join ' ').Contains('Invalid mutation path') -and
+        !(Test-Path -LiteralPath $case.State) -and (Get-MutationHash ([IO.File]::ReadAllBytes($case.Target))) -ceq (Get-MutationHash $originalBytes))
+
     # Harmless comment replacement proves the new ID/hash adapter binds only in memory.
     $realSource=Join-Path $ProjectRoot $sourceRelative; $realBefore=Get-MutationHash ([IO.File]::ReadAllBytes($realSource))
     $metadataPath=Join-Path $fixtureRoot 'metadata.json'
@@ -139,10 +207,14 @@ try {
         test='MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.ExactBoundary_RejectsOnlyShortage';expected='No NUnit execution'})}
     Write-Bytes $metadataPath ($utf8.GetBytes(($metadata|ConvertTo-Json -Depth 8)))
     $relative=$metadataPath.Substring($ProjectRoot.Length+1).Replace('\','/')
+    $baselineRaw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-CSharpAnalysis.ps1') -ProjectRoot $ProjectRoot)
+    $baselineCode=$LASTEXITCODE; $baseline=($baselineRaw -join "`n")|ConvertFrom-Json
+    $baselineWarnings=@($baseline.Warnings|Sort-Object) -join '|'
+    Check 'MetadataBaselineHasNoErrors' ($baselineCode -eq 0 -and $baseline.Errors.Count -eq 0)
     $raw=@(& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-CSharpAnalysis.ps1') -ProjectRoot $ProjectRoot -Mutation P2MetadataFixture -Phase2ManifestPath $relative)
     $code=$LASTEXITCODE; $analysis=($raw -join "`n")|ConvertFrom-Json
-    Check 'PinnedNewIdBindsCommentInMemoryWithoutSourceWrite' ($code -eq 0 -and $analysis.Errors.Count -eq 0 -and $analysis.Warnings.Count -eq 0 -and
-        $analysis.MutationAppliedInMemory -and !$analysis.NUnitExecuted -and (Get-MutationHash ([IO.File]::ReadAllBytes($realSource))) -ceq $realBefore) @{Sources=$analysis.Sources;Assemblies=$analysis.Assemblies;Errors=$analysis.Errors;Warnings=$analysis.Warnings}
+    Check 'PinnedNewIdBindsCommentInMemoryWithoutSourceWrite' ($code -eq 0 -and $analysis.Errors.Count -eq 0 -and (@($analysis.Warnings|Sort-Object) -join '|') -ceq $baselineWarnings -and
+        $analysis.MutationAppliedInMemory -and !$analysis.NUnitExecuted -and (Get-MutationHash ([IO.File]::ReadAllBytes($realSource))) -ceq $realBefore) @{Sources=$analysis.Sources;Assemblies=$analysis.Assemblies;Errors=$analysis.Errors;Warnings=$analysis.Warnings;BaselineWarnings=$baseline.Warnings}
 } catch {$errors.Add('ToolFailure: '+$_.Exception.Message)}
 finally {
     $resolved=[IO.Path]::GetFullPath($fixtureRoot)

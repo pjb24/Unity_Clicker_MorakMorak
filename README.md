@@ -6,7 +6,7 @@
 
 ## 현재 상태
 
-프로젝트 목표, 기능 정의, 기능 의존 관계와 8단계 개발 로드맵을 작성한 상태입니다. 로드맵의 구현 단계는 모두 대기 상태이며, 아래 기능은 개발할 범위를 설명합니다.
+Roadmap01과 Roadmap02를 완료해 공통 기반·기본 플레이 프로토타입과 합의된 Android AVD 조기 검증을 마쳤습니다. 근거와 확인 범위는 [Phase3 완료·인계](AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)를 따릅니다. Roadmap03 Phase1의 [실행 계획](AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)을 작성했으며, 실제 정책 결정과 저장·오프라인 구현은 아직 대기입니다. 아래에는 완료된 기본 기능과 향후 개발할 기능이 함께 있습니다.
 
 현재 계획과 진행 상태는 [개발 로드맵](AI/04_Implementation_Roadmap/README.md)에서 관리합니다.
 

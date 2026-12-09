@@ -14,13 +14,13 @@
 
 ## 선행 조건
 
-[이전 단계](IMPLEMENTATION_ROADMAP_02.md)의 완료 조건 충족.
+[이전 단계](IMPLEMENTATION_ROADMAP_02.md)는 2026-12-09 Phase1~3을 완료했다. [Roadmap02 Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)의 최종 기준선과 기존 정확 수치·상태/사실/시간 게시·소유/revision 계약 및 검증 한계를 이어받는다. Phase1 [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)을 작성했다. 실제 정책 결정·검증 코드/테스트 작성·구현은 아직 대기다.
 
-Roadmap 01 Phase 2의 [저장/호환 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 이어받는다. 구성 JSON 저장을 진행 저장으로 간주하지 않으며, 기존 진행의 구성/그래프/지원/정책 출처·호환 검토·무손실 이전과 Android 원장/정산/내구성을 실제로 구현해야 한다. [Phase 3 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)의 구성/테마 출처·적용 소유권·실패 보존 경계도 이어받는다. 이 로드맵은 선행 단계 완료 전까지 대기이다.
+Roadmap 01 Phase 2의 [저장/호환 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 이어받는다. 구성 JSON 저장을 진행 저장으로 간주하지 않으며, 기존 진행의 구성/그래프/지원/정책 출처·호환 검토·무손실 이전과 Android 원장/정산/내구성을 실제로 구현해야 한다. [Phase 3 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)의 구성/테마 출처·적용 소유권·실패 보존 경계도 이어받는다. 선행 단계 완료 조건은 충족했으며, 아래 개발 단계는 아직 대기다.
 
 # 개발 단계
 
-이 문서의 작업은 아직 시작하지 않았다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
+Phase1 실행 계획을 작성했으며 실제 Step 수행은 대기다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
 
 ## Phase 1: 저장과 시간 정책 결정
 
@@ -40,7 +40,7 @@ Roadmap 01 Phase 2의 [저장/호환 인수인계](../90_Tasks/DevelopmentPlanni
 
 ### 상태
 
-대기
+대기 — [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md) 작성 완료. 12개 상위 Step/18개 실행 단위 모두 대기, 다음 Step1. 계획 작성은 Phase 완료로 계산하지 않는다.
 
 ## Phase 2: 저장·복원과 오프라인 구현
 
@@ -93,7 +93,7 @@ Roadmap 01 Phase 2의 [저장/호환 인수인계](../90_Tasks/DevelopmentPlanni
 
 ## 다음 작업
 
-이전 단계 완료 후 이 문서의 Phase 1 시작.
+Phase1 [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)의 Step1(선행 기준선·계약/미정/책임·검증 재사용 표 정리).
 
 ## 보류된 작업
 

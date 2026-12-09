@@ -1,0 +1,27 @@
+{
+    "schemaVersion":  1,
+    "roadmap":  2,
+    "phase":  3,
+    "mutations":  [
+                      {
+                          "id":  "P3SafeAreaYOrigin",
+                          "path":  "Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs",
+                          "sourceSha256":  "8a10c13e5a2673f2b99d93a03b8aff6481cc7ac3c5a3cb37610ff34a0b7da072",
+                          "from":  "                Vector2 top = screenToPanel(root.panel, new Vector2(safe.xMin, size.y - safe.yMax));\n                Vector2 bottom = screenToPanel(root.panel, new Vector2(safe.xMax, size.y - safe.yMin));",
+                          "to":  "                Vector2 top = screenToPanel(root.panel, new Vector2(safe.xMin, safe.yMin));\n                Vector2 bottom = screenToPanel(root.panel, new Vector2(safe.xMax, safe.yMax));",
+                          "test":  "MorakMorak.Tests.EditMode.PlayerSafeAreaTests.HostFrame_FlipsPhysicalYThenProjectsOnceAndAppliesParentCoordinates",
+                          "expected":  "Valid fixture reaches first projected-input assertion:expected(40,180),mutant(40,120);normal local safe rect(5,35,320,525)",
+                          "caseSelector":  "single [Test], asymmetric safeRect(40,120,1280,2100),screen1440x2400"
+                      },
+                      {
+                          "id":  "P3ObservationCadenceBypass",
+                          "path":  "Assets/MorakMorak/Runtime/Presentation/PlayerObservationSession.cs",
+                          "sourceSha256":  "959bbf3b1e707b12b77eb3cdf298a66198bd8d339e1b378cfee998c3047aa501",
+                          "from":  "                if (_lastAttempt.HasValue \u0026\u0026 now - _lastAttempt.Value \u003c IntervalSeconds) { return; }",
+                          "to":  "                if (_lastAttempt.HasValue \u0026\u0026 now - _lastAttempt.Value \u003c 0) { return; }",
+                          "test":  "MorakMorak.Tests.EditMode.PlayerObservationSessionTests.FixedClock_EmitsAtMostOncePerSecondAndNeverCatchesUp",
+                          "expected":  "After first Advance and the two suppressed calls,normal Attempts1;mutant Attempts3. Setup remains valid,not exception/compile/setup failure.",
+                          "caseSelector":  "single Test;repeated Advance at0 and0.999"
+                      }
+                  ]
+}

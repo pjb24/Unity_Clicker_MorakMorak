@@ -1,342 +1,1363 @@
 {
-  "schemaVersion": 1,
-  "roadmap": 2,
-  "phase": 3,
-  "status": "PlanningComplete_AllExecutionPending",
-  "plan": "20261205_07_Roadmap02Phase03Plan.md",
-  "rootSteps": 11,
-  "leafSteps": [
-    {
-      "Id": "1-1",
-      "Parent": 1,
-      "DependsOn": [],
-      "Work": "범위·기기·측정 기준과 원본 기준선을 확정한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "1-2",
-      "Parent": 1,
-      "DependsOn": [],
-      "Work": "Roadmap02 Phase3 회귀 등록·정적 집계 기반을 확장한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "2-1",
-      "Parent": 2,
-      "DependsOn": [
-        "1-1",
-        "1-2"
-      ],
-      "Work": "Android 비Scene 설정을 목표와 대조하고 필요한 값만 정리한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "2-2",
-      "Parent": 2,
-      "DependsOn": [
-        "1-2"
-      ],
-      "Work": "기존 Renderer2D GUID6개의 영향·처리 근거를 확정한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "3-1",
-      "Parent": 3,
-      "DependsOn": [
-        "1-2"
-      ],
-      "Work": "자원·생산률·가격·보유·구매수량 표시를 대조/보완한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "3-2",
-      "Parent": 3,
-      "DependsOn": [
-        "3-1"
-      ],
-      "Work": "사전 제작 UI의 세로 배치·안전영역·크기 경계를 보완한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "4-1",
-      "Parent": 4,
-      "DependsOn": [
-        "3-2"
-      ],
-      "Work": "Android 포인터/터치 공급·구매·스크롤·취소 계약을 대조한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "4-2",
-      "Parent": 4,
-      "DependsOn": [
-        "4-1"
-      ],
-      "Work": "pause/resume·focus·재연결의 시간/입력/표현 수명을 대조한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "5-1",
-      "Parent": 5,
-      "DependsOn": [
-        "1-2"
-      ],
-      "Work": "가격·통합생산·누적 기록의 독립 기준 시나리오를 확정한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "5-2",
-      "Parent": 5,
-      "DependsOn": [
-        "5-1",
-        "3-1",
-        "4-2"
-      ],
-      "Work": "기기에서 수집 가능한 읽기 전용 관측 경로를 준비한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "6",
-      "Parent": 6,
-      "DependsOn": [
-        "2-1",
-        "2-2",
-        "3-2",
-        "4-2",
-        "5-2"
-      ],
-      "Work": "Editor 컴파일·집중 Unit Test·세로 UI 확인을 받는다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "7",
-      "Parent": 7,
-      "DependsOn": [
-        "6"
-      ],
-      "Work": "사용자 Android 빌드·설치·기본 시작을 확인한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "8-1",
-      "Parent": 8,
-      "DependsOn": [
-        "7"
-      ],
-      "Work": "실기기 세로/안전영역·표시·터치를 검증한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "8-2",
-      "Parent": 8,
-      "DependsOn": [
-        "8-1"
-      ],
-      "Work": "실기기 중단/복귀·초점·입력취소를 검증한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "8-3",
-      "Parent": 8,
-      "DependsOn": [
-        "8-2"
-      ],
-      "Work": "실기기 Warm/Cool/Off·장식/효과/오디오를 검증한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "9-1",
-      "Parent": 9,
-      "DependsOn": [
-        "8-3"
-      ],
-      "Work": "실기기 기본 성장·반복구매·누적 관측 결과를 수집한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "9-2",
-      "Parent": 9,
-      "DependsOn": [
-        "9-1"
-      ],
-      "Work": "실제 유효시간/기록/표시와 독립 기대값을 대조한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "10-1",
-      "Parent": 10,
-      "DependsOn": [
-        "9-2"
-      ],
-      "Work": "최종 변경 영향·정적/회귀·필요 결함 검출을 준비한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "10-2",
-      "Parent": 10,
-      "DependsOn": [
-        "10-1"
-      ],
-      "Work": "사용자 최종 NUnit/필요 결함 검출·최신 빌드 일치를 확인한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "11-1",
-      "Parent": 11,
-      "DependsOn": [
-        "10-2"
-      ],
-      "Work": "Phase3 두 완료 조건의 최종 근거를 판정한다",
-      "Status": "Pending"
-    },
-    {
-      "Id": "11-2",
-      "Parent": 11,
-      "DependsOn": [
-        "11-1"
-      ],
-      "Work": "충족 시 Phase3/Roadmap02를 완료하고 Roadmap03에 인계한다",
-      "Status": "Pending"
-    }
-  ],
-  "acceptance": [
-    {
-      "Id": "A",
-      "Condition": "Android에서 기본 흐름을 플레이할 수 있다.",
-      "Status": "Pending",
-      "EvidenceSteps": [
-        "7",
-        "8-1",
-        "8-2",
-        "8-3",
-        "9-1",
-        "9-2",
-        "10-2",
-        "11-1"
-      ]
-    },
-    {
-      "Id": "B",
-      "Condition": "자원·구매 내역·생산 결과가 UI와 일치하며 필수 탭 반응을 확인했다.",
-      "Status": "Pending",
-      "EvidenceSteps": [
-        "3-1",
-        "3-2",
-        "4-1",
-        "4-2",
-        "5-1",
-        "5-2",
-        "6",
-        "8-1",
-        "9-2",
-        "10-2",
-        "11-1"
-      ]
-    }
-  ],
-  "phase2Baseline": {
-    "Complete": true,
-    "UserLatestWholePassed": 2117,
-    "StaticPlannedCases": 2117,
-    "SourceFiles": 321,
-    "Assemblies": 8,
-    "ProductSupportRevision": 2,
-    "ConfigurationRevision": 1,
-    "PolicyRevision": 47,
-    "Themes": "Warm/Cool v2 revision4",
-    "ExistingKnownGuidFindings": 6
-  },
-  "currentAndroidSettingsRaw": {
-    "defaultScreenOrientation": "4",
-    "allowedAutorotateToPortrait": "1",
-    "allowedAutorotateToPortraitUpsideDown": "1",
-    "allowedAutorotateToLandscapeRight": "1",
-    "allowedAutorotateToLandscapeLeft": "1",
-    "androidRenderOutsideSafeArea": "1",
-    "AndroidMinSdkVersion": "25",
-    "AndroidTargetSdkVersion": "0",
-    "AndroidTargetArchitectures": "2",
-    "androidApplicationEntry": "2"
-  },
-  "enumInterpretation": "Not inferred from raw numeric values; verify installed Unity version/API contract in2-1.",
-  "observedImplementation": {
-    "CurrentPurchaseQuantity": "Exactly1 enforced in domain; tooltip only in view, button caption currently 구매",
-    "ExistingDisplay": "Resource, allowed production rate, owned, price",
-    "ExistingLayout": "Authored UXML/USS and policy supported-size gate",
-    "DeviceLogMenu": "Existing Log Player Input Snapshot is UNITY_EDITOR only",
-    "Roadmap2ManifestSupport": "Current contract reader only permits phases1/2;1-2 extends roadmap2/phase3 without mixing Roadmap01 Phase03Verification"
-  },
-  "unresolved": [
-    {
-      "Id": "DeviceProfile",
-      "Owner": "1-1",
-      "Detail": "Device model/OS/API/resolution/safeArea and availability not provided; no device execution completion claim"
-    },
-    {
-      "Id": "AndroidBuildProfile",
-      "Owner": "1-1/2-1",
-      "Detail": "Target API/ABI/backend/graphics/build type/signing for local test chosen from actual device/toolchain; no arbitrary SDK version requirement"
-    },
-    {
-      "Id": "KnownGuids",
-      "Owner": "2-2; actual native/render observations6/7/8-3",
-      "Detail": "Do not remove unresolved GUIDs or suppress registry to turn strict validation green"
-    }
-  ],
-  "phase2Evidence": "../Phase02/Evidence.json",
-  "validation": {
-    "planSections": 13,
-    "dependencyGraphAcyclic": true,
-    "planningDocumentErrors": 0,
-    "unitTestsExecutedByAI": 0,
-    "repositoryDocumentationCleanup": {
-      "date": "2026-12-05",
-      "archivedNewTaskRecords": 561,
-      "stagedFilesBefore": 1158,
-      "stagedFilesAfter": 604,
-      "stagedTaskChangesAfter": 11,
-      "publicDocumentBrokenLinks": 0,
-      "staticProjectErrors": 0,
-      "ruleDocumentErrors": 0,
-      "themeSchemaErrors": 0,
-      "sourceMediaErrors": 0,
-      "unitTestsExecutedByAI": 0,
-      "productOrSceneChanges": false,
-      "policy": "Increment existing phase plan/evidence; verbose per-step reports are local only."
-    },
-    "manualThemeExportRetention": {
-      "date": "2026-12-05",
-      "localOnlyDirectory": "Assets/MorakMorak/ThemeExports",
-      "folderMetadataAlsoIgnored": true,
-      "localFilesPreserved": 43,
-      "productAssetsUnchanged": true,
-      "sceneInspectionPerformed": false
-    },
-    "stagedRetentionReview": {
-      "date": "2026-12-05",
-      "removedLocalOnly": [
-        "theme-0001-test.json"
-      ],
-      "stagedFilesBefore": 561,
-      "stagedFilesAfter": 560,
-      "metaPairsMissing": 0,
-      "themeSourceStagedByteHashesMatched": 15,
-      "currentDemoPackage": "package-dbc6d8170cff8511",
-      "currentDemoPayloadHashesMatched": 10,
-      "retainedReasons": {
-        "codeAndTests": "Current implementation, regression fixtures, assembly contracts and Unity metadata",
-        "productAssets": "Authored UI/theme assets, policy/config inputs and existing product connection assets",
-        "generatedDemoPackage": "Current pointer is consumed by Editor preview/authoring and package validation",
-        "sourceArchives": "Two Kenney ZIPs are required by source-byte/member checks",
-        "documents": "Current contracts/plans, consolidated completion/evidence and third-party notices"
-      },
-      "scopeLimit": "Classification/references/byte integrity, not a new full semantic review of every code method.",
-      "sceneContentNotReviewed": [
-        "Assets/Scenes/SampleScene.unity",
-        "ProjectSettings/SceneTemplateSettings.json"
-      ],
-      "productOrSceneFilesChanged": false
-    }
-  },
-  "next": "1-1"
+    "schemaVersion":  1,
+    "roadmap":  2,
+    "phase":  3,
+    "status":  "Complete",
+    "plan":  "20261205_07_Roadmap02Phase03Plan.md",
+    "completedDate":  "2026-12-09",
+    "completionDocument":  "Completion.md",
+    "rootSteps":  11,
+    "leafSteps":  [
+                      {
+                          "Id":  "1-1",
+                          "Parent":  1,
+                          "DependsOn":  [
+
+                                        ],
+                          "Work":  "완료 조건별 증거 대응표와 원본 기준선·환경 미정 항목을 정리한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "1-2",
+                          "Parent":  1,
+                          "DependsOn":  [
+                                            "1-1"
+                                        ],
+                          "Work":  "사용자 정보와 기준선으로 기기·관측·측정/판정 기준을 확정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "1-3",
+                          "Parent":  1,
+                          "DependsOn":  [
+                                            "1-1"
+                                        ],
+                          "Work":  "Roadmap02 Phase3 회귀 등록·정적 집계 기반을 확장한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "2-1",
+                          "Parent":  2,
+                          "DependsOn":  [
+                                            "1-2",
+                                            "1-3"
+                                        ],
+                          "Work":  "확정환경/AVD와Android설정·설치지원계약을읽기전용대조하고호환성/설정결정표를작성한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "2-2",
+                          "Parent":  2,
+                          "DependsOn":  [
+                                            "2-1"
+                                        ],
+                          "Work":  "확정된호환성/설정결정에따라비Scene설정과최소검사/profile·호스트fixture를함께반영/검증한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "2-3",
+                          "Parent":  2,
+                          "DependsOn":  [
+                                            "1-3"
+                                        ],
+                          "Work":  "기존 Renderer2D GUID6개의 영향·처리 근거를 확정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "3-1",
+                          "Parent":  3,
+                          "DependsOn":  [
+                                            "1-3"
+                                        ],
+                          "Work":  "자원·생산률·가격·보유·구매수량 표시를 대조/보완한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "3-2",
+                          "Parent":  3,
+                          "DependsOn":  [
+                                            "3-1"
+                                        ],
+                          "Work":  "기존Host/View의안전영역·화면/panel/부모좌표변환과기하변경취소경계를대조/보완한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "3-3",
+                          "Parent":  3,
+                          "DependsOn":  [
+                                            "3-2"
+                                        ],
+                          "Work":  "작성된UXML/USS의세로영역·행/버튼·스크롤과최소/목표논리크기배치를대조/보완한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "4-1",
+                          "Parent":  4,
+                          "DependsOn":  [
+                                            "3-3"
+                                        ],
+                          "Work":  "확정Unity/Input System/UI Toolkit의입력공급계약과비Scene설정을읽기전용대조하고결정표/사용자연결경계를정리한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "4-2",
+                          "Parent":  4,
+                          "DependsOn":  [
+                                            "4-1"
+                                        ],
+                          "Work":  "중앙탭/구매/스크롤/캡처/첫포인터/취소를대조하고필요한구현/회귀를함께보완한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "4-3",
+                          "Parent":  4,
+                          "DependsOn":  [
+                                            "4-2"
+                                        ],
+                          "Work":  "pause/resume/focus와Tick·입력세대·중단벽시간제외를세션/바인딩/수명Host에서대조/보완한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "4-4",
+                          "Parent":  4,
+                          "DependsOn":  [
+                                            "4-3"
+                                        ],
+                          "Work":  "문서/제품/Host재연결·명시retry와표현세대·구독/자원해제·진행보존을대조/보완한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "5-1",
+                          "Parent":  5,
+                          "DependsOn":  [
+                                            "1-3"
+                                        ],
+                          "Work":  "가격·통합생산·누적 기록의 독립 기준 시나리오를 확정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "5-2",
+                          "Parent":  5,
+                          "DependsOn":  [
+                                            "5-1",
+                                            "3-1",
+                                            "4-4"
+                                        ],
+                          "Work":  "최소관측필드/동일시점·revision대응과일반APK진단/수집수단·출력한도계약을읽기전용으로결정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "5-3",
+                          "Parent":  5,
+                          "DependsOn":  [
+                                            "5-2"
+                                        ],
+                          "Work":  "확정계약의읽기전용관측데이터/일관성판정·유한출력형식과필요회귀를준비한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "5-4",
+                          "Parent":  5,
+                          "DependsOn":  [
+                                            "5-3"
+                                        ],
+                          "Work":  "관측을기존Host/일반APK진단제어·제한주기/출력·수명해제에연결하고수집절차/회귀를준비한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "6-1",
+                          "Parent":  6,
+                          "DependsOn":  [
+                                            "2-2",
+                                            "2-3",
+                                            "3-3",
+                                            "4-4",
+                                            "5-4"
+                                        ],
+                          "Work":  "사용자 Editor import/컴파일·Console과 알려진 진단을 수신하고 정적 근거와 대조한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "6-2",
+                          "Parent":  6,
+                          "DependsOn":  [
+                                            "6-1"
+                                        ],
+                          "Work":  "변경 영향 집중 EditMode 목록을 확정하고 실제 발견/실행/XML·실패 수정과 필요한 재실행을 대조한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "6-3",
+                          "Parent":  6,
+                          "DependsOn":  [
+                                            "6-2"
+                                        ],
+                          "Work":  "사용자 GameView 실제 세로 표시·조작·필요 native 연결 근거를 대조하고 Android 빌드 진입을 판정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "7-1",
+                          "Parent":  7,
+                          "DependsOn":  [
+                                            "6-3"
+                                        ],
+                          "Work":  "비Scene Android설정·관측profile/소스지문과 사용자 빌드/산출물·수집 절차를 준비한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "7-2",
+                          "Parent":  7,
+                          "DependsOn":  [
+                                            "7-1"
+                                        ],
+                          "Work":  "사용자 Unity 일반APK 빌드 결과와 산출물 hash/허용 ABI·manifest를 대조한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "7-3",
+                          "Parent":  7,
+                          "DependsOn":  [
+                                            "7-2"
+                                        ],
+                          "Work":  "사용자가 같은APK의 AVD 설치·첫실행·세로UI/기본탭·구매·자연생산을 화면으로 확인한다; Logcat은7-3필수아님",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "8-1",
+                          "Parent":  8,
+                          "DependsOn":  [
+                                            "7-3"
+                                        ],
+                          "Work":  "확정Android Studio AVD의 상세세로/안전영역·표시·스크롤/터치를 검증하고7-3기본플레이근거를재사용한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "8-2",
+                          "Parent":  8,
+                          "DependsOn":  [
+                                            "8-1"
+                                        ],
+                          "Work":  "확정AVD의 중단/복귀·초점·입력취소/새입력복귀를 검증하며필요한정밀항목만최소비Logcat근거를정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "8-3",
+                          "Parent":  8,
+                          "DependsOn":  [
+                                            "8-2"
+                                        ],
+                          "Work":  "사용자수정범위에따라기존테마Editor/정적근거와Warm대표APK표현을대조한다;테마별APK검사는제외",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "9-1",
+                          "Parent":  9,
+                          "DependsOn":  [
+                                            "8-3"
+                                        ],
+                          "Work":  "기존근거재사용과필요관측항목·최소비Logcat방법/짧은시나리오·판정범위를확정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "9-2",
+                          "Parent":  9,
+                          "DependsOn":  [
+                                            "9-1"
+                                        ],
+                          "Work":  "기존 같은소스 실행회귀·Editor/AVD 근거를 수집/대응한다. 중복 G1~G3 AVD 재실행은 철회한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "9-3",
+                          "Parent":  9,
+                          "DependsOn":  [
+                                            "9-2"
+                                        ],
+                          "Work":  "실제수집근거·정책/독립기대값·내부정확값/표시를대조해성장/누적일치와미확인을판정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "10-1",
+                          "Parent":  10,
+                          "DependsOn":  [
+                                            "9-3"
+                                        ],
+                          "Work":  "최종 변경영향·기존검증근거 재사용과 필요한 대표결함만 선정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "10-2",
+                          "Parent":  10,
+                          "DependsOn":  [
+                                            "10-1"
+                                        ],
+                          "Work":  "기본OFF 정상기준선·필요manifest/기존도구·안전정적검사와 사용자실험절차를 준비한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "10-3",
+                          "Parent":  10,
+                          "DependsOn":  [
+                                            "10-2"
+                                        ],
+                          "Work":  "필요한 실제결함의 컴파일·의도된실패·정확복원·선택사례성공을 사용자결과로 확인한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "10-4",
+                          "Parent":  10,
+                          "DependsOn":  [
+                                            "10-3"
+                                        ],
+                          "Work":  "최종원본/defaultOFF·필요전체회귀·검증APK/런타임설정 정합성을 대조한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "11-1",
+                          "Parent":  11,
+                          "DependsOn":  [
+                                            "10-4"
+                                        ],
+                          "Work":  "Phase3 두 완료 조건의 최종 근거를 판정한다",
+                          "Status":  "Complete"
+                      },
+                      {
+                          "Id":  "11-2",
+                          "Parent":  11,
+                          "DependsOn":  [
+                                            "11-1"
+                                        ],
+                          "Work":  "충족 시 Phase3/Roadmap02를 완료하고 Roadmap03에 인계한다",
+                          "Status":  "Complete"
+                      }
+                  ],
+    "acceptance":  [
+                       {
+                           "Id":  "A",
+                           "Condition":  "Android에서 기본 흐름을 플레이할 수 있다.",
+                           "Status":  "SatisfiedWithinPhase3Scope",
+                           "EvidenceSteps":  [
+                                                 "7-1",
+                                                 "7-2",
+                                                 "7-3",
+                                                 "8-1",
+                                                 "8-2",
+                                                 "8-3",
+                                                 "9-1",
+                                                 "9-2",
+                                                 "9-3",
+                                                 "10-3",
+                                                 "10-4",
+                                                 "11-1"
+                                             ],
+                           "VerdictStep":  "11-1",
+                           "VerdictScope":  "User-verified Android Studio AVD ordinary portrait APK,representative Warm and existing Editor/static exact-contract evidence",
+                           "RequiredGapCount":  0,
+                           "LimitationsRef":  "step11_1.limitations"
+                       },
+                       {
+                           "Id":  "B",
+                           "Condition":  "자원·구매 내역·생산 결과가 UI와 일치하며 필수 탭 반응을 확인했다.",
+                           "Status":  "SatisfiedWithinPhase3Scope",
+                           "EvidenceSteps":  [
+                                                 "3-1",
+                                                 "3-2",
+                                                 "3-3",
+                                                 "4-1",
+                                                 "4-2",
+                                                 "4-3",
+                                                 "4-4",
+                                                 "5-1",
+                                                 "5-2",
+                                                 "5-3",
+                                                 "5-4",
+                                                 "6-1",
+                                                 "6-2",
+                                                 "6-3",
+                                                 "8-1",
+                                                 "9-3",
+                                                 "10-3",
+                                                 "10-4",
+                                                 "11-1"
+                                             ],
+                           "VerdictStep":  "11-1",
+                           "VerdictScope":  "Actual basic UI/input plus same-source exact state/facts/query/authored UI tests and independent oracle;no native raw ledger or G1-G3 replay claim",
+                           "RequiredGapCount":  0,
+                           "LimitationsRef":  "step11_1.limitations"
+                       }
+                   ],
+    "phase2Baseline":  {
+                           "Complete":  true,
+                           "UserLatestWholePassed":  2117,
+                           "StaticPlannedCases":  2117,
+                           "SourceFiles":  321,
+                           "Assemblies":  8,
+                           "ProductSupportRevision":  2,
+                           "ConfigurationRevision":  1,
+                           "PolicyRevision":  47,
+                           "Themes":  "Warm/Cool v2 revision4",
+                           "ExistingKnownGuidFindings":  6
+                       },
+    "unresolved":  [
+                       {
+                           "Id":  "DeviceProfile",
+                           "Owner":  "2-1 AVD compatibility decisions;2-2 settings/checks;user7/8-1 runtime measurements",
+                           "Detail":  "Target confirmed as Android Studio emulator; local Medium_Phone_API_37.0 x86_64/1080x2400/density420 config captured in step1_2. Guest OS/API/Screen/safeArea and execution remain unmeasured. Physical device is not required by revised user scope.",
+                           "CurrentStatus":  "BasicRuntimeVerified_MeasurementLimitsRemain",
+                           "blocksScopedAcceptance":  false,
+                           "dispositionReference":  "step11_1.openItemDisposition.DeviceProfile"
+                       },
+                       {
+                           "Id":  "AndroidBuildProfile",
+                           "Owner":  "2-1 compatibility decision;2-2 settings/checks after decision",
+                           "Detail":  "Step2-2 applied portrait0,min25/target36,Android local ID and kept ARM64/IL2CPP; static inputs passed. AVD native translation runtime/install/start/render/input remain user7/8 evidence; no official emulator support claim.",
+                           "CurrentStatus":  "BuildInstallStartInputRenderVerifiedWithinAvdScope",
+                           "blocksScopedAcceptance":  false,
+                           "dispositionReference":  "step11_1.openItemDisposition.AndroidBuildProfile"
+                       },
+                       {
+                           "Id":  "KnownGuids",
+                           "Owner":  "2-3 static review complete; user6/7/8-3 native applicability and rendering",
+                           "Detail":  "Step2-3 classified all6 as obsolete serialized APV debug refs with current Core counterparts; no safe native/fileID repair justified. Keep open/strict exit1. User6 critical native errors hold7; actual runtime applicability remains unverified.",
+                           "CurrentStatus":  "Open_KnownGuidReferences_RetainedForHandoff",
+                           "blocksScopedAcceptance":  false,
+                           "dispositionReference":  "step11_1.openItemDisposition.KnownGuids"
+                       }
+                   ],
+    "step1_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "선행 Phase2 증거·원본/환경 기준선을 정리했다."
+                },
+    "step1_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "Unity6000.3.5f2·기본Android지원·Android Studio AVD·세로 고정·일반APK 기준을 사용자 답변으로 확정했다."
+                },
+    "step1_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "Phase3 회귀 등록/집계·호스트 검증과 오류 fixture를 준비했다."
+                },
+    "step2_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "Android 설정·SDK/ABI/입력 호환 결정을 비Scene 범위에서 조사했다."
+                },
+    "step2_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "확정 Android 설정과 재사용 준비 검사기·정상/오류 호스트 검증을 반영했다."
+                },
+    "step2_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "URP/Core17.3의 구 APV debug 직렬화 참조로 분류했다. GUID6건은 open/strict1로 남겼다.",
+                    "classification":  {
+                                           "CurrentConsumer":  "ProbeReferenceVolume.Debug.TryCreateDebugRenderData obtains GraphicsSettings.TryGetRenderPipelineSettings\u003cProbeVolumeDebugResources\u003e; texture consumer uses numbersDisplayTex",
+                                           "CurrentOwner":  "Core ProbeVolumeDebugResources IRenderPipelineResources with ResourcePath attributes",
+                                           "NativeLimit":  "GUID presence and C# declared type do not prove native import/fileID/subasset compatibility, dependency collection or selected pipeline/Scene behavior",
+                                           "Legacy":  "Public fields in Serializable/ReloadGroup ProbeVolumeResources and container field are marked Obsolete in URP Runtime/Deprecated.cs; still serialized, not certified harmless",
+                                           "Renderer2D":  "Create constructs Renderer2D; Editor reload path uses ResourceReloader. No direct old-container consumer identified in current typed package/product call paths",
+                                           "ReloadCaveat":  "ResourceReloader reflects inherited fields/ReloadGroup, but six legacy fields have no Reload attributes mapping them to current Core paths. Do not promise auto-reimport repair"
+                                       },
+                    "references":  [
+                                       {
+                                           "Field":  "probeVolumeDebugShader",
+                                           "DeclaredType":  "Shader",
+                                           "OldGuid":  "e5c6678ed2aaa91408dd3df699057aae",
+                                           "OldFileId":  "4800000",
+                                           "SerializedType":  "3",
+                                           "CurrentCoreResource":  "Runtime/Debug/ProbeVolumeDebug.shader",
+                                           "CurrentCoreGuid":  "3b21275fd12d65f49babb5286f040f2d",
+                                           "CurrentResourceField":  "probeVolumeDebugShader",
+                                           "NativeFileId":  "Unverified",
+                                           "Status":  "open"
+                                       },
+                                       {
+                                           "Field":  "probeVolumeFragmentationDebugShader",
+                                           "DeclaredType":  "Shader",
+                                           "OldGuid":  "03cfc4915c15d504a9ed85ecc404e607",
+                                           "OldFileId":  "4800000",
+                                           "SerializedType":  "3",
+                                           "CurrentCoreResource":  "Runtime/Debug/ProbeVolumeFragmentationDebug.shader",
+                                           "CurrentCoreGuid":  "3a80877c579b9144ebdcc6d923bca303",
+                                           "CurrentResourceField":  "probeVolumeFragmentationDebugShader",
+                                           "NativeFileId":  "Unverified",
+                                           "Status":  "open"
+                                       },
+                                       {
+                                           "Field":  "probeVolumeOffsetDebugShader",
+                                           "DeclaredType":  "Shader",
+                                           "OldGuid":  "53a11f4ebaebf4049b3638ef78dc9664",
+                                           "OldFileId":  "4800000",
+                                           "SerializedType":  "3",
+                                           "CurrentCoreResource":  "Runtime/Debug/ProbeVolumeOffsetDebug.shader",
+                                           "CurrentCoreGuid":  "db8bd7436dc2c5f4c92655307d198381",
+                                           "CurrentResourceField":  "probeVolumeOffsetDebugShader",
+                                           "NativeFileId":  "Unverified",
+                                           "Status":  "open"
+                                       },
+                                       {
+                                           "Field":  "probeVolumeSamplingDebugShader",
+                                           "DeclaredType":  "Shader",
+                                           "OldGuid":  "8f96cd657dc40064aa21efcc7e50a2e7",
+                                           "OldFileId":  "4800000",
+                                           "SerializedType":  "3",
+                                           "CurrentCoreResource":  "Runtime/Debug/ProbeVolumeSamplingDebug.shader",
+                                           "CurrentCoreGuid":  "bf54e6528c79a224e96346799064c393",
+                                           "CurrentResourceField":  "probeVolumeSamplingDebugShader",
+                                           "NativeFileId":  "Unverified",
+                                           "Status":  "open"
+                                       },
+                                       {
+                                           "Field":  "probeSamplingDebugMesh",
+                                           "DeclaredType":  "Mesh",
+                                           "OldGuid":  "57d7c4c16e2765b47a4d2069b311bffe",
+                                           "OldFileId":  "-3555484719484374845",
+                                           "SerializedType":  "3",
+                                           "CurrentCoreResource":  "Runtime/Debug/ProbeSamplingDebugMesh.fbx",
+                                           "CurrentCoreGuid":  "20be25aac4e22ee49a7db76fb3df6de2",
+                                           "CurrentResourceField":  "probeSamplingDebugMesh",
+                                           "NativeFileId":  "Unverified",
+                                           "Status":  "open"
+                                       },
+                                       {
+                                           "Field":  "probeSamplingDebugTexture",
+                                           "DeclaredType":  "Texture2D",
+                                           "OldGuid":  "24ec0e140fb444a44ab96ee80844e18e",
+                                           "OldFileId":  "2800000",
+                                           "SerializedType":  "3",
+                                           "CurrentCoreResource":  "Runtime/Debug/ProbeVolumeNumbersDisplayTex.png",
+                                           "CurrentCoreGuid":  "73fe53b428c5b3440b7e87ee830b608a",
+                                           "CurrentResourceField":  "numbersDisplayTex",
+                                           "NativeFileId":  "Unverified",
+                                           "Status":  "open"
+                                       }
+                                   ],
+                    "disposition":  "KnownFindings.json six entries remain open. Do not delete/remap legacy references without native evidence. Actual representative Warm/rendering and user scope supersede historical per-theme APK requests;see step11_1.limitations."
+                },
+    "step3_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "사전 제작 UI의 구매 수량 표시와 실제 조회/정확 허용 판정 회귀를 보완했다."
+                },
+    "step3_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "안전 영역의 물리Y 반전·panel/부모 좌표 적용 및 회귀를 보완했다."
+                },
+    "step3_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-05",
+                    "result":  "사전 제작 배치/지원 경계·입력 차단과 작성 UXML 기하 회귀를 준비했다."
+                },
+    "step4_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-06",
+                    "result":  "기존 포인터 입력/캡처·취소·다중 버튼 공급 계약을 조사했다."
+                },
+    "step4_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-06",
+                    "result":  "보조 Up의 캡처 유지/Cancel 보조 기록 해제와 포인터 회귀를 보완했다."
+                },
+    "step4_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-06",
+                    "result":  "Host 중단/복귀·중복 수명 호출의 통합 회귀를 준비했다."
+                },
+    "step4_4":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-06",
+                    "result":  "Host 재연결/재활성·입력/표현 lease 회귀를 준비했다."
+                },
+    "step5_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-06",
+                    "result":  "가격·공유 생산·기록의 독립 정확 기대값과 고정 시계 기준을 준비했다."
+                },
+    "step5_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-06",
+                    "result":  "기본OFF·읽기 전용·유한 관측 계약을 결정했다."
+                },
+    "step5_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-06",
+                    "result":  "상태/기록/시간 일관 관측과 유한 JSON 조각 formatter 및 회귀를 구현했다."
+                },
+    "step5_4":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-06",
+                    "result":  "기본OFF profile·Host 관측 연결·1초당 최대1회/600시도·중단/해제 회귀를 구현했다."
+                },
+    "step6_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-07",
+                    "result":  "사용자가 Unity Script Compilation 성공 및 예상 밖 Error/Warning 없음을 확인했다."
+                },
+    "step6_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-07",
+                    "result":  "파일 교체1/작성 배치2/포인터2의 실제 실패를 수정했다. 이후 사용자 컴파일/전체2235개 성공·예상 밖 진단 없음."
+                },
+    "step6_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-08",
+                    "result":  "사용자가 Editor 표시/탭/취소/스크롤/구매·생산·Warm 효과·360x480·Host 재활성 정상 및 Play 진단 없음을 확인했다."
+                },
+    "step7_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-08",
+                    "result":  "일반APK의 비Scene 빌드 입력/설정·관측ON 수집 준비를 마쳤다."
+                },
+    "step7_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-08",
+                    "result":  "사용자가 일반APK 빌드 성공·예상 밖 진단 없음을 확인했다. APK 지문과 빌드 입력 차이를 연결했다."
+                },
+    "step7_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-09",
+                    "result":  "사용자가 같은APK의 AVD 설치/시작·세로·탭1·10자원 구매/보유1/다음12·자동생산 정상 확인."
+                },
+    "step8_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-09",
+                    "result":  "사용자가 T1~T6 상세 화면/정보·스크롤0/탭·취소/멀티터치/구매 입력 정상 확인."
+                },
+    "step8_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-09",
+                    "result":  "사용자가 L1~L5 중단·복귀/화면 꺼짐·입력/생산 정상 확인. 정확 시간·잔액/콜백 trace는 미보고."
+                },
+    "step8_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-09",
+                    "result":  "Warm 이미지/장식·탭/구매 효과·종료/재사용·복귀 후 유한 꼬리·세로 고정을 확인. Cool/Off APK는 사용자 제외 범위."
+                },
+    "step9_1":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-09",
+                    "result":  "정확 계산/기록·표시 검증의 기존 근거와 비Logcat 재사용 방법을 정리했다."
+                },
+    "step9_2":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-09",
+                    "result":  "사용자 지시에 따라 기존 Editor/Unit/대표APK 근거를 재사용했다. G1~G3 중복AVD 실행은 요구/실행하지 않았다."
+                },
+    "step9_3":  {
+                    "status":  "Complete",
+                    "date":  "2026-12-09",
+                    "result":  "독립 유리수 기준과 같은 원본의 상태/사실/시간/조회·작성UI 회귀를 대조했다. native 원시 원장 측정은 아님.",
+                    "independentOracle":  {
+                                              "prices":  [
+                                                             [
+                                                                 "10/1",
+                                                                 "12/1",
+                                                                 "72/5",
+                                                                 "432/25",
+                                                                 "2592/125"
+                                                             ],
+                                                             [
+                                                                 "100/1",
+                                                                 "120/1",
+                                                                 "144/1",
+                                                                 "864/5",
+                                                                 "5184/25"
+                                                             ],
+                                                             [
+                                                                 "1000/1",
+                                                                 "1200/1",
+                                                                 "1440/1",
+                                                                 "1728/1",
+                                                                 "10368/5"
+                                                             ]
+                                                         ],
+                                              "repeatedMixed":  {
+                                                                    "taps":  "150/1",
+                                                                    "spent":  "122/1",
+                                                                    "producedAt2s":  "14/1",
+                                                                    "balanceAt2s":  "42/1",
+                                                                    "owned":  [
+                                                                                  2,
+                                                                                  1,
+                                                                                  0
+                                                                              ],
+                                                                    "completedUnitCycles":  [
+                                                                                                4,
+                                                                                                1,
+                                                                                                0
+                                                                                            ]
+                                                                },
+                                              "midCycle":  {
+                                                               "taps":  "30/1",
+                                                               "spent":  "22/1",
+                                                               "progressAtSecondPurchase":  "2/5",
+                                                               "remainingToSharedCompletion":  "3/5",
+                                                               "produced":  "2/1",
+                                                               "balance":  "10/1",
+                                                               "owned":  2
+                                                           },
+                                              "halfSecond":  {
+                                                                 "purchaseTimes":  [
+                                                                                       "5/1",
+                                                                                       "77/2",
+                                                                                       "329/2"
+                                                                                   ],
+                                                                 "firstProductionTime":  "6/1",
+                                                                 "taps":  "329/1",
+                                                                 "produced":  "789/1",
+                                                                 "spent":  "1110/1",
+                                                                 "totalAcquired":  "1118/1",
+                                                                 "balance":  "8/1",
+                                                                 "at164sBeforeThirdPurchase":  "997/1",
+                                                                 "owned":  [
+                                                                               "1",
+                                                                               "1",
+                                                                               "1"
+                                                                           ]
+                                                             },
+                                              "staggered":  {
+                                                                "tapAcquired":  "63/1",
+                                                                "spent":  "28842/25",
+                                                                "produced":  "1204/1",
+                                                                "balance":  "2833/25",
+                                                                "uiBalance":  "113",
+                                                                "uiBeforeLastCompletion":  "109",
+                                                                "completedUnitCycles":  [
+                                                                                            1204,
+                                                                                            0,
+                                                                                            0
+                                                                                        ]
+                                                            },
+                                              "fractional":  {
+                                                                 "produced":  "18/5",
+                                                                 "remainder":  "1/4",
+                                                                 "completedUnitCycles":  9
+                                                             },
+                                              "split":  {
+                                                            "wholeDuration":  "17/5",
+                                                            "parts":  [
+                                                                          "2/5",
+                                                                          "3/1"
+                                                                      ],
+                                                            "produced":  "3/1",
+                                                            "remainder":  "2/5"
+                                                        },
+                                              "rateAtOwned4_1_1":  29
+                                          }
+                },
+    "step10_1":  {
+                     "status":  "Complete",
+                     "date":  "2026-12-09",
+                     "result":  "기존 Phase2 실제8종 검출 근거를 재사용하고 추가 결함2종을 선정했다.",
+                     "selectedMutations":  [
+                                               {
+                                                   "id":  "P3SafeAreaYOrigin",
+                                                   "path":  "Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs",
+                                                   "sourceSha256":  "8a10c13e5a2673f2b99d93a03b8aff6481cc7ac3c5a3cb37610ff34a0b7da072",
+                                                   "test":  "MorakMorak.Tests.EditMode.PlayerSafeAreaTests.HostFrame_FlipsPhysicalYThenProjectsOnceAndAppliesParentCoordinates",
+                                                   "testFile":  "Assets/MorakMorak/Tests/EditMode/PlayerSafeAreaTests.cs",
+                                                   "testSha256":  "8e243d51fd749e42567b6d16a10f2d2282d4890c7888529ad7138d93b3a5ffed",
+                                                   "expected":  "Valid fixture reaches first projected-input assertion:expected(40,180),mutant(40,120);normal local safe rect(5,35,320,525)"
+                                               },
+                                               {
+                                                   "id":  "P3ObservationCadenceBypass",
+                                                   "path":  "Assets/MorakMorak/Runtime/Presentation/PlayerObservationSession.cs",
+                                                   "sourceSha256":  "959bbf3b1e707b12b77eb3cdf298a66198bd8d339e1b378cfee998c3047aa501",
+                                                   "test":  "MorakMorak.Tests.EditMode.PlayerObservationSessionTests.FixedClock_EmitsAtMostOncePerSecondAndNeverCatchesUp",
+                                                   "testFile":  "Assets/MorakMorak/Tests/EditMode/PlayerObservationSessionTests.cs",
+                                                   "testSha256":  "26dcd7043c2fff1f4a105374203aae9039c93e3c6c2eab94d1cdb4d2e43269e2",
+                                                   "expected":  "After first Advance and the two suppressed calls,normal Attempts1;mutant Attempts3. Setup remains valid,not exception/compile/setup failure."
+                                               }
+                                           ],
+                     "manifest":  "Tools/Validation/Roadmap02Phase03Mutations.json",
+                     "pinScope":  "Selection-time test pins;final pins after the asymmetric fixture adjustment are step10_2.selectedPins."
+                 },
+    "step10_2":  {
+                     "status":  "Complete",
+                     "date":  "2026-12-09",
+                     "result":  "관측OFF 복원·비대칭 SafeArea fixture·Phase3 결함 manifest/기존GUI 연결을 준비했다.",
+                     "fixture":  {
+                                     "method":  "PlayerSafeAreaTests.HostFrame_FlipsPhysicalYThenProjectsOnceAndAppliesParentCoordinates",
+                                     "asymmetricSafeRect":  [
+                                                                40,
+                                                                120,
+                                                                1280,
+                                                                2100
+                                                            ],
+                                     "screen":  [
+                                                    1440,
+                                                    2400
+                                                ],
+                                     "expectedProjectedInputs":  [
+                                                                     [
+                                                                         40,
+                                                                         180
+                                                                     ],
+                                                                     [
+                                                                         1320,
+                                                                         2280
+                                                                     ]
+                                                                 ],
+                                     "expectedParentLocalRect":  [
+                                                                     5,
+                                                                     35,
+                                                                     320,
+                                                                     525
+                                                                 ],
+                                     "oldSymmetricGapRemoved":  true,
+                                     "assertionsForStateClockAndAuthoredTreeRetained":  true,
+                                     "newNUnitMethodAdded":  false,
+                                     "actualNormalExecutionConfirmed":  false,
+                                     "actualNormalExecutionRequiredAt":  "10-3 before mutation"
+                                 },
+                     "selectedPins":  [
+                                          {
+                                              "Id":  "P3SafeAreaYOrigin",
+                                              "RuntimePath":  "Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs",
+                                              "RuntimeSha256":  "8a10c13e5a2673f2b99d93a03b8aff6481cc7ac3c5a3cb37610ff34a0b7da072",
+                                              "TestFile":  "Assets/MorakMorak/Tests/EditMode/PlayerSafeAreaTests.cs",
+                                              "TestSha256":  "6d7e4ca31205b806f41194af10438dea6b5baa00db914bdb18662e6d3eed9c87"
+                                          },
+                                          {
+                                              "Id":  "P3ObservationCadenceBypass",
+                                              "RuntimePath":  "Assets/MorakMorak/Runtime/Presentation/PlayerObservationSession.cs",
+                                              "RuntimeSha256":  "959bbf3b1e707b12b77eb3cdf298a66198bd8d339e1b378cfee998c3047aa501",
+                                              "TestFile":  "Assets/MorakMorak/Tests/EditMode/PlayerObservationSessionTests.cs",
+                                              "TestSha256":  "26dcd7043c2fff1f4a105374203aae9039c93e3c6c2eab94d1cdb4d2e43269e2"
+                                          }
+                                      ],
+                     "fixtureStage":  "Preparation-time fixture fields;final post-restore normal execution evidence is step10_3.userResults."
+                 },
+    "step10_3":  {
+                     "status":  "Complete",
+                     "date":  "2026-12-09",
+                     "result":  "사용자가 P3 결함2종의 예상 단언 실패와 원본 복원 후 전체2235개 성공·예상 밖 진단 없음을 확인했다.",
+                     "userResults":  {
+                                         "received":  true,
+                                         "source":  "Direct user result and follow-up diagnostic confirmation",
+                                         "normalCompilationSucceeded":  null,
+                                         "normalCompilationNote":  "Separate pre-mutation normal compile/run report was not supplied;actual mutant assertion execution and post-restore whole2235 success provide effective compilation and valid fixture evidence.",
+                                         "normalUnexpectedErrors":  0,
+                                         "normalUnexpectedWarnings":  0,
+                                         "diagnosticsAnswer":  "예상 밖 Error·Warning 없음",
+                                         "normalSafeAreaPassed":  null,
+                                         "normalCadencePassed":  null,
+                                         "preMutationNormalSelectedResultsSeparatelyReported":  false,
+                                         "P3SafeAreaYOrigin":  {
+                                                                   "mutantCompilationSucceeded":  null,
+                                                                   "mutantExecutionReachedExpectedAssertion":  true,
+                                                                   "compileEvidence":  "NUnit reached the specified test-body assertion;no compile/setup/NRE failure",
+                                                                   "expectedAssertionFailureObserved":  true,
+                                                                   "actualFailureText":  "HostFrame_FlipsPhysicalYThenProjectsOnceAndAppliesParentCoordinates (0.128s)\nExpected: (40.00, 180.00)\nBut was: (40.00, 120.00)\nat MorakMorak.Tests.EditMode.PlayerSafeAreaTests.HostFrame_FlipsPhysicalYThenProjectsOnceAndAppliesParentCoordinates ()\nin Assets/MorakMorak/Tests/EditMode/PlayerSafeAreaTests.cs:151",
+                                                                   "durationSeconds":  0.128,
+                                                                   "expected":  [
+                                                                                    40,
+                                                                                    180
+                                                                                ],
+                                                                   "actual":  [
+                                                                                  40,
+                                                                                  120
+                                                                              ],
+                                                                   "restoredCompilationSucceeded":  null,
+                                                                   "restoredTestPassed":  true,
+                                                                   "restoredPassBasis":  "User reported all2235 tests passed after original restoration;same-source inventory includes this method",
+                                                                   "immediatePerMutationRestoredSelectedRunSeparatelyReported":  false
+                                                               },
+                                         "P3ObservationCadenceBypass":  {
+                                                                            "mutantCompilationSucceeded":  null,
+                                                                            "mutantExecutionReachedExpectedAssertion":  true,
+                                                                            "compileEvidence":  "NUnit reached the specified test-body assertion;no compile/setup/NRE failure",
+                                                                            "expectedAssertionFailureObserved":  true,
+                                                                            "actualFailureText":  "FixedClock_EmitsAtMostOncePerSecondAndNeverCatchesUp (0.018s)\nExpected: 1\nBut was: 3\nat MorakMorak.Tests.EditMode.PlayerObservationSessionTests.FixedClock_EmitsAtMostOncePerSecondAndNeverCatchesUp ()\nin Assets/MorakMorak/Tests/EditMode/PlayerObservationSessionTests.cs:60",
+                                                                            "durationSeconds":  0.018,
+                                                                            "expected":  1,
+                                                                            "actual":  3,
+                                                                            "restoredCompilationSucceeded":  null,
+                                                                            "restoredTestPassed":  true,
+                                                                            "restoredPassBasis":  "User reported all2235 tests passed after original restoration;same-source inventory includes this method",
+                                                                            "immediatePerMutationRestoredSelectedRunSeparatelyReported":  false
+                                                                        },
+                                         "postRestoreWhole":  {
+                                                                  "raw":  "원본 복원 후 전체 2235개 테스트 실행 및 성공함.",
+                                                                  "actualAttempted":  2235,
+                                                                  "actualPassed":  2235,
+                                                                  "actualFailed":  0,
+                                                                  "failureCountBasis":  "All2235 reported successful",
+                                                                  "actualDiscovered":  null,
+                                                                  "actualSkipped":  null,
+                                                                  "xmlProvided":  false,
+                                                                  "individualXmlIdsVerified":  false,
+                                                                  "sourceCanonicalSha256":  "1512c596c121212d91dd171d14fb1d4c3acd243a9dddb95fa1298abe67a99035",
+                                                                  "profileSha256":  "d6bf7711eabe5880f29216273ba636058315a0af04202225d0f27e275d5592be",
+                                                                  "sameSourceFilesMatched":  344,
+                                                                  "normalSelectedCasesCoveredByRestoredWholeRun":  true,
+                                                                  "mayReuseAt10_4IfIdentityUnchanged":  true
+                                                              }
+                                     }
+                 },
+    "step10_4":  {
+                     "status":  "Complete",
+                     "date":  "2026-12-09",
+                     "result":  "최종 원본/관측OFF·전체회귀·strict24종·검증APK 차이를 대조했다. 기존경고를 오검출하던 도구를 수정했다.",
+                     "wholeRegression":  {
+                                             "source":  "step10_3.userResults.postRestoreWhole",
+                                             "actualAttempted":  2235,
+                                             "actualPassed":  2235,
+                                             "actualFailed":  0,
+                                             "unexpectedErrors":  0,
+                                             "unexpectedWarnings":  0,
+                                             "sameCurrentSourceFiles":  344,
+                                             "sameSourceCanonicalSha256":  "1512c596c121212d91dd171d14fb1d4c3acd243a9dddb95fa1298abe67a99035",
+                                             "sameDefaultOffSha256":  "d6bf7711eabe5880f29216273ba636058315a0af04202225d0f27e275d5592be",
+                                             "actualDiscovered":  null,
+                                             "actualSkipped":  null,
+                                             "individualXmlIdsVerified":  false,
+                                             "xmlProvided":  false,
+                                             "newNUnitRunByAI":  false,
+                                             "additionalUserRunRequired":  false
+                                         },
+                     "toolRepair":  {
+                                        "path":  "Tools/Validation/Test-PresentationTools.ps1",
+                                        "initialNewFindings":  5,
+                                        "cause":  "Five legacy presentation metadata fixtures required zero warnings despite the existing four CS0618 diagnostics;probe hadErrors0,MutationAppliedInMemory=true,NUnitExecuted=false",
+                                        "beforeSha256":  "3c668d3a6d2d60a7213c8ae2c435809f7ca7e4e0c6c26956e325b229afd5392b",
+                                        "afterSha256":  "5d669fcc9884add3d3ac058e52a2b0cd7d4e1d4e7452b89ec5422ce08e00805c",
+                                        "change":  "Require error-free normal type baseline,compare sorted warning diagnostics exactly,retain errors/warnings/baseline diagnostics in results;no blanket suppression",
+                                        "gameOrTestSourcesChanged":  false,
+                                        "newUserWholeRunRequired":  false
+                                    },
+                     "artifactReconciliation":  {
+                                                    "verifiedApk":  "Builds/Android/Roadmap2-Phase3-Step7-2/MorakMorak.apk",
+                                                    "apkSha256":  "6b7d3ff486a59410c02e2f57bab92e0d5b560915b87975655ceb159c5144065a",
+                                                    "bytes":  38441625,
+                                                    "apkHashMatches7_2":  true,
+                                                    "runtimeSourceAssemblyFilesMatched":  226,
+                                                    "gameplayRuntimeCSharpChanged":  false,
+                                                    "policyAuthoredUiThemeInputAssetChanged":  false,
+                                                    "testOnlyDelta":  "PlayerSafeAreaTests.cs asymmetric fixture;Editor-only UNITY_INCLUDE_TESTS assembly,not ordinary Android player runtime",
+                                                    "toolOnlyDelta":  "Pinned mutation manifests/host validation tools outside Assets,not Android runtime",
+                                                    "diagnosticProfileDelta":  {
+                                                                                   "sourceBuildInputEnabled":  true,
+                                                                                   "currentSourceEnabled":  false,
+                                                                                   "trueSha256":  "c23dff7857a98717f2d74e48994d7053e6561ee79462938ec5d57013ce8947c8",
+                                                                                   "falseSha256":  "d6bf7711eabe5880f29216273ba636058315a0af04202225d0f27e275d5592be",
+                                                                                   "binaryProfileDirectlyExtracted":  false,
+                                                                                   "currentOffProfileNativeExecutionVerified":  false,
+                                                                                   "basis":  "Input profile changes only diagnostic collection/output;Host AdvanceObservation exits before lease/clock/collection,Session disabled ports are zero;user restored whole2235 covers defaultOFF and read/format no game root/clock writes"
+                                                                               },
+                                                    "settings":  {
+                                                                     "currentSha256":  "c0f9b2c2f0a448796acc15ca1106eec1c84ba3f3a7f62911c07785246213e777",
+                                                                     "matchesPrepared7_1":  true,
+                                                                     "matchesEarlier8_1":  true,
+                                                                     "recordedPostBuildSha256":  "0a81852c54a9618dd7177bee1eac1bc3df4644fa5baed60fc840d6fb9b29cff4",
+                                                                     "knownPostBuildDifference":  "One existing InputSystem_Actions preloaded reference vs empty prepared list;already recorded at7-2/8-1,not a new final edit;action JSON/meta unchanged",
+                                                                     "whoRestoredOrNativeFileIdBindingNotInferred":  true
+                                                                 },
+                                                    "decision":  "Existing actual7-8 Android gameplay/input/display/lifecycle evidence remains applicable within user-adjusted Phase3 scope;no changed gameplay/native path or new API. Rebuild and repeated AVD checks not required for this diagnostic-only restoration.",
+                                                    "requiredNewBuild":  false,
+                                                    "requiredNewAvdChecks":  false,
+                                                    "wholeBinaryIdentityClaimed":  false,
+                                                    "currentOffApkBuiltOrTested":  false,
+                                                    "sceneOrBuildSceneListInspected":  false,
+                                                    "apkSerializedResourcesOrScenesExtracted":  false,
+                                                    "newNativeConsoleOrLogcatResultsClaimed":  false
+                                                },
+                     "strictValidation":  {
+                                              "fullAggregateExecuted":  true,
+                                              "checkCount":  24,
+                                              "status":  "KnownFindingsOnly",
+                                              "exitCode":  1,
+                                              "newFindingCount":  0,
+                                              "knownFindingCount":  6,
+                                              "knownIds":  [
+                                                               "legacy-renderer-guid-e5c6678ed2aaa91408dd3df699057aae",
+                                                               "legacy-renderer-guid-03cfc4915c15d504a9ed85ecc404e607",
+                                                               "legacy-renderer-guid-53a11f4ebaebf4049b3638ef78dc9664",
+                                                               "legacy-renderer-guid-8f96cd657dc40064aa21efcc7e50a2e7",
+                                                               "legacy-renderer-guid-57d7c4c16e2765b47a4d2069b311bffe",
+                                                               "legacy-renderer-guid-24ec0e140fb444a44ab96ee80844e18e"
+                                                           ],
+                                              "registeredButNotObserved":  [
+
+                                                                           ],
+                                              "metadataWarnings":  [
+                                                                       "C:\\Unity Project\\Unity_Clicker_MorakMorak\\Assets\\MorakMorak\\Tests\\EditMode\\PlayerSafeAreaTests.cs(136,17): warning CS0618: \u0027VisualElement.transform\u0027 is obsolete: \u0027When writing the value, use VisualElement.style.translate, VisualElement.style.rotate or VisualElement.style.scale instead. When reading the value, use VisualElement.resolvedStyle.translate, scale and rotate\u0027",
+                                                                       "C:\\Unity Project\\Unity_Clicker_MorakMorak\\Assets\\MorakMorak\\Tests\\EditMode\\PlayerSafeAreaTests.cs(136,17): warning CS0618: \u0027ITransform.position\u0027 is obsolete: \u0027When reading the value, use VisualElement.resolvedStyle.translate. When writing the value, use VisualElement.style.translate instead.\u0027",
+                                                                       "C:\\Unity Project\\Unity_Clicker_MorakMorak\\Assets\\MorakMorak\\Tests\\EditMode\\PlayerSafeAreaTests.cs(137,17): warning CS0618: \u0027VisualElement.transform\u0027 is obsolete: \u0027When writing the value, use VisualElement.style.translate, VisualElement.style.rotate or VisualElement.style.scale instead. When reading the value, use VisualElement.resolvedStyle.translate, scale and rotate\u0027",
+                                                                       "C:\\Unity Project\\Unity_Clicker_MorakMorak\\Assets\\MorakMorak\\Tests\\EditMode\\PlayerSafeAreaTests.cs(137,17): warning CS0618: \u0027ITransform.scale\u0027 is obsolete: \u0027When reading the value, use VisualElement.resolvedStyle.scale. When writing the value, use VisualElement.style.scale instead.\u0027"
+                                                                   ],
+                                              "metadataTypeErrors":  0,
+                                              "plannedCases":  2235,
+                                              "plannedMethods":  865,
+                                              "phase3PlannedCases":  118,
+                                              "summaries":  [
+                                                                {
+                                                                    "Check":  "StaticProject",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "ProjectBaseline",
+                                                                    "ExitCode":  1,
+                                                                    "Errors":  6,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "RuleDocuments",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "Architecture",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "NumericPolicy",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "TimePolicy",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "IdentifierPolicy",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "FeatureGraph",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "FeatureGraphTools",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "FeatureConfiguration",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "PrototypePolicy",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "PrototypePolicyTools",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "PrototypeGame",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "PresentationPackage",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "PresentationTools",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "PlayerThemeMedia",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "ThemeSchemaV2Design",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "Phase02Contracts",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "Roadmap02InventoryTools",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "AndroidPreparation",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "AndroidPreparationTools",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "FeaturePreparationTools",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                },
+                                                                {
+                                                                    "Check":  "CSharpAnalysis",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  4
+                                                                },
+                                                                {
+                                                                    "Check":  "ValidationTools",
+                                                                    "ExitCode":  0,
+                                                                    "Errors":  0,
+                                                                    "Warnings":  null
+                                                                }
+                                                            ],
+                                              "NUnitExecuted":  false,
+                                              "knownFindingsRegistryChanged":  false
+                                          }
+                 },
+    "step11_1":  {
+                     "status":  "Complete",
+                     "date":  "2026-12-09",
+                     "result":  "A/B를 합의된 Phase3 범위 내 충족으로 판정했다. 필수 근거 누락/현재 차단 문제0.",
+                     "identity":  {
+                                      "SourcesMatched":  344,
+                                      "SourceCanonicalSha256":  "1512c596c121212d91dd171d14fb1d4c3acd243a9dddb95fa1298abe67a99035",
+                                      "SourceChanges":  0,
+                                      "NonSceneAssetBaseline":  862,
+                                      "AllowedDifferencesFromBuild":  [
+                                                                          "Assets/MorakMorak/Resources/Diagnostics/PlayerObservation.json",
+                                                                          "Assets/MorakMorak/Tests/EditMode/PlayerSafeAreaTests.cs"
+                                                                      ],
+                                      "ProfileSha256":  "d6bf7711eabe5880f29216273ba636058315a0af04202225d0f27e275d5592be",
+                                      "ProfileEnabled":  false,
+                                      "ApkSha256":  "6b7d3ff486a59410c02e2f57bab92e0d5b560915b87975655ceb159c5144065a",
+                                      "SettingsSha256":  "c0f9b2c2f0a448796acc15ca1106eec1c84ba3f3a7f62911c07785246213e777",
+                                      "PresentationToolSha256":  "5d669fcc9884add3d3ac058e52a2b0cd7d4e1d4e7452b89ec5422ce08e00805c",
+                                      "Mode":  "None",
+                                      "Backup":  false,
+                                      "KnownGuidOpen":  6,
+                                      "ActualWholeUserPass":  2235,
+                                      "NewTestRun":  false,
+                                      "NewBuildOrAvdRun":  false,
+                                      "SceneInspected":  false
+                                  },
+                     "verdicts":  [
+                                      {
+                                          "Id":  "A",
+                                          "Condition":  "Android에서 기본 흐름을 플레이할 수 있다.",
+                                          "Status":  "SatisfiedWithinPhase3Scope",
+                                          "scope":  "User-verified Android Studio AVD ordinary portrait APK,representative Warm and existing Editor/static exact-contract evidence",
+                                          "evidence":  [
+                                                           "A1",
+                                                           "A2",
+                                                           "A3",
+                                                           "AB4"
+                                                       ],
+                                          "requiredGaps":  0
+                                      },
+                                      {
+                                          "Id":  "B",
+                                          "Condition":  "자원·구매 내역·생산 결과가 UI와 일치하며 필수 탭 반응을 확인했다.",
+                                          "Status":  "SatisfiedWithinPhase3Scope",
+                                          "scope":  "Actual basic UI/input plus same-source exact state/facts/query/authored UI tests and independent oracle;no native raw ledger or G1-G3 replay claim",
+                                          "evidence":  [
+                                                           "B1",
+                                                           "B2",
+                                                           "B3",
+                                                           "AB4"
+                                                       ],
+                                          "requiredGaps":  0
+                                      }
+                                  ],
+                     "limitations":  [
+                                         {
+                                             "id":  "KnownReferences",
+                                             "fact":  "Six renderer GUID references remain open;strict KnownFindingsOnly exit1,new0. Four existing CS0618 static warnings retained.",
+                                             "disposition":  "No observed mandatory blocker in user-verified game/render path;not declared fixed or harmless for every native import/fileID. Preserve registry ownership for handoff."
+                                         },
+                                         {
+                                             "id":  "DeviceScope",
+                                             "fact":  "Actual Android Studio AVD ordinary portrait APK and representative Warm checks;exact guest OS/API/physical pixels/density/cutout/safeArea details were not reported as runtime measurements.",
+                                             "disposition":  "Satisfied only within verified AVD scope;physical devices/other APIs/all sizes/performance not certified or required now."
+                                         },
+                                         {
+                                             "id":  "PrecisionAndGestures",
+                                             "fact":  "No native raw ledger/revision/generation/exact active duration/callback trace;Ctrl-two-touch does not establish independent finger release order.",
+                                             "disposition":  "Exact common contracts use existing tests/independent oracle;actual qualitative input/lifecycle reports remain distinct. Missing values remain null,not0."
+                                         },
+                                         {
+                                             "id":  "ThemeAndFeedback",
+                                             "fact":  "Cool/Off Android not executed and removed from required scope;Warm resumed effect tail ends,immediate native/audio cancellation and exact click-position projection not measured.",
+                                             "disposition":  "Reuse actual Warm plus Editor/theme/static evidence under explicit user scope;no claim of all theme APK or immediate native cleanup verification."
+                                         },
+                                         {
+                                             "id":  "ArtifactAndScene",
+                                             "fact":  "Verified APK build inputs enabled observation;current source defaultOFF,no newOFF APK build or native execution. APK serialized profile/Scene contents and current buildScene lists not inspected;historical preload-reference difference preserved.",
+                                             "disposition":  "Reuse10-4 diagnostic-only/no game runtime change classification;no whole-binary identity claim or new Scene/build/device action required."
+                                         },
+                                         {
+                                             "id":  "TestReportDetail",
+                                             "fact":  "Actual restored2235 all passed and no unexpected diagnostics by user report;discovered/skipped/XML and per-ID XML/immediate per-mutation restore sequence not separately supplied.",
+                                             "disposition":  "Whole-run includes the inventoried selected cases;do not fabricate discovery/skip/pre-mutation chronological details or repeat same-source whole run."
+                                         }
+                                     ],
+                     "assessment":  {
+                                        "mandatoryEvidenceGapCount":  0,
+                                        "currentScopeBlockingUnresolvedCount":  0,
+                                        "knownGuidOpenCount":  6,
+                                        "limitsNotPromotedToSuccess":  true,
+                                        "step11_2EntryAllowed":  true,
+                                        "acceptanceVerdictMade":  true,
+                                        "phase3CompletionRecorded":  false,
+                                        "roadmap02CompletionRecorded":  false,
+                                        "roadmap03PlanOrImplementationStarted":  false
+                                    }
+                 },
+    "step11_2":  {
+                     "status":  "Complete",
+                     "date":  "2026-12-09",
+                     "result":  "35/35 단위와 Phase3/Roadmap02 완료·기존 계약/후속 책임 인계를 기록했다.",
+                     "completionDecision":  {
+                                                "step11_2":  "Complete",
+                                                "leaves":  35,
+                                                "complete":  35,
+                                                "pending":  0,
+                                                "phase3":  "Complete",
+                                                "roadmap02":  "Complete",
+                                                "acceptanceA":  "SatisfiedWithinPhase3Scope",
+                                                "acceptanceB":  "SatisfiedWithinPhase3Scope",
+                                                "next":  null,
+                                                "roadmap03DetailedPlanningOrImplementationStarted":  false,
+                                                "allEightRoadmapsComplete":  false
+                                            },
+                     "handoff":  {
+                                     "target":  "Roadmap03",
+                                     "predecessorSatisfied":  true,
+                                     "detailedPlanStarted":  false,
+                                     "newPolicyDecisions":  false,
+                                     "implementationStarted":  false,
+                                     "contractRefs":  [
+                                                          "AI/00_Project/NUMERIC_POLICY.md",
+                                                          "AI/00_Project/TIME_POLICY.md",
+                                                          "AI/00_Project/IDENTIFIER_POLICY.md",
+                                                          "Assets/MorakMorak/Runtime/Application/SessionSnapshot.cs",
+                                                          "Assets/MorakMorak/Runtime/Contracts/SessionTimeState.cs",
+                                                          "Assets/MorakMorak/Runtime/Contracts/GameplayStamp.cs"
+                                                      ],
+                                     "boundaries":  [
+                                                        "Exact rational numerator/denominator;display is not persisted value",
+                                                        "Single state/facts/time publication;read snapshot is not full progress persistence",
+                                                        "Owned distinct from PurchaseIndex;one shared cycle per kind",
+                                                        "ActivePlay/approved Simulation/UTC,pending/headConsumed/completed receipt and failure conservation",
+                                                        "Durable owner(gameId,slotId),version/compatibility and original preservation",
+                                                        "Configuration IO is not progress save;OfflineProduction remains future Roadmap03 implementation"
+                                                    ],
+                                     "knownFindingsRemainOpen":  6
+                                 },
+                     "checks":  {
+                                    "StaticProjectErrors":  0,
+                                    "RuleDocumentErrors":  0,
+                                    "relativeLinksValid":  true,
+                                    "priorEvidencePreserved":  true,
+                                    "dependencyGraphAcyclic":  true,
+                                    "completedPrerequisitesSatisfied":  true,
+                                    "roadmap03DevelopmentSectionsPreserved":  true,
+                                    "memoryRulesPreserved":  true,
+                                    "oldMemoryArchivedIgnored":  true,
+                                    "gitDiffCheckExitCode":  0
+                                }
+                 },
+    "environment":  {
+                        "unity":  "6000.3.5f2",
+                        "androidSupport":  "Bundled Unity Android module",
+                        "verificationDevice":  "Android Studio AVD",
+                        "orientation":  "Portrait",
+                        "backend":  "IL2CPP",
+                        "abi":  "ARM64",
+                        "minimumApi":  25,
+                        "targetApi":  36,
+                        "developmentBuild":  false,
+                        "appBundle":  false,
+                        "exportProject":  false,
+                        "applicationId":  "com.morakmorak.prototype.game0003",
+                        "preciseGuestRuntimeMeasurementsReported":  false
+                    },
+    "artifact":  {
+                     "path":  "Builds/Android/Roadmap2-Phase3-Step7-2/MorakMorak.apk",
+                     "bytes":  38441625,
+                     "sha256":  "6b7d3ff486a59410c02e2f57bab92e0d5b560915b87975655ceb159c5144065a",
+                     "buildSucceededByUser":  true,
+                     "unexpectedBuildErrors":  0,
+                     "unexpectedBuildWarnings":  0,
+                     "buildInputObservationEnabled":  true,
+                     "buildInputProfileSha256":  "c23dff7857a98717f2d74e48994d7053e6561ee79462938ec5d57013ce8947c8",
+                     "currentSourceObservationEnabled":  false,
+                     "currentOffApkBuiltOrExecuted":  false,
+                     "binarySerializedProfileInspected":  false
+                 },
+    "settingsReconciliation":  {
+                                   "preparedAndCurrentSha256":  "c0f9b2c2f0a448796acc15ca1106eec1c84ba3f3a7f62911c07785246213e777",
+                                   "postBuildSha256":  "0a81852c54a9618dd7177bee1eac1bc3df4644fa5baed60fc840d6fb9b29cff4",
+                                   "postBuildOnlyDelta":  "Existing InputSystem_Actions preloadedAssets reference;current returned to prepared before8-1",
+                                   "guid":  "2bcd2660ca9b64942af0de543d8d7100",
+                                   "fileId":  "-944628639613478452",
+                                   "changeActorOrExactTimeKnown":  false,
+                                   "nativeFileIdBindingClaimed":  false
+                               },
+    "verificationScope":  {
+                              "actualEditor":  "6-3 authored UI/input/purchase/production/Warm/360x480/Host reactivation;no unexpected Play Error/Warning",
+                              "actualAvd":  "7-3 S1-S4;8-1 T1-T6;8-2 L1-L5;8-3 representative Warm under user-adjusted scope",
+                              "particleResumeUserAnswer":  "잠깐 이어진 뒤 사라짐",
+                              "coolOffApkExecuted":  false,
+                              "coolOffApkRequired":  false,
+                              "duplicateG1G3AvdExecuted":  false,
+                              "duplicateG1G3AvdRequired":  false,
+                              "logcatRequired":  false,
+                              "rawNativeLedgerAndExactTimingMeasured":  false,
+                              "separatePhysicalDeviceOrAllSizesCertified":  false,
+                              "phase2ActualFaultDetectionsReused":  8,
+                              "phase3ActualFaultDetections":  2,
+                              "discovered":  null,
+                              "skipped":  null,
+                              "xmlProvided":  false
+                          },
+    "documentationMaintenance":  {
+                                     "date":  "2026-12-09",
+                                     "scope":  "Compact final evidence and step summary;product/test/tool/settings unchanged",
+                                     "retained":  "All35 leaves/dependencies/statuses,A/B,final identity,actual user results,independent exact oracle,mutation pins/assertions,strict known findings,scope and handoff",
+                                     "archived":  "Pre-compaction originals and intermediate/retracted procedures retained locally;not required by public completion evidence",
+                                     "archiveOptional":  ".local/task-history/roadmap02-phase03/before-document-compaction-20261209",
+                                     "staticChecks":  "StaticProject/RuleDocuments plus reference and semantic preservation audit",
+                                     "newUnityBuildNUnitSceneAvdRun":  false
+                                 },
+    "next":  null
 }

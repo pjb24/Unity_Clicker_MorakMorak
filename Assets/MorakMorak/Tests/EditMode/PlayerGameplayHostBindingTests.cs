@@ -14,7 +14,7 @@ namespace MorakMorak.Tests.EditMode
 {
     public sealed class PlayerGameplayHostBindingTests
     {
-        private sealed class HostRig : IDisposable
+        internal sealed class HostRig : IDisposable
         {
             private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
             private readonly GameObject _object;
@@ -55,13 +55,20 @@ namespace MorakMorak.Tests.EditMode
             }
             internal static void ExpectFailure()
             { LogAssert.Expect(LogType.Error, new Regex(@"\[PlayerGameplayHost\] PlayerViewPreparationFailed ")); }
+            internal void Disable()
+            {
+                Host.enabled = false;
+                // EditMode tests explicitly drive the callback instead of depending on editor frame/lifecycle timing.
+                var disable = typeof(PlayerGameplayHost).GetMethod("OnDisable", Flags);
+                Assert.That(disable, Is.Not.Null); disable.Invoke(Host, null);
+            }
             public void Dispose()
             {
                 var end = typeof(PlayerGameplayHost).GetMethod("OnDestroy", Flags); Assert.That(end, Is.Not.Null); end.Invoke(Host, null);
                 UnityEngine.Object.DestroyImmediate(_object); UnityEngine.Object.DestroyImmediate(_invalid);
             }
         }
-        private static void Tap(VisualElement root)
+        internal static void Tap(VisualElement root)
         {
             var tap = root.Q<VisualElement>("player-tap"); Vector2 point = tap.worldBound.center;
             try

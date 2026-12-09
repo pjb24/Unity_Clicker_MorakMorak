@@ -2,7 +2,7 @@
 
 ## 현재 작업
 
-Roadmap02 Phase1·Phase2는 완료했다. Phase3는 계획 작성 완료·실행 대기이며 다음은 **Step1-1**이다. Android 실기기 검증과Roadmap02 전체 완료는 대기다.
+Roadmap01/02는 완료했다. Roadmap03 Phase1 실행 계획을 작성했으며 실제 18개 실행 단위는 모두 대기다. 다음은 **Step1**이다. 정책 결정/검증 코드·테스트/실제 저장·오프라인 구현은 아직 수행하지 않았다.
 
 | 단계 | 계획·현재 기록 |
 |---|---|
@@ -11,7 +11,8 @@ Roadmap02 Phase1·Phase2는 완료했다. Phase3는 계획 작성 완료·실행
 |Roadmap01 Phase3|[완료](DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)|
 |Roadmap02 Phase1|[완료](DevelopmentPlanning/Roadmap02/Phase01/20261130_19_Phase01Completion.md)|
 |Roadmap02 Phase2|[계획](DevelopmentPlanning/Roadmap02/Phase02/20261130_20_Roadmap02Phase02Plan.md) · [완료·인계](DevelopmentPlanning/Roadmap02/Phase02/Completion.md) · [연결 참조](DevelopmentPlanning/Roadmap02/Phase02/PresentationSetup.md) · [필수 근거](DevelopmentPlanning/Roadmap02/Phase02/Evidence.json)|
-|Roadmap02 Phase3|[실행 계획](DevelopmentPlanning/Roadmap02/Phase03/20261205_07_Roadmap02Phase03Plan.md) · [진행/검증 요약](DevelopmentPlanning/Roadmap02/Phase03/Evidence.json)|
+|Roadmap02 Phase3|[완료·인계](DevelopmentPlanning/Roadmap02/Phase03/Completion.md) · [실행 계획](DevelopmentPlanning/Roadmap02/Phase03/20261205_07_Roadmap02Phase03Plan.md) · [진행/검증 요약](DevelopmentPlanning/Roadmap02/Phase03/Evidence.json)|
+|Roadmap03 Phase1|[실행 계획](DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md) · 계획 작성 완료/실제 Step 대기|
 
 ## 기록·보관 원칙
 

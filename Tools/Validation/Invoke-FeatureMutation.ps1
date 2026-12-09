@@ -3,6 +3,7 @@ param(
     [ValidateSet('Inspect','Apply','Restore')][string]$Mode='Inspect',
     [string]$Mutation,
     [string]$Phase2ManifestPath,
+    [string]$Phase3ManifestPath,
     [switch]$Utf8Output
 )
 # User-invoked source mutation only. Never launches Unity, a compiler or tests.
@@ -13,16 +14,17 @@ $encoding=[Text.UTF8Encoding]::new($false,$true)
 function Equal-Bytes([byte[]]$Left,[byte[]]$Right) {return [Convert]::ToBase64String($Left) -ceq [Convert]::ToBase64String($Right)}
 try {
     . (Join-Path $PSScriptRoot 'FeatureMutation.Manifest.ps1')
-    $entries=@(Get-FeatureMutationEntries $ProjectRoot $PSScriptRoot $Phase2ManifestPath)
+    $entries=@(Get-FeatureMutationEntries $ProjectRoot $PSScriptRoot $Phase2ManifestPath $Phase3ManifestPath)
     # GUI consumes this validated projection; it never parses manifests independently.
     $choices=@($entries | Select-Object id,path,test,expected,caseSelector)
-    $phase2Count=@($entries | Where-Object RequiresSourceHash).Count
+    $phase2Count=@($entries | Where-Object {$_.ManifestPhase -eq 2}).Count
+    $phase3Count=@($entries | Where-Object {$_.ManifestPhase -eq 3}).Count
     $statePath=Get-MutationLocalPath $ProjectRoot 'Library/MorakMorakFeatureMutation.json'
     $policyState=Get-MutationLocalPath $ProjectRoot 'Library/MorakMorakPolicyMutation.json'
     if (Test-Path -LiteralPath $policyState) {throw 'Restore Phase 1 policy mutation first'}
     $state=$null; if (Test-Path -LiteralPath $statePath) {$state=[IO.File]::ReadAllText($statePath) | ConvertFrom-Json}
     if ($Mode -eq 'Inspect' -and !$state) {
-        [pscustomobject]@{SchemaVersion=1;Mode='None';BackupExists=$false;AvailableMutations=@($entries.id);Mutations=$choices;Phase2MutationCount=$phase2Count;Errors=@();TestsExecuted=$false;Scope='Inspection only; no source edits or tests'} | ConvertTo-Json -Depth 5
+        [pscustomobject]@{SchemaVersion=1;Mode='None';BackupExists=$false;AvailableMutations=@($entries.id);Mutations=$choices;Phase2MutationCount=$phase2Count;Phase3MutationCount=$phase3Count;Errors=@();TestsExecuted=$false;Scope='Inspection only; no source edits or tests'} | ConvertTo-Json -Depth 5
         exit 0
     }
     if ($Mode -eq 'Apply') {
@@ -50,7 +52,7 @@ try {
     $current=[IO.File]::ReadAllBytes($target)
     if ($Mode -eq 'Inspect') {
         $sourceState=if(Equal-Bytes $current $mutated){'Mutated'}elseif(Equal-Bytes $current $original){'Original'}else{'Edited'}
-        [pscustomobject]@{SchemaVersion=1;Mode=$entry.id;Path=$entry.path;BackupExists=$true;SourceState=$sourceState;RestoreBlocked=($sourceState -eq 'Edited');OriginalSha256=(Get-MutationHash $original);CurrentSha256=(Get-MutationHash $current);AvailableMutations=@($entries.id);Mutations=$choices;Phase2MutationCount=$phase2Count;Errors=@();TestsExecuted=$false} | ConvertTo-Json -Depth 5
+        [pscustomobject]@{SchemaVersion=1;Mode=$entry.id;Path=$entry.path;BackupExists=$true;SourceState=$sourceState;RestoreBlocked=($sourceState -eq 'Edited');OriginalSha256=(Get-MutationHash $original);CurrentSha256=(Get-MutationHash $current);AvailableMutations=@($entries.id);Mutations=$choices;Phase2MutationCount=$phase2Count;Phase3MutationCount=$phase3Count;Errors=@();TestsExecuted=$false} | ConvertTo-Json -Depth 5
         exit 0
     }
     if (!(Equal-Bytes $current $mutated) -and !(Equal-Bytes $current $original)) {throw 'Source edited after mutation; no overwrite. Preserve/merge edits using the retained backup'}

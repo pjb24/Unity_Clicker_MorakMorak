@@ -5,48 +5,48 @@
       "id": "legacy-renderer-guid-e5c6678ed2aaa91408dd3df699057aae",
       "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: e5c6678ed2aaa91408dd3df699057aae",
       "status": "open",
-      "owner": "Project asset reference review",
-      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "owner": "Roadmap02 Phase3: AI Step2-3 static review complete; user Step6/7/8-3 native verification",
+      "followup": "URP/Core17.3 review identifies obsolete serialized ScriptableRendererData.probeVolumeResources APV debug fields; current Core resources have different GUIDs. Keep open/strict exit1; do not delete or remap legacy refs without native/fileID evidence. At Step6 check existing Editor asset import/Console and normal rendering; any critical error blocks Step7. At Step7/8-3 verify ordinary APK emulator startup/rendering and Warm/Cool/Off. Review: AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Evidence.json step2_3.",
       "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
     },
     {
       "id": "legacy-renderer-guid-03cfc4915c15d504a9ed85ecc404e607",
       "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 03cfc4915c15d504a9ed85ecc404e607",
       "status": "open",
-      "owner": "Project asset reference review",
-      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "owner": "Roadmap02 Phase3: AI Step2-3 static review complete; user Step6/7/8-3 native verification",
+      "followup": "URP/Core17.3 review identifies obsolete serialized ScriptableRendererData.probeVolumeResources APV debug fields; current Core resources have different GUIDs. Keep open/strict exit1; do not delete or remap legacy refs without native/fileID evidence. At Step6 check existing Editor asset import/Console and normal rendering; any critical error blocks Step7. At Step7/8-3 verify ordinary APK emulator startup/rendering and Warm/Cool/Off. Review: AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Evidence.json step2_3.",
       "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
     },
     {
       "id": "legacy-renderer-guid-53a11f4ebaebf4049b3638ef78dc9664",
       "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 53a11f4ebaebf4049b3638ef78dc9664",
       "status": "open",
-      "owner": "Project asset reference review",
-      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "owner": "Roadmap02 Phase3: AI Step2-3 static review complete; user Step6/7/8-3 native verification",
+      "followup": "URP/Core17.3 review identifies obsolete serialized ScriptableRendererData.probeVolumeResources APV debug fields; current Core resources have different GUIDs. Keep open/strict exit1; do not delete or remap legacy refs without native/fileID evidence. At Step6 check existing Editor asset import/Console and normal rendering; any critical error blocks Step7. At Step7/8-3 verify ordinary APK emulator startup/rendering and Warm/Cool/Off. Review: AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Evidence.json step2_3.",
       "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
     },
     {
       "id": "legacy-renderer-guid-8f96cd657dc40064aa21efcc7e50a2e7",
       "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 8f96cd657dc40064aa21efcc7e50a2e7",
       "status": "open",
-      "owner": "Project asset reference review",
-      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "owner": "Roadmap02 Phase3: AI Step2-3 static review complete; user Step6/7/8-3 native verification",
+      "followup": "URP/Core17.3 review identifies obsolete serialized ScriptableRendererData.probeVolumeResources APV debug fields; current Core resources have different GUIDs. Keep open/strict exit1; do not delete or remap legacy refs without native/fileID evidence. At Step6 check existing Editor asset import/Console and normal rendering; any critical error blocks Step7. At Step7/8-3 verify ordinary APK emulator startup/rendering and Warm/Cool/Off. Review: AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Evidence.json step2_3.",
       "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
     },
     {
       "id": "legacy-renderer-guid-57d7c4c16e2765b47a4d2069b311bffe",
       "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 57d7c4c16e2765b47a4d2069b311bffe",
       "status": "open",
-      "owner": "Project asset reference review",
-      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "owner": "Roadmap02 Phase3: AI Step2-3 static review complete; user Step6/7/8-3 native verification",
+      "followup": "URP/Core17.3 review identifies obsolete serialized ScriptableRendererData.probeVolumeResources APV debug fields; current Core resources have different GUIDs. Keep open/strict exit1; do not delete or remap legacy refs without native/fileID evidence. At Step6 check existing Editor asset import/Console and normal rendering; any critical error blocks Step7. At Step7/8-3 verify ordinary APK emulator startup/rendering and Warm/Cool/Off. Review: AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Evidence.json step2_3.",
       "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
     },
     {
       "id": "legacy-renderer-guid-24ec0e140fb444a44ab96ee80844e18e",
       "message": "Unresolved GUID in Assets/Settings/Renderer2D.asset: 24ec0e140fb444a44ab96ee80844e18e",
       "status": "open",
-      "owner": "Project asset reference review",
-      "followup": "Review Renderer2D serialized legacy fields against installed URP definitions and fileID/type expectations before deciding whether migration is needed.",
+      "owner": "Roadmap02 Phase3: AI Step2-3 static review complete; user Step6/7/8-3 native verification",
+      "followup": "URP/Core17.3 review identifies obsolete serialized ScriptableRendererData.probeVolumeResources APV debug fields; current Core resources have different GUIDs. Keep open/strict exit1; do not delete or remap legacy refs without native/fileID evidence. At Step6 check existing Editor asset import/Console and normal rendering; any critical error blocks Step7. At Step7/8-3 verify ordinary APK emulator startup/rendering and Warm/Cool/Off. Review: AI/90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Evidence.json step2_3.",
       "sourceTask": "AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase01/20261125_16_Step01ProjectAudit.md"
     }
   ]

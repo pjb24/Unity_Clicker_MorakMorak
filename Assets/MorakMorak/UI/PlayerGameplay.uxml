@@ -21,15 +21,15 @@
         <ui:ScrollView name="player-bottom" class="player-bottom" mode="Vertical">
             <ui:VisualElement name="row-automation-0001" class="player-row">
                 <ui:Label name="info-automation-0001" text="자동화 1  보유 0&#10;가격 10" class="player-row-info" />
-                <ui:Button name="buy-automation-0001" text="구매" class="player-buy" />
+                <ui:Button name="buy-automation-0001" text="1개 구매" class="player-buy" />
             </ui:VisualElement>
             <ui:VisualElement name="row-automation-0002" class="player-row">
                 <ui:Label name="info-automation-0002" text="자동화 2  보유 0&#10;가격 100" class="player-row-info" />
-                <ui:Button name="buy-automation-0002" text="구매" class="player-buy" />
+                <ui:Button name="buy-automation-0002" text="1개 구매" class="player-buy" />
             </ui:VisualElement>
             <ui:VisualElement name="row-automation-0003" class="player-row">
                 <ui:Label name="info-automation-0003" text="자동화 3  보유 0&#10;가격 1000" class="player-row-info" />
-                <ui:Button name="buy-automation-0003" text="구매" class="player-buy" />
+                <ui:Button name="buy-automation-0003" text="1개 구매" class="player-buy" />
             </ui:VisualElement>
             <ui:Label name="player-diagnostic" class="player-diagnostic" />
         </ui:ScrollView>

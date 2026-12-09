@@ -44,11 +44,13 @@
                       "Assets/MorakMorak/Policies/PrototypePolicy.json",
                       "Tools/Validation/Roadmap02Verification.json",
                       "Tools/Validation/Roadmap02Phase02Mutations.json",
+                      "Tools/Validation/Roadmap02Phase03Mutations.json",
                       "Tools/Validation/Fixtures/PrototypePolicyDefinition.json",
                       "Tools/Validation/KnownFindings.json",
                       "Assets/MorakMorak/Configuration/FeatureDependencies.json",
                       "AI/00_Project/THEME_SCHEMA_V2.json",
-                      "Tools/Validation/Fixtures/ThemeSchemaV2Cases.json"
+                      "Tools/Validation/Fixtures/ThemeSchemaV2Cases.json",
+                      "Assets/MorakMorak/Resources/Diagnostics/PlayerObservation.json"
                   ],
     "sourceRules":  [
                         {
@@ -110,5 +112,12 @@
                                  "token":  "DateTime.UtcNow",
                                  "reason":  "Roadmap02 Phase02 Step07: isolated Infrastructure clock reader implementing IClockSource; no gameplay arithmetic or fallback clock."
                              }
-                         ]
+                         , {
+  "path": "Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs",
+  "code": "DirectClockAccess",
+  "line": 61,
+  "token": "Time.realtimeSinceStartupAsDouble",
+  "reason": "Roadmap02 Phase03 Step5-2/5-4: explicitly enabled diagnostic-only unscaled scheduler port at the Bootstrap composition boundary. Never used by game IClockSource, UTC, Tick, commands or numeric calculations; disabled/quota/suspended paths do not invoke it. Exact token/path/line only, not a rule-wide exemption."
+}
+]
 }

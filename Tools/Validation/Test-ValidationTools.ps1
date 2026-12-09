@@ -1,4 +1,4 @@
-﻿param([string]$ProjectRoot = (Join-Path $PSScriptRoot '../..'))
+param([string]$ProjectRoot = (Join-Path $PSScriptRoot '../..'))
 
 # Generates non-Scene host fixtures only. No Unity or actual product edits.
 $ErrorActionPreference = 'Stop'
@@ -9,7 +9,7 @@ $baseRoot = Join-Path $fixtureRoot 'base'
 $utf8 = [Text.UTF8Encoding]::new($false)
 $sourcePolicy = [IO.File]::ReadAllText((Join-Path $toolDirectory 'ValidationPolicy.json')) | ConvertFrom-Json
 $script:fixtureGuid = 0
-$runnerChecks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','PrototypePolicy','PrototypePolicyTools','PrototypeGame','PresentationPackage','PresentationTools','PlayerThemeMedia','ThemeSchemaV2Design','Phase02Contracts','Roadmap02InventoryTools','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
+$runnerChecks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','PrototypePolicy','PrototypePolicyTools','PrototypeGame','PresentationPackage','PresentationTools','PlayerThemeMedia','ThemeSchemaV2Design','Phase02Contracts','Roadmap02InventoryTools','AndroidPreparation','AndroidPreparationTools','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
 function Write-FixtureText([string]$Root, [string]$Relative, [string]$Text) {
     $path = Join-Path $Root $Relative
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null

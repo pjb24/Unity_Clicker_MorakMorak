@@ -31,6 +31,7 @@ namespace MorakMorak.Presentation
         private bool _publicationReady = true;
         public FeatureDiagnostic LastDiagnostic { get; private set; }
         public bool IsPressed { get { return _pointer.IsPressed; } }
+        internal long? PendingInputGeneration { get { return _downInput == null ? (long?)null : _downInput.Generation; } }
         public bool Owns(int id) { return _pointer.Owns(id); }
 
         public PlayerGameplayController(SessionLifecycleBinding binding, IGameplayQuerySource query, PrototypePolicySnapshot policy, IPlayerGameplayView view, PlayerThemeMedia media = null,

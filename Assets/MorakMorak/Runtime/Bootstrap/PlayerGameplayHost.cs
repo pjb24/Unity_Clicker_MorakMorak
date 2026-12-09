@@ -10,6 +10,7 @@ namespace MorakMorak.Bootstrap
     [DisallowMultipleComponent]
     public sealed class PlayerGameplayHost : MonoBehaviour
     {
+        private static readonly Func<IPanel, Vector2, Vector2> ScreenToPanel = RuntimePanelUtils.ScreenToPanel;
         [SerializeField] private PrototypeGameBootstrap _bootstrap = null;
         [SerializeField] private UIDocument _document = null;
         [SerializeField] private TextAsset _themeSelection = null;
@@ -38,6 +39,40 @@ namespace MorakMorak.Bootstrap
         private Rect _physicalSafeArea;
         private Vector2Int _screenSize;
         public FeatureDiagnostic LastError { get; private set; }
+        private PlayerObservationSession _observation;
+        private string _observationStatus = "NotInitialized";
+        private bool _observationInitialized;
+        public string ObservationStatus { get { return _observation == null ? _observationStatus : _observation.Status; } }
+
+        private void Awake()
+        {
+            if (_observationInitialized) { return; }
+            _observationInitialized = true;
+            try
+            {
+                var asset = Resources.Load<TextAsset>(PlayerObservationProfile.ResourceKey);
+                var profile = PlayerObservationProfile.Read(asset == null ? null : asset.text);
+                if (!profile.IsValid)
+                {
+                    _observationStatus = profile.Error.Code;
+                    ReportObservationInitializationFailure("InvalidProfile");
+                    return;
+                }
+                _observation = new PlayerObservationSession(profile.Value.Enabled, () => Time.realtimeSinceStartupAsDouble,
+                    line => Debug.Log(line, this));
+            }
+            catch (Exception)
+            {
+                _observationStatus = "ObservationInitializationFailed";
+                ReportObservationInitializationFailure("InitializationFailed");
+            }
+        }
+        private void ReportObservationInitializationFailure(string status)
+        {
+            // Only the two fixed initialization codes above are accepted here. A broken log handler cannot break gameplay Awake.
+            try { Debug.LogWarning("[MorakObservation]{\"schemaVersion\":1,\"status\":\"" + status + "\",\"action\":\"ObservationDisabled\"}", this); }
+            catch (Exception) { _observationStatus = "ObservationInitializationLogFailed"; }
+        }
 
         private void LateUpdate()
         {
@@ -47,11 +82,35 @@ namespace MorakMorak.Bootstrap
             VisualElement root = _document.rootVisualElement;
             if (_sourceIsCurrent == null) { _sourceIsCurrent = IsCurrentSource; }
             AdvanceBinding(candidate, root, _document.visualTreeAsset, _sourceIsCurrent);
+            if (_view != null) { UpdateSafeArea(root, Screen.safeArea, new Vector2Int(Screen.width, Screen.height), ScreenToPanel); }
+            AdvanceObservation(_sourceIsCurrent);
+        }
+        // Called only after the frame's binding, safe-area and presentation phases. The lease is also checked between parts.
+        private void AdvanceObservation(Func<PrototypeProductComposition, VisualElement, bool> sourceIsCurrent)
+        {
+            if (_observation == null || !_observation.Enabled) { return; }
+            if (!isActiveAndEnabled || _bindingBusy || !_applicationFocused || _applicationPaused || _bound == null
+                || _view == null || _presentation == null || !_presentation.IsPublished || !_bound.Binding.IsActive
+                || _documentRoot == null || _documentRoot.panel == null || sourceIsCurrent == null)
+            { _observation.Suspend(); return; }
+            var bound = _bound; var view = _view; var root = _documentRoot; var owner = _presentation;
+            object epoch = _bindingEpoch; long generation = _presentationGeneration;
+            var current = bound.Binding.Current;
+            Func<bool> lease = () => this != null && isActiveAndEnabled && !_bindingBusy && _applicationFocused && !_applicationPaused
+                && ReferenceEquals(epoch, _bindingEpoch) && ReferenceEquals(bound, _bound) && bound.Binding.IsActive
+                && ReferenceEquals(view, _view) && ReferenceEquals(root, _documentRoot) && root.panel != null
+                && ReferenceEquals(owner, _presentation) && owner.IsPublished && owner.Generation == generation
+                && _presentationGeneration == generation && ReferenceEquals(current, bound.Binding.Current) && sourceIsCurrent(bound, root);
+            _observation.Advance(epoch, current.Gameplay.State.Stamp, lease,
+                () => PlayerObservationCapture.Read(bound.Binding, view, generation, _applicationFocused, _applicationPaused, lease));
+        }
+        public void StopObservation() { if (_observation != null) { _observation.Stop(); } }
+        // Same frame phase as LateUpdate; tests supply fixed screen geometry/projection, never a Scene.
+        private void UpdateSafeArea(VisualElement root, Rect safe, Vector2Int size, Func<IPanel, Vector2, Vector2> screenToPanel)
+        {
             if (_view != null)
             {
                 PlayerGameplayView currentView = _view; PlayerGameplayController currentController = _controller;
-                Rect safe = Screen.safeArea;
-                var size = new Vector2Int(Screen.width, Screen.height);
                 // A proportional resize can leave logical bounds unchanged, but still invalidates the gesture.
                 if (_physicalSafeArea != safe || _screenSize != size)
                 {
@@ -60,8 +119,8 @@ namespace MorakMorak.Bootstrap
                     _physicalSafeArea = safe; _screenSize = size;
                 }
                 if (root.panel == null) { Detach(); return; }
-                Vector2 top = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(safe.xMin, Screen.height - safe.yMax));
-                Vector2 bottom = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(safe.xMax, Screen.height - safe.yMin));
+                Vector2 top = screenToPanel(root.panel, new Vector2(safe.xMin, size.y - safe.yMax));
+                Vector2 bottom = screenToPanel(root.panel, new Vector2(safe.xMax, size.y - safe.yMin));
                 top = root.WorldToLocal(top); bottom = root.WorldToLocal(bottom);
                 currentView.UpdateSafeArea(Rect.MinMaxRect(top.x, top.y, bottom.x, bottom.y));
                 if (ReferenceEquals(_view, currentView) && ReferenceEquals(_controller, currentController)) { currentController.AdvancePresentation(); }
@@ -117,16 +176,18 @@ namespace MorakMorak.Bootstrap
         public void SetModalBlocked(bool blocked) { _modalBlocked = blocked; if (_view != null) { _view.SetModalBlocked(blocked); } }
         private void OnApplicationFocus(bool focused)
         {
+            if (!focused && _observation != null) { _observation.Suspend(); }
             _applicationFocused = focused; var controller = _controller; var view = _view;
             if (controller != null) { controller.SetApplicationFocused(focused); if (!focused && view != null && ReferenceEquals(_view, view)) { view.CancelInput(); } }
         }
         private void OnApplicationPause(bool paused)
         {
+            if (paused && _observation != null) { _observation.Suspend(); }
             _applicationPaused = paused; var controller = _controller; var view = _view;
             if (controller != null) { controller.SetApplicationPaused(paused); if (paused && view != null && ReferenceEquals(_view, view)) { view.CancelInput(); } }
         }
         private void OnDisable() { Detach(); _failed = null; }
-        private void OnDestroy() { Detach(); _presentationPreparer.Dispose(); }
+        private void OnDestroy() { Detach(); if (_observation != null) { _observation.Dispose(); } _presentationPreparer.Dispose(); }
         public void RetryPresentationBinding() { _failed = null; _retryRequested = true; _bindingEpoch = new object(); }
         private bool IsCurrentAttempt(object attempt, PrototypeProductComposition candidate, VisualElement root,
             Func<PrototypeProductComposition, VisualElement, bool> sourceIsCurrent)
@@ -158,6 +219,7 @@ namespace MorakMorak.Bootstrap
 #endif
         private void Detach()
         {
+            if (_observation != null) { _observation.Suspend(); }
             var presentation = _presentation; var controller = _controller; var view = _view; var media = _media; var audio = _audio;
             _bindingEpoch = new object(); _presentation = null; _controller = null; _view = null; _media = null; _audio = null;
             _bound = null; _documentRoot = null;

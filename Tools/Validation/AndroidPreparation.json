@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "editorVersion": "6000.3.5f2",
+  "androidApplicationId": "com.morakmorak.prototype.game0003",
+  "settings": {
+    "defaultScreenOrientation": 0,
+    "allowedAutorotateToPortrait": 1,
+    "allowedAutorotateToPortraitUpsideDown": 0,
+    "allowedAutorotateToLandscapeRight": 0,
+    "allowedAutorotateToLandscapeLeft": 0,
+    "AndroidMinSdkVersion": 25,
+    "AndroidTargetSdkVersion": 36,
+    "AndroidTargetArchitectures": 2,
+    "AndroidAllowedArchitectures": -13,
+    "androidApplicationEntry": 2,
+    "activeInputHandler": 1,
+    "androidRenderOutsideSafeArea": 1,
+    "androidUseCustomKeystore": 0
+  },
+  "androidScriptingBackend": 1,
+  "packages": {
+    "com.unity.inputsystem": "1.17.0",
+    "com.unity.render-pipelines.universal": "17.3.0"
+  },
+  "sdk": {
+    "targetPlatform": "android-36",
+    "buildTools": "36.0.0",
+    "commandLineTools": "16.0",
+    "platformTools": "36.0.0",
+    "ndk": "27.2.12479018",
+    "java": "17.0.9+9"
+  },
+  "avd": {
+    "config": "Medium_Phone.avd/config.ini",
+    "id": "Medium_Phone_API_37.0",
+    "abi": "x86_64",
+    "image": "system-images/android-37.0/google_apis_playstore/x86_64/"
+  },
+  "runtime": {
+    "artifact": "APK",
+    "developmentBuild": false,
+    "route": "ARM64 via configured emulator native bridge; execution unverified"
+  }
+}

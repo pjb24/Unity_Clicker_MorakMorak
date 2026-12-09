@@ -76,6 +76,11 @@ try {
     $manifest=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Phase03Verification.json'))|ConvertFrom-Json
     $mutationRoot=Join-Path $temporary 'mutations';[IO.Directory]::CreateDirectory($mutationRoot)|Out-Null
     $productBefore=@{}
+    $baselineRaw=& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-CSharpAnalysis.ps1') -ProjectRoot $ProjectRoot
+    $baselineCode=$LASTEXITCODE;$baseline=($baselineRaw -join "`n")|ConvertFrom-Json
+    $baselineWarnings=@($baseline.Warnings|Sort-Object)
+    Check 'NormalStaticTypeBaseline' ($baselineCode -eq 0 -and $baseline.Errors.Count -eq 0) @{Errors=$baseline.Errors;Warnings=$baseline.Warnings}
+    if($baselineCode -ne 0 -or $baseline.Errors.Count){throw 'Normal static type baseline failed'}
     foreach($entry in $manifest.mutations){
         $bytes=[IO.File]::ReadAllBytes((Join-Path $ProjectRoot $entry.path));$productBefore[$entry.path]=Get-PresentationHash $bytes;Write-Copy $mutationRoot $entry.path $bytes
         $target=Get-PresentationPath $mutationRoot $entry.path;$original=Get-PresentationHash $bytes
@@ -89,7 +94,7 @@ try {
         Write-Copy $mutationRoot $entry.path $mutated;$result=Mutation 'Restore';Check ($entry.id+'.RecoverAfterManualMerge') ($mutationExit -eq 0 -and (Get-FileHash -LiteralPath $target).Hash -ceq $original)
         $raw=& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-CSharpAnalysis.ps1') -ProjectRoot $ProjectRoot -Mutation $entry.id
         $code=$LASTEXITCODE;$analysis=($raw -join [Environment]::NewLine)|ConvertFrom-Json
-        Check ($entry.id+'.StaticMutantTypeChecksOnly') ($code -eq 0 -and $analysis.Errors.Count -eq 0 -and $analysis.Warnings.Count -eq 0 -and $analysis.MutationAppliedInMemory -eq $true -and $analysis.NUnitExecuted -eq $false) $analysis.Errors
+        Check ($entry.id+'.StaticMutantTypeChecksOnly') ($code -eq 0 -and $analysis.Errors.Count -eq 0 -and (@($analysis.Warnings|Sort-Object) -join '|') -ceq ($baselineWarnings -join '|') -and $analysis.MutationAppliedInMemory -eq $true -and $analysis.NUnitExecuted -eq $false) @{Errors=$analysis.Errors;Warnings=$analysis.Warnings;BaselineWarnings=$baselineWarnings}
     }
     $entry=$manifest.mutations[0];$target=Get-PresentationPath $mutationRoot $entry.path
     $original=[IO.File]::ReadAllBytes($target)

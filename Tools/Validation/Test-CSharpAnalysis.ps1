@@ -3,7 +3,8 @@ param(
     [string]$UnityEditorPath = 'C:/Program Files/Unity/Hub/Editor/6000.3.5f2/Editor',
     [string]$VectorsAssemblyPath = 'C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/FSharp/Tools/System.Numerics.Vectors.dll',
     [string]$Mutation = 'None',
-    [string]$Phase2ManifestPath
+    [string]$Phase2ManifestPath,
+    [string]$Phase3ManifestPath
 )
 
 # Static syntax/type binding only. Never calls Emit, compiler executables, Unity or tests.
@@ -60,7 +61,7 @@ $sourceCount = 0
 $mutationApplied = $false
 $testMethods = [Collections.Generic.List[object]]::new()
 . (Join-Path $PSScriptRoot 'FeatureMutation.Manifest.ps1')
-$featureMutations = @(Get-FeatureMutationEntries $ProjectRoot $PSScriptRoot $Phase2ManifestPath)
+$featureMutations = @(Get-FeatureMutationEntries $ProjectRoot $PSScriptRoot $Phase2ManifestPath $Phase3ManifestPath)
 if ($Mutation -notin @('None','DropSmallAddition','LateExpiry','SharedGameKey') -and @($featureMutations | Where-Object {$_.id -ceq $Mutation}).Count -ne 1) {throw 'Unknown metadata mutation'}
 $remaining = [Collections.Generic.List[string]]::new()
 foreach ($name in $entries.Keys) { $remaining.Add($name) }

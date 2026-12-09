@@ -21,7 +21,7 @@ Implementation Roadmap 영역에 존재하는 문서의 역할과 책임을 정�
 
 각 문서의 개발 단계는 Phase 1부터 시작하는 내부 작업 순서이다. 전체 단계 번호는 문서 번호 01~08을 따른다.
 
-Roadmap01은Phase1~3의 [최종 인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)로완료했다. Roadmap02는Phase1·Phase2를완료했고 [Phase2 최종 완료/인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)를기준으로 [Phase3 실행계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/20261205_07_Roadmap02Phase03Plan.md)을작성했다. 실제Step1~11은대기이며다음은Step1-1이다. 실제Android/기기·Roadmap02전체완료는대기이며기존GUID6개는미해결로유지한다. 현재추가수동작업은없다.
+Roadmap01과 Roadmap02 Phase1~3을 완료했다. 최신 범위·검증 근거·후속 책임은 [Roadmap02 Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)를 따른다. Phase3의 35개 실행 단위/A-B는 합의된 범위에서 충족했으며 기존 GUID6건은 open으로 유지한다. Roadmap03 Phase1 [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)을 작성했고 실제18개 실행 단위는 대기다. 다음은 Step1이며 정책 결정/구현 완료를 뜻하지 않는다. 추가 수동 작업은 없다.
 
 개발 인원·투입 시간·목표 일정은 정해지지 않았으므로 날짜와 소요 기간을 확정하지 않는다.
 
@@ -237,4 +237,4 @@ Templates 영역은 문서 작성 형식을 관리한다.
 
 동일한 내용을 여러 영역에 중복 저장하지 않는다.
 
-현재 상세 상태와 후속 책임은 [Phase 2 최종 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다.
+현재 상세 상태와 후속 책임은 [Roadmap02 Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)를 따른다.

@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using MorakMorak.Contracts;
 
 namespace MorakMorak.Infrastructure
@@ -10,7 +11,12 @@ namespace MorakMorak.Infrastructure
     {
         private readonly string _root;
         private readonly UTF8Encoding _utf8 = new UTF8Encoding(false, true);
-        public ConfigurationFileStore(string root)
+        private const int MaximumReplaceAttempts = 4, InitialReplaceDelayMilliseconds = 10;
+        private readonly Action<string, string> _replace;
+        private readonly Action<int> _wait;
+        public ConfigurationFileStore(string root) : this(root, (temporary, path) => File.Replace(temporary, path, null), Thread.Sleep) { }
+        // Narrow platform ports for deterministic contention tests. Replacement must remain atomic.
+        public ConfigurationFileStore(string root, Action<string, string> replace, Action<int> wait)
         {
             if (string.IsNullOrWhiteSpace(root))
             {
@@ -18,6 +24,8 @@ namespace MorakMorak.Infrastructure
             }
 
             _root = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            _replace = replace ?? throw new ArgumentNullException(nameof(replace));
+            _wait = wait ?? throw new ArgumentNullException(nameof(wait));
         }
 
         public FeatureValidationResult<ConfigurationFileSnapshot> Read(string key)
@@ -137,7 +145,7 @@ namespace MorakMorak.Infrastructure
                     }
                     else
                     {
-                        File.Replace(temporary, path, null);
+                        ReplaceExisting(temporary, path, expectedVersion);
                     }
 
                     temporary = null;
@@ -150,7 +158,7 @@ namespace MorakMorak.Infrastructure
             }
             catch (IOException error)
             {
-                outcome = Fail("ConfigurationWriteFailed", key, error.Message);
+                outcome = Fail("ConfigurationWriteFailed", key, error.Message + " [HResult=0x" + error.HResult.ToString("X8", System.Globalization.CultureInfo.InvariantCulture) + "]");
             }
             catch (UnauthorizedAccessException error)
             {
@@ -182,6 +190,23 @@ namespace MorakMorak.Infrastructure
             }
 
             return outcome;
+        }
+
+        private void ReplaceExisting(string temporary, string path, string expectedVersion)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                if (!Matches(path, expectedVersion)) { throw new WriteConflict(); }
+                try { _replace(temporary, path); return; }
+                catch (IOException error)
+                {
+                    int code = error.HResult & 0xffff;
+                    // Win32 sharing/lock violations and1175 retain the original names. Never retry1176/1177.
+                    bool win32 = (error.HResult & unchecked((int)0xffff0000)) == unchecked((int)0x80070000);
+                    if (attempt + 1 >= MaximumReplaceAttempts || !win32 || (code != 32 && code != 33 && code != 1175)) { throw; }
+                    _wait(InitialReplaceDelayMilliseconds << attempt); //10/20/40ms, total bounded70ms; no copy/delete fallback.
+                }
+            }
         }
 
         private bool TryPath(string key, out string path)

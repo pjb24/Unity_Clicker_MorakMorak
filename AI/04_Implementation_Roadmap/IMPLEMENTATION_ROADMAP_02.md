@@ -16,11 +16,10 @@
 
 [이전 단계](IMPLEMENTATION_ROADMAP_01.md)의 완료 조건 충족.
 
-Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다. 실제 GameSession/상태·기록·시간의 단일 게시 루트와 명령 핸들러를 도입할 때 현재 Applied 표식의 ExecuteFeature/ExecuteItem을 연결한다. 실제 서비스/실행 연결 없이 제품 지원에 테스트 대역을 등록하지 않는다. Roadmap 01은 [Phase 3 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)까지 완료했다. 이 로드맵은Phase1 정책정의와Phase2 실제플레이/Editor검증을완료했고Phase3의Android조기검증을앞두고있다. 구성/테마 Current의 소유·세대·자원 수명과 실행 허용 경계를 인계하고, 테마 실데이터·확장계약·사전제작 UI/Object와효과는Phase2 구현/완료근거를따른다.
+Roadmap 01 Phase 2의 [인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 따른다. 실제 GameSession/상태·기록·시간의 단일 게시 루트와 명령 핸들러를 도입할 때 현재 Applied 표식의 ExecuteFeature/ExecuteItem을 연결한다. 실제 서비스/실행 연결 없이 제품 지원에 테스트 대역을 등록하지 않는다. Roadmap 01은 [Phase 3 최종 대조/인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)까지 완료했다. 이 로드맵은 Phase1~3을 완료했다. 최종 범위·근거·남은 책임은 [Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)를 따른다. 구성/테마 Current의 소유·세대·자원 수명과 실행 허용 경계를 인계하고, 테마 실데이터·확장계약·사전제작 UI/Object와효과는Phase2 구현/완료근거를따른다.
 
 # 개발 단계
-
-Phase1과Phase2를완료했다. Phase2의Step1~18/T1~T4, 실제8개결함검출·최종전체2117개성공 및네완료조건은 [최종 대조/인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)에연결했다. Phase3의 [실행계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/20261205_07_Roadmap02Phase03Plan.md)을작성했고실제Step1~11은대기다. 다음은Step1-1이다. Phase3의Android실기기/표시·터치검증은대기이며Roadmap02전체는미완료다. 기존GUID6개/strict exit1과실행환경미보고의한계는그대로인계한다.
+Phase1~3을 완료했다. [Phase1 완료](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase01/20261130_19_Phase01Completion.md), [Phase2 완료](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md), [Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)를 기준으로 한다. Phase3의 35개 실행 단위와 A/B는 합의된 범위에서 충족했다. 기존 GUID6개/open·strict exit1 및 검증 한계는 그대로 인계한다.
 
 ## Phase 1: 프로토타입 범위와 기본 정책
 
@@ -82,22 +81,30 @@ Phase1과Phase2를완료했다. Phase2의Step1~18/T1~T4, 실제8개결함검출�
 
 ### 완료 조건
 
-- [ ] Android에서 기본 흐름을 플레이할 수 있다.
-- [ ] 자원·구매 내역·생산 결과가 UI와 일치하며 필수 탭 반응을 확인했다.
+- [x] Android에서 기본 흐름을 플레이할 수 있다.
+- [x] 자원·구매 내역·생산 결과가 UI와 일치하며 필수 탭 반응을 확인했다.
 
 ### 상태
 
-계획 작성 완료·실행 대기 — [Phase3 실행 Task 계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/20261205_07_Roadmap02Phase03Plan.md)에11개Step/21개실행단위와정적·Unit·사용자Editor/기기근거를정리했다. 다음은Step1-1이다. 현재제품/설정/테스트를구현하거나Android빌드를수행하지않았다.
+완료(2026-12-09) — [완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md). 35/35 실행 단위 완료, A/B 모두 SatisfiedWithinPhase3Scope. 사용자 일반 APK/대표 AVD 및 Editor·정확 회귀 근거를 연결했으며 기존 GUID6건과 미측정 한계를 보존한다.
 
 # 현재 개발 진행 상태
 
 ## 진행 중인 작업
 
-Roadmap02 Phase1·Phase2 완료. Phase3 실행계획을작성했고Step1~11의실제수행은모두대기다. Roadmap02전체는진행중이며Android/기기검증은아직완료하지않았다.
+없음. Roadmap02 Phase1~3 완료.
 
 ## 다음 작업
 
-[Phase3 실행계획](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/20261205_07_Roadmap02Phase03Plan.md)의Step1-1에서범위·기기/측정기준과원본기준선을확정한다. 기기답변과독립적인1-2의회귀등록기반·표시/순수계산조사는필요한선행을확인해진행한다. 현재추가수동빌드/Test Runner/Scene/기기실행을요구하지않는다. [Phase2 인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)의기준과GUID6개를유지한다.
+[Roadmap03](IMPLEMENTATION_ROADMAP_03.md)의 상세 계획 및 저장/시간 정책 결정. 선행 조건은 충족했으나 아직 시작하지 않았다. 기존 상태·시간·소유/revision 계약과 남은 책임은 [완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)를 따른다.
+
+## 보류된 작업
+
+현 범위 완료를 막는 필수 미해결은 없다. 기존 GUID6건/open·strict exit1 및 검증 환경/현재 OFF 소스와 검증 APK 차이 등의 한계를 인계한다. 추가 수동 작업은 없다.
+
+## 완료된 단계
+
+Phase1·Phase2·Phase3. 전체 8개 로드맵의 완료를 뜻하지 않는다.
 
 # 완료 기준
 
