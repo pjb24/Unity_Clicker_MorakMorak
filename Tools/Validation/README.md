@@ -6,6 +6,20 @@ Roadmap02 Phase3 등록은 기존 `Roadmap02Verification.json`의 `suites`에 �
 
 이 폴더의 도구는 Windows PowerShell 5.1과 내장 .NET으로 실행한다. Unity Editor·컴파일러·빌드·Test Runner를 실행하지 않는다. Scene 내용·Scene 메타데이터·Scene 템플릿·빌드 Scene 목록은 읽거나 수정하지 않는다.
 
+## Roadmap 03 Phase 1 suite 등록
+
+Step 8 완료 시점의 [Roadmap03Verification.json](Roadmap03Verification.json)은 `schemaVersion` 1과 빈 `suites`를 사용한다. Step 9에서는 실제 작성한 EditMode NUnit 테스트 파일마다 `suites` 항목을 한 개 추가한다.
+
+| 필드 | Step 9 입력 |
+|---|---|
+| `file` | 실제 테스트 파일의 경로를 제외한 `.cs` 파일명. 기존 Roadmap manifest에 같은 이름이 등록되어 있는지 확인한다. |
+| `roadmap` | 정수 `3` |
+| `phase` | 정수 `1` |
+| `step` | 상위 Step 번호인 정수 `9`. `9-1` 같은 실행 단위는 계획과 Evidence에 기록한다. |
+| `contract` | suite가 검증하는 계약을 설명하는 비어 있지 않은 문자열 |
+
+통합 실행의 `Phase02Contracts`는 manifest와 Roslyn AST를 대조한다. `Roadmap3ManifestSuiteCount`는 등록 파일 수이고 `Roadmap3Phase1PlannedCases`는 해당 파일의 예정 사례 수다. `TotalPlannedCases`는 기존 Roadmap 집계와 Roadmap03 Phase1을 합산한다. 사례 공급자는 검토된 AST 패턴으로 집계하며, 새 패턴은 명시적으로 검토한 후 인식 규칙에 반영한다. 호스트 보고서에서 `ActualDiscovered`와 `ActualExecuted`는 `null`이고 `NUnitExecuted`는 `false`다. Step 9의 등록 및 정적 검증 결과는 [실행 계획](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)과 [Evidence](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/Evidence.json)에 기록한다.
+
 ## 통합 실행
 
 현재 프로젝트 검증의 진입점은 아래 `Invoke-Validation.ps1`이다. `AI/90_Tasks`의 날짜별 `*Audit.ps1`은 당시 Step 상태/입력 지문을 대조한 이력용 스크립트이며, 이후 Step이 완료된 최신 상태에서 일괄 재실행하는 CI 목록이 아니다. 과거 결과 JSON/사용자 원문은 원형을 보존하고 현재 검사와 구분한다.
@@ -24,28 +38,38 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-Vali
 powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-Validation.ps1 -OutputPath .utmp/validation-result.json
 ```
 
-종료 코드 0은 실행한 검사 범위의 성공, 1은 발견 사항 또는 도구 실패이다. `KnownFindingsOnly`도 종료 코드 1이며 전체 통과가 아니다. 알려진 문제를 이유로 검사를 생략하지 않는다. 기존 결과와 현재 발견을 구분하고, 등록된 발견이 사라지면 검토 후 등록을 갱신한다.
+종료 코드 0은 실행한 검사 범위의 성공, 1은 발견 사항 또는 도구 실패이다. `KnownFindingsOnly`의 종료 코드도 1이다. 알려진 발견은 `ProjectBaseline`의 등록된 메시지와 대조하며 모든 검사는 계속 실행한다. 등록된 발견이 사라지면 검토 후 등록을 갱신한다.
 
 ## 검사 구성
+
+통합 실행은 27종 검사다. 각 자식은 `Errors` 배열을 담은 단일 JSON 객체를 출력한다. 실행 결과에는 자식 종료 코드와 보고서가 포함된다.
 
 | 검사 | 범위 |
 |---|---|
 | Test-StaticProject.ps1 | 필수 문서·Feature 필수 섹션·전체 inline 상대 링크·필수 JSON·실제 제품 asmdef/asmref·C# 소스 규칙 |
 | Test-ProjectBaseline.ps1 | manifest/lock·비 Scene meta/GUID·직렬화 에셋 참조·입력 액션 |
-| Test-AndroidPreparation.ps1 | AndroidPreparation.json의6000.3.5f2 로컬프로필과비Scene PlayerSettings·패키지/lock·기본도구파일/버전·기존AVD ARM변환설정대조. 실행호환성은항상미검증으로분리 |
-| Test-AndroidPreparationTools.ps1 | 정상/오류설정·SDK/ABI/backend·도구누락·AVD변환누락·프로필오류의격리호스트fixture,종료코드/입력보존검사 |
 | Test-RuleDocuments.ps1 | 실제 Rules·Memory의 필수 섹션·링크·미완성 안내문 |
 | Test-Architecture.ps1 | 설계 System/어셈블리 그래프·순환·참조 방향·Feature 소유 |
 | Test-NumericPolicy.ps1 | 정확 수치·저장 숫자·표시의 고정 입력 호스트 참조 모델 |
 | Test-TimePolicy.ps1 | 시간 경계·수명·원장 보존의 고정 입력 호스트 참조 모델 |
 | Test-IdentifierPolicy.ps1 | 4자리 ID·분류·참조·게임별 저장 키·호환 계획의 호스트 참조 모델 |
+| Test-SavePolicy.ps1 | 저장 정책 프로필의 구조와 참조. 명시한 진행 파일·증거·보관 프로필은 소유·정확 수치·시간·원장까지 검사 |
+| Test-OfflinePolicy.ps1 | 오프라인 프로필 구조·공유 정책·기능 그래프·정확 배율·상한 검사. 선택 자료가 있으면 작성 요청·격리 가용성 판정 |
+| Test-SaveOfflinePolicyTools.ps1 | 양 검사기의 독립 프로세스 정상·거부·종료 코드·진단·입력 바이트 보존과 공통 입력·저장·오프라인 격리 사례 |
 | Test-FeatureGraph.ps1 | 실제 FeatureDependencies.json·전체 등록 노드·문서 부모/추가/기반 대응·중복/참조/순환·결정적 순서/경로 비용 검사 |
 | Test-FeatureGraphTools.ps1 | 임시 정상/오류 그래프의 CLI 진단/종료 코드·문서 불일치 검출·예산 경계·입력 보존 검사; 제품 C#/NUnit 실행 아님 |
-| Test-FeatureConfiguration.ps1 | 실제 Configuration 폴더의 구성 JSON 발견·엄격 구문/중복 키·필드/ID/참조/기반·현재 제품 빈 지원의 정적 확인 |
+| Test-FeatureConfiguration.ps1 | 실제 Configuration 폴더의 구성 JSON 발견·엄격 구문/중복 키·필드/ID/참조/기반·제품 및 미리보기 지원 등록의 정적 확인 |
 | Test-PrototypePolicy.ps1 | 별도 Policies/PrototypePolicy.json의 schema/정확 수치·ID/참조·입력/레이아웃 교차 조건 검사. 게임 구성/지원 활성화 아님 |
 | Test-PrototypePolicyTools.ps1 | 임시 정상/오류 정책의 CLI 종료 코드·필드 진단·원본 보존. 실제 C#/NUnit 실행 아님 |
+| Test-PrototypeGame.ps1 | 프로토타입 게임 정의, 제품 등록, 구성 및 수치 정책 결합 대조 |
 | Test-PresentationPackage.ps1 | Authoring 입력 분류·현재/보관 배포 사본·원본/산출물 SHA256·추가/누락/미반영·host JSON 검사 |
-| Test-Phase02Contracts.ps1 | Roslyn AST의 NUnit 메서드/사례와 계약/결함 대응·Phase 1 회귀 목록·활성 결함 상태 확인 |
+| Test-PresentationTools.ps1 | 프레젠테이션 패키지와 결함 CLI의 정상·거부 격리 사례 |
+| Test-PlayerThemeMedia.ps1 | 테마 미디어 원본·사본·import 메타데이터의 정적 대조 |
+| Test-ThemeSchemaV2Design.ps1 | 테마 v2 설계 프로필과 호스트 경계 사례 및 설치 참조 메타데이터 대조 |
+| Test-Phase02Contracts.ps1 | Roslyn AST의 NUnit 메서드/예정 사례와 Roadmap 01~03 등록·계약·결함 대응 대조 |
+| Test-Roadmap02InventoryTools.ps1 | 격리 manifest와 AST 메타데이터 대역을 사용한 Roadmap 02·03 집계·분류·진단·입력 보존 검증 |
+| Test-AndroidPreparation.ps1 | AndroidPreparation.json의 Unity 6000.3.5f2 로컬 프로필, 비 Scene PlayerSettings, 패키지와 도구·AVD 설정 대조 |
+| Test-AndroidPreparationTools.ps1 | Android 설정·도구 누락·SDK/ABI/backend·AVD 변환의 격리 사례와 종료 코드·입력 보존 |
 | Test-FeaturePreparationTools.ps1 | 임시 구성의 정상/오류 CLI와 임시 소스의 결함 적용/정확 복원·재적용/중간 편집 거부 검사 |
 | Test-CSharpAnalysis.ps1 | 설치된 분석 라이브러리와 참조 DLL 메타데이터로 실제 C# 구문·타입/참조 진단; DLL 생성·컴파일러 실행·NUnit 실행 없음 |
 | Test-ValidationTools.ps1 | 임시 정상/오류 프로젝트 fixture를 이용한 검사기 자체 테스트 |
@@ -55,6 +79,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Invoke-Vali
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-ValidationTools.ps1
 ```
+
+저장·오프라인 호스트 검사만 실행할 수도 있다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-SavePolicy.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-OfflinePolicy.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools/Validation/Test-SaveOfflinePolicyTools.ps1
+```
+
+통합 실행에서 정책 검사 두 개는 작성한 프로필을 읽으며, 격리 사례 도구는 진행 파일과 교차 증거를 제공한다. 저장 검사의 `-ProgressPath`는 `-ExpectedGameId`와 `-ExpectedSlotId`를 함께 사용한다. 교차 검사는 `-EvidencePath`를 사용한다. 여러 `-OfflinePolicyPaths`는 PowerShell 스크립트 호출에 배열로 전달한다. 결과는 읽기 전용 호스트 판정이다. 제품의 저장 적용, 보상 지급, Unity NUnit 검증과 기기 검증은 별도 범위다.
 
 ## 판정과 범위
 
@@ -72,7 +106,7 @@ GUID 해석은 해당 식별자의 존재만 확인한다. fileID·타입·렌�
 
 사용자의 수동 결함 작업은 **Unity GUI 우선**이다. `MorakMorak > Feature Tests > Mutation Tools`에서 상태 확인·3종 중 하나 적용·원본 복원을 클릭한다. 테스트 이름/기대 실패와 작업 결과를 복사할 수 있다. 이 창은 기존 PowerShell 백엔드를 숨겨진 프로세스로 사용하며 Unity/Test Runner를 자동 실행하지 않는다. 아래 CLI는 백엔드/자동화 참고이며 사람이 직접 입력할 필요는 없다. 현재 GUI 변경의 사용자 확인 상태는 [Step 9 후속 기록](../../AI/90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261127_12_Step09EditorUsability.md)을 따른다.
 
-통합 실행은 20종 검사이다. 자식 검사는 JSON 객체와 `Errors` 배열을 반환해야 한다. 빈 출력/null/배열/필수 오류 배열 누락/비정상 종료·누락 스크립트는 신규 도구 실패이며 종료 코드 0으로 숨기지 않는다.
+통합 실행은 빈 출력·null·배열 보고서·오류 배열 누락을 도구 실패로 판정한다. 스크립트 누락이나 유효한 오류 보고 없이 발생한 비정상 종료도 통합 실패에 반영한다.
 
 구성 검사는 `Assets/MorakMorak/Configuration`의 하위 `.json`을 실제로 발견하고 고정 그래프 파일만 제외한다. 현재 제품 구성은 1개이며 strict schema/reference 검증과 별도 PrototypeGame 결합 검사를 수행한다. 제품 구성은 이 검사 루트에 두며, 외부의 작성 중 파일은 다음처럼 명시적으로 검사한다. `DefinitionPath`는 프로젝트 안의 JSON만 허용한다.
 

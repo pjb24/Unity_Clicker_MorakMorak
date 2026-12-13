@@ -31,7 +31,7 @@ GameState는 거대한 MonoBehaviour나 단일 분기 관리자를 요구하지 
 
 ## 참조와 어셈블리 경계
 
-아래 이름은 예정 asmdef와 namespace 경계이며 아직 파일을 생성하지 않았다. 화살표는 참조하는 쪽에서 참조 대상 쪽으로 향한다. Contracts·Core·Application은 UnityEngine·UnityEditor·테마 에셋·직접 파일/시계 접근에 의존하지 않는 순수 C# 영역이다.
+아래 여덟 어셈블리의 asmdef가 있으며, 표는 허용 참조와 namespace 경계를 정의한다. 화살표는 참조하는 쪽에서 참조 대상 쪽으로 향한다. Contracts·Core·Application은 UnityEngine·UnityEditor·테마 에셋·직접 파일/시계 접근에 의존하지 않는 순수 C# 영역이다.
 
 | 예정 어셈블리 | 허용 프로젝트 참조 |
 |---|---|
@@ -200,7 +200,7 @@ Step 6의 Scene 독립 PresentationPreviewWindow가 Presentation의 공통 Unity
 
 순수 테마 값/오류/공급·표현 포트는 Contracts, 값 검증은 Core, 후보/수명/게시 조정은 Application, JSON/파일은 Infrastructure, Unity 참조/뷰는 Presentation 책임이다. 기존 asmdef 참조 방향과 [설계 맵](ARCHITECTURE_MAP.json)은 바뀌지 않는다. 어댑터를 주입하므로 Application은 Presentation을 참조하지 않고 Presentation도 Core/Infrastructure를 직접 참조하지 않는다. System의 GamePresentation→GameSession 논리 의존은 Application 조정 포트를 의미하며 Theme 값 검증을 위해 역방향 System 간선을 추가하지 않는다.
 
-현재 실제 제품 지원은 빈 목록이다. editor-demo 데이터와 격리 테스트 지원을 제품 지원으로 승격하지 않는다. 실행 전 교체/실행 재시작은 진행 데이터 없는 미리보기의 수명이며 실제 진행 삭제·호환 우회를 뜻하지 않는다. 원본/생성물·버전·묶음 게시 계약은 [GameConfiguration](../02_Systems/GameConfiguration.md), 표현 역할/입력과 실패는 [GamePresentation](../02_Systems/GamePresentation.md)을 따른다. 최소 테마는 문구/색만 사용해 기존 Renderer2D GUID 미해석 6건에 의존하지 않는다. 발견 사항은 해결되지 않은 채 별도 추적한다. 이번 호스트는 Scene 연결을 요구하지 않는다.
+이 미리보기의 지원 목록은 비어 있다. 현재 제품 지원은 [FeatureAvailability](../02_Systems/FeatureAvailability.md)의 실제 지원 경계를 따른다. editor-demo 데이터와 격리 테스트 지원을 제품 지원으로 승격하지 않는다. 실행 전 교체/실행 재시작은 진행 데이터 없는 미리보기의 수명이며 실제 진행 삭제·호환 우회를 뜻하지 않는다. 원본/생성물·버전·묶음 게시 계약은 [GameConfiguration](../02_Systems/GameConfiguration.md), 표현 역할/입력과 실패는 [GamePresentation](../02_Systems/GamePresentation.md)을 따른다. 최소 테마는 문구/색만 사용해 기존 Renderer2D GUID 미해석 6건에 의존하지 않는다. 발견 사항은 해결되지 않은 채 별도 추적한다. 이번 호스트는 Scene 연결을 요구하지 않는다.
 
 ## 실행·저장 실패의 구분
 
@@ -224,11 +224,11 @@ Step 7의 PresentationAuthoringWindow는 실제 등록 JSON의 편집/검증·�
 | Bootstrap | Step 8에서 실제 asmdef/호스트 추가. 위 포트/정의/실제 핸들러를 조립하고 Update/앱 수명·세션/뷰의 공동 실행 수명 소유 |
 | Editor/Tests | 기존 제작자 창과 격리 테스트 유지. 새 정책 UI/순수 전이·세션·가짜 시계 테스트를 해당 Step에서 추가 |
 
-Bootstrap asmdef는 예정 허용 참조 그대로 Contracts/Core/Application/Infrastructure/Presentation을 참조하고 Unity 연결을 허용한다. 역참조는 없다. Editor/Tests가 Bootstrap 구현을 참조하지 않도록 순수 조립 검증 진입점은 Application에 둔다. Bootstrap의 실제 연결은 별도 정적 참조/등록 대응과 사용자 Editor 증거로 확인한다. 현재 실제 asmdef 7개·설계 맵 8개 예정 노드/간선은 유지하며 Step 8에서 신설 시 실제 검사와 대조한다.
+Bootstrap asmdef는 예정 허용 참조 그대로 Contracts/Core/Application/Infrastructure/Presentation을 참조하고 Unity 연결을 허용한다. 역참조는 없다. Editor/Tests가 Bootstrap 구현을 참조하지 않도록 순수 조립 검증 진입점은 Application에 둔다. Bootstrap의 실제 연결은 별도 정적 참조/등록 대응과 사용자 Editor 증거로 확인한다. 이 절은 Step 8 조립 전의 설계 이력이다. 현재 구성은 뒤의 Roadmap 02 Phase 2 Step 8 구현 기록을 따른다.
 
 구성 Apply의 유일 소유자는 GameSession이다. 제품 표현 경로는 이미 검증된 동일 Applied/테마 plan을 받아 비활성 자원/뷰를 준비하는 포트를 사용한다. 기존 PresentationCompositionWorkspace가 제품 게임에 두 번째 workspace/Applied를 만들게 하지 않는다. 해당 workspace의 공급/테마 revision/소유/lease 검사 로직을 재사용 가능한 준비 서비스로 분리해 제품 경로와 데모가 공유하도록 Step 8/10에서 확장하고, 기존 미리보기의 Apply/회귀는 보존한다. 제품 묶음 게시 전에는 세션 Running/입력/효과를 열지 않는다. 실패 시 후보만 닫고 이전 실행의 Current를 보존한다.
 
-FeatureConfiguration은 판정/적용 서비스가 실제 게임 조립에 연결되면 지원 등록할 수 있다. Step 8의 기본 실제 게임 등록 후보는 FeatureConfiguration·Resource·TapResource·AutomaticProduction·AutomationPurchase이며 **연결 완료 시에만** supportRevision을 증가시킨다. Conditions는 조건 판정 미구현이면 요청 On 고정/NotImplemented로 유지하고 조건 소비 기능을 차단한다. 초기 프로토타입이 사용하지 않는 기반을 가짜 지원으로 등록하지 않는다. 현재 제품 revision 1/빈 목록은 이번 문서 작업에서 유지한다.
+FeatureConfiguration은 판정/적용 서비스가 실제 게임 조립에 연결되면 지원 등록할 수 있다. Step 8의 기본 실제 게임 등록 후보는 FeatureConfiguration·Resource·TapResource·AutomaticProduction·AutomationPurchase이며 **연결 완료 시에만** supportRevision을 증가시킨다. Conditions는 조건 판정 미구현이면 요청 On 고정/NotImplemented로 유지하고 조건 소비 기능을 차단한다. 초기 프로토타입이 사용하지 않는 기반을 가짜 지원으로 등록하지 않는다. 이 절의 제품 revision 1/빈 목록은 조립 전 기준선이다. 현재 상태는 [FeatureAvailability](../02_Systems/FeatureAvailability.md)를 따른다.
 
 입력/시간은 세션을 경유하고 UI/통계/알림은 같은 게시 snapshot만 읽는다. 정산 전 관측과 정산 완료는 별도 커서이되 한 세션이 소유하며, 새 상태·기록·시간·receipt와 pending prefix 차감은 원자 게시한다. 이번 단계의 메모리 안전 한계/진단은 GameState/GameSession 계약을 따르며 내구 저장/오프라인 승인·새 테마 v2는 각각 Roadmap 03/T3 후속 범위다.
 

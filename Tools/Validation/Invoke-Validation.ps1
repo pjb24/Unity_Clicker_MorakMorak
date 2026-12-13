@@ -6,7 +6,13 @@ param(
 # Strict aggregate: known findings remain visible and retain exit code 1.
 $ErrorActionPreference = 'Stop'
 $ProjectRoot = [IO.Path]::GetFullPath($ProjectRoot)
-$checks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','PrototypePolicy','PrototypePolicyTools','PrototypeGame','PresentationPackage','PresentationTools','PlayerThemeMedia','ThemeSchemaV2Design','Phase02Contracts','Roadmap02InventoryTools','AndroidPreparation','AndroidPreparationTools','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
+$checks = @(
+    'StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy',
+    'SavePolicy','OfflinePolicy','SaveOfflinePolicyTools',
+    'FeatureGraph','FeatureGraphTools','FeatureConfiguration','PrototypePolicy','PrototypePolicyTools','PrototypeGame',
+    'PresentationPackage','PresentationTools','PlayerThemeMedia','ThemeSchemaV2Design','Phase02Contracts',
+    'Roadmap02InventoryTools','AndroidPreparation','AndroidPreparationTools','FeaturePreparationTools','CSharpAnalysis','ValidationTools'
+)
 $results = [Collections.Generic.List[object]]::new()
 $newFindings = [Collections.Generic.List[object]]::new()
 $knownFindings = [Collections.Generic.List[object]]::new()
@@ -34,7 +40,9 @@ foreach ($check in $checks) {
         $newFindings.Add([PSCustomObject]@{Check=$check; Code='ToolFailure'; Message=$rawText.Substring(0,[Math]::Min(4000,$rawText.Length))})
     }
     $results.Add([PSCustomObject]@{Check=$check; ExitCode=$childCode; Report=$report})
-    if ($null -eq $report -or $report -isnot [pscustomobject] -or $report.PSObject.Properties.Name -notcontains 'Errors' -or $report.Errors -isnot [array]) {
+    # A JSON array can pass PowerShell's PSCustomObject type test.
+    if (!$rawText.TrimStart().StartsWith('{', [StringComparison]::Ordinal) -or $null -eq $report -or
+        $report -isnot [pscustomobject] -or $report.PSObject.Properties.Name -notcontains 'Errors' -or $report.Errors -isnot [array]) {
         $newFindings.Add([PSCustomObject]@{Check=$check; Code='ToolFailure'; Message='Expected a JSON object with an Errors array; empty/null/malformed reports cannot pass.'})
         continue
     }

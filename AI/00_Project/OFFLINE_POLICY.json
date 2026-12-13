@@ -1,0 +1,268 @@
+{
+  "offlinePolicySchema": 1,
+  "profileKind": "OfflinePolicy",
+  "references": {
+    "numeric": {
+      "path": "NUMERIC_POLICY.json",
+      "schema": 1
+    },
+    "time": {
+      "path": "TIME_POLICY.json",
+      "schema": 1
+    },
+    "identifier": {
+      "path": "IDENTIFIER_POLICY.json",
+      "schema": 3
+    },
+    "save": {
+      "path": "SAVE_POLICY.json",
+      "profileSchema": 1,
+      "saveSchema": 1
+    },
+    "featureGraph": {
+      "path": "../../Assets/MorakMorak/Configuration/FeatureDependencies.json",
+      "schema": 1
+    }
+  },
+  "configuration": {
+    "featureId": "feature-0003",
+    "initialProductRequest": {
+      "source": "Explicit",
+      "requested": true
+    },
+    "missingFeatureRequest": {
+      "source": "Default",
+      "requested": false
+    },
+    "directRequirements": [
+      {
+        "featureId": "feature-0007",
+        "kind": "Parent"
+      },
+      {
+        "featureId": "feature-0030",
+        "kind": "Additional"
+      }
+    ],
+    "transitiveRequirements": [
+      "feature-0005"
+    ],
+    "productionOwnerFeatureId": "feature-0007",
+    "productionItemKind": "automation",
+    "requireHistoricalAndCurrentAvailability": true
+  },
+  "settlement": {
+    "rate": {
+      "numericSchema": 1,
+      "numerator": "1",
+      "denominator": "1"
+    },
+    "rateApplication": "CompletedCycleResourcePayout",
+    "cap": {
+      "mode": "Finite",
+      "seconds": {
+        "numericSchema": 1,
+        "numerator": "86400",
+        "denominator": "1"
+      }
+    },
+    "capScope": "OriginalAbsenceInterval",
+    "allocationOrder": "EarliestEligibleFirst",
+    "activePlayDelta": {
+      "numericSchema": 1,
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "simulationDelta": "ApprovedConsumedDuration",
+    "effectOrder": [
+      "Expire",
+      "Production",
+      "Input"
+    ]
+  },
+  "limits": {
+    "policyInputRef": "SAVE_POLICY.json#/limits/documentProfiles/policy",
+    "validationJobRef": "SAVE_POLICY.json#/limits/validationJob",
+    "settlementRequestRef": "SAVE_POLICY.json#/limits/settlementRequest"
+  },
+  "timeProfileCap": {
+    "field": "offlineRewardCapSeconds",
+    "expectedValue": null,
+    "meaning": "NoCapDecisionInSharedTimeProfile",
+    "effectiveSource": "settlement.cap"
+  },
+  "encoding": {
+    "patternMatch": "FullString",
+    "charset": "UTF-8",
+    "emitBom": false,
+    "allowLeadingUtf8Bom": true,
+    "allowComments": false,
+    "allowTrailingCommas": false,
+    "allowDuplicateProperties": false,
+    "allowUnknownProperties": false,
+    "applyDefaults": false,
+    "comparison": "Ordinal",
+    "exactRatioRef": "SAVE_POLICY.json#/types/Ratio"
+  },
+  "sourceBinding": {
+    "saveObject": "PolicySource",
+    "schemaField": "offlinePolicySchema",
+    "versionField": "offlinePolicyVersion",
+    "versionEncoding": "CanonicalBase64OfSha256OverOriginalProfileBytes",
+    "ownerFields": [
+      "definitionIdentity",
+      "supportIdentity"
+    ],
+    "unresolved": "Hold"
+  },
+  "dispositions": {
+    "approved": "Approved",
+    "excluded": "Excluded",
+    "held": "Held",
+    "excludedReasons": [
+      "GameplayPauseExcluded",
+      "HistoricalPolicyBlocked",
+      "CapExceeded"
+    ],
+    "heldReasons": [
+      "CompatibilityReviewRequired",
+      "CurrentAvailabilityBlocked",
+      "UnresolvedEarlierRange",
+      "OutcomeUnknown"
+    ],
+    "reasonEncoding": "PreserveNonBlankDiagnostic",
+    "processingFailure": "PreserveApprovedAndUnconsumed"
+  },
+  "boundarySemantics": {
+    "saveObject": "Interval",
+    "open": {
+      "end": null,
+      "rawDuration": null,
+      "spans": []
+    },
+    "unmeasured": {
+      "rawDuration": null,
+      "spans": [],
+      "requireDiagnostic": true
+    },
+    "equal": {
+      "rawDuration": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "diagnostic": null,
+      "spans": []
+    },
+    "rollback": {
+      "rawDuration": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "diagnostic": "ClockRollback",
+      "spans": []
+    },
+    "forward": {
+      "exactTickDifference": true,
+      "truncateRawGap": false
+    }
+  },
+  "mutablePolicyFields": {
+    "rate": {
+      "type": "ExactNonnegativeRatio"
+    },
+    "cap": {
+      "kind": "discriminatedObject",
+      "additionalProperties": false,
+      "tag": "mode",
+      "variants": {
+        "Finite": {
+          "required": {
+            "mode": {
+              "kind": "string",
+              "enum": [
+                "Finite"
+              ]
+            },
+            "seconds": {
+              "type": "ExactNonnegativeRatio"
+            }
+          }
+        },
+        "Unlimited": {
+          "required": {
+            "mode": {
+              "kind": "string",
+              "enum": [
+                "Unlimited"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "validationRules": [
+    {
+      "id": "StrictProfile",
+      "scope": "OfflinePolicy",
+      "rule": "Require known keys and exact types, no normalization of stored numeric tokens. Reject unsupported schema; retain original on validation failure.",
+      "diagnostic": "InvalidOfflinePolicy"
+    },
+    {
+      "id": "GraphAdmission",
+      "scope": "configuration",
+      "rule": "Verify the stated role IDs and required closure against the source catalog and graph. The initial explicit product request does not modify any applied feature flag or product support registry. Require real service and individual item availability in a verified Applied context.",
+      "diagnostic": "FeatureUnavailable"
+    },
+    {
+      "id": "ExactRate",
+      "scope": "settlement.rate",
+      "rule": "Use the shared exact nonnegative ratio shape. Required even when zero; reject noncanonical, negative, null, or unrepresentable values.",
+      "diagnostic": "InvalidOfflinePolicy"
+    },
+    {
+      "id": "ExplicitCap",
+      "scope": "settlement.cap",
+      "rule": "Finite requires exact nonnegative seconds including zero. Unlimited forbids seconds, including null. Missing cap is invalid; shared Time profile null never supplies a cap.",
+      "diagnostic": "InvalidOfflinePolicy"
+    },
+    {
+      "id": "SourceVersion",
+      "scope": "SavePolicy.PolicySource",
+      "rule": "A non-null source must bind the verified historical definition/support and offline profile schema and original bytes. Resolve and validate the archived original before allocation; a changed source requires explicit compatibility evidence.",
+      "diagnostic": "CompatibilityReviewRequired"
+    },
+    {
+      "id": "MeasuredUtc",
+      "scope": "SavePolicy.Interval",
+      "rule": "Use verified 5-1 to 5-3 boundaries. Missing or unverifiable boundaries produce no measured allocation. Equal and rollback both have zero measured allocation but only rollback carries ClockRollback from the UTC comparison. Do not confuse normalized equal timestamps with duplicate lifecycle events.",
+      "diagnostic": "InvalidOfflineAllocation"
+    },
+    {
+      "id": "DisjointPartition",
+      "scope": "SavePolicy.Interval.spans",
+      "rule": "Measured positive raw offsets partition the whole raw interval in order. Approved ranges require a verified source and no exclusion reason. Excluded/Held ranges preserve a reason and carry no production IDs. Item-only blocks change target membership, never count duration again.",
+      "diagnostic": "InvalidOfflineAllocation"
+    },
+    {
+      "id": "OncePerAbsenceCap",
+      "scope": "SavePolicy.Interval.spans",
+      "rule": "Of verified eligible raw durations, approve earliest eligible time up to one cap for the original interval and label the remaining eligible time beyond the cap as CapExceeded. Previously excluded spans do not spend the cap and unresolved earlier spans block allocation that could change. Do not reset cap on split, retry, restore or generation change.",
+      "diagnostic": "InvalidOfflineAllocation"
+    },
+    {
+      "id": "PayoutAndAxes",
+      "scope": "settlement+SavePolicy.SettlementReceipt",
+      "rule": "Apply rate once to resource production of completed cycles. ActivePlay does not increase; Simulation increases only by committed approved duration. Effects expire before simultaneous production and input. Keep exact progress and actual production facts.",
+      "diagnostic": "InvalidOfflineAllocation"
+    },
+    {
+      "id": "Consumption",
+      "scope": "SavePolicy.Ledger+Pending",
+      "rule": "Only the contiguous next approved prefix may commit. Maintain 0 <= consumed <= approved <= raw and pending approved = approved - consumed. Preserve original raw offsets; update state/time/facts/receipt together on commit, not on rejection or an unknown outcome.",
+      "diagnostic": "OutOfOrder"
+    }
+  ]
+}

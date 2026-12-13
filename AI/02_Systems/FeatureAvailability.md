@@ -42,14 +42,14 @@ GameSession·GameState·ConditionEvaluation·StatisticsQuery·GamePresentation�
 
 - `FeatureConfigurationRow`는 실제 카탈로그 정의와 판정기의 `FeatureAvailabilityState`를 그대로 표시한다. 요청값/명시·기본 출처/구현 지원/실제 가용성을 구분하고 모든 원인과 전체 경로에 기능 이름/ID를 붙인다. UI에 판정 로직을 복제하지 않는다.
 - 현재 편집의 유효 Preview와 이전 Applied.Availability를 분리해 보여준다. 손상/미검증 초안은 미확정 상태이며 오류 배너와 일반적인 Off/미구현 차단을 구분한다. 차단된 하위 기능도 숨기지 않고 편집 가능하다.
-- Editor 창은 제품 지원의 빈 목록을 그대로 사용하므로 현재 전 기능 미구현 표시가 정상이다. 테스트 대역을 등록해 사용 가능으로 만들지 않는다. 실제 창의 배치/클릭/가독성과 사용자 테스트 실행은 Step 9의 별도 완료 조건이다.
+- 구성 제작자 미리보기는 제품 조립과 별도로 preview 지원 입력을 사용한다. 테스트 대역을 등록해 사용 가능으로 만들지 않는다. 실제 창의 배치/클릭/가독성과 사용자 테스트 실행은 Step 9의 별도 완료 조건이다.
 
 ## 실제 지원의 근거
 
 - 기능 ID의 등록, 정책 클래스, asmdef, 테스트 대역의 존재는 기능 실행 지원의 증거가 아니다. 실제 조립 지점이 기능별 실행 핸들러/필수 서비스와 실행 허용 검사 연결을 명시적으로 등록할 때만 `Implemented`로 공급한다. 일부 구현/필수 서비스 누락은 `NotImplemented`이다.
 - 지원 입력 자체 누락·중복·미등록 ID·잘못된 revision은 구성 오류이다. 유효한 지원 목록에서 빠진 등록 기능은 `NotImplemented`로 해석한다. 실제 제품 지원과 테스트 대역 지원은 다른 조립 문맥으로 격리하고 제작자 화면/제품 목록에 대역을 등록하지 않는다.
-- FeatureConfiguration은 실제 판정/검증/적용 경계가 구현됐을 때만 지원 등록한다. Conditions는 조건 판정 서비스 구현 전까지 미구현이다. 기능별 실제 핸들러가 없는 현재의 Resource·AutomaticProduction 등을 수치/시간 정책 코드만으로 지원 등록하지 않는다.
-- 현재 `ImplementedFeatureRegistry.CreateProductSupport()`는 supportRevision 1의 명시적 빈 목록이다. FeatureSupportInput은 조립자가 제공하는 featureId/implementationKey 등록과 제품/테스트 문맥을 보존한다. implementationKey는 구현 근거 표식이며 등록된 코드가 실제 연결됐는지 자동 증명하는 기능은 아니다. 실제 지원의 정확성은 신뢰된 조립 지점의 책임이고, 테스트 등록은 제품 목록으로 옮기지 않는다.
+- FeatureConfiguration은 실제 판정/검증/적용 경계가 구현됐을 때만 지원 등록한다. Conditions는 조건 판정 서비스 구현 전까지 미구현이다. 기능별 실제 핸들러와 실행 검사 연결을 근거로 등록한다.
+- 현재 `ImplementedFeatureRegistry.CreateProductSupport()`는 revision 2에 기본 제품 기능 5개를 등록한다. LocalSave와 OfflineProduction은 미등록이며, 검증된 구성에 요청 On이 있어도 실제 지원이 추가되지 않는다. `CreatePreviewSupport()`는 revision 1의 빈 목록이다. FeatureSupportInput은 조립자가 제공하는 featureId/implementationKey 등록과 제품/테스트 문맥을 보존한다. implementationKey는 구현 근거 표식이며 등록된 코드가 실제 연결됐는지 자동 증명하는 기능은 아니다. 실제 지원의 정확성은 신뢰된 조립 지점의 책임이고, 테스트 등록은 제품 목록으로 옮기지 않는다.
 - 공통 조건 기반의 미구현은 조건을 사용하는 기능/항목을 차단하며 다른 독립 기능에 전파하지 않는다. 기반 요청 On 고정과 현재 구현 여부를 구분한다. 조건 소비 기능은 [Architecture](../00_Project/ARCHITECTURE.md)의 기반 의존성을 함께 검사한다.
 
 ## 결과와 진단 계약
@@ -105,7 +105,7 @@ GameSession·GameState·ConditionEvaluation·StatisticsQuery·GamePresentation�
 
 Step 6 실행 경계는 Application FeatureConfigurationWorkspace의 단일 AppliedFeatureConfiguration.Availability를 사용한다. 미리보기 결과나 숫자만 같은 외부 표식으로 실행할 수 없고, 항목 명령은 ExecuteItem에서 소유/항목 키와 해당 항목 상태도 검사한다. 검사 성공 결과는 실행 콜백 호출의 영수증이며 실제 구매/생산/소비/저장 성공을 뜻하지 않는다. 판정 DTO의 public 생성은 실행 권한을 발급하지 않는다.
 
-Core의 순수 판정이다. 기능 의존 그래프와 어셈블리 참조 그래프를 혼동하지 않는다. 기본 체크값·라이브 적용 정책은 FeatureConfiguration, 구성 호환은 GameConfiguration을 따른다. 기능/항목 판정 코드를 작성했지만 전체 서비스의 실제 지원 등록·실제 게임 명령 연결·UI와 실제 실행 검증은 후속 Step의 작업이다.
+Core의 순수 판정이다. 기능 의존 그래프와 어셈블리 참조 그래프를 혼동하지 않는다. 기본 체크값·라이브 적용 정책은 FeatureConfiguration, 구성 호환은 GameConfiguration을 따른다. 기본 게임 명령은 아래 실제 조립 기록을 따른다. 진행 저장·오프라인 지원 등록은 해당 서비스의 조립과 검증을 전제로 한다.
 
 # 문서 작성 원칙
 

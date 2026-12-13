@@ -23,7 +23,7 @@ namespace MorakMorak.Infrastructure
 
             string numeratorText = numerator as string;
             string denominatorText = denominator as string;
-            if (numeratorText == null || denominatorText == null || !Regex.IsMatch(numeratorText, @"\A(?:0|[1-9][0-9]*)\z") || !Regex.IsMatch(denominatorText, @"\A[1-9][0-9]*\z"))
+            if (!IsCanonicalDecimal(numeratorText, false) || !IsCanonicalDecimal(denominatorText, true))
             {
                 throw new PolicyException("NonCanonical");
             }
@@ -42,6 +42,11 @@ namespace MorakMorak.Infrastructure
             }
 
             return value;
+        }
+
+        internal static bool IsCanonicalDecimal(string text, bool positive)
+        {
+            return text != null && Regex.IsMatch(text, positive ? @"\A[1-9][0-9]*\z" : @"\A(?:0|[1-9][0-9]*)\z");
         }
 
         // Only scalar numeric JSON; no file access or game-save durability claim.

@@ -9,7 +9,13 @@ $baseRoot = Join-Path $fixtureRoot 'base'
 $utf8 = [Text.UTF8Encoding]::new($false)
 $sourcePolicy = [IO.File]::ReadAllText((Join-Path $toolDirectory 'ValidationPolicy.json')) | ConvertFrom-Json
 $script:fixtureGuid = 0
-$runnerChecks = @('StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy','FeatureGraph','FeatureGraphTools','FeatureConfiguration','PrototypePolicy','PrototypePolicyTools','PrototypeGame','PresentationPackage','PresentationTools','PlayerThemeMedia','ThemeSchemaV2Design','Phase02Contracts','Roadmap02InventoryTools','AndroidPreparation','AndroidPreparationTools','FeaturePreparationTools','CSharpAnalysis','ValidationTools')
+$runnerChecks = @(
+    'StaticProject','ProjectBaseline','RuleDocuments','Architecture','NumericPolicy','TimePolicy','IdentifierPolicy',
+    'SavePolicy','OfflinePolicy','SaveOfflinePolicyTools',
+    'FeatureGraph','FeatureGraphTools','FeatureConfiguration','PrototypePolicy','PrototypePolicyTools','PrototypeGame',
+    'PresentationPackage','PresentationTools','PlayerThemeMedia','ThemeSchemaV2Design','Phase02Contracts',
+    'Roadmap02InventoryTools','AndroidPreparation','AndroidPreparationTools','FeaturePreparationTools','CSharpAnalysis','ValidationTools'
+)
 function Write-FixtureText([string]$Root, [string]$Relative, [string]$Text) {
     $path = Join-Path $Root $Relative
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null
@@ -36,7 +42,7 @@ function Write-RunnerFixture([string]$Root, [string]$CaseName) {
     $runnerFolder = Join-Path $Root 'Tools/Validation'
     Copy-Item -LiteralPath (Join-Path $toolDirectory 'Invoke-Validation.ps1') -Destination $runnerFolder
     $registeredFindings = @()
-    if ($CaseName -eq 'RunnerKnown') {
+    if ($CaseName -in @('RunnerKnown','RunnerPolicyFailures')) {
         $registeredFindings = @(@{id='fixture-known';message='Fixture tracked problem';status='open';followup='Fixture review';sourceTask='AI/Guide.md'})
     }
     Write-FixtureJson $Root 'Tools/Validation/KnownFindings.json' @{schemaVersion=1;findings=$registeredFindings}
@@ -45,13 +51,20 @@ function Write-RunnerFixture([string]$Root, [string]$CaseName) {
         $stubExit = 0
         if ($check -eq 'ProjectBaseline') {
             switch ($CaseName) {
-                'RunnerKnown' { $payload='{"Errors":["Fixture tracked problem"]}'; $stubExit=1 }
+                { $_ -in @('RunnerKnown','RunnerPolicyFailures') } { $payload='{"Errors":["Fixture tracked problem"]}'; $stubExit=1 }
                 'RunnerNew' { $payload='{"Errors":["Unexpected fixture problem"]}'; $stubExit=1 }
                 'RunnerMalformed' { $payload='not-json'; $stubExit=1 }
                 'RunnerEmptySuccess' { $payload=''; $stubExit=0 }
                 'RunnerNullSuccess' { $payload='null'; $stubExit=0 }
                 'RunnerNoErrors' { $payload='{}'; $stubExit=0 }
                 'RunnerExitWithoutErrors' { $stubExit=1 }
+            }
+        }
+        if ($CaseName -eq 'RunnerPolicyFailures') {
+            switch ($check) {
+                'SavePolicy' { $payload='{"Errors":[{"Code":"UnsupportedSavePolicySchema","Field":"#/profileSchema"}]}'; $stubExit=1 }
+                'OfflinePolicy' { $payload='{"Errors":["Fixture tracked problem"]}'; $stubExit=1 }
+                'SaveOfflinePolicyTools' { $payload='[{"Errors":[]}]' }
             }
         }
         Write-FixtureText $Root "Tools/Validation/Test-$check.ps1" ("param([string]`$ProjectRoot)`n'" + $payload + "'`nexit " + $stubExit)
@@ -82,7 +95,7 @@ $cases = @(
     @('RunnerNew','Runner','Failed'), @('RunnerMalformed','Runner','Failed'),
     @('RunnerEmptySuccess','Runner','Failed'), @('RunnerNullSuccess','Runner','Failed'),
     @('RunnerNoErrors','Runner','Failed'), @('RunnerExitWithoutErrors','Runner','Failed'),
-    @('RunnerMissingScript','Runner','Failed')
+    @('RunnerMissingScript','Runner','Failed'), @('RunnerPolicyFailures','Runner','Failed')
 )
 $results = [Collections.Generic.List[object]]::new()
 try {
@@ -193,10 +206,17 @@ try {
             else { $exitCode -eq 1 -and @($errors | Where-Object { $_ -match [regex]::Escape($expected) }).Count -gt 0 }
         if ($kind -eq 'Runner') {
             $expectedExit = if ($name -eq 'RunnerPass') {0} else {1}
-            $matched = $exitCode -eq $expectedExit -and $report.Status -ceq $expected -and @($report.Checks).Count -eq $runnerChecks.Count
+            $matched = $exitCode -eq $expectedExit -and $report.ExitCode -eq $expectedExit -and $report.Status -ceq $expected -and
+                ($report.Checks.Check -join ',') -ceq ($runnerChecks -join ',')
             if ($name -eq 'RunnerKnown') { $matched = $matched -and $report.KnownFindingCount -eq 1 -and $report.NewFindingCount -eq 0 }
             if ($name -eq 'RunnerNew') { $matched = $matched -and $report.NewFindingCount -eq 1 }
             if ($name -eq 'RunnerMalformed') { $matched = $matched -and $errors -contains 'ToolFailure' }
+            if ($name -eq 'RunnerPolicyFailures') {
+                $expectedFindings = @('SavePolicy/ValidationFinding','OfflinePolicy/ValidationFinding','SaveOfflinePolicyTools/ToolFailure')
+                $actualFindings = @($report.NewFindings | ForEach-Object { "$($_.Check)/$($_.Code)" })
+                $matched = $matched -and $report.KnownFindingCount -eq 1 -and $report.NewFindingCount -eq 3 -and
+                    ($actualFindings -join ',') -ceq ($expectedFindings -join ',')
+            }
         }
         $preserved = $digest -ceq (Get-FixtureDigest $caseRoot)
         $results.Add([PSCustomObject]@{Name=$name; Expected=$expected; ExitCode=$exitCode; Passed=($matched -and $preserved); InputsPreserved=$preserved; Diagnostics=$errors})

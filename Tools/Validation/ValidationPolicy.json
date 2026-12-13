@@ -40,9 +40,12 @@
                       "AI/00_Project/NUMERIC_POLICY.json",
                       "AI/00_Project/TIME_POLICY.json",
                       "AI/00_Project/IDENTIFIER_POLICY.json",
+                      "AI/00_Project/SAVE_POLICY.json",
+                      "AI/00_Project/OFFLINE_POLICY.json",
                       "Tools/Validation/ValidationPolicy.json",
                       "Assets/MorakMorak/Policies/PrototypePolicy.json",
                       "Tools/Validation/Roadmap02Verification.json",
+                      "Tools/Validation/Roadmap03Verification.json",
                       "Tools/Validation/Roadmap02Phase02Mutations.json",
                       "Tools/Validation/Roadmap02Phase03Mutations.json",
                       "Tools/Validation/Fixtures/PrototypePolicyDefinition.json",
@@ -50,6 +53,8 @@
                       "Assets/MorakMorak/Configuration/FeatureDependencies.json",
                       "AI/00_Project/THEME_SCHEMA_V2.json",
                       "Tools/Validation/Fixtures/ThemeSchemaV2Cases.json",
+                      "Tools/Validation/Fixtures/SavePolicyCases.json",
+                      "Tools/Validation/Fixtures/OfflinePolicyCases.json",
                       "Assets/MorakMorak/Resources/Diagnostics/PlayerObservation.json"
                   ],
     "sourceRules":  [

@@ -8,7 +8,8 @@ namespace MorakMorak.Infrastructure
 {
     internal static class StrictJson
     {
-        internal static FeatureValidationResult<object> Parse(string text, int maximumCharacters, int maximumDepth, string budgetCode, string rootField, bool containersOnly = false)
+        internal static FeatureValidationResult<object> Parse(string text, int maximumCharacters, int maximumDepth, string budgetCode, string rootField,
+            bool containersOnly = false, CollectionLimits collectionLimits = null, bool preserveNegativeZero = false)
         {
             if (text == null)
             {
@@ -22,7 +23,7 @@ namespace MorakMorak.Infrastructure
 
             try
             {
-                Reader reader = new Reader(text, maximumDepth, budgetCode, containersOnly);
+                Reader reader = new Reader(text, maximumDepth, budgetCode, containersOnly, collectionLimits, preserveNegativeZero);
                 object value = reader.Value(0);
                 reader.Space();
                 if (reader.Position != text.Length)
@@ -65,6 +66,24 @@ namespace MorakMorak.Infrastructure
             output.Append('"');
         }
 
+        internal sealed class CollectionLimits
+        {
+            internal readonly int Values;
+            internal readonly int Members;
+            internal readonly int Items;
+            internal readonly int PropertyCharacters;
+            internal readonly int StringCharacters;
+
+            internal CollectionLimits(int values, int members, int items, int propertyCharacters, int stringCharacters)
+            {
+                Values = values;
+                Members = members;
+                Items = items;
+                PropertyCharacters = propertyCharacters;
+                StringCharacters = stringCharacters;
+            }
+        }
+
         private sealed class JsonError : Exception
         {
             internal readonly string Code;
@@ -82,13 +101,18 @@ namespace MorakMorak.Infrastructure
             private readonly int _maximumDepth;
             private readonly string _budgetCode;
             private readonly bool _containersOnly;
+            private readonly CollectionLimits _collectionLimits;
+            private readonly bool _preserveNegativeZero;
+            private int _values;
             internal int Position;
-            internal Reader(string text, int maximumDepth, string budgetCode, bool containersOnly)
+            internal Reader(string text, int maximumDepth, string budgetCode, bool containersOnly, CollectionLimits collectionLimits, bool preserveNegativeZero)
             {
                 _text = text;
                 _maximumDepth = maximumDepth;
                 _budgetCode = budgetCode;
                 _containersOnly = containersOnly;
+                _collectionLimits = collectionLimits;
+                _preserveNegativeZero = preserveNegativeZero;
             }
 
             internal void Invalid()
@@ -136,11 +160,15 @@ namespace MorakMorak.Infrastructure
                 {
                     Invalid();
                 }
+                if (_collectionLimits != null && ++_values > _collectionLimits.Values)
+                {
+                    throw new JsonError(_budgetCode, Position);
+                }
 
                 char next = _text[Position];
                 if (next == '"')
                 {
-                    return String();
+                    return String(_collectionLimits == null ? (int?)null : _collectionLimits.StringCharacters);
                 }
 
                 if (Take('{'))
@@ -158,7 +186,11 @@ namespace MorakMorak.Infrastructure
 
                     do
                     {
-                        string key = String();
+                        if (_collectionLimits != null && result.Count == _collectionLimits.Members)
+                        {
+                            throw new JsonError(_budgetCode, Position);
+                        }
+                        string key = String(_collectionLimits == null ? (int?)null : _collectionLimits.PropertyCharacters);
                         Require(':');
                         if (result.ContainsKey(key))
                         {
@@ -187,6 +219,10 @@ namespace MorakMorak.Infrastructure
 
                     do
                     {
+                        if (_collectionLimits != null && result.Count == _collectionLimits.Items)
+                        {
+                            throw new JsonError(_budgetCode, Position);
+                        }
                         result.Add(Value(depth + 1));
                     }
                     while (Take(','));
@@ -272,7 +308,8 @@ namespace MorakMorak.Infrastructure
 
                 string token = _text.Substring(start, Position - start);
                 long value;
-                if (integer && long.TryParse(token, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out value))
+                if (integer && (!_preserveNegativeZero || token != "-0") &&
+                    long.TryParse(token, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out value))
                 {
                     return value;
                 }
@@ -299,7 +336,7 @@ namespace MorakMorak.Infrastructure
                 }
             }
 
-            private string String()
+            private string String(int? maximumCharacters)
             {
                 Require('"');
                 StringBuilder value = new StringBuilder();
@@ -316,6 +353,10 @@ namespace MorakMorak.Infrastructure
                     if (character < 32)
                     {
                         Invalid();
+                    }
+                    if (value.Length == maximumCharacters)
+                    {
+                        throw new JsonError(_budgetCode, Position - 1);
                     }
 
                     if (character != '\\')

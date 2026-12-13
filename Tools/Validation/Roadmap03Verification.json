@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "suites": [
+    {
+      "file": "SavePolicyTests.cs",
+      "roadmap": 3,
+      "phase": 1,
+      "step": 9,
+      "contract": "Canonical save policy profile, immutable values, strict JSON shape and input limits"
+    },
+    {
+      "file": "OfflinePolicyTests.cs",
+      "roadmap": 3,
+      "phase": 1,
+      "step": 9,
+      "contract": "Canonical offline policy profile, immutable values, exact rate, cap shape and strict JSON input"
+    }
+  ]
+}

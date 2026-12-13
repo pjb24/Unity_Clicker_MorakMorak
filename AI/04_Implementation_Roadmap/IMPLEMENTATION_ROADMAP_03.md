@@ -14,13 +14,13 @@
 
 ## 선행 조건
 
-[이전 단계](IMPLEMENTATION_ROADMAP_02.md)는 2026-12-09 Phase1~3을 완료했다. [Roadmap02 Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)의 최종 기준선과 기존 정확 수치·상태/사실/시간 게시·소유/revision 계약 및 검증 한계를 이어받는다. Phase1 [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)을 작성했다. 실제 정책 결정·검증 코드/테스트 작성·구현은 아직 대기다.
+[이전 단계](IMPLEMENTATION_ROADMAP_02.md)는 2026-12-09 Phase1~3을 완료했다. [Roadmap02 Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)의 최종 기준선과 기존 정확 수치·상태/사실/시간 게시·소유/revision 계약 및 검증 한계를 이어받는다. Phase1 [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)을 작성했다. Phase1에서 저장·복원·오프라인 정산 정책과 순수 검증을 완료했다. Phase2 제품 구현은 이 정책과 검증 근거를 이어받는다.
 
-Roadmap 01 Phase 2의 [저장/호환 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 이어받는다. 구성 JSON 저장을 진행 저장으로 간주하지 않으며, 기존 진행의 구성/그래프/지원/정책 출처·호환 검토·무손실 이전과 Android 원장/정산/내구성을 실제로 구현해야 한다. [Phase 3 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)의 구성/테마 출처·적용 소유권·실패 보존 경계도 이어받는다. 선행 단계 완료 조건은 충족했으며, 아래 개발 단계는 아직 대기다.
+Roadmap 01 Phase 2의 [저장/호환 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase02/20261129_02_Phase02Completion.md)를 이어받는다. 구성 JSON 저장을 진행 저장으로 간주하지 않으며, 기존 진행의 구성/그래프/지원/정책 출처·호환 검토·무손실 이전과 Android 원장/정산/내구성을 실제로 구현해야 한다. [Phase 3 인수인계](../90_Tasks/DevelopmentPlanning/Roadmap01/Phase03/20261130_06_Phase03Completion.md)의 구성/테마 출처·적용 소유권·실패 보존 경계도 이어받는다. 선행 단계 완료 조건을 충족했다.
 
 # 개발 단계
 
-Phase1 실행 계획을 작성했으며 실제 Step 수행은 대기다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
+Phase1 상위 Step1(1-1~1-4)의 조사·검증 재사용/영향 파일 종합을 2026-12-10 완료했다. Step2 전체(2-1~2-6) 소유/출처·상태/사실·시간/관측/수명 설계도 완료했으며 Step3-1 트리거/주기·예산도 사용자 선택30초 간격으로 완료했고 Step3-2 캡처/IO 입장 설계도 완료했다. Step3-3 요청 결과/재시도/알림도 완료했다. Step3-4 파일 역할/쓰기·검증/교체도 완료했다. Step3-5 읽기/복구본 채택도 완료했다. Step3-6 예외/보장·종합도 완료해 상위 Step3을 완료했다. Step4-1 초기 명시 On 사용자 선택·대상/실가용성·차단/보존 설계도 완료했다. 현재 제품 지원/구성은 유지하며 Step4-2 과거 구간 출처·판정 설계도 완료했다. Step4-3은 초기 1배(1/1)와 지급량 적용을 확정했다. Step4-4에서 구간당 초기 24시간 상한을 확정했다. Step4-5에서 공유 주기·정확 나머지·분할 정산 설계를 완료했다. Step4-6에서 기간제 효과·만료와 미지원 효과의 보존을 정리해 상위 Step4 설계를 완료했다. Step5-1의 UTC 기준점과 원시 구간 출처 설계를 완료했다. Step5-2의 UTC 정상·예외 판정 설계를 완료했다. Step5-3의 수명 전이와 UTC 구간 열기·닫기 설계를 완료했다. Step5-4의 영속 구간 식별·세대·소비 위치 설계를 완료했다. Step5-5의 정상 정산·영속 확정과 보상 노출 순서 설계를 완료했다. Step5-6의 복구·재시도 설계와 상위 Step5 종합 검토를 완료했다. Step6은 6-1~6-7로 세분화했고, Step6-1의 정책 원본·지원 상태 정리를 완료했다. Step6-2의 저장 정책 프로필과 진행 데이터 형식 설계를 완료했다. Step6-3의 오프라인 정책 프로필과 공통 시간/저장 연계를 완료했다. Step6-4의 파일·구조와 검증 작업 한도 설계를 완료했다. Step6-5에서 세대·영수증 이력 보존과 요약 계약을 확정했다. Step6-6의 정상·경계·오류 검증 사례를 명세했다. Step6-7에서 문서·프로필·검증 명세를 대조해 상위 Step6 설계를 완료했다. 상위 Step7의 저장·오프라인 정책 검사와 통합 검증을 완료했다. 상위 Step8의 등록·정적 집계·격리 검증 및 통합 회귀를 완료했다. Step9를 9-1~9-7로 나눴으며 9-1~9-3의 저장 프로필 reader와 개별·내부 검증을 완료했다. 9-4~9-5의 오프라인 프로필 reader와 테스트 등록 및 내부 검증을 완료했다. 9-6의 정책과 기능 그래프 교차 검증을 완료했다. 9-7의 호스트 통합 정적 검증과 인계를 마쳐 상위 Step9를 완료했다. Step10-1의 정적 근거 대조를 완료했고 Step10-2에서 사용자 컴파일 및 EditMode 2,490건 성공 보고를 확보했다. Step10-3의 결과 대조로 상위 Step10을 완료했다. Step11-1의 확정 정책과 프로필 대조를 완료했다. Step11-2의 코드 경계와 검증 근거 대조를 완료했다. Step11-3의 구현·실증 인계를 정리해 상위 Step11을 완료했다. Step12에서 Phase1 완료를 판정하고 Phase2 구현과 Phase3 실증에 인계했다.
 
 ## Phase 1: 저장과 시간 정책 결정
 
@@ -36,11 +36,11 @@ Phase1 실행 계획을 작성했으며 실제 Step 수행은 대기다. 아래 
 
 ### 완료 조건
 
-- [ ] 저장·복원·오프라인 정산의 정상 및 예외 정책이 관련 문서에 정의되어 있다.
+- [x] 저장·복원·오프라인 정산의 정상 및 예외 정책이 관련 문서에 정의되어 있다.
 
 ### 상태
 
-대기 — [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md) 작성 완료. 12개 상위 Step/18개 실행 단위 모두 대기, 다음 Step1. 계획 작성은 Phase 완료로 계산하지 않는다.
+완료 (2026-12-13). 상위 Step 12개와 실행 단위 60개를 모두 완료했다. 저장·복원·오프라인 정산 정책과 순수 검증 근거를 확정했다. [완료와 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/Completion.md)
 
 ## Phase 2: 저장·복원과 오프라인 구현
 
@@ -62,7 +62,7 @@ Phase1 실행 계획을 작성했으며 실제 Step 수행은 대기다. 아래 
 
 ### 상태
 
-대기
+계획 작성 완료 · 구현 대기. [Phase2 실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase02/20261213_01_Roadmap03Phase02Plan.md)
 
 ## Phase 3: 종료와 복귀 검증
 
@@ -89,11 +89,11 @@ Phase1 실행 계획을 작성했으며 실제 Step 수행은 대기다. 아래 
 
 ## 진행 중인 작업
 
-없음.
+Phase1을 완료했다. Phase2 실행 계획을 작성했으며 Phase2 구현과 Phase3 Android 실증은 대기다.
 
 ## 다음 작업
 
-Phase1 [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)의 Step1(선행 기준선·계약/미정/책임·검증 재사용 표 정리).
+Phase2 Step 1-1에서 제품 진입점과 정책·검증 기준선을 대조한다. [Phase2 실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase02/20261213_01_Roadmap03Phase02Plan.md)
 
 ## 보류된 작업
 
@@ -101,7 +101,7 @@ Phase1 [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/2026120
 
 ## 완료된 단계
 
-없음. 로드맵 문서 작성은 구현 단계 완료로 계산하지 않는다.
+Phase1 저장과 시간 정책 결정 (2026-12-13). [완료 근거](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/Completion.md)
 
 # 구현 우선순위
 

@@ -48,6 +48,8 @@ TIME_POLICY.json
 IDENTIFIER_POLICY.md
 
 IDENTIFIER_POLICY.json
+
+SAVE_POLICY.md
 ```
 
 ---
@@ -109,6 +111,15 @@ IDENTIFIER_POLICY.json
 ---
 
 # 문서 확인 순서
+
+|정책 원본|책임|기계 프로필|
+|---|---|---|
+|[저장 정책](SAVE_POLICY.md)|진행 봉투·출처·일관 캡처·복원/이전, 요청과 파일 보존, 영속 세대·영수증·정산 확정과 복구|[SAVE_POLICY.json](SAVE_POLICY.json)의 기본 형식을 확정했고 6-4~6-5에서 한도·이력 계약을 반영|
+|[시간 정책](TIME_POLICY.md)|시간 원천·정확 초, UTC 관측과 경과, 수명 전이 및 구간 경계|[TIME_POLICY.json](TIME_POLICY.json)의 공통 계약을 참조|
+|[오프라인 생산](../03_Features/OfflineProduction.md)|초기 요청·대상·자격, 배율·상한, 생산 주기와 효과의 정산 규칙|[OFFLINE_POLICY.json](OFFLINE_POLICY.json)의 초기 정책과 저장/시간 교차 제약을 6-3에서 확정|
+|[수치 정책](NUMERIC_POLICY.md) 및 [식별자 정책](IDENTIFIER_POLICY.md)|정확 수치 표현, 식별자와 최소 저장 소유/버전 공통 규칙|각 기존 프로필의 타입·한도·버전을 참조|
+
+Roadmap03 Phase1의 Step2~5 정책 설계를 완료했다. 기계 프로필은 정책 검증 입력이며 플레이어 진행 파일은 검증 대상이다. 6-2~6-3의 프로필 형식과 교차 제약을 확정했다. 공통 시간 프로필의 `offlineRewardCapSeconds: null`은 공통 시간 계층의 표식이며 실제 오프라인 상한은 OFFLINE_POLICY.json에서 읽는다. 한도·이력·사례 명세는 6-4~6-7에서 확정한다. 실제 진행 저장·복원·오프라인 정산 지원은 Phase2 구현 범위다.
 
 테마/장식·효과 확장 데이터 계약은 [ThemeSchemaV2](ThemeSchemaV2.md)와 [기계 판독 프로필](THEME_SCHEMA_V2.json)을 따른다. Step12 확정 설계이며 Step13에서 reader·작성·typed 공급을 구현한다. 실제 장식/효과 호스트는 Step14~15 범위이고 사용자 검증 상태는 Task에서 확인한다.
 
