@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using MorakMorak.Contracts;
@@ -25,6 +26,9 @@ namespace MorakMorak.Tests.EditMode
         {
             return File.ReadAllText(Path.Combine(Project, "Assets/MorakMorak/Policies/ProductGameRegistry.json"));
         }
+        internal static FeatureSupportInput RevisionTwoSupport() => new FeatureSupportInput(2, false,
+            ImplementedFeatureRegistry.CreateProductSupport().Registrations.Where(entry =>
+                entry.FeatureId != "feature-0003" && entry.FeatureId != "feature-0030"));
         internal static string ConfigurationText(int revision = 1)
         {
             return File.ReadAllText(Path.Combine(Project, "Tools/Validation/Fixtures/PrototypeGameDefinition.json")).Replace("\"contentRevision\": 1", "\"contentRevision\": " + revision);

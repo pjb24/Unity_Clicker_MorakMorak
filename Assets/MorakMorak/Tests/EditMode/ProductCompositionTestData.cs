@@ -17,21 +17,30 @@ namespace MorakMorak.Tests.EditMode
         internal string Registry = Read("Assets/MorakMorak/Policies/ProductGameRegistry.json");
         internal string Configuration = Read("Assets/MorakMorak/Configuration/PrototypeGame.json");
         internal readonly PrototypeProductController Controller;
+        internal PrototypeProductPolicies.Inputs ProgressPolicies = ReadProgressPolicies();
+        internal string SlotId = "slot-0001";
+        internal IStoragePort ProgressStorage;
 
-        internal ProductCompositionTestData()
+        internal ProductCompositionTestData(ProgressSaveAdmission admission = null, Action<Action> dispatchSave = null,
+            Action<Action> deliverSave = null, ISessionBindingHost bindingHost = null)
         {
             Policy = new PrototypeSupplyTestData.Source { Document = Supply.Document(Read("Assets/MorakMorak/Policies/PrototypePolicy.json")) };
-            Controller = new PrototypeProductController(Target);
+            Controller = new PrototypeProductController(bindingHost ?? Target, admission, dispatchSave, deliverSave);
         }
-        internal FeatureValidationResult<PrototypeProductComposition> Initialize()
+        internal FeatureValidationResult<PrototypeProductComposition> Initialize(IClockSource clock = null)
         {
-            return Controller.InitializeNewGame(Profile, Graph, Registry, Configuration, Policy, Clock);
+            return Controller.InitializeSession(Profile, Graph, Registry, Configuration, Policy, clock ?? Clock, ProgressPolicies, SlotId, ProgressStorage);
         }
         internal void FlagOff(string id)
         {
             Configuration = Configuration.Replace("\"id\":\"" + id + "\",\"requested\":true", "\"id\":\"" + id + "\",\"requested\":false");
         }
         internal static string Read(string path) { return File.ReadAllText(Path.Combine(PrototypeSupplyTestData.Project, path)); }
+        internal static byte[] ReadProgressPolicy(string name) => File.ReadAllBytes(Path.Combine(PrototypeSupplyTestData.Project,
+            "Assets/MorakMorak/Resources/ProgressPolicies", name + ".json"));
+
+        internal static PrototypeProductPolicies.Inputs ReadProgressPolicies() => new PrototypeProductPolicies.Inputs(
+            ReadProgressPolicy("SAVE_POLICY"), ReadProgressPolicy("OFFLINE_POLICY"), ReadProgressPolicy("NUMERIC_POLICY"), ReadProgressPolicy("TIME_POLICY"));
         internal static GameSessionResult Tap(PrototypeProductComposition product, long sequence)
         {
             var token = GameplayModelTestData.Valid(product.Binding.CaptureInput());

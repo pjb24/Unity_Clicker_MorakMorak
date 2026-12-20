@@ -22,11 +22,12 @@ $manifestHelpers = @('FeatureMutation.Manifest.ps1','FeatureConfiguration.Valida
 $protectedPaths = @('Test-Phase02Contracts.ps1','Test-Roadmap02InventoryTools.ps1','Roadmap02Verification.json','Roadmap03Verification.json','Phase02Verification.json','Phase03Verification.json') + $manifestHelpers
 $protectedHashes = @{}
 foreach ($relative in $protectedPaths) { $protectedHashes[$relative] = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $relative) -Algorithm SHA256).Hash }
-$validCases = @('Phase1Only','Phase1And2','Phase1And2And3','Phase3Only','Roadmap3ValidEntry','Roadmap3ProviderEntry')
+$validCases = @('Phase1Only','Phase1And2','Phase1And2And3','Phase3Only','Roadmap3ValidEntry','Roadmap3ProviderEntry','Roadmap3MixedPhases')
 $roadmap3RoutingFailures = @(
     'Roadmap3MissingRoadmap','Roadmap3StringRoadmap','Roadmap3MissingPhase','Roadmap3StringPhase',
     'Roadmap3DuplicateSuite','Roadmap3DuplicateRoadmap1','Roadmap3DuplicateRoadmap1Phase3','Roadmap3DuplicateRoadmap2',
-    'Roadmap3MissingMetadata','Roadmap3UnregisteredMetadata','Roadmap3UnknownProvider','Roadmap3ChangedProviderAnchor'
+    'Roadmap3MissingMetadata','Roadmap3UnregisteredMetadata','Roadmap3UnknownProvider','Roadmap3ChangedProviderAnchor',
+    'Roadmap3Phase2Duplicate','Roadmap3Phase2InvalidStep','Roadmap3Phase2MissingSuite'
 )
 $cases = $validCases + @('InvalidPhase','MissingPhase','StringPhase','InvalidRoadmap','InvalidStep','MissingStep','StringStep',
     'DuplicateSuite','CrossManifestDuplicate','MissingSuite','UnmappedSuite','MissingContract','UnknownAttribute','NoMethods','AnalysisFailure','StringSchema',
@@ -68,6 +69,10 @@ try {
         $roadmap3Suite = @{ file='PolicyInputTests.cs'; roadmap=3; phase=1; step=9; contract='Registration input fixture' }
         $roadmap3 = @{ schemaVersion=1; suites=@() }
         if ($name.StartsWith('Roadmap3',[StringComparison]::Ordinal)) { $roadmap3.suites = @($roadmap3Suite) }
+        if ($name -in @('Roadmap3MixedPhases','Roadmap3Phase2Duplicate','Roadmap3Phase2InvalidStep','Roadmap3Phase2MissingSuite')) {
+            $phase2Suite = @{ file='ProgressTests.cs'; roadmap=3; phase=2; step=2; contract='Progress input fixture' }
+            $roadmap3.suites += $phase2Suite
+        }
         switch ($name) {
             'InvalidPhase' { $phase3Suite.phase=4; $expectedError='Roadmap 2 suites require' }
             'MissingPhase' { $phase3Suite.Remove('phase'); $expectedError='Roadmap 2 suites require' }
@@ -91,7 +96,7 @@ try {
             'Roadmap3WrongSchema' { $roadmap3.schemaVersion=2; $expectedError='Roadmap 3 manifest UnsupportedManifestSchema: roadmap03Manifest.schemaVersion' }
             'Roadmap3WrongSuitesShape' { $roadmap3.suites=@{}; $expectedError='Roadmap 3 manifest InvalidShape: roadmap03Manifest.suites' }
             'Roadmap3WrongNumber' { $roadmap3Suite.roadmap=2; $expectedError='Roadmap 3 manifest InvalidRoadmap: roadmap03Manifest.suites[0].roadmap' }
-            'Roadmap3WrongPhase' { $roadmap3Suite.phase=2; $expectedError='Roadmap 3 manifest InvalidPhase: roadmap03Manifest.suites[0].phase' }
+            'Roadmap3WrongPhase' { $roadmap3Suite.phase=3; $expectedError='Roadmap 3 manifest InvalidPhase: roadmap03Manifest.suites[0].phase' }
             'Roadmap3MissingStep' { $roadmap3Suite.Remove('step'); $expectedError='Roadmap 3 manifest MissingField: roadmap03Manifest.suites[0].step' }
             'Roadmap3StringStep' { $roadmap3Suite.step='8-1'; $expectedError='Roadmap 3 manifest InvalidVersion: roadmap03Manifest.suites[0].step' }
             'Roadmap3DecimalStep' { $expectedError='Roadmap 3 manifest InvalidVersion: roadmap03Manifest.suites[0].step' }
@@ -111,6 +116,9 @@ try {
             'Roadmap3UnregisteredMetadata' { $roadmap3.suites=@(); $expectedError='Unmapped NUnit suite: PolicyInputTests.cs' }
             'Roadmap3UnknownProvider' { $expectedError='Unresolved TestCaseSource: TestCaseSource("MissingProvider")' }
             'Roadmap3ChangedProviderAnchor' { $expectedError='Case provider changed; review its static count' }
+            'Roadmap3Phase2Duplicate' { $phase2Suite.file=$roadmap3Suite.file; $expectedError='Duplicate or undocumented suite' }
+            'Roadmap3Phase2InvalidStep' { $phase2Suite.step='2-1'; $expectedError='Roadmap 3 manifest InvalidVersion: roadmap03Manifest.suites[1].step' }
+            'Roadmap3Phase2MissingSuite' { $expectedError='Missing suite ProgressTests.cs' }
         }
         $roadmap3Text = if ($name -eq 'Roadmap3DuplicateKey') {
             '{"schemaVersion":1,"schemaVersion":1,"suites":[]}'
@@ -135,7 +143,7 @@ try {
             $attributes = if ($name -eq 'UnknownAttribute') { @('TestCaseSource("MissingProvider")') } else { @('Test','TestCase(1)','TestCase(2)','TestCase(3)') }
             $methods += @{File='AndroidTests.cs';Class='AndroidTests';Method='Android';Attributes=$attributes}
         }
-        if ($name -in @('Roadmap3ValidEntry','Roadmap3ProviderEntry','Roadmap3ChangedProviderAnchor','Roadmap3UnregisteredMetadata','Roadmap3UnknownProvider')) {
+        if ($name -in @('Roadmap3ValidEntry','Roadmap3ProviderEntry','Roadmap3ChangedProviderAnchor','Roadmap3UnregisteredMetadata','Roadmap3UnknownProvider','Roadmap3MixedPhases','Roadmap3Phase2MissingSuite')) {
             $attributes = switch ($name) {
                 'Roadmap3UnknownProvider' { 'TestCaseSource("MissingProvider")' }
                 { $_ -in @('Roadmap3ProviderEntry','Roadmap3ChangedProviderAnchor') } { 'TestCaseSource("FixtureCases")' }
@@ -143,6 +151,9 @@ try {
             }
             $methods += @{File='PolicyInputTests.cs';Class='PolicyInputTests';Method='Read';Attributes=@($attributes)}
             $methods += @{File='PolicyInputTests.cs';Class='PolicyInputTests';Method='Reject';Attributes=@('Test')}
+        }
+        if ($name -eq 'Roadmap3MixedPhases') {
+            $methods += @{File='ProgressTests.cs';Class='ProgressTests';Method='Read';Attributes=@('TestCase(1)','TestCase(2)')}
         }
         if ($name -eq 'NoMethods') { $methods=@() }
         $metadata = @{TestMethods=$methods} | ConvertTo-Json -Depth 8 -Compress
@@ -160,10 +171,16 @@ try {
             $expectedAndroid = if ($hasPhase3) {4} else {0}
             $androidRows = @($report.Methods | Where-Object { $_.File -eq 'AndroidTests.cs' })
             $routing = if ($hasPhase3) { $androidRows.Count -eq 1 -and $androidRows[0].Roadmap -eq 2 -and $androidRows[0].Phase -eq 3 -and $androidRows[0].Step -eq 3 } else { $androidRows.Count -eq 0 }
-            $expectedRoadmap3ReadCases = switch ($name) { 'Roadmap3ValidEntry' {2} 'Roadmap3ProviderEntry' {4} default {0} }
+            $expectedRoadmap3ReadCases = switch ($name) { 'Roadmap3ValidEntry' {2} 'Roadmap3ProviderEntry' {4} 'Roadmap3MixedPhases' {2} default {0} }
             $expectedRoadmap3Entries = if ($expectedRoadmap3ReadCases) {1} else {0}
             $expectedRoadmap3Cases = $expectedRoadmap3ReadCases + $expectedRoadmap3Entries
-            $roadmap3Methods = @($report.Methods | Where-Object { $_.Roadmap -eq 3 })
+            $roadmap3Methods = @($report.Methods | Where-Object { $_.Roadmap -eq 3 -and $_.Phase -eq 1 })
+            $phase2Methods = @($report.Methods | Where-Object { $_.Roadmap -eq 3 -and $_.Phase -eq 2 })
+            $expectedPhase2Cases = if ($name -eq 'Roadmap3MixedPhases') {2} else {0}
+            $phase2Routing = if ($expectedPhase2Cases) {
+                $phase2Methods.Count -eq 1 -and $phase2Methods[0].Step -eq 2 -and
+                    $phase2Methods[0].File -ceq 'ProgressTests.cs' -and $phase2Methods[0].PlannedCases -eq 2
+            } else { $phase2Methods.Count -eq 0 }
             $roadmap3Routing = if ($expectedRoadmap3Entries) {
                 $roadmap3Methods.Count -eq 2 -and @($roadmap3Methods | Where-Object {
                     $_.Phase -eq 1 -and $_.Step -eq 9 -and $_.File -ceq 'PolicyInputTests.cs' -and
@@ -173,12 +190,13 @@ try {
                 ) -and ($roadmap3Methods.PlannedCases -join ',') -ceq "$expectedRoadmap3ReadCases,1"
             } else { $roadmap3Methods.Count -eq 0 }
             $code -eq 0 -and $report.Errors.Count -eq 0 -and $report.Phase1PlannedCases -eq 389 -and
-                $report.Roadmap3ManifestSuiteCount -eq $expectedRoadmap3Entries -and
+                $report.Roadmap3ManifestSuiteCount -eq ($expectedRoadmap3Entries + $phase2Methods.Count) -and
                 $report.Roadmap3Phase1PlannedCases -eq $expectedRoadmap3Cases -and $roadmap3Routing -and
+                $report.Roadmap3Phase2PlannedCases -eq $expectedPhase2Cases -and $phase2Routing -and
                 $report.Phase2PlannedCases -eq 5 -and $report.Phase3PlannedCases -eq 7 -and
                 $report.Roadmap2Phase1PlannedCases -eq $expectedPolicy -and $report.Roadmap2Phase2PlannedCases -eq $expectedState -and
                 $report.Roadmap2Phase3PlannedCases -eq $expectedAndroid -and $routing -and
-                $report.TotalPlannedCases -eq (401 + $expectedPolicy + $expectedState + $expectedAndroid + $expectedRoadmap3Cases) -and
+                $report.TotalPlannedCases -eq (401 + $expectedPolicy + $expectedState + $expectedAndroid + $expectedRoadmap3Cases + $expectedPhase2Cases) -and
                 $null -eq $report.ActualDiscovered -and $null -eq $report.ActualExecuted -and !$report.NUnitExecuted
         } elseif ($name -in $roadmap3RoutingFailures) {
             $code -eq 1 -and $report.Errors.Count -eq 1 -and $report.Errors[0] -ceq $expectedError

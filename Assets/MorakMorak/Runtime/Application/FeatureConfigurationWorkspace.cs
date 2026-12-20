@@ -292,21 +292,43 @@ namespace MorakMorak.Application
             return CheckExecution(expected, featureId, contentId, areaKey, true, true);
         }
 
-        private FeatureValidationResult<FeatureExecutionReceipt> CheckExecution(AppliedFeatureConfiguration expected, string featureId, string contentId, string areaKey, bool item, bool handlerPresent)
+        public FeatureValidationResult<OfflineProductionFeatures> CheckOfflineProduction(AppliedFeatureConfiguration expected)
+        {
+            var error = CheckExecutionContext(expected);
+            if (error != null)
+            {
+                return FeatureValidationResult<OfflineProductionFeatures>.Failure(error);
+            }
+
+            return OfflineProductionFeatures.FromEvaluation(expected.Candidate.Catalog, expected.Availability);
+        }
+
+        private FeatureDiagnostic CheckExecutionContext(AppliedFeatureConfiguration expected)
         {
             if (_executing)
             {
-                return Fail<FeatureExecutionReceipt>("ConfigurationRequestInProgress", "execution");
+                return new FeatureDiagnostic("ConfigurationRequestInProgress", "execution");
             }
 
             if (Lifetime != ConfigurationLifetime.Running)
             {
-                return Fail<FeatureExecutionReceipt>("ConfigurationNotRunning", "lifetime");
+                return new FeatureDiagnostic("ConfigurationNotRunning", "lifetime");
             }
 
             if (expected == null || !ReferenceEquals(expected, Applied))
             {
-                return Fail<FeatureExecutionReceipt>("StaleFeatureEvaluation", "execution.evaluation");
+                return new FeatureDiagnostic("StaleFeatureEvaluation", "execution.evaluation");
+            }
+
+            return null;
+        }
+
+        private FeatureValidationResult<FeatureExecutionReceipt> CheckExecution(AppliedFeatureConfiguration expected, string featureId, string contentId, string areaKey, bool item, bool handlerPresent)
+        {
+            var context = CheckExecutionContext(expected);
+            if (context != null)
+            {
+                return FeatureValidationResult<FeatureExecutionReceipt>.Failure(context);
             }
 
             if (!handlerPresent)

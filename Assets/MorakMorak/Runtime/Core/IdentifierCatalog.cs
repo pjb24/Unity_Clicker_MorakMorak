@@ -52,6 +52,26 @@ namespace MorakMorak.Core
             return _contentCategories.ContainsValue(kind);
         }
 
+        internal bool Matches(IdentifierCatalog other, ProgressSaveValidationWork work)
+        {
+            work.Visit("migration.target.catalog", 3 + _contentCategories.Count * 2 + _features.Count + _themes.Count
+                + other._features.Count + other._themes.Count);
+            if (_contentCategories.Count != other._contentCategories.Count || !_features.SetEquals(other._features) || !_themes.SetEquals(other._themes))
+            {
+                return false;
+            }
+
+            foreach (var category in _contentCategories)
+            {
+                if (!other._contentCategories.TryGetValue(category.Key, out string kind) || kind != category.Value)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         private static HashSet<string> ReadRegistry(IEnumerable<string> values, string prefix, string duplicateError)
         {
             HashSet<string> result = new HashSet<string>(StringComparer.Ordinal);

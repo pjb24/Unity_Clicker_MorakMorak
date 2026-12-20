@@ -15,33 +15,8 @@ namespace MorakMorak.Application
         internal readonly string Policy;
         internal ConfigurationBundleIdentity(FeatureConfigurationSnapshot configuration, FeatureDependencyGraph graph, FeatureCatalog catalog)
         {
+            Definition = ContentDefinition(configuration);
             List<string> parts = new List<string>();
-            foreach (FeatureSelection selection in configuration.Features.Values)
-            {
-                if (selection.IsExplicit)
-                {
-                    parts.Add(Row(selection.FeatureId, selection.Requested ? "On" : "Off"));
-                }
-            }
-
-            foreach (FeatureConfigurationSnapshot.Content content in configuration.Contents)
-            {
-                List<string> references = new List<string>();
-                foreach (FeatureConfigurationSnapshot.Reference reference in content.References)
-                {
-                    references.Add(Row(reference.Id, reference.ExpectedKind));
-                }
-
-                parts.Add(Row("content", content.Id, Set(references)));
-            }
-
-            foreach (FeatureItemRequirement item in configuration.Items)
-            {
-                parts.Add(Row("item", item.OwnerFeatureId, item.ContentId, item.AreaKey, Set(item.AdditionalFeatureIds)));
-            }
-
-            Definition = Set(parts);
-            parts.Clear();
             foreach (FeatureDependency edge in graph.Dependencies)
             {
                 parts.Add(Row(edge.FeatureId, edge.RequiredFeatureId, edge.Kind.ToString()));
@@ -67,6 +42,36 @@ namespace MorakMorak.Application
             }
 
             Policy = Set(parts);
+        }
+
+        internal static string ContentDefinition(FeatureConfigurationSnapshot configuration, Func<string, string> map = null)
+        {
+            List<string> parts = new List<string>();
+            foreach (FeatureSelection selection in configuration.Features.Values)
+            {
+                if (selection.IsExplicit)
+                {
+                    parts.Add(Row(selection.FeatureId, selection.Requested ? "On" : "Off"));
+                }
+            }
+
+            foreach (FeatureConfigurationSnapshot.Content content in configuration.Contents)
+            {
+                List<string> references = new List<string>();
+                foreach (FeatureConfigurationSnapshot.Reference reference in content.References)
+                {
+                    references.Add(Row(map == null ? reference.Id : map(reference.Id), reference.ExpectedKind));
+                }
+
+                parts.Add(Row("content", map == null ? content.Id : map(content.Id), Set(references)));
+            }
+
+            foreach (FeatureItemRequirement item in configuration.Items)
+            {
+                parts.Add(Row("item", item.OwnerFeatureId, map == null ? item.ContentId : map(item.ContentId), item.AreaKey, Set(item.AdditionalFeatureIds)));
+            }
+
+            return Set(parts);
         }
 
         internal static string Row(params string[] values)

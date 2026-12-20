@@ -5,6 +5,7 @@ using MorakMorak.Bootstrap;
 using MorakMorak.Contracts;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace MorakMorak.Tests.EditMode
 {
@@ -18,6 +19,8 @@ namespace MorakMorak.Tests.EditMode
             internal void Tick() { Invoke("Update"); }
             internal void Pause(bool paused) { Invoke("OnApplicationPause", paused); }
             internal void Focus(bool focused) { Invoke("OnApplicationFocus", focused); }
+            internal void Disable() { Invoke("OnDisable"); }
+            internal void Quit() { Invoke("OnApplicationQuit"); }
             private void Invoke(string name, params object[] args)
             {
                 var method = typeof(SessionLifecycleHost).GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic);
@@ -25,6 +28,97 @@ namespace MorakMorak.Tests.EditMode
                 method.Invoke(Host, args);
             }
             public void Dispose() { UnityEngine.Object.DestroyImmediate(_object); }
+        }
+
+        [Test]
+        public void DuplicateAttachKeepsTheOriginalResultAndExplicitReplacementClosesOnlyTheOldBinding()
+        {
+            var first = new LifecycleTestData();
+            var second = new LifecycleTestData();
+            using (var previous = new SessionLifecycleBinding(first.Session))
+            using (var replacement = new SessionLifecycleBinding(second.Session))
+            using (var frame = new HostFrame())
+            {
+                GameplayModelTestData.Valid(frame.Host.Attach(previous));
+                frame.Tick();
+                var result = frame.Host.LastResult;
+                Assert.That(GameplayModelTestData.Valid(frame.Host.Attach(previous)), Is.SameAs(previous));
+                Assert.That(frame.Host.LastResult, Is.SameAs(result));
+                ConfigurationTestData.Error(frame.Host.Attach(replacement), "SessionHostAlreadyBound");
+                Assert.That(previous.IsActive, Is.True);
+                Assert.That(GameplayModelTestData.Valid(frame.Host.Attach(replacement, replaceExisting: true)), Is.SameAs(replacement));
+                Assert.That(previous.Lifecycle.State, Is.EqualTo("Closed"));
+                Assert.That(frame.Host.LastResult, Is.Null);
+                int reads = first.Source.Reads;
+                frame.Tick();
+                Assert.That(first.Source.Reads, Is.EqualTo(reads));
+                Assert.That(second.Source.Reads, Is.EqualTo(1));
+            }
+        }
+
+        [Test]
+        public void DisableDuringReplacementPreventsTheCandidateFromBeingAttached()
+        {
+            using (var previous = new SessionLifecycleBinding(new LifecycleTestData().Session))
+            using (var replacement = new SessionLifecycleBinding(new LifecycleTestData().Session))
+            using (var frame = new HostFrame())
+            {
+                GameplayModelTestData.Valid(frame.Host.Attach(previous));
+                using (previous.Subscribe(null, _ => frame.Disable()))
+                {
+                    ConfigurationTestData.Error(frame.Host.Attach(replacement, replaceExisting: true), "SessionHostNotReady");
+                }
+                Assert.That(previous.IsActive, Is.False);
+                Assert.That(replacement.IsActive, Is.True);
+                frame.Tick();
+                Assert.That(frame.Host.LastResult, Is.Null);
+                GameplayModelTestData.Valid(frame.Host.Attach(replacement));
+            }
+        }
+
+        [Test]
+        public void DisableDuringFocusCallbackDiscardsTheRetiredResult()
+        {
+            using (var binding = new SessionLifecycleBinding(new LifecycleTestData().Session))
+            using (var frame = new HostFrame())
+            {
+                GameplayModelTestData.Valid(frame.Host.Attach(binding));
+                frame.Tick();
+                Assert.That(frame.Host.LastResult, Is.Not.Null);
+                using (binding.Subscribe(null, _ => frame.Disable()))
+                {
+                    frame.Focus(false);
+                }
+                frame.Disable();
+                frame.Tick();
+                Assert.That(binding.Lifecycle.State, Is.EqualTo("Closed"));
+                Assert.That(frame.Host.LastResult, Is.Null);
+            }
+        }
+
+        [Test]
+        public void RealHostQuitReleasesTheProductSessionWhileItsSealedSaveKeepsItsOwner()
+        {
+            using (var frame = new HostFrame())
+            using (var test = new PrototypeProductLifecycleSaveTests.Fixture(frame.Host))
+            using (var replacement = new SessionLifecycleBinding(new LifecycleTestData().Session))
+            {
+                var binding = test.Start();
+                frame.Tick();
+                Assert.That(test.Workers.Count, Is.EqualTo(1));
+                frame.Pause(true);
+                frame.Pause(true);
+                Assert.That(binding.Lifecycle.State, Is.EqualTo("Suspended"));
+                frame.Quit();
+                frame.Disable();
+                frame.Quit();
+                Assert.That(binding.Lifecycle.State, Is.EqualTo("Closed"));
+                ConfigurationTestData.Error(frame.Host.Attach(replacement), "SessionHostNotReady");
+                test.CompleteOne();
+                Assert.That(test.Publishes, Is.EqualTo(1));
+                Assert.That(binding.LastSaveOutcome.Status, Is.EqualTo(ProgressSaveWritePreparation.PublicationStatus.WriteConfirmed));
+                Assert.That(frame.Host.LastResult, Is.Null);
+            }
         }
 
         [TestCase(false)]
@@ -161,6 +255,34 @@ namespace MorakMorak.Tests.EditMode
                 data.Source.Counter = 201000; frame.Tick();
                 Assert.That(binding.Current.Simulation, Is.EqualTo(ExactValue.One));
                 Assert.That(binding.Current.Gameplay.State.Balance, Is.EqualTo(ExactValue.One));
+            }
+        }
+
+        [Test]
+        public void BootstrapDefersStartupWhileHostIsPausedAndInspectsOnceAfterResume()
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            using (var frame = new HostFrame())
+            {
+                var bootstrap = frame.Host.gameObject.AddComponent<PrototypeGameBootstrap>();
+                typeof(PrototypeGameBootstrap).GetField("_host", flags).SetValue(bootstrap, frame.Host);
+                var start = typeof(PrototypeGameBootstrap).GetMethod("Start", flags);
+                var tick = typeof(PrototypeGameBootstrap).GetMethod("Update", flags);
+
+                frame.Pause(true);
+                start.Invoke(bootstrap, null);
+                tick.Invoke(bootstrap, null);
+                Assert.That(bootstrap.LastInitializationError, Is.Null);
+                Assert.That(bootstrap.Current, Is.Null);
+
+                // A missing input gives the first real inspection an observable result without touching disk.
+                frame.Pause(false);
+                LogAssert.Expect(LogType.Error, "[PrototypeGameBootstrap] MissingProductAsset Field=bootstrap.identifierProfile");
+                tick.Invoke(bootstrap, null);
+                Assert.That(bootstrap.LastInitializationError.Code, Is.EqualTo("MissingProductAsset"));
+                var error = bootstrap.LastInitializationError;
+                tick.Invoke(bootstrap, null);
+                Assert.That(bootstrap.LastInitializationError, Is.SameAs(error));
             }
         }
     }

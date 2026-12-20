@@ -8,13 +8,15 @@ namespace MorakMorak.Core
         {
             // PrototypeProductComposition wires these implementations through one GameSession.
             // Conditions and other unfinished consumers remain explicitly unsupported.
-            return new FeatureSupportInput(2, false, new FeatureSupportInput.Registration[]
+            return new FeatureSupportInput(3, false, new FeatureSupportInput.Registration[]
             {
                 new FeatureSupportInput.Registration("feature-0001", "MorakMorak.Application.FeatureConfigurationWorkspace"),
+                new FeatureSupportInput.Registration("feature-0003", "MorakMorak.Application.SessionProgressSave.PrepareOfflineSettlement"),
                 new FeatureSupportInput.Registration("feature-0005", "MorakMorak.Application.GameSession.ReadGameplay"),
                 new FeatureSupportInput.Registration("feature-0006", "MorakMorak.Application.GameSession.Tap"),
                 new FeatureSupportInput.Registration("feature-0007", "MorakMorak.Application.GameSession.Tick"),
-                new FeatureSupportInput.Registration("feature-0008", "MorakMorak.Application.GameSession.Purchase")
+                new FeatureSupportInput.Registration("feature-0008", "MorakMorak.Application.GameSession.Purchase"),
+                new FeatureSupportInput.Registration("feature-0030", "MorakMorak.Application.SessionSaveRequests")
             });
         }
 

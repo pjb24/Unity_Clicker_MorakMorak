@@ -24,6 +24,10 @@ namespace MorakMorak.Core
             {
                 return FeatureValidationResult<T>.Failure(error.Diagnostic);
             }
+            catch (ProgressSaveValidationWork.LimitExceeded error)
+            {
+                return FeatureValidationResult<T>.Failure(error.Diagnostic);
+            }
             catch (PolicyException error)
             {
                 return FeatureValidationResult<T>.Failure(new FeatureDiagnostic(error.Code, "gameplay"));

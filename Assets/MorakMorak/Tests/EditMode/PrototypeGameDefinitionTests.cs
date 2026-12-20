@@ -10,7 +10,7 @@ namespace MorakMorak.Tests.EditMode
     public sealed class PrototypeGameDefinitionTests
     {
         [Test]
-        public void ActualProductSupply_BindsSamePolicyIdsAndEightDerivedItemsWithoutEnablingOptionalSupport()
+        public void ActualProductSupply_BindsSamePolicyIdsAndEightDerivedItemsWithProductSupport()
         {
             PrototypeSupplyTestData data = new PrototypeSupplyTestData();
             var source = new PrototypePolicyFileReader(new ConfigurationFileStore(PrototypeSupplyTestData.Project), "Assets/MorakMorak/Policies/PrototypePolicy.json");
@@ -20,7 +20,7 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(result.Configuration.Revision.GameId, Is.EqualTo("game-0003"));
             Assert.That(result.Policy.ResourceId, Is.EqualTo("resource-0001"));
             Assert.That(result.Configuration.Items.Count, Is.EqualTo(8));
-            Assert.That(result.Configuration.Support.Count, Is.EqualTo(5));
+            Assert.That(result.Configuration.Support.Count, Is.EqualTo(7));
             Assert.That(result.Configuration.Revision.PolicyRevision, Is.EqualTo(3));
             Assert.That(result.Policy.Revision, Is.EqualTo(new PrototypePolicyValidator(data.Configuration.Catalog).Validate(source.Read().Value.Input).Value.Revision));
             Assert.That(result.PresentationSelection.Mode, Is.EqualTo(ThemeSelectionMode.Off));

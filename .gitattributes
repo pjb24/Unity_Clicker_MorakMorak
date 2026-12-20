@@ -6,6 +6,7 @@
 /Assets/MorakMorak/Configuration/**/*.json text eol=lf
 /Assets/MorakMorak/Authoring/**/*.json text eol=lf
 /Assets/MorakMorak/Policies/**/*.json text eol=lf
+/Assets/MorakMorak/Resources/ProgressPolicies/**/*.json text eol=lf
 /Assets/MorakMorak/Generated/Presentation/**/*.json text eol=lf
 /Assets/MorakMorak/Generated/Presentation/current-package.txt -text
 /Tools/Validation/*.ps1 text eol=lf

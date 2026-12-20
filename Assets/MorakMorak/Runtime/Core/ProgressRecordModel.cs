@@ -122,7 +122,7 @@ namespace MorakMorak.Core
                 }
 
                 FactSnapshot candidate = new FactSnapshot(after.Stamp, old.ResourceId, taps, tapAmount, productionAmount,
-                    numbers.Add(tapAmount, productionAmount), spent, records.Values);
+                    numbers.Add(tapAmount, productionAmount), spent, records.Values, old.RestoreEvidence);
                 return _states.CheckPair(after, candidate, numbers);
             });
         }

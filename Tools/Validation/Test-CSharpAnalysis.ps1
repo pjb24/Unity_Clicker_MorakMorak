@@ -87,7 +87,7 @@ while ($remaining.Count -gt 0) {
             } elseif ($Mutation -eq 'LateExpiry' -and $file.Name -eq 'TimePolicy.cs') {
                 $oldText = '_numbers.Compare(now, end) >= 0'
                 $newText = '_numbers.Compare(now, end) > 0'
-            } elseif ($Mutation -eq 'SharedGameKey' -and $file.Name -eq 'IdentifierPolicy.cs') {
+            } elseif ($Mutation -eq 'SharedGameKey' -and $file.Name -eq 'ProgressSaveKey.cs') {
                 $oldText = '"saves/" + gameId + "/" + slotId + "/progress.json"'
                 $newText = '"saves/shared/" + slotId + "/progress.json"'
             }

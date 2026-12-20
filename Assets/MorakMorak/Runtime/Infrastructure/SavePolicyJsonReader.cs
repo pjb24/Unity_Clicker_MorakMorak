@@ -9,6 +9,8 @@ namespace MorakMorak.Infrastructure
     {
         private const string IntervalField = "#/requestPolicy/automaticForegroundIntervalSeconds";
 
+        public static FeatureValidationResult<object> ParseReferenceDocument(string text) => ParseDocument(text);
+
         public FeatureValidationResult<SavePolicyProfile> Parse(string text)
         {
             var parsed = ParseDocument(text);

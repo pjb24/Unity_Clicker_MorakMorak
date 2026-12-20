@@ -14,6 +14,440 @@
       "phase": 1,
       "step": 9,
       "contract": "Canonical offline policy profile, immutable values, exact rate, cap shape and strict JSON input"
+    },
+    {
+      "file": "ProgressSaveMetadataTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Logical save ownership, v1 envelope header and immutable provenance metadata"
+    },
+    {
+      "file": "ProgressSaveGameplayReaderTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Detached save state, shared production groups and cumulative fact values"
+    },
+    {
+      "file": "ProgressSaveTimeReaderTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Detached save time, pending receipt order and offsets, UTC observation, lifecycle, and capture metadata"
+    },
+    {
+      "file": "ProgressSaveLedgerReaderTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Detached save ledger, generation and interval nullability, receipt evidence, and complete envelope payload"
+    },
+    {
+      "file": "ProgressSaveDocumentReaderTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Bounded UTF-8 and strict JSON read admission for a supported game and slot save envelope"
+    },
+    {
+      "file": "ProgressSavePayloadReaderTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Complete immutable progress payload read, required field and extension rejection, and aggregate numeric read budget"
+    },
+    {
+      "file": "ProgressSaveDocumentWriterTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Bounded canonical UTF-8 progress encoding and whole-envelope read/write round trip"
+    },
+    {
+      "file": "ProgressSaveCompatibilityTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Verified saved and target provenance, compatibility decisions, and read-only availability gates"
+    },
+    {
+      "file": "ProgressSaveGameplayValidationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Saved state, shared production cycles, exact cumulative facts, and validation work limits"
+    },
+    {
+      "file": "ProgressSaveRestoreValidationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Complete detached restore validation across capture, time, committed history and exact production facts"
+    },
+    {
+      "file": "ProgressSaveMigrationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 2,
+      "contract": "Approved lossless content rename with pinned source bytes, transformed references and full validation"
+    },
+    {
+      "file": "StoragePortContractTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Owner-bound storage roles, observed state, publication guarantees and cumulative I/O limits"
+    },
+    {
+      "file": "ProgressSaveFileStoreTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Isolated slot file enumeration, exact read versions and bounded observation failures"
+    },
+    {
+      "file": "ProgressSaveFileLeaseTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Cooperative lease ownership, new temporary writes, flush and close failures, and bounded cleanup"
+    },
+    {
+      "file": "ProgressSaveFilePublicationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Guarded native publication, exact backup and quarantine preservation, and conservative interrupted outcomes"
+    },
+    {
+      "file": "ProgressSaveStorageObservationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Owner-scoped storage observation, original validation, evidence preservation and stable selection preconditions"
+    },
+    {
+      "file": "ProgressSaveRecoveryTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Recovery matrix, explicit version-bound backup selection, evidence holds and confirmed absence"
+    },
+    {
+      "file": "ProgressSaveWritePreparationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Owner-bound write admission, pinned current and backup expectations, frozen handoff, and rejection of an inconsistent capture without a temporary"
+    },
+    {
+      "file": "ProgressSaveWriteStagingTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Single-use staging, closed temporary reread, full candidate equivalence, and failure evidence preservation"
+    },
+    {
+      "file": "ProgressSavePrepublicationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Prepublication owner, lane and lease confirmation, exact file versions including byte-only changes to the same envelope, and verified temporary handoff"
+    },
+    {
+      "file": "ProgressSavePublicationDispatchTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Single atomic dispatch, known rejection and unknown publication outcomes, and owner-bound write fencing"
+    },
+    {
+      "file": "ProgressSavePublicationVerificationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Postpublication reread, exact old-current backup proof, held uncertain effects, and original-ticket confirmation"
+    },
+    {
+      "file": "ProgressSavePublicationFinalizationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Idempotent result finalization, proven temporary cleanup, and ticket-bound recovery reconciliation"
+    },
+    {
+      "file": "ProgressSaveRepairTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 3,
+      "contract": "Explicit backup repair with pinned file versions, exact quarantine and backup preservation, and review holds on quarantine failure, rejection or a lost repair response"
+    },
+    {
+      "file": "GameSessionProgressCaptureTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Same-holder immutable progress capture, latest pending, UTC observation association, and context rejection"
+    },
+    {
+      "file": "ProgressSaveAdmissionTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Per-key storage admission, merged pending intents, exact ticket cancellation and completion, and fresh capture"
+    },
+    {
+      "file": "SessionProgressSaveTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Sealed session save through W0–W7, confirmed baseline rotation, ticket-bound outcomes, and preservation of both saved generations and newer live progress on temporary write or reread failure"
+    },
+    {
+      "file": "SessionSaveRequestsTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Exact foreground save cadence, manual requests, pending coalescing, unchanged progress and bounded save work"
+    },
+    {
+      "file": "SessionLifecycleSaveTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Lifecycle transition save requests, pre-close capture, and detached original-ticket write completion"
+    },
+    {
+      "file": "SessionSaveResultsTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Ticket-bound save outcomes, cause-specific holds, notification isolation, and retry at the next normal foreground opportunity"
+    },
+    {
+      "file": "SessionProgressRestoreTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Exclusive restore admission, pinned file and session boundaries, explicit backup selection, and refusal to select a backup when current ownership, source evidence, or schema is unverified"
+    },
+    {
+      "file": "SessionProgressRestoreApplyTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Atomic restore publication under a verified file lease, execution and time rebinding, preservation on failure, and current-version save baseline"
+    },
+    {
+      "file": "SessionNewGameTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 4,
+      "contract": "Explicit approval of a confirmed empty slot, single new session publication and expected-absent initial save"
+    },
+    {
+      "file": "SessionOfflineProductionAvailabilityTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Current applied offline availability, feature and item block paths, real storage readiness, and stale session rejection"
+    },
+    {
+      "file": "OfflineIntervalEligibilityTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Pinned historical interval source, exact policy bytes, current and historical eligibility, and held backup lineage"
+    },
+    {
+      "file": "OfflineUtcIntervalTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Original UTC boundary and exit evidence, exact raw duration, distinct equal and rollback outcomes, and unmeasured or rejected inputs"
+    },
+    {
+      "file": "SessionAbsenceTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Lifecycle-owned absence boundaries, pinned resume and restart UTC, fresh monotonic anchors, and preserved pending progress"
+    },
+    {
+      "file": "OfflineHistoryCompactionTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Verified checkpoint compaction, exact receipt totals, contiguous retirement, preserved references and retired-request rejection"
+    },
+    {
+      "file": "OfflineWriteStagingTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Exclusive offline write admission, sealed settlement and compaction bytes, temporary reread and prepublication checks, no publication or payment on failure"
+    },
+    {
+      "file": "OfflineWritePublicationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Atomic offline settlement and checkpoint rotation, exact current and backup readback, scoped unknown-outcome holds, and active ticket handoff for later session adoption"
+    },
+    {
+      "file": "OfflineWriteAdoptionTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Exact once-only live adoption and payment result, renewed queue and save baseline, and unchanged live progress for stale or unconfirmed writes"
+    },
+    {
+      "file": "OfflineWriteReconciliationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Stable reconciliation of original and rotated file sets after loss of publication or readback results, retained generation and version evidence, single adoption and version-pinned restore after session changes"
+    },
+    {
+      "file": "OfflineSettlementRestartTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Fresh-session restoration of confirmed generations, receipts and consumption before or after live adoption, including release failure, replay rejection, and exact resumption after rotation"
+    },
+    {
+      "file": "OfflineSettlementCompletionTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Ticket-bound cleanup and release reconciliation and once-only receipt delivery despite combined release and notification failures, session replacement and out-of-order callbacks"
+    },
+    {
+      "file": "OfflineBackupRecoveryTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Verified successor selection against the exact backup including its byte version, preserved C/B/Q and consumption cursor, explicit repair, and held settlement from a copied older backup"
+    },
+    {
+      "file": "OfflinePolicyRecoveryTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Historical offline policy lookup by exact fingerprint, fixed approved and excluded spans, confirmed cursor and checkpoint, and host write and payment holds for missing or mismatched policy"
+    },
+    {
+      "file": "PrototypeProductPoliciesTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 7,
+      "contract": "Canonical runtime policy supply, cross-validation before product publication, and exact lookup of validated archived profiles without fallback"
+    },
+    {
+      "file": "PrototypeProductPortsTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 7,
+      "contract": "Product game and slot ownership, owner-specific storage capability checks, and monotonic observations with their own measured or failed UTC reads"
+    },
+    {
+      "file": "PrototypeProductProgressTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 7,
+      "contract": "Product progress services use a single authored session and owner; exclusive slot admission, failed attach cleanup, and retired session isolation"
+    },
+    {
+      "file": "PrototypeProductStartupTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 7,
+      "contract": "Product startup restores before host attachment, pins explicit empty-slot and backup choices, and preserves files when partial temporary evidence blocks writes or when recovery or history is held"
+    },
+    {
+      "file": "PrototypeProductLifecycleSaveTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 7,
+      "contract": "Product startup save, foreground cadence, suspend and close ownership, and original-session delivery under delayed or failed publication"
+    },
+    {
+      "file": "PrototypeProductOfflineResumeTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 7,
+      "contract": "Product suspend and restart boundary, exact settlement with receipt notification before input reopening, and preservation under unavailable or unknown write outcomes"
+    },
+    {
+      "file": "OfflineSettlementWriteTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Settlement successor envelope, single exact receipt, confirmed lineage and history, round-trip sealing, and normal-write separation"
+    },
+    {
+      "file": "OfflineSettlementQueueProjectionTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Saved offline partitions and projected consumption, receipt queue order and limits, and original approval and cursor preservation"
+    },
+    {
+      "file": "OfflineBoundaryLedgerCandidateTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 6,
+      "contract": "Durable offline boundary proposals, original identity and policy, restart clock scopes, idempotency, and predecessor conflict preservation"
+    },
+    {
+      "file": "OfflineSettlementCandidateTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Immutable offline settlement projection, verified prior payout and new deltas, numbered and unnumbered cursors, and stale candidate rejection"
+    },
+    {
+      "file": "OfflineProductionEffectTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Verified Simulation effect windows, expiry before cycle payout and input, approved time only, and hold on unsupported effect data"
+    },
+    {
+      "file": "SessionOfflineProductionCalculationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Exact approved offline shared cycles, owned-unit weighting, original payout rates, split equivalence, and failure preservation"
+    },
+    {
+      "file": "SessionOfflineQueueTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Ordered offline reservations, partial head slicing, verified original approval and unchanged queue on refusal"
+    },
+    {
+      "file": "SessionOfflineTimeRestoreTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Verified offline time restoration and capture, including durable rotation, partial cursors, weighted history, and preservation on mismatch"
+    },
+    {
+      "file": "PrototypeProductRestartTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 8,
+      "contract": "File-backed product restart restores exact progress, isolates game and slot writes, restores independently verified settlement without replay, and holds paid history without independent evidence"
+    },
+    {
+      "file": "OfflineIntervalAllocationTests.cs",
+      "roadmap": 3,
+      "phase": 2,
+      "step": 5,
+      "contract": "Exact original-interval cap allocation, ordered exclusions and holds, item-specific targets, and preservation of recorded consumption on retry"
     }
   ]
 }

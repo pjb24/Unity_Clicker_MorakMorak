@@ -8,14 +8,14 @@ namespace MorakMorak.Tests.EditMode
     public sealed class PrototypeProductCompositionTests
     {
         [Test]
-        public void ActualProductInputs_UseRevisionTwoRealSessionGatesAndReadOnlyQuery()
+        public void ActualProductInputs_UseRevisionThreeRealSessionGatesAndReadOnlyQuery()
         {
             var data = new ProductCompositionTestData();
             var product = GameplayModelTestData.Valid(data.Initialize());
             Assert.That(product.Definition.Configuration.Revision.GameId, Is.EqualTo("game-0003"));
-            Assert.That(product.Definition.Configuration.Revision.SupportRevision, Is.EqualTo(2));
+            Assert.That(product.Definition.Configuration.Revision.SupportRevision, Is.EqualTo(3));
             Assert.That(product.Definition.Configuration.IsTestSupport, Is.False);
-            Assert.That(product.Definition.Configuration.Support.Count, Is.EqualTo(5));
+            Assert.That(product.Definition.Configuration.Support.Count, Is.EqualTo(7));
             Assert.That(product.Definition.PresentationSelection.Mode, Is.EqualTo(ThemeSelectionMode.Off));
             var query = GameplayModelTestData.Valid(product.ReadGameplay());
             foreach (string id in new[] { "feature-0001", "feature-0005", "feature-0006", "feature-0007", "feature-0008" })
@@ -83,13 +83,18 @@ namespace MorakMorak.Tests.EditMode
         public void MissingOptionalFlags_StayOffAndUnimplementedRequestsAreNotPromoted()
         {
             var data = new ProductCompositionTestData();
-            data.Configuration = data.Configuration.Replace("\"featureFlags\": [", "\"featureFlags\": [{\"id\":\"feature-0030\",\"requested\":true},");
+            data.Configuration = data.Configuration.Replace("\"featureFlags\": [", "\"featureFlags\": [{\"id\":\"feature-0009\",\"requested\":true},");
+            data.Configuration = data.Configuration.Replace("{\"id\":\"feature-0003\",\"requested\":true},", "");
             var product = GameplayModelTestData.Valid(data.Initialize());
             var query = GameplayModelTestData.Valid(product.ReadGameplay());
             Assert.That(query.Availability.Features["feature-0030"].Requested, Is.True);
-            Assert.That(query.Availability.Features["feature-0030"].IsImplementationSupported, Is.False);
-            Assert.That(query.Availability.Features["feature-0030"].IsAvailable, Is.False);
-            Assert.That(query.Availability.Features["feature-0009"].Requested, Is.False);
+            Assert.That(query.Availability.Features["feature-0030"].IsImplementationSupported, Is.True);
+            Assert.That(query.Availability.Features["feature-0030"].IsAvailable, Is.True);
+            Assert.That(query.Availability.Features["feature-0003"].Requested, Is.False);
+            Assert.That(query.Availability.Features["feature-0003"].IsExplicit, Is.False);
+            Assert.That(query.Availability.Features["feature-0003"].IsAvailable, Is.False);
+            Assert.That(query.Availability.Features["feature-0009"].Requested, Is.True);
+            Assert.That(query.Availability.Features["feature-0009"].IsImplementationSupported, Is.False);
             Assert.That(query.Availability.Features["feature-0009"].IsAvailable, Is.False);
             GameSessionTestData.Success(ProductCompositionTestData.Tap(product, 0));
         }
@@ -112,8 +117,8 @@ namespace MorakMorak.Tests.EditMode
         {
             var product = ImplementedFeatureRegistry.CreateProductSupport();
             var preview = ImplementedFeatureRegistry.CreatePreviewSupport();
-            Assert.That(product.Revision, Is.EqualTo(2));
-            Assert.That(product.Registrations.Count, Is.EqualTo(5));
+            Assert.That(product.Revision, Is.EqualTo(3));
+            Assert.That(product.Registrations.Count, Is.EqualTo(7));
             Assert.That(product.IsTestScope, Is.False);
             Assert.That(preview.Revision, Is.EqualTo(1));
             Assert.That(preview.Registrations, Is.Empty);

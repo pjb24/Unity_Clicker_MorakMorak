@@ -5,7 +5,7 @@ using static MorakMorak.Infrastructure.PolicyProfileJson;
 
 namespace MorakMorak.Infrastructure
 {
-    public sealed class OfflinePolicyJsonReader
+    public sealed class OfflinePolicyJsonReader : IOfflinePolicyCodec
     {
         private const string InvalidPolicy = "InvalidOfflinePolicy";
 

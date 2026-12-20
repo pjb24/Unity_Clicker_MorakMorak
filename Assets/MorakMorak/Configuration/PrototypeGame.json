@@ -1,13 +1,15 @@
 {
   "definitionSchema": 1,
   "gameId": "game-0003",
-  "contentRevision": 1,
+  "contentRevision": 3,
   "themeId": "theme-0001",
   "featureFlags": [
+    {"id":"feature-0003","requested":true},
     {"id":"feature-0005","requested":true},
     {"id":"feature-0006","requested":true},
     {"id":"feature-0007","requested":true},
-    {"id":"feature-0008","requested":true}
+    {"id":"feature-0008","requested":true},
+    {"id":"feature-0030","requested":true}
   ],
   "contents": [
     {"id":"resource-0001","references":[]},

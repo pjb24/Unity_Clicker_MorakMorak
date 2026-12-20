@@ -9,6 +9,8 @@ namespace MorakMorak.Application
     {
         private readonly GameSession _session;
         private readonly bool _ownsSession;
+        private readonly SessionSaveRequests _saveRequests;
+        private SessionSavePump _savePump;
         private readonly int _thread = Thread.CurrentThread.ManagedThreadId;
         private bool _active = true;
         private bool _busy;
@@ -16,6 +18,25 @@ namespace MorakMorak.Application
         public bool IsActive { get { return _active; } }
         public SessionReadSnapshot Current { get { return _session.Current; } }
         public SessionLifecycleSnapshot Lifecycle { get { return _session.Lifecycle; } }
+        public SessionProgressSave.Outcome LastSaveOutcome => _savePump == null ? null : _savePump.LastOutcome;
+        public FeatureDiagnostic LastSaveDiagnostic => _savePump == null ? null : _savePump.LastDiagnostic;
+        public FeatureDiagnostic LastOfflineDiagnostic => _savePump == null ? null : _savePump.OfflineDiagnostic;
+        public SessionProgressSave.OfflineAdoptionOutcome LastOfflineSettlement => _savePump == null ? null : _savePump.LastOfflineSettlement;
+        public event Action<SessionProgressSave.OfflineAdoptionOutcome> OfflineSettled;
+
+        public FeatureDiagnostic EnableProductSaving(SessionProgressRestore.Applied startup, Action<Action> dispatch = null,
+            Action<Action> returnToOwner = null, OfflinePolicySource offlinePolicy = null, Func<string, OfflinePolicySource> findOfflinePolicy = null)
+        {
+            if (_saveRequests == null || _savePump != null || startup == null || !_active || !_ownsSession
+                || !startup.Snapshot.Gameplay.State.Stamp.SameExecution(Current.Gameplay.State.Stamp)
+                || Thread.CurrentThread.ManagedThreadId != _thread)
+            {
+                return new FeatureDiagnostic("ProductSaveHostUnavailable", "host.binding");
+            }
+            _savePump = new SessionSavePump(_saveRequests, startup, dispatch, returnToOwner);
+            _savePump.EnableOffline(offlinePolicy, findOfflinePolicy, NotifyOfflineSettled);
+            return null;
+        }
 
         public IDisposable Subscribe(Action<SessionReadSnapshot> published, Action<SessionInputToken> cancelled)
         {
@@ -44,21 +65,27 @@ namespace MorakMorak.Application
         {
             return Call(() => input == null || !ReferenceEquals(input.Owner, this) ? Error("StaleSessionBinding")
                 : !_session.NextCommandSequence.HasValue ? Error("GameCommandSequenceExhausted")
-                : _session.Tap(expected, _session.NextCommandSequence.Value, input.Token));
+                : _session.Tap(expected, _session.NextCommandSequence.Value, input.Token), gameplayInput: true);
         }
 
         public GameSessionResult Purchase(SessionBindingInput input, GameplayStamp expected, string id, ExactValue quantity)
         {
             return Call(() => input == null || !ReferenceEquals(input.Owner, this) ? Error("StaleSessionBinding")
                 : !_session.NextCommandSequence.HasValue ? Error("GameCommandSequenceExhausted")
-                : _session.Purchase(expected, _session.NextCommandSequence.Value, id, quantity, input.Token));
+                : _session.Purchase(expected, _session.NextCommandSequence.Value, id, quantity, input.Token), gameplayInput: true);
         }
 
-        public SessionLifecycleBinding(GameSession session, bool ownsSession = true)
+        public SessionLifecycleBinding(GameSession session, bool ownsSession = true, SessionSaveRequests saveRequests = null)
         {
             if (session == null) { throw new ArgumentNullException(nameof(session)); }
             if (session.Lifecycle.State == "Closed") { throw new ArgumentException("A closed session cannot be rebound."); }
+            if (saveRequests != null && !saveRequests.Targets(session))
+            {
+                throw new ArgumentException("Save requests must belong to this session.", nameof(saveRequests));
+            }
+
             _session = session; _ownsSession = ownsSession;
+            _saveRequests = saveRequests;
         }
 
         public FeatureValidationResult<SessionBindingInput> CaptureInput()
@@ -67,29 +94,46 @@ namespace MorakMorak.Application
             {
                 return FeatureValidationResult<SessionBindingInput>.Failure(new FeatureDiagnostic("SessionBindingInactive", "binding.input"));
             }
+            if (OfflineInputBlocked)
+            {
+                return FeatureValidationResult<SessionBindingInput>.Failure(new FeatureDiagnostic("OfflineSettlementRequired", "binding.input"));
+            }
             return FeatureValidationResult<SessionBindingInput>.Success(new SessionBindingInput(this, _session.CurrentInputToken));
         }
 
         public GameSessionResult Tap(SessionBindingInput input, GameplayStamp expected, long sequence)
         {
-            return Call(() => input == null || !ReferenceEquals(input.Owner, this) ? Error("StaleSessionBinding") : _session.Tap(expected, sequence, input.Token));
+            return Call(() => input == null || !ReferenceEquals(input.Owner, this) ? Error("StaleSessionBinding") : _session.Tap(expected, sequence, input.Token),
+                gameplayInput: true);
         }
 
         public GameSessionResult Purchase(SessionBindingInput input, GameplayStamp expected, long sequence, string id, ExactValue quantity)
         {
-            return Call(() => input == null || !ReferenceEquals(input.Owner, this) ? Error("StaleSessionBinding") : _session.Purchase(expected, sequence, id, quantity, input.Token));
+            return Call(() => input == null || !ReferenceEquals(input.Owner, this) ? Error("StaleSessionBinding") : _session.Purchase(expected, sequence, id, quantity, input.Token),
+                gameplayInput: true);
         }
 
-        public GameSessionResult Tick() { return Call(() => _session.Tick()); }
+        public GameSessionResult Tick()
+        {
+            return Call(() =>
+            {
+                if (_savePump != null && (_savePump.ProcessOffline() || OfflineInputBlocked)) { return Error(null); }
+                var result = _session.Tick();
+                if (_savePump != null && !_savePump.HasOfflineWork) { _savePump.Tick(); }
+                return result;
+            });
+        }
         // Retry known pending without observing a second interval or replaying a failed input.
         public GameSessionResult Advance(int maximumSegments = 1, ExactValue lastDuration = null)
         {
             return Call(() => _session.Advance(maximumSegments, lastDuration));
         }
-        public GameSessionResult ApplicationPause(bool paused) { return Call(() => paused ? _session.Suspend() : _session.Resume()); }
+        public GameSessionResult ApplicationPause(bool paused) =>
+            Transition(() => paused ? _session.Suspend() : _session.Resume(), paused ? "Suspend" : "Resume");
         public GameSessionResult ApplicationFocus(bool focused) { return Call(() => _session.FocusChanged(focused)); }
-        public GameSessionResult GameplayPause(bool paused) { return Call(() => _session.SetGameplayPaused(paused)); }
-        public GameSessionResult RecoverClock() { return Call(() => _session.RecoverClock()); }
+        public GameSessionResult GameplayPause(bool paused) =>
+            Transition(() => _session.SetGameplayPaused(paused), paused ? "GameplayPause" : "GameplayResume");
+        public GameSessionResult RecoverClock() => Transition(() => _session.RecoverClock(), "Resume");
 
         public GameSessionResult Close()
         {
@@ -99,12 +143,39 @@ namespace MorakMorak.Application
             _busy = true;
             try
             {
+                if (_savePump != null && _savePump.HasOfflineWork) { _saveRequests.ClearLifecycleBasis(); }
+                var save = _ownsSession && _saveRequests != null ? _saveRequests.PrepareClose() : null;
                 GameSessionResult closed = _ownsSession ? _session.Close() : Error(null);
-                if (!closed.IsSuccessful && closed.Error.Code != "SessionClosed") { return closed; }
+                bool finished = closed.IsSuccessful || closed.Error.Code == "SessionClosed";
+                if (save != null)
+                {
+                    _saveRequests.FinishClose(save, finished);
+                }
+
+                if (!finished) { return closed; }
                 _active = false;
+                if (_savePump != null) { _savePump.AfterBoundary(closing: true); }
                 return closed.IsSuccessful ? closed : Error(null);
             }
             finally { _busy = false; }
+        }
+
+        private GameSessionResult Transition(Func<GameSessionResult> action, string reason)
+        {
+            return Call(() =>
+            {
+                string before = _session.Lifecycle.State;
+                var result = action();
+                if (_saveRequests != null && before != _session.Lifecycle.State)
+                {
+                    if (_savePump != null && reason == "Resume" && _savePump.OnResume()) { return result; }
+                    if (_savePump != null && _savePump.HasOfflineWork) { return result; }
+                    _saveRequests.RequestBoundary(reason);
+                    if (_savePump != null) { _savePump.AfterBoundary(suspend: reason == "Suspend"); }
+                }
+
+                return result;
+            });
         }
 
         public void Dispose()
@@ -115,11 +186,20 @@ namespace MorakMorak.Application
             if (!closed.IsSuccessful) { throw new InvalidOperationException(closed.Error.Code); }
         }
 
-        private GameSessionResult Call(Func<GameSessionResult> action)
+        private void NotifyOfflineSettled(SessionProgressSave.OfflineAdoptionOutcome outcome)
+        {
+            var notify = OfflineSettled;
+            if (notify != null) { notify(outcome); }
+        }
+
+        private bool OfflineInputBlocked => _savePump != null && _savePump.IsOfflineInputBlocked;
+
+        private GameSessionResult Call(Func<GameSessionResult> action, bool gameplayInput = false)
         {
             if (!_active) { return Error("SessionBindingInactive"); }
             if (_busy) { return Error("SessionBindingRequestInProgress"); }
             if (Thread.CurrentThread.ManagedThreadId != _thread) { return Error("SessionThreadMismatch"); }
+            if (gameplayInput && OfflineInputBlocked) { return Error("OfflineSettlementRequired"); }
             _busy = true;
             try { return action(); }
             finally

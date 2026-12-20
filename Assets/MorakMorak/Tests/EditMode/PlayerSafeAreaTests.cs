@@ -133,8 +133,8 @@ namespace MorakMorak.Tests.EditMode
             using (var panel = new PlayerGameplayControllerTests.InputPanel(run))
             using (var host = new HostFrame(panel))
             {
-                panel.Host.transform.position = new Vector3(10, 20, 0);
-                panel.Host.transform.scale = new Vector3(2, 2, 1);
+                panel.Host.style.translate = new Translate(new Length(10, LengthUnit.Pixel), new Length(20, LengthUnit.Pixel));
+                panel.Host.style.scale = new Scale(new Vector2(2, 2));
                 panel.Host.style.transformOrigin = new TransformOrigin(Length.Percent(0), Length.Percent(0), 0);
                 Validate(panel.Host);
                 var points = new List<Vector2>();

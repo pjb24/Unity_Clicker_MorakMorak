@@ -120,7 +120,7 @@ try {
         @{Name='SaveNonObjectEvidence'; Tool=$saveTool; Arguments=@{ProgressPath=$goodSave; EvidencePath=$badEvidence}; Code='InvalidShape'; Field='#/evidence'; Path=$badEvidence}
         @{Name='SaveAfterRejection'; Tool=$saveTool; Arguments=@{ProgressPath=$goodSave}; Status='ProgressStructureValidated'}
         @{Name='OfflineAuthoredProfile'; Tool=$offlineTool; Arguments=@{}; Status='ProfileStructureValidated'}
-        @{Name='OfflineAuthoredRequest'; Tool=$offlineTool; Arguments=@{PolicyPath=$goodOffline; DefinitionPath='Assets/MorakMorak/Configuration/PrototypeGame.json'}; Status='ProfileStructureValidated'; Admission='RequestedOff'}
+        @{Name='OfflineAuthoredRequest'; Tool=$offlineTool; Arguments=@{PolicyPath=$goodOffline; DefinitionPath='Assets/MorakMorak/Configuration/PrototypeGame.json'}; Status='ProfileStructureValidated'; Admission='AvailabilityUnverified'; ExplicitRequest=$true}
         @{Name='OfflineMissingCap'; Tool=$offlineTool; Arguments=@{PolicyPath=$badOffline}; Code='InvalidOfflinePolicy'; Field='#/settlement/cap/seconds'; Path=$badOffline}
         @{Name='OfflineInvalidEncoding'; Tool=$offlineTool; Arguments=@{PolicyPath=$badEncoding}; Code='InvalidEncoding'; Field='#'; Path=$badEncoding; Offset=1; Unit='byte'}
         @{Name='OfflineAfterRejection'; Tool=$offlineTool; Arguments=@{PolicyPath=$goodOffline}; Status='ProfileStructureValidated'}
@@ -156,6 +156,9 @@ try {
         } else {
             $valid = $valid -and $result.Errors.Count -eq 0
             if ($case.Admission) { $valid = $valid -and $result.Admission.Status -ceq $case.Admission }
+            if ($case.ExplicitRequest) {
+                $valid = $valid -and $result.Admission.Source -ceq 'Explicit' -and $result.Admission.Requested -eq $true
+            }
         }
         if (!$valid) { throw "Unexpected result for $($case.Name). $($result | ConvertTo-Json -Depth 8 -Compress)" }
         $direct.Add([pscustomobject]@{Name=$case.Name; Launch=$call.Launch; ExitCode=$call.ExitCode; Code=$case.Code; Field=$case.Field})

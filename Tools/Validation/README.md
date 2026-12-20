@@ -6,19 +6,19 @@ Roadmap02 Phase3 등록은 기존 `Roadmap02Verification.json`의 `suites`에 �
 
 이 폴더의 도구는 Windows PowerShell 5.1과 내장 .NET으로 실행한다. Unity Editor·컴파일러·빌드·Test Runner를 실행하지 않는다. Scene 내용·Scene 메타데이터·Scene 템플릿·빌드 Scene 목록은 읽거나 수정하지 않는다.
 
-## Roadmap 03 Phase 1 suite 등록
+## Roadmap 03 suite 등록
 
-Step 8 완료 시점의 [Roadmap03Verification.json](Roadmap03Verification.json)은 `schemaVersion` 1과 빈 `suites`를 사용한다. Step 9에서는 실제 작성한 EditMode NUnit 테스트 파일마다 `suites` 항목을 한 개 추가한다.
+[Roadmap03Verification.json](Roadmap03Verification.json)은 `schemaVersion` 1을 사용한다. 실제 작성한 EditMode NUnit 테스트 파일마다 `suites` 항목을 한 개 추가한다.
 
-| 필드 | Step 9 입력 |
+| 필드 | 등록 입력 |
 |---|---|
 | `file` | 실제 테스트 파일의 경로를 제외한 `.cs` 파일명. 기존 Roadmap manifest에 같은 이름이 등록되어 있는지 확인한다. |
 | `roadmap` | 정수 `3` |
-| `phase` | 정수 `1` |
-| `step` | 상위 Step 번호인 정수 `9`. `9-1` 같은 실행 단위는 계획과 Evidence에 기록한다. |
+| `phase` | 정수 `1` 또는 `2` |
+| `step` | 양의 정수 상위 Step 번호. 실행 단위 `2-1`은 `step`에 `2`로 등록하고 계획과 Evidence에 `2-1`로 연결한다. |
 | `contract` | suite가 검증하는 계약을 설명하는 비어 있지 않은 문자열 |
 
-통합 실행의 `Phase02Contracts`는 manifest와 Roslyn AST를 대조한다. `Roadmap3ManifestSuiteCount`는 등록 파일 수이고 `Roadmap3Phase1PlannedCases`는 해당 파일의 예정 사례 수다. `TotalPlannedCases`는 기존 Roadmap 집계와 Roadmap03 Phase1을 합산한다. 사례 공급자는 검토된 AST 패턴으로 집계하며, 새 패턴은 명시적으로 검토한 후 인식 규칙에 반영한다. 호스트 보고서에서 `ActualDiscovered`와 `ActualExecuted`는 `null`이고 `NUnitExecuted`는 `false`다. Step 9의 등록 및 정적 검증 결과는 [실행 계획](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)과 [Evidence](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/Evidence.json)에 기록한다.
+통합 실행의 `Phase02Contracts`는 manifest와 Roslyn AST를 대조한다. `Roadmap3ManifestSuiteCount`는 전체 등록 파일 수다. `Roadmap3Phase1PlannedCases`와 `Roadmap3Phase2PlannedCases`는 각 Phase의 예정 사례 수이며 둘 다 `TotalPlannedCases`에 포함한다. 사례 공급자는 검토된 AST 패턴으로 집계한다. 호스트 보고서에서 `ActualDiscovered`와 `ActualExecuted`는 `null`이고 `NUnitExecuted`는 `false`다. 등록과 정적 검증 결과는 각 Phase의 검증 또는 완료 기록에 남긴다. [Phase 1](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/Evidence.json) · [Phase 2](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase02/Completion.md#최종-검증)
 
 ## 통합 실행
 

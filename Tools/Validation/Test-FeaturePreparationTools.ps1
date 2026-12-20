@@ -67,7 +67,7 @@ try {
     Run-Configuration 'FlagsObjectInsteadOfArray' ($valid.Replace('"featureFlags":[{"id":"feature-0005","requested":false},{"id":"feature-0007","requested":true}]','"featureFlags":{}')) 'InvalidShape' 'definition.featureFlags'
     $supportPath='Assets/MorakMorak/Runtime/Core/ImplementedFeatureRegistry.cs'
     $supportOriginal=[IO.File]::ReadAllText((Join-Path $fixtureRoot $supportPath))
-    Write-Fixture $supportPath ($supportOriginal.Replace('FeatureSupportInput(2, false','FeatureSupportInput(3, false'))
+    Write-Fixture $supportPath ($supportOriginal.Replace('FeatureSupportInput(3, false','FeatureSupportInput(4, false'))
     $raw=& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Test-FeatureConfiguration.ps1') -ProjectRoot $fixtureRoot
     $report=($raw -join "`n") | ConvertFrom-Json
     Check 'ChangedProductSupportRequiresReview' ($LASTEXITCODE -eq 1 -and $report.Errors[0].Code -ceq 'ProductSupportStaticReviewRequired')

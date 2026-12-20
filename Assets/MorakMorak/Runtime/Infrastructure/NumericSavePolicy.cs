@@ -52,6 +52,12 @@ namespace MorakMorak.Infrastructure
         // Only scalar numeric JSON; no file access or game-save durability claim.
         public static string Serialize(ExactValue value, NumericBudget budget)
         {
+            var parts = CanonicalParts(value, budget);
+            return "{\"numericSchema\":1,\"numerator\":\"" + parts.Numerator + "\",\"denominator\":\"" + parts.Denominator + "\"}";
+        }
+
+        internal static (string Numerator, string Denominator) CanonicalParts(ExactValue value, NumericBudget budget)
+        {
             if (value == null || budget == null)
             {
                 throw new ArgumentNullException("value or budget");
@@ -63,7 +69,7 @@ namespace MorakMorak.Infrastructure
                 throw new PolicyException("InvalidSign");
             }
 
-            return "{\"numericSchema\":1,\"numerator\":\"" + value.Numerator.ToString(CultureInfo.InvariantCulture) + "\",\"denominator\":\"" + value.Denominator.ToString(CultureInfo.InvariantCulture) + "\"}";
+            return (value.Numerator.ToString(CultureInfo.InvariantCulture), value.Denominator.ToString(CultureInfo.InvariantCulture));
         }
     }
 }

@@ -36,9 +36,9 @@
     {
       "id": "P2DropExactCyclePayout",
       "path": "Assets/MorakMorak/Runtime/Core/PrototypePolicyMath.cs",
-      "sourceSha256": "753646298b506cc31f9d4dad5bd010ae6410b640e4181616e7898448e205439b",
+      "sourceSha256": "caca23b98f192d720db0bb2e761c9369df1b72cb0582980a0552dfc442985ebe",
       "from": "            TimePolicy.CycleResult cycle = new TimePolicy(numbers).AdvanceCycle(automation.PeriodSeconds, progress, elapsed, previousPeriod);",
-      "to": "            TimePolicy.CycleResult cycle = new TimePolicy(numbers).AdvanceCycle(automation.PeriodSeconds, progress, elapsed, previousPeriod);\n            if (cycle.Completed.Sign > 0 && cycle.Progress.Equals(ExactValue.Zero)) { return new PrototypeProductionProjection(BigInteger.Zero, cycle.Progress, ExactValue.Zero); }",
+      "to": "            TimePolicy.CycleResult cycle = new TimePolicy(numbers).AdvanceCycle(automation.PeriodSeconds, progress, elapsed, previousPeriod);\n            if (cycle.Completed.Sign > 0 && cycle.Progress.Equals(ExactValue.Zero)) { unitCycles = BigInteger.Zero; return new PrototypeProductionProjection(BigInteger.Zero, cycle.Progress, ExactValue.Zero); }",
       "test": "MorakMorak.Tests.EditMode.AutomaticProductionTransitionTests.ExactCycleBoundaryAndLongInterval_UseQuotientAndRemainder",
       "expected": "Acquired0/1과기대1/1불일치예상.",
       "caseSelector": "duration=\"1\", amount=\"1/1\", progress=\"0/1\", smallCycles=1"
@@ -46,7 +46,7 @@
     {
       "id": "P2PublishFailedCandidate",
       "path": "Assets/MorakMorak/Runtime/Application/GameSession.cs",
-      "sourceSha256": "30090539523c3ccec1f6042fe2bf5b14f99bb9d2c56e03d439e7581371987903",
+      "sourceSha256": "2492acdb4f2a6dc3170ef70f437eba8f7d21c79191da05ee1eca021a4b8d5757",
       "from": "            var game = _states.Validate(candidate.Snapshot.State, candidate.Snapshot.Facts, request.Budget);\n            if (!game.IsValid) { return game.Error; }\n            var checkedTime = _time.Validate(time, request.Budget);\n            if (!checkedTime.IsValid) { return checkedTime.Error; }",
       "to": "            var game = _states.Validate(candidate.Snapshot.State, candidate.Snapshot.Facts, request.Budget);\n            if (!game.IsValid) { _holder = source.With(root: new SessionSnapshot(source.Root.Applied, source.Root.Definition, candidate.Snapshot, time), pending: time); return game.Error; }\n            var checkedTime = _time.Validate(time, request.Budget);\n            if (!checkedTime.IsValid) { _holder = source.With(root: new SessionSnapshot(source.Root.Applied, source.Root.Definition, candidate.Snapshot, time), pending: time); return checkedTime.Error; }",
       "test": "MorakMorak.Tests.EditMode.GameSessionTests.SharedBudgetFailureBeforePublication_LeavesRootAndNotificationsUntouched",
@@ -56,7 +56,7 @@
     {
       "id": "P2IgnoreTapFeatureGate",
       "path": "Assets/MorakMorak/Runtime/Application/FeatureConfigurationWorkspace.cs",
-      "sourceSha256": "f40c169dab38239af4caa30abccc4ef8010c99da3385abf9e29f0d1371cb4431",
+      "sourceSha256": "41a355ba1156dc8360a225562772f8cf5bc7446a0ef21fba755418be0f4209b6",
       "from": "            if (!feature.IsAvailable)",
       "to": "            if (!feature.IsAvailable && featureId != \"feature-0006\")",
       "test": "MorakMorak.Tests.EditMode.GameSessionTests.BlockedInput_StopsBeforeObservationAndNumericHandler",
@@ -66,7 +66,7 @@
     {
       "id": "P2AllowDuplicateSequence",
       "path": "Assets/MorakMorak/Runtime/Application/GameSession.cs",
-      "sourceSha256": "30090539523c3ccec1f6042fe2bf5b14f99bb9d2c56e03d439e7581371987903",
+      "sourceSha256": "2492acdb4f2a6dc3170ef70f437eba8f7d21c79191da05ee1eca021a4b8d5757",
       "from": "                if (entry.HasCommand && sequence <= entry.LastCommand) { return Diagnostic(\"DuplicateGameCommand\", \"command.sequence\"); }",
       "to": "                if (entry.HasCommand && sequence < entry.LastCommand) { return Diagnostic(\"DuplicateGameCommand\", \"command.sequence\"); }",
       "test": "MorakMorak.Tests.EditMode.GameSessionTests.FailedAdmittedCommand_ConsumesSequenceButAllowsExplicitNewSequenceRetry",

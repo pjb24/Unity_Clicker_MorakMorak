@@ -4,7 +4,7 @@ using MorakMorak.Contracts;
 
 namespace MorakMorak.Infrastructure
 {
-    public sealed class StopwatchClockSource : IClockSource
+    public sealed class StopwatchClockSource : IClockSource, IObservationClockSource
     {
         private readonly string _epoch;
         private readonly Func<long> _counter;
@@ -49,12 +49,27 @@ namespace MorakMorak.Infrastructure
             catch (Exception error) { return Fail<UtcBoundarySample>("TimeSourceUnavailable", error.GetType().Name); }
         }
 
+        public FeatureValidationResult<SessionClockObservation> ReadObservation()
+        {
+            var monotonic = ReadMonotonic();
+            if (!monotonic.IsValid) { return FeatureValidationResult<SessionClockObservation>.Failure(monotonic.Error); }
+
+            // Both reads belong to this synchronous session observation. UTC describes its
+            // boundary in read order, without claiming simultaneous physical samples.
+            return FeatureValidationResult<SessionClockObservation>.Success(
+                new SessionClockObservation(monotonic.Value, ReadUtcBoundary()));
+        }
+
         private static FeatureValidationResult<T> Fail<T>(string code, string details = null) where T : class
         {
             return FeatureValidationResult<T>.Failure(new FeatureDiagnostic(code, "clock", details: details));
         }
 
-        private static long ReadSystemCounter() { return Stopwatch.GetTimestamp(); }
+        private static long ReadSystemCounter()
+        {
+            if (!Stopwatch.IsHighResolution) { throw new NotSupportedException(); }
+            return Stopwatch.GetTimestamp();
+        }
         private static long ReadSystemFrequency() { return Stopwatch.Frequency; }
         private static long ReadSystemUtcTicks() { return DateTime.UtcNow.Ticks; }
     }

@@ -205,7 +205,7 @@ namespace MorakMorak.Tests.EditMode
             ConfigurationTestData.Error(GameSession.Create(corrupt, data.Supply.Configuration.Catalog, data.Supply.Configuration.Graph,
                 new ConfigurationJsonCodec(), data.Source, true), "StaleGameplayDefinition");
             Assert.That(data.Session.Current, Is.SameAs(before));
-            Assert.That(ImplementedFeatureRegistry.CreateProductSupport().Registrations.Count, Is.EqualTo(5));
+            Assert.That(ImplementedFeatureRegistry.CreateProductSupport().Registrations.Count, Is.EqualTo(7));
         }
     }
 }

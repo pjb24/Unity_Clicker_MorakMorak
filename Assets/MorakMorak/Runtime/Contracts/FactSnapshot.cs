@@ -13,9 +13,11 @@ namespace MorakMorak.Contracts
         public ExactValue TotalAcquired { get; }
         public ExactValue PurchaseSpent { get; }
         public IReadOnlyList<AutomationFacts> Automations { get; }
+        public IRestoredProgressEvidence RestoreEvidence { get; }
 
         public FactSnapshot(GameplayStamp stamp, string resourceId, BigInteger tapCount, ExactValue tapAcquired,
-            ExactValue productionAcquired, ExactValue totalAcquired, ExactValue purchaseSpent, IEnumerable<AutomationFacts> automations)
+            ExactValue productionAcquired, ExactValue totalAcquired, ExactValue purchaseSpent, IEnumerable<AutomationFacts> automations,
+            IRestoredProgressEvidence restoreEvidence = null)
         {
             Stamp = stamp;
             ResourceId = resourceId;
@@ -25,6 +27,7 @@ namespace MorakMorak.Contracts
             TotalAcquired = totalAcquired;
             PurchaseSpent = purchaseSpent;
             Automations = GameplayStateLimits.Copy(automations, PrototypePolicyLimits.MaximumAutomations);
+            RestoreEvidence = restoreEvidence;
         }
     }
 }

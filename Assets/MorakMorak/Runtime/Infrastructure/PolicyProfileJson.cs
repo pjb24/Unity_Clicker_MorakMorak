@@ -219,10 +219,13 @@ namespace MorakMorak.Infrastructure
             internal readonly string Code;
             internal readonly string Field;
 
-            internal InvalidField(string code, string field)
+            internal readonly string Details;
+
+            internal InvalidField(string code, string field, string details = null)
             {
                 Code = code;
                 Field = field;
+                Details = details;
             }
         }
     }

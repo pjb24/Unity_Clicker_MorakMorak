@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Text.RegularExpressions;
 using MorakMorak.Contracts;
 
 namespace MorakMorak.Core
@@ -27,19 +26,12 @@ namespace MorakMorak.Core
                 throw new PolicyException("UnknownIdentifierKind");
             }
 
-            string text = value as string;
-            if (text == null || text.Length > 96)
+            string prefix = IdentifierSyntax.ReadPrefix(value);
+            if (prefix == null)
             {
                 throw new PolicyException("InvalidIdentifier");
             }
 
-            Match match = Regex.Match(text, @"\A(?<prefix>[a-z]+(?:-[a-z]+)*)-(?<number>[0-9]{4})\z");
-            if (!match.Success || match.Groups["number"].Value == "0000")
-            {
-                throw new PolicyException("InvalidIdentifier");
-            }
-
-            string prefix = match.Groups["prefix"].Value;
             string contentKind;
             if (kind == "content" ? !_catalog.TryGetContentKind(prefix, out contentKind) : prefix != kind)
             {
@@ -58,9 +50,13 @@ namespace MorakMorak.Core
 
         public string SaveKey(object gameId, object slotId)
         {
-            Validate(gameId, "game");
-            Validate(slotId, "slot");
-            return "saves/" + gameId + "/" + slotId + "/progress.json";
+            var result = ProgressSaveKey.Create(gameId, slotId);
+            if (!result.IsValid)
+            {
+                throw new PolicyException(result.Error.Code);
+            }
+
+            return result.Value.LogicalPath;
         }
 
         public void ValidateGames(object values)
@@ -199,17 +195,24 @@ namespace MorakMorak.Core
             ValidateDefinition(targetValue);
             IDictionary<string, object> source = Fields(sourceValue, "gameId", "contentRevision", "contents");
             IDictionary<string, object> target = Fields(targetValue, "gameId", "contentRevision", "contents");
+            ValidateRename(planValue, (string)source["gameId"], Version(source["contentRevision"]), ContentIds(source["contents"]),
+                (string)target["gameId"], Version(target["contentRevision"]), ContentIds(target["contents"]));
+        }
+
+        internal void ValidateRename(object planValue, string sourceGameId, int sourceContentRevision, HashSet<string> oldIds,
+            string targetGameId, int targetContentRevision, HashSet<string> newIds)
+        {
             IDictionary<string, object> plan = Fields(planValue, "gameId", "sourceRevision", "targetRevision", "renames");
             Validate(plan["gameId"], "game");
             int sourceRevision = Version(plan["sourceRevision"]);
             int targetRevision = Version(plan["targetRevision"]);
             object[] renames = Array(plan["renames"]);
-            if (!Equals(plan["gameId"], source["gameId"]) || !Equals(plan["gameId"], target["gameId"]))
+            if (!Equals(plan["gameId"], sourceGameId) || !Equals(plan["gameId"], targetGameId))
             {
                 throw new PolicyException("MigrationOwnerMismatch");
             }
 
-            if (sourceRevision != Version(source["contentRevision"]) || targetRevision != Version(target["contentRevision"]) || targetRevision <= sourceRevision)
+            if (sourceRevision != sourceContentRevision || targetRevision != targetContentRevision || targetRevision <= sourceRevision)
             {
                 throw new PolicyException("MigrationRevisionMismatch");
             }
@@ -252,8 +255,6 @@ namespace MorakMorak.Core
                 }
             }
 
-            HashSet<string> oldIds = ContentIds(source["contents"]);
-            HashSet<string> newIds = ContentIds(target["contents"]);
             foreach (object renameValue in renames)
             {
                 IDictionary<string, object> rename = Fields(renameValue, "source", "target");

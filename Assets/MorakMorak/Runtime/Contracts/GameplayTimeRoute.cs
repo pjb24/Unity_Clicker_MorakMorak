@@ -4,6 +4,7 @@ namespace MorakMorak.Contracts
     {
         Running,
         GameplayPause,
-        Suspended
+        Suspended,
+        OfflineAccepted
     }
 }

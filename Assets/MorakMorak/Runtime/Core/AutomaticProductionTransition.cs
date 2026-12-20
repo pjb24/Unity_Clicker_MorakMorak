@@ -42,6 +42,8 @@ namespace MorakMorak.Core
                 GameplayModelRules.Require(command.SegmentCount > 0 && command.SegmentCount <= TimePolicy.MaximumSegments, "TimeBatchLimitExceeded", "command.segmentCount");
                 GameplayModelRules.Require(command.SegmentCount <= time.Pending.Count, "OutOfOrder", "command.segmentCount");
                 GameplaySnapshot source = _states.CheckPair(before.State, before.Facts, numbers);
+                GameplayModelRules.Require(ReferenceEquals(time.RestoreEvidence, source.Facts.RestoreEvidence),
+                    "InconsistentGameTime", "time.evidence");
                 GameplayStamp next = GameplayTransitionRules.Next(source.State.Stamp);
                 var automations = new List<AutomationState>(source.State.Automations);
                 var entries = new List<GameplayFact>();
@@ -54,6 +56,8 @@ namespace MorakMorak.Core
                 for (int index = 0; index < command.SegmentCount; index++)
                 {
                     GameplayTimeSegment segment = time.Pending[index];
+                    GameplayModelRules.Require(segment.Route != GameplayTimeRoute.OfflineAccepted,
+                        "OfflineSettlementRequired", "time.pending");
                     ExactValue consumed = index == 0 ? time.HeadConsumed : ExactValue.Zero;
                     ExactValue available = numbers.Subtract(segment.Duration, consumed);
                     ExactValue duration = index == command.SegmentCount - 1 && command.LastDuration != null ? command.LastDuration : available;
@@ -102,7 +106,7 @@ namespace MorakMorak.Core
                 GameStateSnapshot after = new GameStateSnapshot(next, source.State.ResourceId, numbers.Add(source.State.Balance, acquired), automations);
                 FactDelta delta = new FactDelta(source.State.Stamp, next, entries, command.FirstReceipt, time.Pending[command.SegmentCount - 1].Receipt);
                 GameTransitionCandidate gameplay = GameplayTransitionRules.Complete(_records, source, after, delta, acquired, ExactValue.Zero, budget);
-                var afterTime = new SessionTimeState(next, active, simulation, completed, head, pending);
+                var afterTime = new SessionTimeState(next, active, simulation, completed, head, pending, time.RestoreEvidence);
                 _time.Check(afterTime, numbers);
                 return new ProductionTransitionCandidate(gameplay, time, afterTime);
             });

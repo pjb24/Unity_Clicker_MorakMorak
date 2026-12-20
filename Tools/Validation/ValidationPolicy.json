@@ -99,21 +99,21 @@
                              {
                                  "path":  "Assets/MorakMorak/Runtime/Infrastructure/StopwatchClockSource.cs",
                                  "code":  "DirectClockAccess",
-                                 "line":  57,
+                                 "line":  71,
                                  "token":  "Stopwatch.GetTimestamp",
                                  "reason":  "Roadmap02 Phase02 Step07: isolated Infrastructure clock reader implementing IClockSource; no gameplay arithmetic or fallback clock."
                              },
                              {
                                  "path":  "Assets/MorakMorak/Runtime/Infrastructure/StopwatchClockSource.cs",
                                  "code":  "DirectClockAccess",
-                                 "line":  58,
+                                 "line":  73,
                                  "token":  "Stopwatch.Frequency",
                                  "reason":  "Roadmap02 Phase02 Step07: isolated Infrastructure clock reader implementing IClockSource; no gameplay arithmetic or fallback clock."
                              },
                              {
                                  "path":  "Assets/MorakMorak/Runtime/Infrastructure/StopwatchClockSource.cs",
                                  "code":  "DirectClockAccess",
-                                 "line":  59,
+                                 "line":  74,
                                  "token":  "DateTime.UtcNow",
                                  "reason":  "Roadmap02 Phase02 Step07: isolated Infrastructure clock reader implementing IClockSource; no gameplay arithmetic or fallback clock."
                              }

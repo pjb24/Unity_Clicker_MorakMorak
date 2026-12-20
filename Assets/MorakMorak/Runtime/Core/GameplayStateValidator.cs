@@ -87,6 +87,37 @@ namespace MorakMorak.Core
             return GameplayModelRules.Result(() => CheckPair(state, facts, new NumericPolicy(budget)));
         }
 
+        public FeatureValidationResult<ProgressSaveEnvelope> ValidateSaved(ProgressSaveEnvelope envelope, FeatureEvaluationStamp originalEvaluation,
+            ProgressSaveValidationWork work)
+        {
+            if (envelope == null || originalEvaluation == null || work == null)
+            {
+                throw new ArgumentNullException("saved gameplay validation input");
+            }
+
+            return GameplayModelRules.Result(() =>
+            {
+                ProgressSavePayload payload = envelope.Payload;
+                work.Visit("#/payload", 4); // Payload, provenance and the two definition/owner relationships.
+                GameplayModelRules.Require(payload.Provenance.DefinitionIdentity == _identity,
+                    "InconsistentSaveProvenance", "#/payload/provenance/definitionIdentity");
+                GameplayModelRules.Require(envelope.Header.Owner.GameId == originalEvaluation.Configuration.GameId,
+                    "SaveOwnerMismatch", "#/gameId");
+
+                // A private context lets the existing state/fact rules run without
+                // creating or publishing a new session or interpreting capture revisions.
+                var stamp = new GameplayStamp(new GameplayStamp.Scope(), originalEvaluation, _identity, 0);
+                var state = new GameStateSnapshot(stamp, payload.State.ResourceId, payload.State.Balance, payload.State.Automations);
+                ProgressSaveFacts savedFacts = payload.Facts;
+                var facts = new FactSnapshot(stamp, savedFacts.ResourceId, savedFacts.TapCount, savedFacts.TapAcquired,
+                    savedFacts.ProductionAcquired, savedFacts.TotalAcquired, savedFacts.PurchaseSpent, savedFacts.Automations);
+                var numbers = new NumericPolicy(work, "#/payload");
+                CheckPolicy(numbers, work);
+                CheckPairValues(state, facts, numbers, work, OfflineProductionReferences(payload.Ledger, work));
+                return envelope;
+            });
+        }
+
         public FeatureValidationResult<AutomationState> CreateAutomation(string id, ExactValue owned, ExactValue purchaseIndex,
             IEnumerable<ProductionGroup> groups, NumericBudget budget)
         {
@@ -110,9 +141,28 @@ namespace MorakMorak.Core
                 return known;
             }
             CheckPolicy(numbers);
-            GameStateSnapshot normalized = CheckState(state, numbers);
+            GameplaySnapshot result = CheckPairValues(state, facts, numbers);
+            cache.Remember(state, facts, result);
+            cache.Remember(result.State, result.Facts, result);
+            return result;
+        }
+
+        internal GameplaySnapshot CheckOfflineSettlement(GameStateSnapshot state, FactSnapshot facts,
+            IReadOnlyDictionary<string, ProgressSaveLedgerValidator.ProductionTotal> newOffline, NumericPolicy numbers) =>
+            CheckPairValues(state, facts, numbers, newOffline: newOffline);
+
+        private GameplaySnapshot CheckPairValues(GameStateSnapshot state, FactSnapshot facts, NumericPolicy numbers,
+            ProgressSaveValidationWork work = null, HashSet<string> offlineProduction = null,
+            IReadOnlyDictionary<string, ProgressSaveLedgerValidator.ProductionTotal> newOffline = null)
+        {
+            GameStateSnapshot normalized = CheckState(state, numbers, work);
+            VisitSaved(work, "#/payload/facts", 8); // Object, resource and five scalar fields, and the automation array.
             GameplayModelRules.Require(facts != null && facts.Stamp != null && state.Stamp.Matches(facts.Stamp),
                 "StaleSessionRevision", "facts.stamp");
+            var restore = facts.RestoreEvidence as VerifiedProgressRestore.BoundProgress;
+            GameplayModelRules.Require(facts.RestoreEvidence == null || (restore != null && restore.Matches(facts.Stamp)),
+                "SessionOwnerMismatch", "facts.evidence");
+            VisitSaved(work, "#/payload/facts", 5); // Resource, tap, acquired total, funded amount and balance relationships.
             GameplayModelRules.Require(facts.ResourceId == _policy.ResourceId, "UnknownContentReference", "facts.resourceId", facts.ResourceId);
             GameplayModelRules.CountValue(facts.TapCount, numbers);
             GameplayModelRules.Amount(facts.TapAcquired, numbers, "facts.tapAcquired");
@@ -128,44 +178,66 @@ namespace MorakMorak.Core
             SortedDictionary<string, AutomationFacts> records = new SortedDictionary<string, AutomationFacts>(StringComparer.Ordinal);
             foreach (AutomationFacts record in facts.Automations)
             {
+                VisitSaved(work, "#/payload/facts/automations", 4); // Row, ID, policy lookup and uniqueness check.
                 GameplayModelRules.Require(record != null && record.ContentId != null && _policy.Automations.ContainsKey(record.ContentId),
                     "UnknownContentReference", "facts.automations");
                 GameplayModelRules.Require(!records.ContainsKey(record.ContentId), "DuplicateGameplayContent", "facts.automations", record.ContentId);
                 records.Add(record.ContentId, record);
             }
 
+            VisitSaved(work, "#/payload/facts/automations", 1);
             GameplayModelRules.Require(records.Count == _policy.Automations.Count, "InconsistentGameState", "facts.automations");
             ExactValue spent = ExactValue.Zero;
             ExactValue produced = ExactValue.Zero;
             foreach (AutomationState row in normalized.Automations)
             {
+                VisitSaved(work, "#/payload/facts/automations", 3); // State row revisited plus fact and policy lookups.
                 AutomationFacts record = records[row.ContentId];
                 PrototypePolicySnapshot.Automation definition = _policy.Automations[row.ContentId];
+                VisitSaved(work, "#/payload/facts/automations", 5); // Fact row and the four scalar fields.
                 GameplayModelRules.CountValue(record.Purchases, numbers);
                 GameplayModelRules.CountValue(record.CompletedUnitCycles, numbers);
                 GameplayModelRules.Amount(record.Spent, numbers, "facts.spent");
                 GameplayModelRules.Amount(record.Produced, numbers, "facts.produced");
+                VisitSaved(work, "#/payload/facts/automations", 5); // Spend, index, ownership and the two aggregate relationships.
                 GameplayModelRules.Require(record.Purchases.IsZero == record.Spent.Numerator.IsZero,
                     "InconsistentGameState", "facts.spent", row.ContentId);
                 GameplayModelRules.Require(row.PurchaseIndex == record.Purchases, "InconsistentGameState", "facts.purchases", row.ContentId);
                 GameplayModelRules.Require(row.Owned == GameplayModelRules.AddCounts(definition.InitialCount, record.Purchases, numbers),
                     "InconsistentGameState", "state.owned", row.ContentId);
-                GameplayModelRules.Equal(record.Produced, numbers.Multiply(GameplayModelRules.CountValue(record.CompletedUnitCycles, numbers), definition.Production), numbers, "facts.completedUnitCycles");
+                VisitSaved(work, "#/payload/facts/automations", 1); // Offline evidence lookup.
+                ProgressSaveLedgerValidator.ProductionTotal offline = default;
+                bool hasOffline = restore != null && restore.TryGetProduction(row.ContentId, out offline);
+                if (newOffline != null && newOffline.TryGetValue(row.ContentId, out var increment))
+                {
+                    offline = hasOffline ? offline.Add(increment, numbers) : increment;
+                    hasOffline = true;
+                }
+                if (hasOffline)
+                {
+                    var producedAmount = offline.ExpectedPayout(record.CompletedUnitCycles, definition.Production, numbers,
+                        "facts.completedUnitCycles", row.ContentId);
+                    GameplayModelRules.Equal(record.Produced, producedAmount, numbers, "facts.produced");
+                }
+                else if (offlineProduction == null || !offlineProduction.Contains(row.ContentId))
+                {
+                    VisitSaved(work, "#/payload/facts/automations", 1);
+                    GameplayModelRules.Equal(record.Produced, numbers.Multiply(GameplayModelRules.CountValue(record.CompletedUnitCycles, numbers), definition.Production), numbers, "facts.completedUnitCycles");
+                }
                 spent = numbers.Add(spent, record.Spent);
                 produced = numbers.Add(produced, record.Produced);
             }
 
+            VisitSaved(work, "#/payload/facts", 2);
             GameplayModelRules.Equal(spent, facts.PurchaseSpent, numbers, "facts.purchaseSpent");
             GameplayModelRules.Equal(produced, facts.ProductionAcquired, numbers, "facts.productionAcquired");
-            var result = new GameplaySnapshot(normalized, new FactSnapshot(facts.Stamp, facts.ResourceId, facts.TapCount,
-                facts.TapAcquired, facts.ProductionAcquired, facts.TotalAcquired, facts.PurchaseSpent, records.Values));
-            cache.Remember(state, facts, result);
-            cache.Remember(result.State, result.Facts, result);
-            return result;
+            return new GameplaySnapshot(normalized, new FactSnapshot(facts.Stamp, facts.ResourceId, facts.TapCount,
+                facts.TapAcquired, facts.ProductionAcquired, facts.TotalAcquired, facts.PurchaseSpent, records.Values, facts.RestoreEvidence));
         }
 
-        internal GameStateSnapshot CheckState(GameStateSnapshot state, NumericPolicy numbers)
+        internal GameStateSnapshot CheckState(GameStateSnapshot state, NumericPolicy numbers, ProgressSaveValidationWork work = null)
         {
+            VisitSaved(work, "#/payload/state", 5); // Object, resource ID, resource relationship, balance and automation array.
             GameplayModelRules.Require(state != null, "InvalidGameplayInput", "state");
             CheckStamp(state.Stamp);
             GameplayModelRules.Require(state.ResourceId == _policy.ResourceId, "UnknownContentReference", "state.resourceId", state.ResourceId);
@@ -174,6 +246,7 @@ namespace MorakMorak.Core
             int groupCount = 0;
             foreach (AutomationState row in state.Automations)
             {
+                VisitSaved(work, "#/payload/state/automations", 3); // Row, groups array and total group count.
                 GameplayModelRules.Require(row != null, "InvalidGameplayInput", "state.automations");
                 groupCount += row.Groups.Count;
                 GameplayModelRules.Require(groupCount <= GameplayStateLimits.MaximumGroups, "ProductionGroupLimitExceeded", "state.groups");
@@ -181,6 +254,7 @@ namespace MorakMorak.Core
 
             foreach (AutomationState row in state.Automations)
             {
+                VisitSaved(work, "#/payload/state/automations", 9); // Row, four fields, policy lookup, uniqueness, group count and sum.
                 GameplayModelRules.Require(row != null && row.ContentId != null && _policy.Automations.ContainsKey(row.ContentId),
                     "UnknownContentReference", "state.automations");
                 GameplayModelRules.Require(!result.ContainsKey(row.ContentId), "DuplicateGameplayContent", "state.automations", row.ContentId);
@@ -192,7 +266,8 @@ namespace MorakMorak.Core
                 List<ProductionGroup> groups = new List<ProductionGroup>();
                 foreach (ProductionGroup group in row.Groups)
                 {
-                    CheckGroup(group, row.ContentId, numbers);
+                    CheckGroup(group, row.ContentId, numbers, work);
+                    VisitSaved(work, "#/payload/state/automations", 1);
                     owned = GameplayModelRules.AddCounts(owned, group.Quantity, numbers);
                     groups.Add(group);
                 }
@@ -201,12 +276,14 @@ namespace MorakMorak.Core
                 result.Add(row.ContentId, new AutomationState(row.ContentId, row.Owned, row.PurchaseIndex, groups));
             }
 
+            VisitSaved(work, "#/payload/state/automations", 1);
             GameplayModelRules.Require(result.Count == _policy.Automations.Count, "InconsistentGameState", "state.automations");
             return new GameStateSnapshot(state.Stamp, state.ResourceId, state.Balance, result.Values);
         }
 
-        internal void CheckGroup(ProductionGroup group, string automationId, NumericPolicy numbers)
+        internal void CheckGroup(ProductionGroup group, string automationId, NumericPolicy numbers, ProgressSaveValidationWork work = null)
         {
+            VisitSaved(work, "#/payload/state/automations", 15); // Group, seven fields, policy lookup and six relationships.
             GameplayModelRules.Require(group != null && automationId != null && _policy.Automations.ContainsKey(automationId), "InvalidGameplayInput", "group");
             PrototypePolicySnapshot.Automation definition = _policy.Automations[automationId];
             GameplayModelRules.Require(group.AutomationId == automationId && group.ResourceId == _policy.ResourceId,
@@ -222,6 +299,49 @@ namespace MorakMorak.Core
             GameplayModelRules.Require(numbers.Compare(group.Progress, group.Period) < 0, "InvalidProgress", "group.progress", automationId);
         }
 
+        // A paid offline effect can differ from base production. The next validation
+        // stage verifies the evidence and the combined total for these IDs.
+        private static HashSet<string> OfflineProductionReferences(ProgressSaveLedger ledger, ProgressSaveValidationWork work)
+        {
+            var ids = new HashSet<string>(StringComparer.Ordinal);
+            work.Visit("#/payload/ledger", 4); // Ledger, checkpoint and the totals and receipts arrays.
+            foreach (var delta in ledger.Checkpoint.AutomationTotals)
+            {
+                RegisterOfflineProduction(ids, delta, "#/payload/ledger/checkpoint/automationTotals", work);
+            }
+
+            foreach (var receipt in ledger.Receipts)
+            {
+                work.Visit("#/payload/ledger/receipts", 2);
+                foreach (var delta in receipt.AutomationDeltas)
+                {
+                    RegisterOfflineProduction(ids, delta, "#/payload/ledger/receipts", work);
+                }
+            }
+
+            return ids;
+        }
+
+        private static void RegisterOfflineProduction(HashSet<string> ids, ProgressSaveLedger.ProductionDelta delta, string field,
+            ProgressSaveValidationWork work)
+        {
+            work.Visit(field, 5); // Row, three fields and the effect check.
+            GameplayModelRules.Require(delta != null && delta.ContentId != null && delta.Produced != null, "InvalidShape", field);
+            if (!delta.CompletedUnitCycles.IsZero || !delta.Produced.Numerator.IsZero)
+            {
+                work.Visit(field);
+                ids.Add(delta.ContentId);
+            }
+        }
+
+        private static void VisitSaved(ProgressSaveValidationWork work, string field, int count)
+        {
+            if (work != null)
+            {
+                work.Visit(field, count);
+            }
+        }
+
         private void CheckStamp(GameplayStamp stamp)
         {
             GameplayModelRules.Require(stamp != null, "InvalidGameplayInput", "state.stamp");
@@ -229,8 +349,9 @@ namespace MorakMorak.Core
             GameplayModelRules.Require(stamp.DefinitionIdentity == _identity, "StaleGameplayDefinition", "state.definitionIdentity");
         }
 
-        private void CheckPolicy(NumericPolicy numbers)
+        private void CheckPolicy(NumericPolicy numbers, ProgressSaveValidationWork work = null)
         {
+            VisitSaved(work, "#/payload/provenance", 11);
             GameplayModelRules.Require(_policy.Revision > 0 && _policy.Automations.Count > 0
                 && _policy.Automations.Count <= PrototypePolicyLimits.MaximumAutomations, "InvalidGameplayDefinition", "policy");
             FeatureInputReader.Identifier(_policy.ResourceId, "content", "policy.resourceId", _catalog.IdentifierRules);
@@ -241,6 +362,7 @@ namespace MorakMorak.Core
                 "InvalidPrototypeInitialState", "policy.resource");
             foreach (PrototypePolicySnapshot.Automation row in _policy.Automations.Values)
             {
+                VisitSaved(work, "#/payload/provenance", 13);
                 FeatureInputReader.Identifier(row.Id, "content", "policy.automation.id", _catalog.IdentifierRules);
                 GameplayModelRules.Require(_catalog.IdentifierRules.ContentKind(row.Id) == "automation" && row.ResourceId == _policy.ResourceId,
                     "ReferenceKindMismatch", "policy.automation.reference", row.Id);

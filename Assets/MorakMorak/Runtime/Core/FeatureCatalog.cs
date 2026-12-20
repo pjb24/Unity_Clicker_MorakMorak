@@ -32,6 +32,34 @@ namespace MorakMorak.Core
             }
         }
 
+        public bool HasSameIdentifierRules(FeatureCatalog other, ProgressSaveValidationWork work)
+        {
+            return other != null && Identifiers.Matches(other.Identifiers, work);
+        }
+
+        public void ValidateContentRename(object plan, FeatureConfigurationSnapshot source, FeatureConfigurationSnapshot target)
+        {
+            if (source == null || target == null)
+            {
+                throw new ArgumentNullException("content rename definition");
+            }
+
+            var oldIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var content in source.Contents)
+            {
+                oldIds.Add(content.Id);
+            }
+
+            var newIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var content in target.Contents)
+            {
+                newIds.Add(content.Id);
+            }
+
+            IdentifierRules.ValidateRename(plan, source.Revision.GameId, source.Revision.ContentRevision, oldIds,
+                target.Revision.GameId, target.Revision.ContentRevision, newIds);
+        }
+
         private static FeatureCatalog Read(object value)
         {
             Dictionary<string, object> profile = FeatureInputReader.Object(value, "profile", true, "identifierPolicySchema", "definitionSchema", "featureRegistry", "categories", "themeIds");

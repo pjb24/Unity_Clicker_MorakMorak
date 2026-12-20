@@ -116,7 +116,8 @@ namespace MorakMorak.Tests.EditMode
             var data = new ProductCompositionTestData();
             var first = GameplayModelTestData.Valid(data.Initialize());
             var another = new MorakMorak.Bootstrap.PrototypeProductController(data.Target);
-            var rejected = another.InitializeNewGame(data.Profile, data.Graph, data.Registry, data.Configuration, data.Policy, data.Clock);
+            var rejected = another.InitializeSession(data.Profile, data.Graph, data.Registry, data.Configuration, data.Policy, data.Clock,
+                data.ProgressPolicies, data.SlotId, data.ProgressStorage);
             ConfigurationTestData.Error(rejected, "SessionHostAlreadyBound");
             Assert.That(data.Target.Current, Is.SameAs(first.Binding));
             Assert.That(first.Binding.Lifecycle.State, Is.EqualTo("Running"));

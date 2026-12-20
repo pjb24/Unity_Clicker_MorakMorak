@@ -1,0 +1,183 @@
+{
+  "saveSchema": 1,
+  "gameId": "game-0003",
+  "slotId": "slot-0001",
+  "contentRevision": 1,
+  "numericSchema": 1,
+  "timeSchema": 1,
+  "payload": {
+    "provenance": {
+      "definitionSchema": 1,
+      "graphRevision": 1,
+      "supportRevision": 1,
+      "identifierPolicyRevision": 3,
+      "registryRevision": 1,
+      "configurationIdentity": "10:definition",
+      "graphIdentity": "5:graph",
+      "supportIdentity": "7:product",
+      "featurePolicyIdentity": "6:policy",
+      "isTestSupport": false,
+      "prototypePolicySchema": 1,
+      "prototypePolicyRevision": 1,
+      "policySourceVersion": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "policyIdentity": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "definitionIdentity": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "policySourceKey": " fixture:full-progress "
+    },
+    "state": {
+      "resourceId": "resource-0001",
+      "balance": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "automations": [
+        {
+          "contentId": "automation-0001",
+          "owned": "1",
+          "purchaseIndex": "0",
+          "groups": [
+            {
+              "automationId": "automation-0001",
+              "resourceId": "resource-0001",
+              "definitionIdentity": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "quantity": "1",
+              "period": {
+                "numericSchema": 1,
+                "numerator": "2",
+                "denominator": "1"
+              },
+              "production": {
+                "numericSchema": 1,
+                "numerator": "1",
+                "denominator": "2"
+              },
+              "progress": {
+                "numericSchema": 1,
+                "numerator": "0",
+                "denominator": "1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "facts": {
+      "resourceId": "resource-0001",
+      "tapCount": "0",
+      "tapAcquired": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "productionAcquired": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "totalAcquired": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "purchaseSpent": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "automations": [
+        {
+          "contentId": "automation-0001",
+          "purchases": "0",
+          "spent": {
+            "numericSchema": 1,
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "produced": {
+            "numericSchema": 1,
+            "numerator": "0",
+            "denominator": "1"
+          },
+          "completedUnitCycles": "0"
+        }
+      ]
+    },
+    "time": {
+      "activePlay": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "simulation": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "lastCompletedReceipt": "0",
+      "headConsumed": {
+        "numericSchema": 1,
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "pending": [
+        {
+          "receipt": "1",
+          "route": "Running",
+          "duration": {
+            "numericSchema": 1,
+            "numerator": "2",
+            "denominator": "1"
+          },
+          "productionIds": [
+            "automation-0001"
+          ],
+          "context": {
+            "definitionIdentity": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "revision": "0"
+          },
+          "offlineSpan": null
+        }
+      ]
+    },
+    "observation": {
+      "revision": "0",
+      "utcStatus": "Measured",
+      "utcTicks": "0",
+      "diagnostic": null
+    },
+    "lifecycle": {
+      "paused": false,
+      "suspended": false,
+      "closed": false,
+      "timeFaulted": false,
+      "wallStartUtcTicks": null,
+      "boundaryDiagnostic": null,
+      "excludedWallDuration": null
+    },
+    "capture": {
+      "gameplayRevision": "0",
+      "observationRevision": "0"
+    },
+    "ledger": {
+      "lineageId": "11111111111111111111111111111111",
+      "generationId": "22222222222222222222222222222222",
+      "generationSequence": "1",
+      "parentGenerationId": null,
+      "nextIntervalOrdinal": "1",
+      "checkpoint": {
+        "retiredThroughIntervalOrdinal": "0",
+        "consumedOfflineSeconds": {
+          "numericSchema": 1,
+          "numerator": "0",
+          "denominator": "1"
+        },
+        "automationTotals": [],
+        "generationAnchor": null
+      },
+      "priorGenerations": [],
+      "intervals": [],
+      "receipts": []
+    }
+  }
+}

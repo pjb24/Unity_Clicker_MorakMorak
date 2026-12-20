@@ -9,7 +9,8 @@ namespace MorakMorak.Infrastructure
     internal static class StrictJson
     {
         internal static FeatureValidationResult<object> Parse(string text, int maximumCharacters, int maximumDepth, string budgetCode, string rootField,
-            bool containersOnly = false, CollectionLimits collectionLimits = null, bool preserveNegativeZero = false)
+            bool containersOnly = false, CollectionLimits collectionLimits = null, bool preserveNegativeZero = false,
+            ProgressSaveValidationWork saveWork = null)
         {
             if (text == null)
             {
@@ -18,12 +19,12 @@ namespace MorakMorak.Infrastructure
 
             if (text.Length > maximumCharacters)
             {
-                return FeatureValidationResult<object>.Failure(new FeatureDiagnostic(budgetCode, "text"));
+                return FeatureValidationResult<object>.Failure(new FeatureDiagnostic(budgetCode, "text", details: "maxDecodedUtf16Units"));
             }
 
             try
             {
-                Reader reader = new Reader(text, maximumDepth, budgetCode, containersOnly, collectionLimits, preserveNegativeZero);
+                Reader reader = new Reader(text, maximumDepth, budgetCode, containersOnly, collectionLimits, preserveNegativeZero, saveWork);
                 object value = reader.Value(0);
                 reader.Space();
                 if (reader.Position != text.Length)
@@ -40,7 +41,12 @@ namespace MorakMorak.Infrastructure
             }
             catch (JsonError error)
             {
-                return FeatureValidationResult<object>.Failure(new FeatureDiagnostic(error.Code, "text[" + error.Position + "]"));
+                string field = "text[" + error.Position.ToString(CultureInfo.InvariantCulture) + "]";
+                return FeatureValidationResult<object>.Failure(new FeatureDiagnostic(error.Code, field, details: error.Limit));
+            }
+            catch (ProgressSaveValidationWork.LimitExceeded error)
+            {
+                return FeatureValidationResult<object>.Failure(error.Diagnostic);
             }
         }
 
@@ -88,10 +94,12 @@ namespace MorakMorak.Infrastructure
         {
             internal readonly string Code;
             internal readonly int Position;
-            internal JsonError(string code, int position)
+            internal readonly string Limit;
+            internal JsonError(string code, int position, string limit = null)
             {
                 Code = code;
                 Position = position;
+                Limit = limit;
             }
         }
 
@@ -103,9 +111,11 @@ namespace MorakMorak.Infrastructure
             private readonly bool _containersOnly;
             private readonly CollectionLimits _collectionLimits;
             private readonly bool _preserveNegativeZero;
+            private readonly ProgressSaveValidationWork _saveWork;
             private int _values;
             internal int Position;
-            internal Reader(string text, int maximumDepth, string budgetCode, bool containersOnly, CollectionLimits collectionLimits, bool preserveNegativeZero)
+            internal Reader(string text, int maximumDepth, string budgetCode, bool containersOnly, CollectionLimits collectionLimits,
+                bool preserveNegativeZero, ProgressSaveValidationWork saveWork)
             {
                 _text = text;
                 _maximumDepth = maximumDepth;
@@ -113,6 +123,7 @@ namespace MorakMorak.Infrastructure
                 _containersOnly = containersOnly;
                 _collectionLimits = collectionLimits;
                 _preserveNegativeZero = preserveNegativeZero;
+                _saveWork = saveWork;
             }
 
             internal void Invalid()
@@ -153,7 +164,7 @@ namespace MorakMorak.Infrastructure
                 Space();
                 if (!_containersOnly && depth > _maximumDepth)
                 {
-                    throw new JsonError(_budgetCode, Position);
+                    throw new JsonError(_budgetCode, Position, "maxContainerDepth");
                 }
 
                 if (Position >= _text.Length)
@@ -162,20 +173,25 @@ namespace MorakMorak.Infrastructure
                 }
                 if (_collectionLimits != null && ++_values > _collectionLimits.Values)
                 {
-                    throw new JsonError(_budgetCode, Position);
+                    throw new JsonError(_budgetCode, Position, "maxValueNodes");
+                }
+
+                if (_saveWork != null)
+                {
+                    _saveWork.Visit("#");
                 }
 
                 char next = _text[Position];
                 if (next == '"')
                 {
-                    return String(_collectionLimits == null ? (int?)null : _collectionLimits.StringCharacters);
+                    return String(_collectionLimits == null ? (int?)null : _collectionLimits.StringCharacters, "maxStringUtf16Units");
                 }
 
                 if (Take('{'))
                 {
                     if (_containersOnly && depth >= _maximumDepth)
                     {
-                        throw new JsonError(_budgetCode, Position);
+                        throw new JsonError(_budgetCode, Position, "maxContainerDepth");
                     }
 
                     Dictionary<string, object> result = new Dictionary<string, object>(StringComparer.Ordinal);
@@ -188,9 +204,9 @@ namespace MorakMorak.Infrastructure
                     {
                         if (_collectionLimits != null && result.Count == _collectionLimits.Members)
                         {
-                            throw new JsonError(_budgetCode, Position);
+                            throw new JsonError(_budgetCode, Position, "maxMembersPerObject");
                         }
-                        string key = String(_collectionLimits == null ? (int?)null : _collectionLimits.PropertyCharacters);
+                        string key = String(_collectionLimits == null ? (int?)null : _collectionLimits.PropertyCharacters, "maxPropertyNameUtf16Units");
                         Require(':');
                         if (result.ContainsKey(key))
                         {
@@ -208,7 +224,7 @@ namespace MorakMorak.Infrastructure
                 {
                     if (_containersOnly && depth >= _maximumDepth)
                     {
-                        throw new JsonError(_budgetCode, Position);
+                        throw new JsonError(_budgetCode, Position, "maxContainerDepth");
                     }
 
                     List<object> result = new List<object>();
@@ -221,7 +237,7 @@ namespace MorakMorak.Infrastructure
                     {
                         if (_collectionLimits != null && result.Count == _collectionLimits.Items)
                         {
-                            throw new JsonError(_budgetCode, Position);
+                            throw new JsonError(_budgetCode, Position, "maxItemsPerArray");
                         }
                         result.Add(Value(depth + 1));
                     }
@@ -336,7 +352,7 @@ namespace MorakMorak.Infrastructure
                 }
             }
 
-            private string String(int? maximumCharacters)
+            private string String(int? maximumCharacters, string limit)
             {
                 Require('"');
                 StringBuilder value = new StringBuilder();
@@ -356,7 +372,7 @@ namespace MorakMorak.Infrastructure
                     }
                     if (value.Length == maximumCharacters)
                     {
-                        throw new JsonError(_budgetCode, Position - 1);
+                        throw new JsonError(_budgetCode, Position - 1, limit);
                     }
 
                     if (character != '\\')

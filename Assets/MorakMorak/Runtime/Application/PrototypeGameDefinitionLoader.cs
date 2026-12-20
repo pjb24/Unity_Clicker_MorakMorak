@@ -21,8 +21,13 @@ namespace MorakMorak.Application
         }
 
         public FeatureValidationResult<PrototypeGameDefinition> Load(string configurationText, IPrototypePolicySource source,
-            FeatureSupportInput support, ConfigurationLifetime lifetime, bool hasProgress = false)
+            FeatureSupportInput support, ConfigurationLifetime lifetime, bool hasProgress = false) =>
+            Load(configurationText, source, support, lifetime, out _, hasProgress);
+
+        internal FeatureValidationResult<PrototypeGameDefinition> Load(string configurationText, IPrototypePolicySource source,
+            FeatureSupportInput support, ConfigurationLifetime lifetime, out PrototypePolicyDocument document, bool hasProgress = false)
         {
+            document = null;
             if (_busy)
             {
                 return Fail("ConfigurationRequestInProgress");
@@ -56,6 +61,7 @@ namespace MorakMorak.Application
                 if (result.IsValid)
                 {
                     Current = result.Value;
+                    document = policy.Value;
                 }
                 return result;
             }

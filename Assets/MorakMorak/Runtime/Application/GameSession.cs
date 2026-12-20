@@ -34,6 +34,7 @@ namespace MorakMorak.Application
             internal readonly SessionTimeState Pending;
             internal readonly MonotonicClockSample Anchor;
             internal readonly long ObservationRevision;
+            internal readonly ProgressSaveObservation SaveObservation;
             internal readonly bool HasCommand;
             internal readonly long LastCommand;
             internal readonly bool Paused;
@@ -44,26 +45,39 @@ namespace MorakMorak.Application
             internal readonly UtcBoundarySample WallStart;
             internal readonly string BoundaryDiagnostic;
             internal readonly ExactValue ExcludedWallDuration;
+            internal readonly SessionAbsence Absence;
+            internal readonly IReadOnlyList<SessionAbsence> PendingAbsences;
+            internal readonly OfflineQueue Queue;
 
             internal Holder(SessionSnapshot root, SessionTimeState pending, MonotonicClockSample anchor, long observationRevision,
                 bool hasCommand = false, long lastCommand = 0, bool paused = false, bool faulted = false, bool closed = false,
-                bool suspended = false, long inputGeneration = 0, UtcBoundarySample wallStart = null, string boundaryDiagnostic = null, ExactValue excludedWallDuration = null)
+                bool suspended = false, long inputGeneration = 0, UtcBoundarySample wallStart = null, string boundaryDiagnostic = null, ExactValue excludedWallDuration = null,
+                ProgressSaveObservation saveObservation = null, SessionAbsence absence = null, IReadOnlyList<SessionAbsence> pendingAbsences = null,
+                OfflineQueue queue = null)
             {
                 Root = root; Pending = pending; Anchor = anchor; ObservationRevision = observationRevision;
                 HasCommand = hasCommand; LastCommand = lastCommand; Paused = paused; Faulted = faulted; Closed = closed;
                 Suspended = suspended; InputGeneration = inputGeneration; WallStart = wallStart;
                 BoundaryDiagnostic = boundaryDiagnostic; ExcludedWallDuration = excludedWallDuration;
+                SaveObservation = saveObservation ?? UnmeasuredObservation(observationRevision,
+                    anchor == null ? "NoClockObservation" : "UnpairedObservationUtc");
+                Absence = absence;
+                PendingAbsences = pendingAbsences ?? Array.Empty<SessionAbsence>();
+                Queue = queue;
             }
 
             internal Holder With(SessionSnapshot root = null, SessionTimeState pending = null, MonotonicClockSample anchor = null,
                 long? observationRevision = null, bool? hasCommand = null, long? lastCommand = null, bool? paused = null, bool? faulted = null, bool? closed = null,
                 bool? suspended = null, long? inputGeneration = null, UtcBoundarySample wallStart = null, bool clearWall = false,
-                string boundaryDiagnostic = null, ExactValue excludedWallDuration = null, bool clearExcluded = false)
+                string boundaryDiagnostic = null, ExactValue excludedWallDuration = null, bool clearExcluded = false,
+                ProgressSaveObservation saveObservation = null, SessionAbsence absence = null, IReadOnlyList<SessionAbsence> pendingAbsences = null,
+                OfflineQueue queue = null)
             {
                 return new Holder(root ?? Root, pending ?? Pending, anchor ?? Anchor, observationRevision ?? ObservationRevision,
                     hasCommand ?? HasCommand, lastCommand ?? LastCommand, paused ?? Paused, faulted ?? Faulted, closed ?? Closed,
                     suspended ?? Suspended, inputGeneration ?? InputGeneration, clearWall ? null : wallStart ?? WallStart,
-                    boundaryDiagnostic ?? BoundaryDiagnostic, clearExcluded ? null : excludedWallDuration ?? ExcludedWallDuration);
+                    boundaryDiagnostic ?? BoundaryDiagnostic, clearExcluded ? null : excludedWallDuration ?? ExcludedWallDuration,
+                    observationRevision.HasValue ? saveObservation : SaveObservation, absence ?? Absence, pendingAbsences ?? PendingAbsences, queue ?? Queue);
             }
         }
 
@@ -121,12 +135,15 @@ namespace MorakMorak.Application
                 workspace.Transition(ConfigurationLifetime.Closed);
                 return Failure<GameSession>(Diagnostic("MissingFeatureRole", "session.roles"));
             }
-            var time = new SessionTimeState(stamp, ExactValue.Zero, ExactValue.Zero, 0, ExactValue.Zero, new GameplayTimeSegment[0]);
+            var time = CreateInitialTime(stamp);
             var root = new SessionSnapshot(applied.Value, definition, initial.Value, time);
             transition = workspace.Transition(ConfigurationLifetime.Running);
             if (!transition.IsValid) { return Failure<GameSession>(transition.Error); }
             return FeatureValidationResult<GameSession>.Success(new GameSession(workspace, clock, states, root, tap, purchase, production, catalog));
         }
+
+        private static SessionTimeState CreateInitialTime(GameplayStamp stamp) =>
+            new SessionTimeState(stamp, ExactValue.Zero, ExactValue.Zero, 0, ExactValue.Zero, Array.Empty<GameplayTimeSegment>());
 
         public FeatureValidationResult<GameplayQuerySnapshot> ReadGameplay()
         {
@@ -168,7 +185,7 @@ namespace MorakMorak.Application
                 FeatureDiagnostic error = ObserveCore(request.Budget);
                 if (error != null) { return error; }
                 if (_holder.Pending.Pending.Count > TimePolicy.MaximumSegments) { return Diagnostic("PendingTimeNotSettled", "session.pending"); }
-                if (_holder.Pending.Pending.Count > 0)
+                if (_holder.Pending.Pending.Count > 0 || OfflineAtHead(_holder))
                 {
                     error = Settle(request, _holder.Pending.Pending.Count, null);
                     if (error != null) { return error; }
@@ -186,12 +203,12 @@ namespace MorakMorak.Application
                 error = Publish(input, candidate.Value, afterTime, request);
                 if (error == null) { request.InputPublished = true; }
                 return error;
-            }, budget);
+            }, budget, blocksDuringRestore: true);
         }
 
         public GameSessionResult Observe(NumericBudget budget = null)
         {
-            return Run(request => ObserveCore(request.Budget), budget);
+            return Run(request => ObserveCore(request.Budget), budget, blocksDuringRestore: true);
         }
 
         public GameSessionResult Advance(int segmentCount = TimePolicy.MaximumSegments, ExactValue lastDuration = null, NumericBudget budget = null)
@@ -200,9 +217,12 @@ namespace MorakMorak.Application
             {
                 if (_holder.Suspended) { return Diagnostic("SessionSuspended", "session.lifetime"); }
                 if (segmentCount <= 0 || segmentCount > TimePolicy.MaximumSegments) { return Diagnostic("TimeBatchLimitExceeded", "command.segmentCount"); }
-                if (_holder.Pending.Pending.Count == 0) { return null; }
+                if (_holder.Pending.Pending.Count == 0)
+                {
+                    return OfflineAtHead(_holder) ? Diagnostic("OfflineSettlementRequired", "time.pending") : null;
+                }
                 return Settle(request, Math.Min(segmentCount, _holder.Pending.Pending.Count), lastDuration);
-            }, budget);
+            }, budget, blocksDuringRestore: true);
         }
 
         public GameSessionResult SetGameplayPaused(bool paused)
@@ -237,12 +257,12 @@ namespace MorakMorak.Application
             Holder source = _holder;
             if (source.Suspended) { return Diagnostic("SessionSuspended", "session.lifetime"); }
             if (source.Faulted) { return Diagnostic("TimeSourceFaulted", "time.observation"); }
-            FeatureValidationResult<MonotonicClockSample> read;
-            try { read = _clock.ReadMonotonic(); }
+            FeatureValidationResult<SessionClockObservation> read;
+            try { read = ReadClockObservation(); }
             catch (Exception error) { return Diagnostic("TimeSourceUnavailable", "time.source", error.GetType().Name); }
             if (read == null) { return Diagnostic("TimeSourceUnavailable", "time.source"); }
             if (!read.IsValid) { return read.Error; }
-            MonotonicClockSample sample = read.Value;
+            MonotonicClockSample sample = read.Value.Monotonic;
             if (sample == null || string.IsNullOrWhiteSpace(sample.Epoch)) { return Diagnostic("ClockDomainMismatch", "time.sample"); }
             if (sample.Frequency <= 0) { return Diagnostic("InvalidFrequency", "time.sample"); }
             if (source.ObservationRevision == long.MaxValue) { return Diagnostic("ObservationRevisionExhausted", "time.observation"); }
@@ -261,6 +281,10 @@ namespace MorakMorak.Application
                     }
                     long last = pending.Pending.Count == 0 ? pending.LastCompletedReceipt : pending.Pending[pending.Pending.Count - 1].Receipt;
                     if (last == long.MaxValue) { return Diagnostic("TimeSequenceExhausted", "time.receipt"); }
+                    if (source.Queue != null && source.Queue.Staged.Count >= SessionTimeState.MaximumPendingSegments - pending.Pending.Count)
+                    {
+                        return Diagnostic("PendingTimeCapacityExceeded", "time.pending");
+                    }
                     var appended = _time.Append(pending, new GameplayTimeSegment(source.Root.Gameplay.State.Stamp, last + 1,
                         GameplayTimeRoute.Running, elapsed, ids), budget);
                     if (!appended.IsValid) { return appended.Error; }
@@ -268,18 +292,29 @@ namespace MorakMorak.Application
                 }
             }
             if (!ReferenceEquals(source, _holder)) { return Diagnostic("StaleSessionObservation", "time.observation"); }
-            _holder = source.With(pending: pending, anchor: sample, observationRevision: source.ObservationRevision + 1);
+            long revision = source.ObservationRevision + 1;
+            _holder = source.With(pending: pending, anchor: sample, observationRevision: revision,
+                saveObservation: ToSaveObservation(revision, read.Value.Utc));
             return null;
         }
 
         private FeatureDiagnostic Settle(Request request, int count, ExactValue lastDuration)
         {
             Holder source = _holder;
+            if (OfflineAtHead(source) || (source.Queue != null && source.Queue.HasBarrier && count > 0
+                && source.Pending.Pending[count - 1].Receipt > source.Queue.Fence))
+            {
+                return Diagnostic("OfflineSettlementRequired", "time.pending");
+            }
             var command = new ProductionAdvanceCommand(source.Root.Gameplay.State.Stamp, source.Pending.Pending[0].Receipt, source.Pending.HeadConsumed, count, lastDuration);
             FeatureValidationResult<ProductionTransitionCandidate> candidate = null;
             string permitted = null;
             for (int index = 0; index < count; index++)
             {
+                if (source.Pending.Pending[index].Route == GameplayTimeRoute.OfflineAccepted)
+                {
+                    return Diagnostic("OfflineSettlementRequired", "time.pending");
+                }
                 foreach (string id in source.Pending.Pending[index].ProductionIds)
                 {
                     var permission = _configuration.CheckItem(source.Root.Applied, _productionId, id, null);
@@ -320,6 +355,12 @@ namespace MorakMorak.Application
             }
             var root = new SessionSnapshot(source.Root.Applied, source.Root.Definition, game.Value, time);
             _holder = source.With(root: root, pending: time);
+            NotifyPublished(root, request);
+            return null;
+        }
+
+        private void NotifyPublished(SessionSnapshot root, Request request)
+        {
             Action<SessionReadSnapshot> observers = Published;
             if (observers != null)
             {
@@ -329,16 +370,16 @@ namespace MorakMorak.Application
                     catch (Exception error) { request.Notifications.Add(Diagnostic("SessionNotificationFailed", "session.notification", error.GetType().Name)); }
                 }
             }
-            return null;
         }
 
-        private GameSessionResult Run(Func<Request, FeatureDiagnostic> action, NumericBudget budget)
+        private GameSessionResult Run(Func<Request, FeatureDiagnostic> action, NumericBudget budget, bool blocksDuringRestore = false)
         {
             long entry = Current.Gameplay.State.Stamp.Revision;
             var request = new Request(budget ?? new NumericBudget(), entry);
             FeatureDiagnostic error = _busy ? Diagnostic("SessionRequestInProgress", "session.request")
                 : Thread.CurrentThread.ManagedThreadId != _thread ? Diagnostic("SessionThreadMismatch", "session.request")
-                : _holder.Closed ? Diagnostic("SessionClosed", "session.lifetime") : null;
+                : _holder.Closed ? Diagnostic("SessionClosed", "session.lifetime")
+                : blocksDuringRestore && _restoreTicket != null ? Diagnostic("SessionRestoreInProgress", "restore") : null;
             if (error == null)
             {
                 _busy = true;
@@ -359,7 +400,8 @@ namespace MorakMorak.Application
 
         private static SessionTimeState Rebind(SessionTimeState time, GameplayStamp stamp)
         {
-            return new SessionTimeState(stamp, time.ActivePlay, time.Simulation, time.LastCompletedReceipt, time.HeadConsumed, time.Pending);
+            return new SessionTimeState(stamp, time.ActivePlay, time.Simulation, time.LastCompletedReceipt,
+                time.HeadConsumed, time.Pending, time.RestoreEvidence);
         }
 
         private static TimePolicy.ClockSample ToPolicy(MonotonicClockSample sample) { return new TimePolicy.ClockSample(sample.Epoch, sample.Counter, sample.Frequency); }

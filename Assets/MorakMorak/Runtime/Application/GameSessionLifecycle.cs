@@ -6,6 +6,9 @@ namespace MorakMorak.Application
 {
     public sealed partial class GameSession
     {
+        internal object SaveForegroundEpoch { get; private set; } = new object();
+        internal bool HasSaveForeground => !_holder.Closed && !_holder.Suspended;
+
         public event Action<SessionInputToken> InputCancelled;
         public SessionInputToken CurrentInputToken { get { return new SessionInputToken(_holder.Root.Gameplay.State.Stamp.Owner, _holder.InputGeneration); } }
         public SessionLifecycleSnapshot Lifecycle
@@ -37,7 +40,7 @@ namespace MorakMorak.Application
                 FeatureDiagnostic error = ObserveCore(request.Budget);
                 if (error != null || _holder.Pending.Pending.Count == 0) { return error; }
                 return Settle(request, Math.Min(maximumSegments, _holder.Pending.Pending.Count), null);
-            }, budget);
+            }, budget, blocksDuringRestore: true);
         }
 
         public GameSessionResult FocusChanged(bool focused)
@@ -64,9 +67,13 @@ namespace MorakMorak.Application
                 var utc = ReadUtc();
                 var transition = _configuration.Transition(ConfigurationLifetime.Suspended);
                 if (!transition.IsValid) { return transition.Error; }
+                var start = observed == null ? ToSaveObservation(_holder.ObservationRevision, utc)
+                    : UnmeasuredObservation(_holder.ObservationRevision, observed.Code);
                 _holder = _holder.With(suspended: true, faulted: _holder.Faulted || observed != null || !utc.IsValid,
                     inputGeneration: _holder.InputGeneration + 1, wallStart: utc.IsValid ? utc.Value : null,
-                    boundaryDiagnostic: observed == null && utc.IsValid ? "Suspended" : "SuspendBoundaryFault", clearExcluded: true);
+                    boundaryDiagnostic: observed == null && utc.IsValid ? "Suspended" : "SuspendBoundaryFault", clearExcluded: true,
+                    absence: new SessionAbsence(start, _holder.Paused, OfflineQueue.LastReceipt(_holder.Pending)));
+                SaveForegroundEpoch = new object();
                 NotifyInputCancellation(request);
                 return observed ?? (utc.IsValid ? null : utc.Error);
             }, null);
@@ -80,20 +87,7 @@ namespace MorakMorak.Application
                 if (_holder.Faulted) { return Diagnostic("TimeSourceFaulted", "time.resume"); }
                 FeatureDiagnostic generation = CheckGeneration();
                 if (generation != null) { return generation; }
-                Holder source = _holder;
-                var utc = ReadUtc();
-                if (!utc.IsValid) { return utc.Error; }
-                var sample = ReadFreshAnchor();
-                if (!sample.IsValid) { return sample.Error; }
-                if (source.WallStart == null) { return Diagnostic("TimeSourceFaulted", "time.wallStart"); }
-                var gap = new TimePolicy(new NumericPolicy(request.Budget)).UtcGap(source.WallStart.Ticks, utc.Value.Ticks);
-                var transition = _configuration.Transition(ConfigurationLifetime.Running);
-                if (!transition.IsValid) { return transition.Error; }
-                string diagnostic = gap.Diagnostic == "ClockRollback" ? "ClockRollback" : source.Paused ? "GameplayPauseExcluded" : "OfflineProductionDisabled";
-                _holder = source.With(suspended: false, anchor: sample.Value, observationRevision: source.ObservationRevision + 1,
-                    inputGeneration: source.InputGeneration + 1, clearWall: true, boundaryDiagnostic: diagnostic, excludedWallDuration: gap.Duration);
-                NotifyInputCancellation(request);
-                return gap.Diagnostic == "ClockRollback" ? Diagnostic("ClockRollback", "time.wall") : null;
+                return CloseSuspension(request, recovering: false);
             }, null);
         }
 
@@ -106,28 +100,16 @@ namespace MorakMorak.Application
                 FeatureDiagnostic generation = CheckGeneration();
                 if (generation != null) { return generation; }
                 Holder source = _holder;
+                if (source.Suspended) { return CloseSuspension(request, recovering: true); }
+
                 var sample = ReadFreshAnchor();
                 if (!sample.IsValid) { return sample.Error; }
-                ExactValue excluded = null;
-                string diagnostic = "ClockRecoveryExcludedUnmeasuredInterval";
-                if (source.Suspended)
-                {
-                    var utc = ReadUtc();
-                    if (!utc.IsValid) { return utc.Error; }
-                    if (source.WallStart != null)
-                    {
-                        var gap = new TimePolicy(new NumericPolicy(request.Budget)).UtcGap(source.WallStart.Ticks, utc.Value.Ticks);
-                        excluded = gap.Duration;
-                        diagnostic = gap.Diagnostic == "ClockRollback" ? "ClockRollback" : "ClockRecoveryExcludedUnmeasuredBoundaryAndWall";
-                    }
-                    var transition = _configuration.Transition(ConfigurationLifetime.Running);
-                    if (!transition.IsValid) { return transition.Error; }
-                }
-                _holder = source.With(suspended: false, faulted: false, anchor: sample.Value, observationRevision: source.ObservationRevision + 1,
-                    inputGeneration: source.InputGeneration + 1, clearWall: true, boundaryDiagnostic: diagnostic,
-                    excludedWallDuration: excluded, clearExcluded: excluded == null);
+                _holder = source.With(faulted: false, anchor: sample.Value, observationRevision: source.ObservationRevision + 1,
+                    inputGeneration: source.InputGeneration + 1, clearWall: true,
+                    boundaryDiagnostic: "ClockRecoveryExcludedUnmeasuredInterval", clearExcluded: true);
+                SaveForegroundEpoch = new object();
                 NotifyInputCancellation(request);
-                return diagnostic == "ClockRollback" ? Diagnostic("ClockRollback", "time.wall") : null;
+                return null;
             }, null);
         }
 
@@ -158,6 +140,11 @@ namespace MorakMorak.Application
         private FeatureValidationResult<MonotonicClockSample> ReadFreshAnchor()
         {
             if (_holder.ObservationRevision == long.MaxValue) { return Failure<MonotonicClockSample>(Diagnostic("ObservationRevisionExhausted", "time.observation")); }
+            return ReadMonotonicAnchor();
+        }
+
+        private FeatureValidationResult<MonotonicClockSample> ReadMonotonicAnchor()
+        {
             try
             {
                 var sample = _clock.ReadMonotonic();

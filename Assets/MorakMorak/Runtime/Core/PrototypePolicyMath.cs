@@ -33,6 +33,25 @@ namespace MorakMorak.Core
         public static PrototypeProductionProjection Production(PrototypePolicySnapshot.Automation automation, ExactValue progress,
             ExactValue elapsed, BigInteger quantity, NumericBudget budget, ExactValue previousPeriod = null)
         {
+            return ProjectProduction(automation, progress, elapsed, quantity, budget, previousPeriod, ExactValue.One, out _);
+        }
+
+        public static OfflineProductionProjection.Item OfflineProduction(PrototypePolicySnapshot.Automation automation, ExactValue progress,
+            ExactValue elapsed, BigInteger quantity, NumericBudget budget, ExactValue rate, ExactValue previousPeriod = null)
+        {
+            if (rate == null || rate.Numerator.Sign < 0)
+            {
+                throw new PolicyException("InvalidOfflinePolicy");
+            }
+
+            var production = ProjectProduction(automation, progress, elapsed, quantity, budget, previousPeriod, rate, out var unitCycles);
+            return new OfflineProductionProjection.Item(production.Completed, production.Progress,
+                new ProgressSaveLedger.ProductionDelta(automation.Id, unitCycles, production.Production));
+        }
+
+        private static PrototypeProductionProjection ProjectProduction(PrototypePolicySnapshot.Automation automation, ExactValue progress,
+            ExactValue elapsed, BigInteger quantity, NumericBudget budget, ExactValue previousPeriod, ExactValue rate, out BigInteger unitCycles)
+        {
             if (automation == null)
             {
                 throw new ArgumentNullException(nameof(automation));
@@ -51,7 +70,18 @@ namespace MorakMorak.Core
 
             TimePolicy.CycleResult cycle = new TimePolicy(numbers).AdvanceCycle(automation.PeriodSeconds, progress, elapsed, previousPeriod);
             ExactValue totalQuantity = numbers.Multiply(ExactValue.Create(cycle.Completed, 1), ExactValue.Create(quantity, 1));
-            return new PrototypeProductionProjection(cycle.Completed, cycle.Progress, numbers.Multiply(totalQuantity, automation.Production));
+            unitCycles = totalQuantity.Numerator;
+            return new PrototypeProductionProjection(cycle.Completed, cycle.Progress, CompletedPayout(totalQuantity, automation.Production, rate, numbers));
+        }
+
+        internal static ExactValue CompletedPayout(ExactValue unitCycles, ExactValue production, ExactValue rate, NumericPolicy numbers)
+        {
+            if (rate.Equals(ExactValue.Zero))
+            {
+                return ExactValue.Zero;
+            }
+            var payout = numbers.Multiply(unitCycles, production);
+            return rate.Equals(ExactValue.One) ? payout : numbers.Multiply(payout, rate);
         }
     }
 }

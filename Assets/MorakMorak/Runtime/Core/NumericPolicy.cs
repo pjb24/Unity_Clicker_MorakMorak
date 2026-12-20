@@ -9,6 +9,8 @@ namespace MorakMorak.Core
     public sealed class NumericPolicy
     {
         private readonly NumericBudget _budget;
+        private readonly ProgressSaveValidationWork _saveWork;
+        private readonly string _saveField;
         internal NumericBudget Budget { get { return _budget; } }
         private static readonly CultureInfo Culture = CultureInfo.InvariantCulture;
         public NumericPolicy(NumericBudget budget)
@@ -21,9 +23,15 @@ namespace MorakMorak.Core
             _budget = budget;
         }
 
+        internal NumericPolicy(ProgressSaveValidationWork work, string field)
+        {
+            _saveWork = work;
+            _saveField = field;
+        }
+
         public ExactValue Parse(string text)
         {
-            _budget.Consume();
+            Consume();
             if (text == null)
             {
                 throw new PolicyException("InvalidSyntax");
@@ -172,7 +180,7 @@ namespace MorakMorak.Core
                 throw new ArgumentNullException(nameof(value));
             }
 
-            _budget.Consume();
+            Consume();
             if (value.Numerator.Sign < 0 || value.Denominator != BigInteger.One)
             {
                 throw new PolicyException("InvalidCount");
@@ -188,7 +196,7 @@ namespace MorakMorak.Core
                 throw new ArgumentNullException(nameof(value));
             }
 
-            _budget.Consume();
+            Consume();
             if (value.Numerator.Sign < 0 || value.Numerator > value.Denominator)
             {
                 throw new PolicyException("InvalidProbability");
@@ -210,6 +218,17 @@ namespace MorakMorak.Core
             if (left == null || right == null)
             {
                 throw new ArgumentNullException("operand");
+            }
+
+            Consume();
+        }
+
+        private void Consume()
+        {
+            if (_saveWork != null)
+            {
+                _saveWork.TakeNumericBatch(_saveField).Consume();
+                return;
             }
 
             _budget.Consume();

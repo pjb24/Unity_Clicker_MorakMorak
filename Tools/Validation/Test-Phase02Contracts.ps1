@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference='Stop'
 $ProjectRoot=[IO.Path]::GetFullPath($ProjectRoot)
 $errors=[Collections.Generic.List[string]]::new(); $inventory=[Collections.Generic.List[object]]::new()
-$planned = @{ '1/1'=0; '1/2'=0; '1/3'=0; '2/1'=0; '2/2'=0; '2/3'=0; '3/1'=0 }
+$planned = @{ '1/1'=0; '1/2'=0; '1/3'=0; '2/1'=0; '2/2'=0; '2/3'=0; '3/1'=0; '3/2'=0 }
 $roadmapThreeManifestSuiteCount = $null
 
 function Read-Roadmap03VerificationManifest([string]$Root, [string]$Path) {
@@ -46,7 +46,7 @@ function Read-Roadmap03VerificationManifest([string]$Root, [string]$Path) {
             Assert-ConfigurationVersion $suite.$name "$field.$name"
         }
         if ($suite.roadmap -ne 3) { Stop-Configuration 'InvalidRoadmap' "$field.roadmap" }
-        if ($suite.phase -ne 1) { Stop-Configuration 'InvalidPhase' "$field.phase" }
+        if ($suite.phase -notin @(1,2)) { Stop-Configuration 'InvalidPhase' "$field.phase" }
         if ($suite.file -isnot [string] -or $suite.file -cnotmatch '\A[^\\/]+\.cs\z' -or
             $suite.file.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0 -or
             [string]::IsNullOrWhiteSpace([IO.Path]::GetFileNameWithoutExtension($suite.file))) {
@@ -152,6 +152,7 @@ try {
     Phase1PlannedCases=$planned['1/1']; Phase2PlannedCases=$planned['1/2']; Phase3PlannedCases=$planned['1/3']
     Roadmap2Phase1PlannedCases=$planned['2/1']; Roadmap2Phase2PlannedCases=$planned['2/2']; Roadmap2Phase3PlannedCases=$planned['2/3']
     Roadmap3ManifestSuiteCount=$roadmapThreeManifestSuiteCount; Roadmap3Phase1PlannedCases=$planned['3/1']
+    Roadmap3Phase2PlannedCases=$planned['3/2']
     TotalPlannedCases=($planned.Values | Measure-Object -Sum).Sum
     Methods=@($inventory.ToArray()); Mutations=@($registeredMutations); Errors=@($errors.ToArray())
     ActualDiscovered=$null; ActualExecuted=$null; NUnitExecuted=$false

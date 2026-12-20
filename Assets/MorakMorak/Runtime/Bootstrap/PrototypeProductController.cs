@@ -5,52 +5,85 @@ using MorakMorak.Contracts;
 namespace MorakMorak.Bootstrap
 {
     // Prepare everything before host attachment, then publish one controller reference.
-    public sealed class PrototypeProductController : IDisposable
+    public sealed partial class PrototypeProductController : IDisposable
     {
         private readonly ISessionBindingHost _host;
+        private readonly ProgressSaveAdmission _progressAdmission;
+        private readonly Action<Action> _dispatchSave;
+        private readonly Action<Action> _deliverSave;
         private bool _busy;
         private bool _disposed;
         public PrototypeProductComposition Current { get; private set; }
         public bool IsDisposed { get { return _disposed; } }
 
-        public PrototypeProductController(ISessionBindingHost host)
+        public PrototypeProductController(ISessionBindingHost host, ProgressSaveAdmission progressAdmission = null,
+            Action<Action> dispatchSave = null, Action<Action> deliverSave = null)
         {
             if (host == null) { throw new ArgumentNullException(nameof(host)); }
             _host = host;
+            _progressAdmission = progressAdmission ?? new ProgressSaveAdmission();
+            _dispatchSave = dispatchSave;
+            _deliverSave = deliverSave;
         }
 
-        public FeatureValidationResult<PrototypeProductComposition> InitializeNewGame(string profile, string graph, string registry,
-            string configuration, IPrototypePolicySource policy, IClockSource clock)
+        internal FeatureValidationResult<PrototypeProductComposition> InitializeSession(string profile, string graph, string registry,
+            string configuration, IPrototypePolicySource policy, IClockSource clock, PrototypeProductPolicies.Inputs progressPolicies,
+            string slotId, IStoragePort progressStorage) =>
+            Initialize(profile, graph, registry, configuration, policy, clock, progressPolicies, slotId, progressStorage, inspectStorage: false);
+
+        private FeatureValidationResult<PrototypeProductComposition> Initialize(string profile, string graph, string registry,
+            string configuration, IPrototypePolicySource policy, IClockSource clock, PrototypeProductPolicies.Inputs progressPolicies,
+            string slotId, IStoragePort progressStorage, bool inspectStorage)
         {
-            if (_busy) { return Fail("ProductInitializationInProgress"); }
-            if (_disposed) { return Fail("ProductControllerClosed"); }
-            if (Current != null && Current.Binding.Lifecycle.State != "Closed") { return Fail("LiveConfigurationChangeNotSupported"); }
+            var blocked = CheckInitialization();
+            if (blocked != null) { return blocked; }
+            if (PendingStartup != null) { return Fail("ProductStartupChoiceRequired"); }
             _busy = true;
             try
             {
-                var candidate = PrototypeProductComposition.Prepare(profile, graph, registry, configuration, policy, clock);
+                var candidate = PrototypeProductComposition.Prepare(profile, graph, registry, configuration, policy, clock, progressPolicies,
+                    slotId, progressStorage, _progressAdmission);
                 if (!candidate.IsValid) { return candidate; }
-                FeatureValidationResult<SessionLifecycleBinding> attached;
-                try { attached = _host.Attach(candidate.Value.Binding); }
-                catch (Exception error)
-                {
-                    candidate.Value.Dispose();
-                    return FeatureValidationResult<PrototypeProductComposition>.Failure(new FeatureDiagnostic("ProductHostAttachFailed", "product.host", details: error.GetType().Name));
-                }
-                if (attached == null)
-                {
-                    candidate.Value.Dispose();
-                    return Fail("MissingProductHostResult");
-                }
-                if (!attached.IsValid)
-                {
-                    candidate.Value.Dispose();
-                    return FeatureValidationResult<PrototypeProductComposition>.Failure(attached.Error);
-                }
-                Current = candidate.Value;
-                return candidate;
+                try { return inspectStorage ? Inspect(candidate.Value) : Publish(candidate.Value); }
+                finally { DisposeUnpublished(candidate.Value); }
             }
             finally { _busy = false; }
+        }
+
+        private FeatureValidationResult<PrototypeProductComposition> Publish(PrototypeProductComposition candidate)
+        {
+            FeatureValidationResult<SessionLifecycleBinding> attached;
+            try { attached = _host.Attach(candidate.Binding); }
+            catch (Exception error)
+            {
+                return Failure(new FeatureDiagnostic("ProductHostAttachFailed", "product.host", details: error.GetType().Name));
+            }
+            if (attached == null) { return Fail("MissingProductHostResult"); }
+            if (!attached.IsValid) { return Failure(attached.Error); }
+            if (!ReferenceEquals(attached.Value, candidate.Binding) || !candidate.Binding.IsActive || !candidate.ConfirmProgressBinding())
+            {
+                return Fail("ProductHostBindingMismatch");
+            }
+            if (candidate.StartupProgress != null)
+            {
+                var saving = candidate.Binding.EnableProductSaving(candidate.StartupProgress, _dispatchSave, _deliverSave,
+                    candidate.ProgressPolicies.Offline, candidate.ProgressPolicies.FindOfflinePolicy);
+                if (saving != null) { return Failure(saving); }
+            }
+            Current = candidate;
+            return FeatureValidationResult<PrototypeProductComposition>.Success(candidate);
+        }
+
+        private void DisposeUnpublished(PrototypeProductComposition candidate)
+        {
+            if (!ReferenceEquals(Current, candidate) && !ReferenceEquals(_pending, candidate)) { candidate.Dispose(); }
+        }
+
+        private FeatureValidationResult<PrototypeProductComposition> CheckInitialization()
+        {
+            if (_busy) { return Fail("ProductInitializationInProgress"); }
+            if (_disposed) { return Fail("ProductControllerClosed"); }
+            return Current != null && Current.Binding.Lifecycle.State != "Closed" ? Fail("LiveConfigurationChangeNotSupported") : null;
         }
 
         public void Dispose()
@@ -60,11 +93,15 @@ namespace MorakMorak.Bootstrap
             _busy = true;
             try
             {
+                ReleasePending();
                 if (Current != null) { Current.Dispose(); }
                 _disposed = true;
             }
             finally { _busy = false; }
         }
+
+        private static FeatureValidationResult<PrototypeProductComposition> Failure(FeatureDiagnostic error) =>
+            FeatureValidationResult<PrototypeProductComposition>.Failure(error);
 
         private static FeatureValidationResult<PrototypeProductComposition> Fail(string code)
         {

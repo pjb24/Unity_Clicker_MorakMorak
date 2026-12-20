@@ -69,11 +69,17 @@ try {
         $documents = @{}
         foreach ($key in $sources.Keys) { $documents[$key] = $sources[$key] | ConvertFrom-Json }
         $documents.evidence = ($fixtureText | ConvertFrom-Json).supported
+        $documents.evidence.contentRevision = $documents.definition.contentRevision
         if ($case.definition -ceq 'Initial') {
+            $documents.definition.featureFlags = @($documents.definition.featureFlags | Where-Object {
+                $_.id -cne 'feature-0003' -and $_.id -cne 'feature-0030'
+            })
             $documents.definition.featureFlags += @(
                 [pscustomobject]@{id='feature-0003';requested=$true}
                 [pscustomobject]@{id='feature-0030';requested=$true}
             )
+        } elseif ($case.definition -ceq 'Missing') {
+            $documents.definition.featureFlags = @($documents.definition.featureFlags | Where-Object { $_.id -cne 'feature-0003' })
         }
         foreach ($change in $case.changes) {
             $key = $change.file

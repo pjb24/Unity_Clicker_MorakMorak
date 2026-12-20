@@ -1,0 +1,790 @@
+{
+  "profileSchema": 1,
+  "profileKind": "SavePolicy",
+  "scope": "Progress save format and logical validation contract",
+  "references": {
+    "numeric": {
+      "document": "NUMERIC_POLICY.json",
+      "schema": 1
+    },
+    "time": {
+      "document": "TIME_POLICY.json",
+      "schema": 1
+    },
+    "identifier": {
+      "document": "IDENTIFIER_POLICY.json",
+      "schema": 3
+    },
+    "offline": {
+      "policySource": "../03_Features/OfflineProduction.md",
+      "profilePath": "OFFLINE_POLICY.json",
+      "schema": 1
+    }
+  },
+  "encoding": {
+    "patternMatch": "FullString",
+    "charset": "UTF-8",
+    "emitBom": false,
+    "allowLeadingUtf8Bom": true,
+    "comparison": "Ordinal",
+    "allowComments": false,
+    "allowTrailingCommas": false,
+    "allowDuplicateProperties": false,
+    "allowUnknownProperties": false,
+    "applyDefaults": false,
+    "objectPropertyOrder": "Irrelevant",
+    "failureBehavior": "Preserve original and withhold application"
+  },
+  "versions": {
+    "saveSchema": 1,
+    "numericSchema": 1,
+    "timeSchema": 1,
+    "definitionSchema": 1,
+    "prototypePolicySchema": 1,
+    "identifierPolicyRevision": 3
+  },
+  "requestPolicy": {
+    "automaticForegroundIntervalSeconds": {"numericSchema": 1, "numerator": "30", "denominator": "1"},
+    "automaticRequestsPerEvaluation": 1,
+    "concurrentWritesPerOwner": 1,
+    "pendingSaveIntentsPerOwner": 1,
+    "onUnknownOutcome": "HoldWritesAndReconcile",
+    "fileCommitOrder": ["Seal", "WriteTemporary", "ValidateTemporary", "VerifyExpectedVersions", "PublishAtomically", "VerifyCurrentAndBackup", "Report"],
+    "offlinePublicationOrder": ["PreparePrivateCandidate", "ConfirmFileGeneration", "PublishSession", "ExposeReward"]
+  },
+  "progressRoot": "Envelope",
+  "types": {
+    "Version": {
+      "kind": "integer",
+      "minimum": 1,
+      "maximum": 2147483647,
+      "lexicalForm": "Unsigned base-10 integer token"
+    },
+    "UIntCount": {
+      "kind": "string",
+      "pattern": "^(0|[1-9][0-9]*)$",
+      "digitLimitRef": "NUMERIC_POLICY.json#/maxCanonicalDigits"
+    },
+    "PositiveCount": {
+      "kind": "string",
+      "pattern": "^[1-9][0-9]*$",
+      "digitLimitRef": "NUMERIC_POLICY.json#/maxCanonicalDigits"
+    },
+    "NonnegativeInt64": {
+      "kind": "string",
+      "pattern": "^(0|[1-9][0-9]*)$",
+      "maximumDecimal": "9223372036854775807"
+    },
+    "PositiveInt64": {
+      "kind": "string",
+      "pattern": "^[1-9][0-9]*$",
+      "maximumDecimal": "9223372036854775807"
+    },
+    "UtcTicks": {
+      "kind": "string",
+      "pattern": "^(0|[1-9][0-9]*)$",
+      "maximumDecimal": "3155378975999999999"
+    },
+    "OpaqueId": {
+      "kind": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "forbiddenValues": [
+        "00000000000000000000000000000000"
+      ]
+    },
+    "HashHex": {
+      "kind": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "HashBase64": {
+      "kind": "string",
+      "decodedBytes": 32,
+      "encodedCharacters": 44,
+      "requireCanonicalReencode": true
+    },
+    "SemanticIdentity": {
+      "kind": "string",
+      "validation": "Compare with ConfigurationBundleIdentity from verified original inputs"
+    },
+    "NonBlankString": {
+      "kind": "string",
+      "nonBlank": true,
+      "normalize": false
+    },
+    "GameId": {
+      "kind": "string",
+      "identifierKind": "game"
+    },
+    "SlotId": {
+      "kind": "string",
+      "identifierKind": "slot"
+    },
+    "ResourceId": {
+      "kind": "string",
+      "contentKind": "resource"
+    },
+    "AutomationId": {
+      "kind": "string",
+      "contentKind": "automation"
+    },
+    "Boolean": {
+      "kind": "boolean"
+    },
+    "Ratio": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "numericSchema": {
+          "type": "Version",
+          "constant": 1
+        },
+        "numerator": "UIntCount",
+        "denominator": "PositiveCount"
+      },
+      "optional": {},
+      "invariants": [
+        "ReducedFraction",
+        "CanonicalZero"
+      ]
+    },
+    "PositiveRatio": {
+      "kind": "refinement",
+      "base": "Ratio",
+      "exclusiveMinimumDecimal": "0"
+    }
+  },
+  "objects": {
+    "Envelope": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "saveSchema": {
+          "type": "Version",
+          "constant": 1
+        },
+        "gameId": "GameId",
+        "slotId": "SlotId",
+        "contentRevision": "Version",
+        "numericSchema": {
+          "type": "Version",
+          "constant": 1
+        },
+        "timeSchema": {
+          "type": "Version",
+          "constant": 1
+        },
+        "payload": "Payload"
+      },
+      "optional": {}
+    },
+    "Payload": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "provenance": "Provenance",
+        "state": "State",
+        "facts": "Facts",
+        "time": "Time",
+        "observation": "Observation",
+        "lifecycle": "Lifecycle",
+        "capture": "Capture",
+        "ledger": "Ledger"
+      },
+      "optional": {}
+    },
+    "Provenance": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "definitionSchema": {
+          "type": "Version",
+          "constant": 1
+        },
+        "graphRevision": "Version",
+        "supportRevision": "Version",
+        "identifierPolicyRevision": {
+          "type": "Version",
+          "constant": 3
+        },
+        "registryRevision": "Version",
+        "configurationIdentity": "SemanticIdentity",
+        "graphIdentity": "SemanticIdentity",
+        "supportIdentity": "SemanticIdentity",
+        "featurePolicyIdentity": "SemanticIdentity",
+        "isTestSupport": {
+          "type": "Boolean",
+          "constant": false
+        },
+        "prototypePolicySchema": {
+          "type": "Version",
+          "constant": 1
+        },
+        "prototypePolicyRevision": "Version",
+        "policySourceVersion": "HashBase64",
+        "policyIdentity": "HashHex",
+        "definitionIdentity": "HashHex"
+      },
+      "optional": {
+        "policySourceKey": "NonBlankString"
+      }
+    },
+    "State": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "resourceId": "ResourceId",
+        "balance": "Ratio",
+        "automations": {
+          "kind": "array",
+          "items": "AutomationState",
+          "maxItems": 64,
+          "uniqueBy": "contentId",
+          "order": "OrdinalByContentIdOnWrite"
+        }
+      },
+      "optional": {}
+    },
+    "AutomationState": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "contentId": "AutomationId",
+        "owned": "UIntCount",
+        "purchaseIndex": "UIntCount",
+        "groups": {
+          "kind": "array",
+          "items": "Group",
+          "maxItems": 1
+        }
+      },
+      "optional": {}
+    },
+    "Group": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "automationId": "AutomationId",
+        "resourceId": "ResourceId",
+        "definitionIdentity": "HashHex",
+        "quantity": "PositiveCount",
+        "period": "PositiveRatio",
+        "production": "PositiveRatio",
+        "progress": "Ratio"
+      },
+      "optional": {}
+    },
+    "Facts": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "resourceId": "ResourceId",
+        "tapCount": "UIntCount",
+        "tapAcquired": "Ratio",
+        "productionAcquired": "Ratio",
+        "totalAcquired": "Ratio",
+        "purchaseSpent": "Ratio",
+        "automations": {
+          "kind": "array",
+          "items": "AutomationFacts",
+          "maxItems": 64,
+          "uniqueBy": "contentId",
+          "order": "OrdinalByContentIdOnWrite"
+        }
+      },
+      "optional": {}
+    },
+    "AutomationFacts": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "contentId": "AutomationId",
+        "purchases": "UIntCount",
+        "spent": "Ratio",
+        "produced": "Ratio",
+        "completedUnitCycles": "UIntCount"
+      },
+      "optional": {}
+    },
+    "Time": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "activePlay": "Ratio",
+        "simulation": "Ratio",
+        "lastCompletedReceipt": "NonnegativeInt64",
+        "headConsumed": "Ratio",
+        "pending": {
+          "kind": "array",
+          "items": "Pending",
+          "maxItems": 4096,
+          "order": "ReceiptAscending"
+        }
+      },
+      "optional": {}
+    },
+    "Pending": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "receipt": "PositiveInt64",
+        "route": {
+          "kind": "string",
+          "enum": [
+            "Running",
+            "GameplayPause",
+            "Suspended",
+            "OfflineAccepted"
+          ]
+        },
+        "duration": "PositiveRatio",
+        "productionIds": {
+          "kind": "array",
+          "items": "AutomationId",
+          "unique": true,
+          "maxItems": 64,
+          "order": "OrdinalOnWrite"
+        },
+        "context": "PendingContext",
+        "offlineSpan": {
+          "type": "OfflineSpan",
+          "nullable": true
+        }
+      },
+      "optional": {}
+    },
+    "PendingContext": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "definitionIdentity": "HashHex",
+        "revision": "NonnegativeInt64"
+      },
+      "optional": {}
+    },
+    "OfflineSpan": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "intervalOrdinal": "PositiveInt64",
+        "from": "Ratio",
+        "to": "PositiveRatio"
+      },
+      "optional": {}
+    },
+    "Observation": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "revision": "NonnegativeInt64",
+        "utcStatus": {
+          "kind": "string",
+          "enum": [
+            "Measured",
+            "Unmeasured"
+          ]
+        },
+        "utcTicks": {
+          "type": "UtcTicks",
+          "nullable": true
+        },
+        "diagnostic": {
+          "type": "NonBlankString",
+          "nullable": true
+        }
+      },
+      "optional": {}
+    },
+    "Lifecycle": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "paused": "Boolean",
+        "suspended": "Boolean",
+        "closed": "Boolean",
+        "timeFaulted": "Boolean",
+        "wallStartUtcTicks": {
+          "type": "UtcTicks",
+          "nullable": true
+        },
+        "boundaryDiagnostic": {
+          "type": "NonBlankString",
+          "nullable": true
+        },
+        "excludedWallDuration": {
+          "type": "Ratio",
+          "nullable": true
+        }
+      },
+      "optional": {}
+    },
+    "Capture": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "gameplayRevision": "NonnegativeInt64",
+        "observationRevision": "NonnegativeInt64"
+      },
+      "optional": {}
+    },
+    "HistoryCheckpoint": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "retiredThroughIntervalOrdinal": "NonnegativeInt64",
+        "consumedOfflineSeconds": "Ratio",
+        "automationTotals": {
+          "kind": "array",
+          "items": "ProductionDelta",
+          "uniqueBy": "contentId",
+          "order": "OrdinalByContentIdOnWrite",
+          "maxItems": 64
+        },
+        "generationAnchor": {
+          "type": "GenerationLink",
+          "nullable": true
+        }
+      },
+      "optional": {}
+    },
+    "GenerationLink": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "generationId": "OpaqueId",
+        "sequence": "PositiveInt64",
+        "parentGenerationId": {
+          "type": "OpaqueId",
+          "nullable": true
+        }
+      },
+      "optional": {}
+    },
+    "Ledger": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "lineageId": "OpaqueId",
+        "generationId": "OpaqueId",
+        "generationSequence": "PositiveInt64",
+        "parentGenerationId": {
+          "type": "OpaqueId",
+          "nullable": true
+        },
+        "nextIntervalOrdinal": "PositiveInt64",
+        "checkpoint": "HistoryCheckpoint",
+        "priorGenerations": {
+          "kind": "array",
+          "items": "GenerationLink",
+          "uniqueBy": "generationId",
+          "order": "SequenceAscending",
+          "maxItems": 256
+        },
+        "intervals": {
+          "kind": "array",
+          "items": "Interval",
+          "uniqueBy": "ordinal",
+          "order": "OrdinalAscending",
+          "maxItems": 256
+        },
+        "receipts": {
+          "kind": "array",
+          "items": "SettlementReceipt",
+          "order": "IntervalThenApprovedFrom",
+          "maxItems": 1024
+        }
+      },
+      "optional": {}
+    },
+    "Interval": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "ordinal": "PositiveInt64",
+        "start": "Boundary",
+        "end": {
+          "type": "Boundary",
+          "nullable": true
+        },
+        "diagnostic": {
+          "type": "NonBlankString",
+          "nullable": true
+        },
+        "rawDuration": {
+          "type": "Ratio",
+          "nullable": true
+        },
+        "policySource": {
+          "type": "PolicySource",
+          "nullable": true
+        },
+        "spans": {
+          "kind": "array",
+          "items": "DispositionSpan",
+          "order": "RawOffsetAscending"
+        },
+        "consumed": "Ratio"
+      },
+      "optional": {}
+    },
+    "Boundary": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "boundaryId": "OpaqueId",
+        "generationId": "OpaqueId",
+        "observationRevision": "NonnegativeInt64",
+        "role": {
+          "kind": "string",
+          "enum": [
+            "Observation",
+            "Suspend",
+            "Resume",
+            "Restart"
+          ]
+        },
+        "utcStatus": {
+          "kind": "string",
+          "enum": [
+            "Measured",
+            "Unmeasured"
+          ]
+        },
+        "utcTicks": {
+          "type": "UtcTicks",
+          "nullable": true
+        },
+        "diagnostic": {
+          "type": "NonBlankString",
+          "nullable": true
+        },
+        "paused": "Boolean"
+      },
+      "optional": {}
+    },
+    "PolicySource": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "definitionIdentity": "HashHex",
+        "supportIdentity": "SemanticIdentity",
+        "offlinePolicySchema": "Version",
+        "offlinePolicyVersion": "HashBase64"
+      },
+      "optional": {}
+    },
+    "DispositionSpan": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "rawFrom": "Ratio",
+        "rawTo": "PositiveRatio",
+        "disposition": {
+          "kind": "string",
+          "enum": [
+            "Approved",
+            "Excluded",
+            "Held"
+          ]
+        },
+        "reason": {
+          "type": "NonBlankString",
+          "nullable": true
+        },
+        "productionIds": {
+          "kind": "array",
+          "items": "AutomationId",
+          "unique": true,
+          "maxItems": 64,
+          "order": "OrdinalOnWrite"
+        }
+      },
+      "optional": {}
+    },
+    "SettlementReceipt": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "span": "OfflineSpan",
+        "generationId": "OpaqueId",
+        "gameplayRevision": "NonnegativeInt64",
+        "automationDeltas": {
+          "kind": "array",
+          "items": "ProductionDelta",
+          "maxItems": 64,
+          "uniqueBy": "contentId",
+          "order": "OrdinalByContentIdOnWrite"
+        }
+      },
+      "optional": {}
+    },
+    "ProductionDelta": {
+      "kind": "object",
+      "additionalProperties": false,
+      "required": {
+        "contentId": "AutomationId",
+        "completedUnitCycles": "UIntCount",
+        "produced": "Ratio"
+      },
+      "optional": {}
+    }
+  },
+  "validationRules": [
+    {
+      "id": "SaveOwner",
+      "scope": "Envelope",
+      "rule": "Resolve trusted owner and compare request, key and envelope. Validate product registration before activation.",
+      "diagnostic": "SaveOwnerMismatch"
+    },
+    {
+      "id": "SourceIdentity",
+      "scope": "Payload.provenance",
+      "rule": "Resolve historical configuration, graph, support and policy originals. Recompute identities using existing helpers. Preserve unknown sources and apply only supported explicit migration.",
+      "diagnostic": "CompatibilityReviewRequired"
+    },
+    {
+      "id": "CaptureContext",
+      "scope": "Payload.capture",
+      "rule": "Observation revision equals capture observation revision. Pending context belongs to original definition and revision is at most capture gameplay revision. State, facts and cursor derive from one checked holder.",
+      "diagnostic": "InconsistentSaveCapture"
+    },
+    {
+      "id": "StateFacts",
+      "scope": "Payload.state+facts",
+      "rule": "Resource and full automation ID sets match source definition. Index equals purchases, Owned equals InitialCount plus purchases, shared group matches Owned/definition/period/base production and 0 <= progress < period. Tap and purchase totals match facts and the verified source. Balance equals initial plus total acquired minus spent and is nonnegative.",
+      "diagnostic": "InconsistentGameState"
+    },
+    {
+      "id": "ProductionFacts",
+      "scope": "Payload.facts+ledger.receipts",
+      "rule": "Sum checkpoint automationTotals and verified detailed receipt production deltas per content ID, without overlap. Subtract verified offline unit cycles from total cycles and apply original base production to the remaining Running cycles under the supported unchanged production definition. Add offline produced to get per-item produced; sum into productionAcquired. Validate detailed deltas against source, approval and transition and validate checkpoint totals on creation. A supported migration/new effect requires explicit validation.",
+      "diagnostic": "InconsistentGameState"
+    },
+    {
+      "id": "TimeAxes",
+      "scope": "Payload.time+ledger.receipts",
+      "rule": "Simulation equals ActivePlay plus checkpoint consumedOfflineSeconds and the lengths of all retained committed approved receipt ranges. Excluded/held and queued time do not contribute.",
+      "diagnostic": "InconsistentGameTime"
+    },
+    {
+      "id": "PendingPrefix",
+      "scope": "Payload.time.pending",
+      "rule": "Receipt sequence is continuous after lastCompletedReceipt. Empty queue has zero headConsumed; otherwise 0 <= headConsumed < first duration. Retain original duration and preserve queue order. OfflineAccepted alone requires non-null offlineSpan with duration = to - from. Other routes require null.",
+      "diagnostic": "InvalidTimeSequence"
+    },
+    {
+      "id": "UtcStatusPair",
+      "scope": "Payload.observation+ledger.intervals",
+      "rule": "Measured requires valid UTC ticks and null diagnostic. Unmeasured requires null ticks and nonblank diagnostic. Suspended false requires null wallStartUtcTicks.",
+      "diagnostic": "InvalidSaveProvenance"
+    },
+    {
+      "id": "GenerationAncestry",
+      "scope": "Payload.ledger",
+      "rule": "Same owner and lineage, verify generation and predecessor ancestry against storage evidence; null parent only for first generation. Current file role, version and state/receipts must match. Branches, collisions or unverified ancestry are held.",
+      "diagnostic": "CompatibilityReviewRequired"
+    },
+    {
+      "id": "OriginalInterval",
+      "scope": "Payload.ledger.intervals",
+      "rule": "Unique original start boundary and interval ordinal within lineage, including previously issued history. nextIntervalOrdinal exceeds every issued ordinal. Preserve immutable origin, closed end and final allocations. Never infer identity from UTC or file generation alone.",
+      "diagnostic": "CompatibilityReviewRequired"
+    },
+    {
+      "id": "MeasuredPartition",
+      "scope": "Payload.ledger.intervals[].spans",
+      "rule": "Open or unmeasured interval has null rawDuration and no allocatable spans. For measured closed interval keep exact rawDuration (rollback is diagnosed zero). Spans partition [0, rawDuration) without gaps or overlap. Approved has verified policy source, null reason and eligible targets (which may be empty); excluded and held have reasons and empty targets. Earlier unresolved time that can change later allocation blocks later approval.",
+      "diagnostic": "InvalidOfflineAllocation"
+    },
+    {
+      "id": "ApprovedCursor",
+      "scope": "Payload.ledger.intervals+receipts",
+      "rule": "Concatenate approved spans in raw order; excluded and held do not advance this axis. 0 <= consumed <= approved duration. Ordered receipts cover exactly [0, consumed) with positive nonoverlapping ranges. Verify receipt generations and corresponding committed state/time/facts against ancestry; no future or mixed-generation receipt. Apply original cap once.",
+      "diagnostic": "InvalidOfflineAllocation"
+    },
+    {
+      "id": "HistoryCheckpoint",
+      "scope": "Payload.ledger.checkpoint+intervals+receipts",
+      "rule": "Retire the next contiguous prefix of verified closed and fully settled intervals only; final exclusions are allowed and held/open/partially consumed or recovery-pinned evidence is not. Add removed receipt durations and per-item exact deltas once to the prior checkpoint. Keep checkpoint totals disjoint from detailed receipts. No pending or detailed receipt may reference a retired ordinal. Reject a stale request for a verified retired ordinal without making a new payment or claiming a specific receipt match.",
+      "diagnostic": "InconsistentSaveHistory"
+    },
+    {
+      "id": "RetainedGenerationChain",
+      "scope": "Payload.ledger.generationSequence+priorGenerations+checkpoint.generationAnchor",
+      "rule": "Sequence starts at one and increases without wrap. Validate a contiguous predecessor chain from genesis or trusted checkpoint anchor to the current generation. Retain the immediate predecessor and all generation links pinned by remaining intervals, receipts or unresolved recovery evidence. Prune only verified and unreferenced older prefixes. A stored anchor or sequence alone never authorizes adoption of C, B or T.",
+      "diagnostic": "InconsistentSaveHistory"
+    },
+    {
+      "id": "OfflineQueueMapping",
+      "scope": "Payload.time.pending+ledger.intervals",
+      "rule": "For each admitted pending interval, its ordered offline spans cover the unconsumed approved suffix once after applying only the queue head offset. Match original span targets and policy boundaries; no mapping to excluded or held time. A held, non-admitted interval has no runnable mapping and blocks dependent later publication.",
+      "diagnostic": "OutOfOrder"
+    }
+  ],
+  "limits": {
+    "boundary": "Inclusive",
+    "diagnostics": {
+      "progressDocument": "SaveInputBudgetExceeded",
+      "policyDocument": "PolicyInputBudgetExceeded",
+      "ioJob": "SaveIoBudgetExceeded",
+      "validationJob": "SaveValidationBudgetExceeded"
+    },
+    "documentProfiles": {
+      "progress": {
+        "maxUtf8Bytes": 33554432,
+        "maxDecodedUtf16Units": 33554432,
+        "maxContainerDepth": 24,
+        "maxValueNodes": 524288,
+        "maxMembersPerObject": 64,
+        "maxItemsPerArray": 4096,
+        "maxPropertyNameUtf16Units": 128,
+        "maxStringUtf16Units": 1048576
+      },
+      "policy": {
+        "maxUtf8Bytes": 262144,
+        "maxDecodedUtf16Units": 262144,
+        "maxContainerDepth": 16,
+        "maxValueNodes": 32768,
+        "maxMembersPerObject": 128,
+        "maxItemsPerArray": 1024,
+        "maxPropertyNameUtf16Units": 128,
+        "maxStringUtf16Units": 16384
+      }
+    },
+    "ioJob": {
+      "maxDirectoryEntriesExamined": 128,
+      "maxFilesObserved": 16,
+      "maxReadWriteBytes": 268435456,
+      "countRepeatedByteTransfers": true,
+      "reserveConfirmationBeforePublication": true
+    },
+    "validationJob": {
+      "maxStructuralAndReferenceVisits": 1048576,
+      "maxNumericPrimitiveOperationsAcrossBatches": 65536,
+      "maxNumericPrimitiveOperationsPerBatchRef": "NUMERIC_POLICY.json#/maxPrimitiveOperations",
+      "countRechecksAndNestedOperations": true,
+      "acceptOnlyCompleteValidation": true
+    },
+    "settlementRequest": {
+      "maxNumericPrimitiveOperationsRef": "NUMERIC_POLICY.json#/maxPrimitiveOperations",
+      "maxSegmentsRef": "TIME_POLICY.json#/maxSegmentsPerBatch",
+      "maxPendingSegments": 4096,
+      "resetOnSplitWithinRequest": false
+    }
+  },
+  "historyRetention": {
+    "maxDetailedIntervals": 256,
+    "maxDetailedReceipts": 1024,
+    "maxPriorGenerationLinks": 256,
+    "maxRecoveryEvidenceFilesForNewWrites": 8,
+    "retainedCurrentFiles": 1,
+    "retainedPreviousNormalFiles": 1,
+    "initialRetiredThroughIntervalOrdinal": "0",
+    "fullHistoryAction": "CompactVerifiedFinishedPrefixOrHold",
+    "compactionPublication": "SameWholeSaveCommit",
+    "diagnostics": {
+      "capacity": "SaveHistoryBudgetExceeded",
+      "summaryConflict": "InconsistentSaveHistory",
+      "retiredRequest": "RetiredInterval"
+    }
+  }
+}

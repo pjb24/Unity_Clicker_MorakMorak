@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using MorakMorak.Application;
 using MorakMorak.Contracts;
 using MorakMorak.Core;
 using NUnit.Framework;
+using static MorakMorak.Tests.EditMode.GameplayModelTestData;
 
 namespace MorakMorak.Tests.EditMode
 {
@@ -184,11 +186,24 @@ namespace MorakMorak.Tests.EditMode
         [Test]
         public void OfflineRoute_IsNeverApprovedByProductionCalculator()
         {
-            var data = new ProductionTransitionTestData();
-            var segment = new GameplayTimeSegment(data.Initial.State.Stamp, 1, (GameplayTimeRoute)3, ProductionTransitionTestData.N("1000"), new[] { "automation-0001" });
-            var time = data.Queue(data.Initial, segment);
-            ConfigurationTestData.Error(new AutomaticProductionTransition(data.States).CreateCandidate(data.Initial, time, data.Command(data.Initial, time), new NumericBudget()), "InvalidTimeRoute");
-            Assert.That(data.Initial.State.Balance, Is.EqualTo(ExactValue.Zero));
+            var test = new SessionProgressRestoreTests.Scenario();
+            var source = test.Game.Binding.Source;
+            var envelope = ProgressSaveRestoreValidationTests.Offline(source);
+            test.Put(StorageFileId.Current, envelope);
+            var preparation = test.Begin();
+            Valid(test.Restore.Read(preparation, (_, _, _) => FeatureValidationResult<ProgressSaveStorageObserver.Evidence>.Success(
+                new ProgressSaveStorageObserver.Evidence(source, envelope))));
+            var before = Valid(test.Restore.Apply(preparation)).Snapshot;
+            var time = ((VerifiedProgressRestore.BoundProgress)before.Gameplay.Facts.RestoreEvidence).Time;
+            Assert.That(time.Pending[0].Route, Is.EqualTo(GameplayTimeRoute.OfflineAccepted));
+
+            var catalog = new PrototypeSupplyTestData().Configuration.Catalog;
+            var states = new GameplayStateValidator(catalog, source.Definition.Policy, source.Definition.DefinitionIdentity);
+            var command = new ProductionAdvanceCommand(before.Gameplay.State.Stamp, time.Pending[0].Receipt, time.HeadConsumed, 1, null);
+            var result = new AutomaticProductionTransition(states).CreateCandidate(before.Gameplay, time, command, new NumericBudget());
+
+            ConfigurationTestData.Error(result, "OfflineSettlementRequired");
+            Assert.That(test.Game.Session.Current, Is.SameAs(before));
         }
     }
 }

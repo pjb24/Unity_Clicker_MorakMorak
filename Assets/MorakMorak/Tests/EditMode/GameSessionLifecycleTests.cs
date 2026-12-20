@@ -141,7 +141,7 @@ namespace MorakMorak.Tests.EditMode
             data.Source.UtcError = null; data.Source.MonotonicError = null; data.Source.Utc = 1100000000;
             data.Source.Epoch = "foreground-B"; data.Source.Counter = 5000;
             GameSessionTestData.Success(data.Session.Resume());
-            Assert.That(data.Session.Lifecycle.ExcludedWallDuration.ToString(), Is.EqualTo("10/1"));
+            Assert.That(data.Session.Lifecycle.ExcludedWallDuration.ToString(), Is.EqualTo(kind == "monotonic" ? "0/1" : "10/1"));
             data.Source.Counter = 6000;
             GameSessionTestData.Success(data.Session.Tick());
             Assert.That(data.Session.Current.Simulation, Is.EqualTo(ExactValue.One));
