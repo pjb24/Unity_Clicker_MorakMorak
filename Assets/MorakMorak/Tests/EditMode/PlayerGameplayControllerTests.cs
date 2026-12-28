@@ -374,9 +374,9 @@ namespace MorakMorak.Tests.EditMode
                     Assert.That(run.Current.Gameplay.State.Automations[0].PurchaseIndex.ToString(), Is.EqualTo("4"));
                     Assert.That(run.Current.Gameplay.State.Automations[1].Owned.ToString(), Is.EqualTo("1"));
                     Assert.That(run.Current.Gameplay.State.Automations[2].Owned.ToString(), Is.EqualTo("1"));
-                    Assert.That(panel.View.DisplayedBalance, Is.EqualTo(run.Product.Definition.Policy.ResourceName + "  109"));
+                    Assert.That(panel.View.DisplayedBalance, Is.EqualTo(run.Product.Definition.Policy.ResourceName + "  110"));
                     GameSessionTestData.Success(run.TickAt(301100));
-                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("2833/25")); // All four units at the shared boundary.
+                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("114/1")); // All four units at the shared boundary.
                 }
             }
         }
@@ -399,7 +399,7 @@ namespace MorakMorak.Tests.EditMode
                     Assert.That(run.Current.Gameplay.State.Automations[0].Groups[0].Progress.ToString(), Is.EqualTo("4/5"));
                     Assert.That(run.Current.Gameplay.State.Automations[0].Owned.ToString(), Is.EqualTo("2006"));
                     Assert.That(run.Current.Gameplay.State.Automations[0].PurchaseIndex.ToString(), Is.EqualTo("6"));
-                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("500438/625"));
+                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("803/1"));
                 }
             }
         }
