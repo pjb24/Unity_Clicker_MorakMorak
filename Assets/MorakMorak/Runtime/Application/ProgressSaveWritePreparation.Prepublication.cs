@@ -89,6 +89,9 @@ namespace MorakMorak.Application
                 return new PrepublicationResult(null, files, null, new FeatureDiagnostic("StoragePublicationAlreadyChecked", "storage.publish"));
             }
 
+#if UNITY_ANDROID && !UNITY_EDITOR && DEVELOPMENT_BUILD && MORAKMORAK_SAVE_VERIFICATION
+            AndroidSaveVerification.StopAt(prepared.Publication, AndroidSaveVerification.BeforeW4, "verified=staged-candidate w5=not-entered");
+#endif
             ReadyToPublish ready = null;
             StorageDirectoryContents directory = null;
             FeatureDiagnostic diagnostic = null;
@@ -162,6 +165,18 @@ namespace MorakMorak.Application
                 return new FeatureDiagnostic("StorageTemporaryVersionMismatch", TemporaryField);
             }
 
+            if (expected.RetainHistoryEvidence)
+            {
+                foreach (var original in prepared.Observation.Files)
+                {
+                    if (!files[original.File].HasSameBytes(original.Read))
+                    {
+                        return new FeatureDiagnostic("StorageVersionChanged",
+                            original.File.Equals(StorageFileId.Current) ? CurrentField : PreviousField);
+                    }
+                }
+            }
+
             if (expected.Quarantine != null)
             {
                 var quarantine = StorageFileId.Quarantine(operation.OperationId);
@@ -180,6 +195,16 @@ namespace MorakMorak.Application
             }
 
             directory = observed.Value;
+            if (expected.Mode == StoragePublishMode.Create && directory.PublicationEvidence.Count != 0)
+            {
+                return new FeatureDiagnostic("StorageRecoveryEvidenceHeld", "storage.directory");
+            }
+            if (expected.Mode == StoragePublishMode.Rotate
+                && !ProgressSaveStorageObserver.SamePublicationEvidence(prepared.Observation.Directory, directory))
+            {
+                return new FeatureDiagnostic("StorageObservationChanged", "storage.publicationEvidence");
+            }
+
             var present = new HashSet<StorageFileId>();
             foreach (var file in files)
             {
@@ -189,8 +214,35 @@ namespace MorakMorak.Application
                 }
             }
 
-            return directory.HasUnclassifiedEntries || !present.SetEquals(directory.Files)
-                ? new FeatureDiagnostic("StorageObservationChanged", "storage.directory") : null;
+            if (directory.HasUnclassifiedEntries || !present.SetEquals(directory.Files))
+            {
+                return new FeatureDiagnostic("StorageObservationChanged", "storage.directory");
+            }
+
+            return expected.Mode == StoragePublishMode.Repair ? CheckRepairPublicationFiles(prepared, files, directory) : null;
+        }
+
+        private FeatureDiagnostic CheckRepairPublicationFiles(Prepared prepared, Dictionary<StorageFileId, StorageFileRead> files,
+            StorageDirectoryContents directory)
+        {
+            var current = files[StorageFileId.Current];
+            var previous = files[StorageFileId.PreviousNormal];
+            if (!current.HasSameBytes(prepared.DamagedCurrent ?? StorageFileRead.Absent))
+            {
+                return new FeatureDiagnostic("StorageVersionChanged", CurrentField);
+            }
+            if (!previous.HasSameBytes(prepared.RecoveryBackup.Read))
+            {
+                return new FeatureDiagnostic("StorageVersionChanged", PreviousField);
+            }
+            if (!directory.MatchesPublicationEvidence(prepared.Publication.ExpectedRepairHistory))
+            {
+                return new FeatureDiagnostic("StorageObservationChanged", "storage.publicationEvidence");
+            }
+
+            var operation = prepared.Lease.Operation;
+            return prepared.Observation.Observer.CheckPublicationHistory(operation, directory, current, previous)
+                ?? operation.Budget.CheckRemaining(0, 0, current.Length + 3L * (prepared.Length + previous.Length + current.Length));
         }
 
         private FeatureDiagnostic CheckPublicationFile(StorageOperation operation, Dictionary<StorageFileId, StorageFileRead> files,

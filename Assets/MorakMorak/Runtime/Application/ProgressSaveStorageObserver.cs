@@ -136,7 +136,8 @@ namespace MorakMorak.Application
             StorageMutationResult release;
             try
             {
-                var observed = _storage.Observe(operation);
+                var observed = ReferenceEquals(lease.Value.Operation, operation) ? _storage.Observe(operation)
+                    : FeatureValidationResult<StorageDirectoryContents>.Failure(new FeatureDiagnostic("StorageLeaseMismatch", "storage.lease"));
                 if (observed.IsValid)
                 {
                     directory = observed.Value;
@@ -152,7 +153,7 @@ namespace MorakMorak.Application
                         }
                     }
 
-                    diagnostic = diagnostic ?? CheckStable(operation, directory, files);
+                    diagnostic = diagnostic ?? CheckStable(operation, directory, files, ordinaryStartup ? work : null);
                 }
                 else
                 {
@@ -312,14 +313,14 @@ namespace MorakMorak.Application
 
             if (!(_storage is IProgressSavePublicationEvidence history))
             {
-                return FeatureValidationResult<Evidence>.Failure(UnverifiedHistory());
+                return FeatureValidationResult<Evidence>.Failure(UnverifiedHistory("PublicationHistoryReaderUnavailable"));
             }
 
             var read = history.ReadPublicationEvidence(operation, entry);
             if (!read.IsValid) { return FeatureValidationResult<Evidence>.Failure(read.Error); }
-            if (!read.Value.State.Exists || !raw.CopyBytes().SequenceEqual(read.Value.CopyBytes()))
+            if (!read.Value.State.Exists || read.Value.State.Version != raw.State.Version || !raw.HasSameBytes(read.Value))
             {
-                return FeatureValidationResult<Evidence>.Failure(UnverifiedHistory());
+                return FeatureValidationResult<Evidence>.Failure(UnverifiedHistory("PublishedSnapshotMismatch/" + file.Role));
             }
 
             var original = _codec.ReadEnvelope(read.Value.CopyBytes(), operation.Owner, operation.Owner, work);
@@ -327,13 +328,20 @@ namespace MorakMorak.Application
                 : FeatureValidationResult<Evidence>.Failure(original.Error);
         }
 
-        private static FeatureDiagnostic UnverifiedHistory() => new FeatureDiagnostic("CompatibilityReviewRequired", "#/payload/ledger");
+        private static FeatureDiagnostic UnverifiedHistory(string details) =>
+            new FeatureDiagnostic("CompatibilityReviewRequired", "#/payload/ledger", details: details);
 
-        private FeatureDiagnostic CheckStable(StorageOperation operation, StorageDirectoryContents initial, IReadOnlyList<ObservedFile> files)
+        private FeatureDiagnostic CheckStable(StorageOperation operation, StorageDirectoryContents initial, IReadOnlyList<ObservedFile> files,
+            ProgressSaveValidationWork startupWork = null)
         {
             if (initial.HasUnclassifiedEntries)
             {
                 return new FeatureDiagnostic("StorageUnclassifiedEntries", DirectoryField);
+            }
+
+            if (initial.Files.Any(file => file.Role == StorageFileRole.RotationCopy))
+            {
+                return new FeatureDiagnostic("StorageRecoveryEvidenceHeld", DirectoryField);
             }
 
             foreach (var file in files)
@@ -346,13 +354,16 @@ namespace MorakMorak.Application
 
                 StorageFileState before = file.Read.State;
                 StorageFileState after = renewed.Value.State;
-                if (before.Exists != after.Exists || before.Version != after.Version)
+                if (before.Exists != after.Exists || before.Version != after.Version || !file.Read.HasSameBytes(renewed.Value))
                 {
                     return Changed(file.File);
                 }
             }
 
-            var historyError = CheckPublicationHistory(operation, initial, files);
+            var current = files.First(row => row.File.Equals(StorageFileId.Current));
+            var previous = files.First(row => row.File.Equals(StorageFileId.PreviousNormal));
+            var previousEnvelope = previous.Status == FileStatus.Valid ? previous.Original : null;
+            var historyError = CheckPublicationHistory(operation, initial, current.Read, previous.Read, startupWork, previousEnvelope);
             if (historyError != null) { return historyError; }
 
             var final = _storage.Observe(operation);
@@ -366,34 +377,56 @@ namespace MorakMorak.Application
                 ? new FeatureDiagnostic("StorageObservationChanged", DirectoryField) : null;
         }
 
-        private FeatureDiagnostic CheckPublicationHistory(StorageOperation operation, StorageDirectoryContents directory, IReadOnlyList<ObservedFile> files)
+        internal FeatureDiagnostic CheckPublicationHistory(StorageOperation operation, StorageDirectoryContents directory,
+            StorageFileRead currentRead, StorageFileRead previousRead, ProgressSaveValidationWork startupWork = null,
+            ProgressSaveEnvelope verifiedBackup = null)
         {
             var records = directory.PublicationEvidence;
             if (records.Count == 0) { return null; }
-            if (!(_storage is IProgressSavePublicationEvidence history)) { return UnverifiedHistory(); }
-            string current = files.First(row => row.File.Equals(StorageFileId.Current)).Read.State.Version;
-            string previous = files.First(row => row.File.Equals(StorageFileId.PreviousNormal)).Read.State.Version;
+            if (!(_storage is IProgressSavePublicationEvidence history)) { return UnverifiedHistory("PublicationHistoryReaderUnavailable"); }
+            string current = currentRead.State.Version;
+            string previous = previousRead.State.Version;
             var previousRecord = records.SingleOrDefault(row => row.Candidate.Version == previous);
             foreach (var record in records)
             {
                 var read = history.ReadPublicationEvidence(operation, record);
                 if (!read.IsValid) { return read.Error; }
-                if (!read.Value.State.Exists) { return UnverifiedHistory(); }
+                if (!read.Value.State.Exists || read.Value.State.Version != record.Candidate.Version)
+                {
+                    return UnverifiedHistory("PublishedSnapshotMissingOrChanged");
+                }
 
                 bool matchesCurrent = record.Candidate.Version == current && record.Current.Version == previous;
                 bool matchesPrevious = record.Candidate.Version == previous;
+                if ((matchesCurrent && !currentRead.HasSameBytes(read.Value)) || (matchesPrevious && !previousRead.HasSameBytes(read.Value)))
+                {
+                    return UnverifiedHistory("PublishedSnapshotBytesDiffer");
+                }
                 bool rotatedOut = previousRecord != null && previousRecord.Current.Version == record.Candidate.Version;
                 bool notApplied = record.Current.Version == current && record.Previous.Version == previous;
-                if (!matchesCurrent && !matchesPrevious && !rotatedOut && !notApplied) { return UnverifiedHistory(); }
+                if (!matchesCurrent && !matchesPrevious && !rotatedOut && !notApplied)
+                {
+                    return UnverifiedHistory("UnrelatedPublicationRecord");
+                }
+                if (startupWork != null && !matchesCurrent && !matchesPrevious)
+                {
+                    // At cold startup an unattached candidate is unresolved. A retained predecessor
+                    // must belong to this slot and precede the independently validated backup.
+                    if (!rotatedOut) { return UnverifiedHistory("UnconfirmedPublicationCandidate"); }
+                    if (verifiedBackup == null) { return UnverifiedHistory("PublicationPredecessorBackupUnavailable"); }
+                    var predecessor = _codec.ReadEnvelope(read.Value.CopyBytes(), operation.Owner, operation.Owner, startupWork);
+                    if (!predecessor.IsValid) { return predecessor.Error; }
+                    if (!ProgressSaveRecovery.IsImmediateSuccessor(verifiedBackup, predecessor.Value))
+                    {
+                        return UnverifiedHistory("PublicationPredecessorLineageMismatch");
+                    }
+                }
             }
             return null;
         }
 
-        private static bool SamePublicationEvidence(StorageDirectoryContents before, StorageDirectoryContents after) =>
-            before.PublicationEvidence.Count == after.PublicationEvidence.Count
-            && before.PublicationEvidence.All(left => after.PublicationEvidence.Any(right =>
-                left.Candidate.Version == right.Candidate.Version && left.Current.Version == right.Current.Version
-                && left.Previous.Version == right.Previous.Version));
+        internal static bool SamePublicationEvidence(StorageDirectoryContents before, StorageDirectoryContents after) =>
+            after.MatchesPublicationEvidence(before.PublicationEvidence);
 
         private static FeatureDiagnostic CheckAdmission(ProgressSaveKey owner, ProgressSaveSource target, bool serviceAvailable)
         {

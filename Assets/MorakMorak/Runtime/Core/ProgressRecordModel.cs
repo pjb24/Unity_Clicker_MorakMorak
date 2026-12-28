@@ -84,7 +84,7 @@ namespace MorakMorak.Core
                     AutomationState state = owned[entry.AutomationId];
                     if (entry.Kind == GameplayFactKind.AutomationPurchase)
                     {
-                        GameplayModelRules.Amount(entry.Amount, numbers, "delta.price", true);
+                        GameplayModelRules.Amount(entry.Amount, numbers, "delta.price");
                         GameplayModelRules.Require(entry.OwnedBefore == state.Owned && entry.IndexBefore == state.PurchaseIndex,
                             "InvalidFactDelta", "delta.purchase.before", entry.AutomationId);
                         GameplayModelRules.Require(entry.OwnedAfter == GameplayModelRules.AddCounts(state.Owned, 1, numbers)

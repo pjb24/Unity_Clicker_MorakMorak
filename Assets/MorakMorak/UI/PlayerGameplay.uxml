@@ -37,4 +37,31 @@
             <ui:Label text="표시 영역이 너무 작거나 입력이 가려져 있습니다." class="player-overlay-message" />
         </ui:VisualElement>
     </ui:VisualElement>
+    <ui:VisualElement name="player-save-prompt" class="player-save-prompt">
+        <ui:VisualElement class="save-prompt-card">
+            <ui:VisualElement name="save-prompt-new" class="save-prompt-state">
+                <ui:Label text="This save slot is empty." class="save-prompt-title" />
+                <ui:Button name="save-start" text="Start New Game" class="save-prompt-button save-prompt-primary" />
+            </ui:VisualElement>
+            <ui:VisualElement name="save-prompt-restore" class="save-prompt-state">
+                <ui:Label text="Restore previous save?" class="save-prompt-title" />
+                <ui:Label text="Restoring the previous save may lose recent progress." class="save-prompt-copy" />
+                <ui:Button name="save-restore" text="Restore Previous Save" class="save-prompt-button save-prompt-primary" />
+            </ui:VisualElement>
+            <ui:VisualElement name="save-prompt-error" class="save-prompt-state">
+                <ui:Label text="The save slot could not be opened." class="save-prompt-title" />
+                <ui:Button name="save-retry" text="Retry" class="save-prompt-button save-prompt-primary" />
+            </ui:VisualElement>
+            <ui:VisualElement name="save-prompt-repair" class="save-prompt-state">
+                <ui:Label text="Repair the current save file?" class="save-prompt-title" />
+                <ui:Label text="The restored backup will be used for the repair." class="save-prompt-copy" />
+                <ui:Button name="save-repair" text="Repair Current Save" class="save-prompt-button save-prompt-primary" />
+                <ui:Button name="save-keep-playing" text="Keep Playing" class="save-prompt-button" />
+            </ui:VisualElement>
+            <ui:VisualElement name="save-prompt-result" class="save-prompt-state">
+                <ui:Button name="save-dismiss" text="Dismiss" class="save-prompt-button save-prompt-primary" />
+            </ui:VisualElement>
+            <ui:Label name="save-prompt-detail" class="save-prompt-detail" enable-rich-text="false" />
+        </ui:VisualElement>
+    </ui:VisualElement>
 </ui:UXML>

@@ -11,7 +11,7 @@
       "to": "                ExactValue price = PrototypePolicyMath.Price(policy, current.PurchaseIndex, budget);\n                price = numbers.Compare(source.State.Balance, price) < 0 ? source.State.Balance : price;",
       "test": "MorakMorak.Tests.EditMode.AutomationPurchaseTransitionTests.ExactBoundary_RejectsOnlyShortage",
       "expected": "양수잔액으로가격을낮춘유효구매후보가생겨IsValid=False단언실패예상.단순비교우회뒤음수잔액validator오류를검출성공으로오인하지않음.",
-      "caseSelector": "balance=\"14399/1000\", succeeds=false"
+      "caseSelector": "balance=\"13999/1000\", succeeds=false"
     },
     {
       "id": "P2PriceUsesZeroIndex",
@@ -36,7 +36,7 @@
     {
       "id": "P2DropExactCyclePayout",
       "path": "Assets/MorakMorak/Runtime/Core/PrototypePolicyMath.cs",
-      "sourceSha256": "caca23b98f192d720db0bb2e761c9369df1b72cb0582980a0552dfc442985ebe",
+      "sourceSha256": "ed72ac1b565bc957a6be8e1618d1d1a468c2be3aa13d304e4ef29aec8de9744b",
       "from": "            TimePolicy.CycleResult cycle = new TimePolicy(numbers).AdvanceCycle(automation.PeriodSeconds, progress, elapsed, previousPeriod);",
       "to": "            TimePolicy.CycleResult cycle = new TimePolicy(numbers).AdvanceCycle(automation.PeriodSeconds, progress, elapsed, previousPeriod);\n            if (cycle.Completed.Sign > 0 && cycle.Progress.Equals(ExactValue.Zero)) { unitCycles = BigInteger.Zero; return new PrototypeProductionProjection(BigInteger.Zero, cycle.Progress, ExactValue.Zero); }",
       "test": "MorakMorak.Tests.EditMode.AutomaticProductionTransitionTests.ExactCycleBoundaryAndLongInterval_UseQuotientAndRemainder",

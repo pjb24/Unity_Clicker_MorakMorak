@@ -265,22 +265,26 @@ namespace MorakMorak.Tests.EditMode
 
         private static ObservedFile Row(Observation observation, StorageFileId file) => observation.Files.Single(row => row.File.Equals(file));
 
-        internal sealed class PortDouble : IStoragePort
+        internal sealed class PortDouble : IStoragePort, IProgressSavePublicationEvidence, IProgressSaveRepairCapabilities
         {
             private StorageOperation _operation;
             private readonly Dictionary<StorageFileId, StorageFileRead> _files = new Dictionary<StorageFileId, StorageFileRead>();
+            private readonly Dictionary<string, StorageFileRead> _history = new Dictionary<string, StorageFileRead>();
             private StorageLease _lease;
             private string _stagedVersion;
             internal string Fault;
             internal FeatureDiagnostic LeaseFailure;
             internal bool HasUnclassifiedEntries;
+            internal List<StoragePublicationEvidence> PublicationEvidence { get; } = new List<StoragePublicationEvidence>();
             internal int Acquisitions;
             internal int Reads;
             internal int Releases;
             internal int CapabilityChecks;
             internal Func<ProgressSaveKey, StorageGuarantees> CapabilitiesOverride;
+            internal Func<ProgressSaveKey, bool, StorageGuarantees> RepairCapabilitiesOverride;
             internal StorageGuarantees Capabilities = StorageGuarantees.CooperativeLease;
             internal Func<StorageFileId, FeatureValidationResult<StorageFileRead>> ReadOverride;
+            internal Func<StoragePublicationEvidence, StorageFileRead> ReadHistoryOverride;
             internal Func<StorageLease, byte[], StorageMutationResult> StageTemporary;
             internal Func<StorageLease, byte[], StorageMutationResult> StageQuarantine;
             internal Func<StorageLease, StoragePublishRequest, StorageMutationResult> PublishOverride;
@@ -318,11 +322,15 @@ namespace MorakMorak.Tests.EditMode
                 return CapabilitiesOverride == null ? Capabilities : CapabilitiesOverride(owner);
             }
 
+            public StorageGuarantees GetRepairCapabilities(ProgressSaveKey owner, bool hasCurrent) =>
+                RepairCapabilitiesOverride == null ? GetCapabilities(owner) : RepairCapabilitiesOverride(owner, hasCurrent);
+
             public FeatureValidationResult<StorageDirectoryContents> Observe(StorageOperation operation)
             {
                 AssertActive(operation);
                 return Fault == "directory" ? Failure<StorageDirectoryContents>("StorageObservationFailed")
-                    : FeatureValidationResult<StorageDirectoryContents>.Success(new StorageDirectoryContents(_files.Keys, HasUnclassifiedEntries));
+                    : FeatureValidationResult<StorageDirectoryContents>.Success(
+                        new StorageDirectoryContents(_files.Keys, HasUnclassifiedEntries, PublicationEvidence));
             }
 
             public FeatureValidationResult<StorageFileRead> Read(StorageOperation operation, StorageFileId file)
@@ -425,7 +433,33 @@ namespace MorakMorak.Tests.EditMode
             {
                 AssertActive(lease.Operation);
                 Assert.That(lease, Is.SameAs(_lease));
-                return PublishOverride == null ? throw new NotSupportedException() : PublishOverride(lease, request);
+                var staged = Stored(StorageFileId.Temporary(lease.Operation.OperationId));
+                try
+                {
+                    return PublishOverride == null ? throw new NotSupportedException() : PublishOverride(lease, request);
+                }
+                finally
+                {
+                    // Also model a retained record when the caller loses the response after rotation.
+                    if (request.RetainHistoryEvidence && staged.State.Version == request.Temporary.Version
+                        && Stored(StorageFileId.Current).State.Version == staged.State.Version)
+                    {
+                        PublicationEvidence.RemoveAll(row => row.Candidate.Version != request.Current.Version
+                            && row.Candidate.Version != request.PreviousNormal.Version);
+                        PublicationEvidence.Add(new StoragePublicationEvidence(request.Temporary, request.Current, request.PreviousNormal));
+                        _history[staged.State.Version] = staged;
+                    }
+                }
+            }
+
+            public FeatureValidationResult<StorageFileRead> ReadPublicationEvidence(StorageOperation operation, StoragePublicationEvidence evidence)
+            {
+                AssertActive(operation);
+                var read = ReadHistoryOverride == null
+                    ? (_history.TryGetValue(evidence.Candidate.Version, out var stored) ? stored : StorageFileRead.Absent)
+                    : ReadHistoryOverride(evidence);
+                var error = operation.Budget.RecordTransfer(read.Length);
+                return error == null ? FeatureValidationResult<StorageFileRead>.Success(read) : FeatureValidationResult<StorageFileRead>.Failure(error);
             }
             public StorageMutationResult RemoveTemporary(StorageLease lease, StorageFileState expected)
             {

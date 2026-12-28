@@ -8,9 +8,9 @@ namespace MorakMorak.Tests.EditMode
 {
     public sealed class PlayerGameplayDisplayTests
     {
-        [TestCase("10001/1000", false, "10")]
-        [TestCase("10", true, "10")]
-        [TestCase("9999/1000", true, "9.99")]
+        [TestCase("11001/1000", false, "11")]
+        [TestCase("10001/1000", true, "10")]
+        [TestCase("9999/1000", true, "9")]
         public void AuthoredDisplay_UsesExactAffordabilityAndShowsQuantityEvenWhenDisabled(string price, bool affordable, string displayedPrice)
         {
             using (var run = new ProductDomainTestData(basePrice: price))
@@ -62,9 +62,9 @@ namespace MorakMorak.Tests.EditMode
             }
         }
 
-        [TestCase(500, "0/1", "0", false)]
-        [TestCase(1000, "1/2", "0.5", true)]
-        public void ProductionRateDisplay_DoesNotPromisePayoutBeforeCycleBoundary(long milliseconds, string balance, string displayedBalance, bool affordable)
+        [TestCase(500, "0/1", "0")]
+        [TestCase(1000, "1/2", "0.5")]
+        public void ProductionRateDisplay_DoesNotPromisePayoutBeforeCycleBoundary(long milliseconds, string balance, string displayedBalance)
         {
             using (var run = new ProductDomainTestData(initialKind: 0, production: "1/2", basePrice: "1/2"))
             {
@@ -75,8 +75,8 @@ namespace MorakMorak.Tests.EditMode
                     view.Render(run.Read(), true);
                     Assert.That(tree.Q<Label>("player-production").text, Is.EqualTo("초당 생산  0.5"));
                     Assert.That(view.DisplayedBalance, Is.EqualTo("자원  " + displayedBalance));
-                    Assert.That(tree.Q<Label>("info-automation-0001").text, Is.EqualTo("자동화 1  보유 1\n가격 0.5"));
-                    Assert.That(tree.Q<Button>("buy-automation-0001").enabledSelf, Is.EqualTo(affordable));
+                    Assert.That(tree.Q<Label>("info-automation-0001").text, Is.EqualTo("자동화 1  보유 1\n가격 0"));
+                    Assert.That(tree.Q<Button>("buy-automation-0001").enabledSelf, Is.True);
                     Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo(balance));
                     Assert.That(run.Current.Gameplay.Facts.ProductionAcquired.ToString(), Is.EqualTo(balance));
                     AssertVisibleQuantities(tree);

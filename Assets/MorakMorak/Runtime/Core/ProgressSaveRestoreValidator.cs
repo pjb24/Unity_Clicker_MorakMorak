@@ -50,7 +50,11 @@ namespace MorakMorak.Core
             VerifiedProgressRestore proof = null;
             var result = ValidateValues(candidate, gameplay, originalEvaluation, work, () =>
             {
-                Require(!RequiresStartupHistory(candidate.Payload.Ledger), "CompatibilityReviewRequired", "#/payload/ledger");
+                if (RequiresStartupHistory(candidate.Payload.Ledger))
+                {
+                    throw new FeatureInputReader.InputError(new FeatureDiagnostic("CompatibilityReviewRequired", "#/payload/ledger",
+                        details: "StartupLedgerWitnessUnavailable"));
+                }
             }, (validator, consumed) => proof = new VerifiedProgressRestore(candidate, consumed, validator.OfflineProduction));
             verified = proof;
             return result;

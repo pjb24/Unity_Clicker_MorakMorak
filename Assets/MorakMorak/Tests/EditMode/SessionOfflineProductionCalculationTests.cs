@@ -46,6 +46,40 @@ namespace MorakMorak.Tests.EditMode
             test.AssertUnchanged(before);
         }
 
+        [Test]
+        public void CappedSettlementRecordsOnlyApprovedProductionAndConsumption()
+        {
+            var test = new Fixture("2", "3", elapsed: 4, capSeconds: 1);
+            var game = test.Game;
+            var before = game.Session.Current;
+            var stamp = before.Gameplay.State.Stamp;
+            var approved = ExactValue.One;
+            Assert.That(test.Allocation.Approved, Is.EqualTo(approved));
+            Assert.That(test.Allocation.Excluded, Is.EqualTo(N("3")));
+            Assert.That(game.Save.PrepareOfflineSettlement(game.Binding, stamp, test.Allocation, ExactValue.Zero, N("4")).Error.Code,
+                Is.EqualTo("InvalidDuration"));
+
+            var calculation = Valid(test.Calculate(approved));
+            var item = calculation.Production.Items.Single();
+            Assert.That(item.CompletedCycles, Is.EqualTo(BigInteger.One));
+            Assert.That(item.Progress, Is.EqualTo(N("1/6")));
+            Assert.That(calculation.Production.Acquired, Is.EqualTo(ExactValue.One));
+
+            var settlement = Valid(game.Save.PrepareOfflineSettlement(game.Binding, stamp, test.Allocation, ExactValue.Zero, approved));
+            var write = Valid(game.Save.PrepareOfflineSettlementWrite(game.Binding, settlement));
+            var ledger = write.Envelope.Payload.Ledger;
+            var receipt = ledger.Receipts.Single();
+            var delta = receipt.AutomationDeltas.Single();
+            Assert.That(receipt.Span.IntervalOrdinal, Is.EqualTo(ledger.Intervals.Single().Ordinal));
+            Assert.That(receipt.Span.From, Is.EqualTo(ExactValue.Zero));
+            Assert.That(receipt.Span.To, Is.EqualTo(approved));
+            Assert.That(ledger.Intervals.Single().Consumed, Is.EqualTo(approved));
+            Assert.That(delta.ContentId, Is.EqualTo(First));
+            Assert.That(delta.CompletedUnitCycles, Is.EqualTo(new BigInteger(3)));
+            Assert.That(delta.Produced, Is.EqualTo(ExactValue.One));
+            test.AssertUnchanged(before);
+        }
+
         [TestCase("0")]
         [TestCase("1")]
         [TestCase("2/3")]

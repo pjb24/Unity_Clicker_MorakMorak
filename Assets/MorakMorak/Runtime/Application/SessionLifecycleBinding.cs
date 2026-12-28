@@ -118,6 +118,12 @@ namespace MorakMorak.Application
             return Call(() =>
             {
                 if (_savePump != null && (_savePump.ProcessOffline() || OfflineInputBlocked)) { return Error(null); }
+                if (_savePump != null && _session.HasSaveForeground && !_session.Lifecycle.TimeFaulted
+                    && _session.UnsettledTime.Pending.Count != 0)
+                {
+                    // Keep the clock anchor while draining, so the next observation measures the remaining elapsed time once.
+                    return _session.Advance(segmentCount: 1);
+                }
                 var result = _session.Tick();
                 if (_savePump != null && !_savePump.HasOfflineWork) { _savePump.Tick(); }
                 return result;

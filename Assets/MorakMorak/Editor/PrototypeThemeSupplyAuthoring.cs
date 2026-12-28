@@ -19,6 +19,8 @@ namespace MorakMorak.Editor
     public static class PrototypeThemeSupplyAuthoring
     {
         public const string SupplyRoot = "Assets/MorakMorak/Art/ThemeMediaV2/";
+        internal const string DefaultHostShaderPath = "Packages/com.unity.render-pipelines.universal/Shaders/2D/Sprite-Unlit-Default.shader";
+        internal const string DefaultEffectShaderPath = "Packages/com.unity.render-pipelines.universal/Shaders/Particles/ParticlesUnlit.shader";
         private const string NativeRoot = "Assets/MorakMorak/Art/ThemePresentation/";
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
         [Serializable] private sealed class ReferenceRow { public string guid, fileId, typeName, sha256; }
@@ -47,8 +49,7 @@ namespace MorakMorak.Editor
         public static Shader[] HostShaders()
         {
             return new[] {
-                Required<Shader>("Packages/com.unity.render-pipelines.universal/Shaders/2D/Sprite-Unlit-Default.shader"),
-                Required<Shader>("Packages/com.unity.render-pipelines.universal/Shaders/Particles/ParticlesUnlit.shader") };
+                Required<Shader>(DefaultHostShaderPath), Required<Shader>(DefaultEffectShaderPath) };
         }
         // Builds/validates entirely in memory. All fileIDs come from AssetDatabase, never conventions or guessed constants.
         public static Plan Prepare(string variant)

@@ -77,12 +77,16 @@ namespace MorakMorak.Application
                 return new OfflineStagingOutcome(this, null, settlement, history, admission.Diagnostic);
             }
 
+#if UNITY_ANDROID && !UNITY_EDITOR && DEVELOPMENT_BUILD && MORAKMORAK_SAVE_VERIFICATION
+            ticket.Operation.IsVerificationSettlement = settlement != null;
+#endif
             bool handoff = false;
             var evidence = EvidenceState.Clear;
             StagingResult staged = null;
             try
             {
-                bool IsActive(StorageOperation operation) => _admission.IsActiveWriteTicket(operation) && MatchesSession();
+                bool IsActive(StorageOperation operation) => ReferenceEquals(operation, ticket.Operation)
+                    && _admission.IsActiveWriteTicket(operation) && MatchesSession();
                 var context = _admission.GetWriteContext(ticket.Operation);
                 if (context == null)
                 {

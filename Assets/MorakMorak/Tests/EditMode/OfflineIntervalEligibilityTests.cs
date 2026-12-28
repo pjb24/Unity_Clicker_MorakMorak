@@ -248,13 +248,17 @@ namespace MorakMorak.Tests.EditMode
             internal OfflineIntervalEligibility Evaluate(Result history, Result start = null) =>
                 Save.EvaluateOfflineInterval(Binding, Session.Current.Gameplay.State.Stamp, history, 1, Policy, start);
 
-            internal ProgressSaveEnvelope Open(ProgressSaveSource source)
+            internal ProgressSaveEnvelope Open(ProgressSaveSource source, long startUtcTicks = 0)
             {
                 var envelope = Running(source);
                 var payload = envelope.Payload;
-                var start = new ProgressSaveLedger.Boundary(new string('a', 32), payload.Ledger.GenerationId, payload.Observation.Revision,
-                    ProgressSaveLedger.BoundaryRole.Observation, payload.Observation.UtcStatus, payload.Observation.UtcTicks, payload.Observation.Diagnostic, false);
-                return ReplaceInterval(envelope, new ProgressSaveLedger.Interval(1, start, null, null, null, Recorded(source),
+                var observation = new ProgressSaveObservation(payload.Observation.Revision, payload.Observation.UtcStatus,
+                    startUtcTicks, payload.Observation.Diagnostic);
+                var captured = new ProgressSaveEnvelope(envelope.Header, new ProgressSavePayload(payload.Provenance,
+                    payload.State, payload.Facts, payload.Time, observation, payload.Lifecycle, payload.Capture, payload.Ledger));
+                var start = new ProgressSaveLedger.Boundary(new string('a', 32), payload.Ledger.GenerationId, observation.Revision,
+                    ProgressSaveLedger.BoundaryRole.Observation, observation.UtcStatus, observation.UtcTicks, observation.Diagnostic, false);
+                return ReplaceInterval(captured, new ProgressSaveLedger.Interval(1, start, null, null, null, Recorded(source),
                     Array.Empty<ProgressSaveLedger.DispositionSpan>(), ExactValue.Zero));
             }
 

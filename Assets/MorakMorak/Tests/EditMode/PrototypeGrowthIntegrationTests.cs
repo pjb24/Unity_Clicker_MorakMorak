@@ -126,7 +126,7 @@ namespace MorakMorak.Tests.EditMode
                 Assert.That(query.Source.Facts.PurchaseSpent.ToString(), Is.EqualTo("122/1"));
                 Assert.That(query.Automations[0].Owned, Is.EqualTo(new BigInteger(2)));
                 Assert.That(query.Automations[0].PurchaseIndex, Is.EqualTo(new BigInteger(2)));
-                Assert.That(query.Automations[0].Price.Value.ToString(), Is.EqualTo("72/5"));
+                Assert.That(query.Automations[0].Price.Value.ToString(), Is.EqualTo("14/1"));
                 Assert.That(query.Automations[1].PurchaseIndex, Is.EqualTo(BigInteger.One));
                 Assert.That(query.Automations[1].Price.Value.ToString(), Is.EqualTo("120/1"));
                 Assert.That(query.Source.Facts.Automations[0].CompletedUnitCycles, Is.EqualTo(new BigInteger(4)));
@@ -142,7 +142,7 @@ namespace MorakMorak.Tests.EditMode
                 for (int count = 0; count < 100; count++) { GameSessionTestData.Success(run.TapAt(0)); }
                 GameSessionTestData.Success(run.Buy());
                 Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("75/1"));
-                Assert.That(run.Read().Automations[0].Price.Value.ToString(), Is.EqualTo("75/2"));
+                Assert.That(run.Read().Automations[0].Price.Value.ToString(), Is.EqualTo("37/1"));
                 GameSessionTestData.Success(run.TickAt(4500));
                 Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("77/1"));
                 Assert.That(run.Current.Gameplay.Facts.ProductionAcquired.ToString(), Is.EqualTo("2/1"));

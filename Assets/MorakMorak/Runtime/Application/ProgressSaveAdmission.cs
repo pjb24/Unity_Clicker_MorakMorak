@@ -14,7 +14,7 @@ namespace MorakMorak.Application
         private readonly Dictionary<string, Lane> _lanes = new Dictionary<string, Lane>(StringComparer.Ordinal);
         private readonly Dictionary<GameSession, Binding> _bindings = new Dictionary<GameSession, Binding>();
 
-        public enum OperationKind { Save, Read, ReplaceSession, OfflineWrite }
+        public enum OperationKind { Save, Read, ReplaceSession, OfflineWrite, Repair }
         public enum AdmissionStatus { Started, Pending, Deferred }
         public enum PendingResolution { None, Canceled, Superseded, Unchanged }
 
@@ -277,6 +277,9 @@ namespace MorakMorak.Application
         internal Result RequestOfflineWrite(Binding binding) =>
             Request(binding, OperationKind.OfflineWrite, "OfflineWrite", automatic: false);
 
+        internal Result RequestRepair(Binding binding) =>
+            Request(binding, OperationKind.Repair, "ExplicitRepair", automatic: false);
+
         internal bool IsCurrentBinding(Binding binding)
         {
             lock (_gate) { return CurrentLane(binding) != null; }
@@ -290,7 +293,8 @@ namespace MorakMorak.Application
         private Result Request(Binding binding, OperationKind kind, string reason, bool automatic, bool lifecycle = false,
             bool closing = false, bool restoreReadOnly = false, bool waitForCompletion = false)
         {
-            if (kind != OperationKind.Save && kind != OperationKind.Read && kind != OperationKind.ReplaceSession && kind != OperationKind.OfflineWrite)
+            if (kind != OperationKind.Save && kind != OperationKind.Read && kind != OperationKind.ReplaceSession
+                && kind != OperationKind.OfflineWrite && kind != OperationKind.Repair)
             {
                 throw new ArgumentOutOfRangeException(nameof(kind));
             }
@@ -492,9 +496,9 @@ namespace MorakMorak.Application
         {
             lock (_gate)
             {
-                if (ticket.Kind != OperationKind.OfflineWrite || EligibleLane(ticket.Operation) == null) { return false; }
+                if (ticket.Kind != OperationKind.OfflineWrite || ActiveLane(ticket.Operation) == null) { return false; }
                 ticket.OfflineFileConfirmed = true;
-                return true;
+                return EligibleLane(ticket.Operation) != null;
             }
         }
 
@@ -540,9 +544,9 @@ namespace MorakMorak.Application
                 requiresRestore = published && !awaitingAdoption && !alreadyAdopted;
                 lane.OfflineRestoreBasis = requiresRestore ? basis : null;
                 lane.Evidence = lane.OfflineRestoreBasis == null ? EvidenceState.Clear : EvidenceState.UnresolvedEvidence;
+                original.OfflineFileConfirmed = awaitingAdoption;
                 if (awaitingAdoption)
                 {
-                    original.OfflineFileConfirmed = true;
                     lane.Active = original;
                 }
                 return null;
@@ -627,7 +631,7 @@ namespace MorakMorak.Application
                 }
 
                 if (ticket.Kind == OperationKind.OfflineWrite && evidence != EvidenceState.Clear
-                    && (evidence == EvidenceState.PublicationOutcomeUnknown || ticket.OfflinePublicationHousekeeping))
+                    && (evidence == EvidenceState.PublicationOutcomeUnknown || ticket.OfflineFileConfirmed || ticket.OfflinePublicationHousekeeping))
                 {
                     lane.OfflineEvidenceTicket = ticket;
                     lane.Evidence = evidence;
@@ -847,7 +851,7 @@ namespace MorakMorak.Application
             lane.NewGameApproved = false;
             if (lane.Active != null && lane.Active.OfflineFileConfirmed)
             {
-                if (lane.Active.OfflinePublicationHousekeeping) { lane.OfflineEvidenceTicket = lane.Active; }
+                lane.OfflineEvidenceTicket = lane.Active;
                 lane.Active = null;
                 lane.Cancelled = false;
                 lane.Evidence = EvidenceState.UnresolvedEvidence;

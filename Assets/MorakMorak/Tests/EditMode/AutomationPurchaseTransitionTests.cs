@@ -14,7 +14,7 @@ namespace MorakMorak.Tests.EditMode
             var before = data.History(GameplayTransitionTestData.N("100"), 100);
             var state = before;
             var handler = new AutomationPurchaseTransition(data.States);
-            string[] costs = { "10/1", "12/1", "72/5", "432/25" };
+            string[] costs = { "10/1", "12/1", "14/1", "17/1" };
             foreach (string cost in costs)
             {
                 var candidate = GameplayModelTestData.Valid(handler.CreateCandidate(state, data.Buy(state), new NumericBudget()));
@@ -23,24 +23,24 @@ namespace MorakMorak.Tests.EditMode
                 Assert.That(candidate.Delta.Entries[0].Kind, Is.EqualTo(GameplayFactKind.AutomationPurchase));
                 state = candidate.Snapshot;
             }
-            Assert.That(state.State.Balance.ToString(), Is.EqualTo("1158/25"));
+            Assert.That(state.State.Balance.ToString(), Is.EqualTo("47/1"));
             Assert.That(state.State.Automations[0].Owned, Is.EqualTo(new BigInteger(4)));
             Assert.That(state.State.Automations[0].PurchaseIndex, Is.EqualTo(new BigInteger(4)));
             Assert.That(state.State.Automations[0].Groups.Count, Is.EqualTo(1));
             Assert.That(state.State.Automations[0].Groups[0].Quantity, Is.EqualTo(new BigInteger(4)));
-            Assert.That(state.Facts.PurchaseSpent.ToString(), Is.EqualTo("1342/25"));
+            Assert.That(state.Facts.PurchaseSpent.ToString(), Is.EqualTo("53/1"));
             Assert.That(state.Facts.ProductionAcquired, Is.EqualTo(ExactValue.Zero));
             Assert.That(before.State.Balance.ToString(), Is.EqualTo("100/1"));
             Assert.That(before.State.Stamp.Revision, Is.EqualTo(0));
         }
 
         [TestCase("25", "3/2", 0, "25/1")]
-        [TestCase("25", "3/2", 1, "75/2")]
-        [TestCase("25", "3/2", 2, "225/4")]
-        [TestCase("3/2", "5/4", 0, "3/2")]
-        [TestCase("3/2", "5/4", 1, "15/8")]
-        [TestCase("3/2", "5/4", 2, "75/32")]
-        public void AlternatePolicy_UsesExactConfiguredPrice(string price, string ratio, int n, string expected)
+        [TestCase("25", "3/2", 1, "37/1")]
+        [TestCase("25", "3/2", 2, "56/1")]
+        [TestCase("3/2", "5/4", 0, "1/1")]
+        [TestCase("3/2", "5/4", 1, "1/1")]
+        [TestCase("3/2", "5/4", 2, "2/1")]
+        public void AlternatePolicy_TruncatesTheComputedPrice(string price, string ratio, int n, string expected)
         {
             var data = new GameplayTransitionTestData(price, ratio);
             var before = data.History(GameplayTransitionTestData.N("100"), n == 0 ? 100 : 101, n);
@@ -49,9 +49,9 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(candidate.Snapshot.State.Automations[0].PurchaseIndex, Is.EqualTo(new BigInteger(n + 1)));
         }
 
-        [TestCase("14399/1000", false, "0")]
-        [TestCase("72/5", true, "0")]
-        [TestCase("14401/1000", true, "1/1000")]
+        [TestCase("13999/1000", false, "0")]
+        [TestCase("14", true, "0")]
+        [TestCase("14001/1000", true, "1/1000")]
         public void ExactBoundary_RejectsOnlyShortage(string balance, bool succeeds, string remaining)
         {
             var data = new GameplayTransitionTestData();
@@ -70,12 +70,16 @@ namespace MorakMorak.Tests.EditMode
         }
 
         [Test]
-        public void TinyShortage_IsRejectedWithoutDisplayRounding()
+        public void SubUnitPrice_PublishesAZeroCostPurchase()
         {
             var data = new GameplayTransitionTestData("4/5");
-            var before = data.History(GameplayTransitionTestData.N("23/20"), 2, 2);
-            ConfigurationTestData.Error(new AutomationPurchaseTransition(data.States).CreateCandidate(before, data.Buy(before), new NumericBudget()), "InsufficientResource");
-            Assert.That(before.State.Balance.ToString(), Is.EqualTo("23/20"));
+            var handler = new AutomationPurchaseTransition(data.States);
+            var result = GameplayModelTestData.Valid(handler.CreateCandidate(data.Initial, data.Buy(data.Initial), new NumericBudget()));
+            Assert.That(result.Spent, Is.EqualTo(ExactValue.Zero));
+            Assert.That(result.Snapshot.Facts.PurchaseSpent, Is.EqualTo(ExactValue.Zero));
+            Assert.That(result.Snapshot.State.Automations[0].PurchaseIndex, Is.EqualTo(BigInteger.One));
+            var next = GameplayModelTestData.Valid(handler.CreateCandidate(result.Snapshot, data.Buy(result.Snapshot), new NumericBudget()));
+            Assert.That(next.Snapshot.State.Automations[0].Owned, Is.EqualTo(new BigInteger(2)));
         }
 
         [Test]
@@ -150,12 +154,12 @@ namespace MorakMorak.Tests.EditMode
         public void NextPriceOverflow_DoesNotInvalidateSuccessfulCurrentPurchase()
         {
             var data = new GameplayTransitionTestData();
-            ExactValue price = ExactValue.Create(10 * BigInteger.Pow(6, 5263), BigInteger.Pow(5, 5263));
-            BigInteger fund = price.Numerator / price.Denominator + 1;
+            BigInteger price = 10 * BigInteger.Pow(6, 5263) / BigInteger.Pow(5, 5263);
+            BigInteger fund = price + 1;
             var before = data.History(ExactValue.Create(fund, 1), fund + 1, 5263, firstSpent: ExactValue.One);
             var result = GameplayModelTestData.Valid(new AutomationPurchaseTransition(data.States).CreateCandidate(before, data.Buy(before), new NumericBudget()));
-            Assert.That(result.Spent, Is.EqualTo(price));
-            Assert.That(result.Snapshot.State.Balance, Is.EqualTo(ExactValue.Create(fund * price.Denominator - price.Numerator, price.Denominator)));
+            Assert.That(result.Spent, Is.EqualTo(ExactValue.Create(price, 1)));
+            Assert.That(result.Snapshot.State.Balance, Is.EqualTo(ExactValue.One));
             Assert.That(result.Snapshot.State.Automations[0].PurchaseIndex, Is.EqualTo(new BigInteger(5264)));
             Assert.Throws<PolicyException>(() => PrototypePolicyMath.Price(data.Policy.Automations["automation-0001"], 5264, new NumericBudget()));
             Assert.That(result.Snapshot.State.Stamp.Revision, Is.EqualTo(1));
@@ -165,7 +169,7 @@ namespace MorakMorak.Tests.EditMode
         [Test]
         public void LateFactOverflow_ReturnsNoPartialPurchase()
         {
-            var data = new GameplayTransitionTestData("5/6");
+            var data = new GameplayTransitionTestData("1");
             BigInteger maximum = BigInteger.Pow(10, 4096) - 1;
             var firstSpent = ExactValue.Create(maximum - 1, maximum);
             var secondSpent = ExactValue.Create(1, maximum);

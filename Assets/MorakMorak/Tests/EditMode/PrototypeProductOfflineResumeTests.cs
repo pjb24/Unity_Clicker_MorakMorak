@@ -50,6 +50,78 @@ namespace MorakMorak.Tests.EditMode
             }
         }
 
+        [Test]
+        public void ResumeDrainsPendingForegroundSegmentsBeforeSettlingOffline()
+        {
+            using (var test = new Fixture())
+            {
+                var binding = StartWithAutomation(test);
+                var session = test.Data.Controller.Current.Progress.Binding.Session;
+                const int pendingSegments = 30;
+                for (int index = 0; index < pendingSegments; index++)
+                {
+                    test.Data.Clock.Counter += test.Data.Clock.Frequency;
+                    Success(session.Observe());
+                }
+                Suspend(test, binding);
+                var suspended = binding.LastSaveOutcome.Finalization.Verification.VerifiedCurrent.Payload;
+                Assert.That(suspended.Time.Pending.Count, Is.EqualTo(pendingSegments));
+                long receiptBefore = binding.Current.LastCompletedReceipt;
+                int notifications = 0;
+                binding.OfflineSettled += _ => notifications++;
+
+                Resume(test, binding);
+                Success(binding.Tick());
+                Assert.That(binding.Current.LastCompletedReceipt, Is.EqualTo(receiptBefore + 1));
+                Assert.That(binding.LastOfflineSettlement, Is.Null);
+                Assert.That(binding.LastOfflineDiagnostic, Is.Null);
+
+                for (int index = 0; index <= pendingSegments && binding.LastOfflineSettlement == null; index++)
+                {
+                    Success(binding.Tick());
+                }
+                Assert.That(binding.LastOfflineSettlement, Is.Not.Null);
+                Assert.That(binding.LastOfflineSettlement.Acquired, Is.EqualTo(N("4")));
+                Assert.That(notifications, Is.EqualTo(1));
+                Assert.That(binding.Current.Gameplay.State.Balance, Is.EqualTo(N("34")));
+                Success(binding.Tick());
+                Assert.That(binding.CaptureInput().IsValid, Is.True);
+            }
+        }
+
+        [Test]
+        public void ForegroundTicksDrainPendingSegmentsBeforeObservingMoreTime()
+        {
+            using (var test = new Fixture())
+            {
+                var binding = StartWithAutomation(test);
+                var session = test.Data.Controller.Current.Progress.Binding.Session;
+                const int pendingSegments = 3;
+                for (int index = 0; index < pendingSegments; index++)
+                {
+                    test.Data.Clock.Counter += test.Data.Clock.Frequency;
+                    Success(session.Observe());
+                }
+
+                int reads = test.Data.Clock.Reads;
+                long receiptBefore = binding.Current.LastCompletedReceipt;
+                for (int index = 1; index <= pendingSegments; index++)
+                {
+                    test.Data.Clock.Counter += test.Data.Clock.Frequency;
+                    Success(binding.Tick());
+                    Assert.That(test.Data.Clock.Reads, Is.EqualTo(reads));
+                    Assert.That(binding.Current.LastCompletedReceipt, Is.EqualTo(receiptBefore + index));
+                }
+                Assert.That(binding.Current.Gameplay.State.Balance, Is.EqualTo(N("3")));
+
+                test.Data.Clock.Counter += test.Data.Clock.Frequency;
+                Success(binding.Tick());
+                Assert.That(binding.Current.LastCompletedReceipt, Is.EqualTo(receiptBefore + pendingSegments + 1));
+                Assert.That(binding.Current.Simulation, Is.EqualTo(N("7")));
+                Assert.That(binding.Current.Gameplay.State.Balance, Is.EqualTo(N("7")));
+            }
+        }
+
         [TestCase("capability")]
         [TestCase("unknown")]
         public void UnavailableOrUnknownFileOutcomePreservesTheOriginalBoundaryWithoutPayment(string fault)

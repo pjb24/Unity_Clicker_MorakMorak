@@ -43,6 +43,58 @@ namespace MorakMorak.Tests.EditMode
             test.AssertNoLivePublication(1);
         }
 
+        [TestCase("missing-record")]
+        [TestCase("wrong-predecessor")]
+        [TestCase("duplicate-record")]
+        [TestCase("late-missing-record")]
+        [TestCase("late-different-bytes")]
+        public void RotationRequiresTheMatchingHistoryRecordAndItsSealedBytes(string fault)
+        {
+            var test = new Fixture();
+            var port = test.Game.Port;
+            int currentReads = 0;
+            int historyReads = 0;
+            test.Publish = (lease, request) =>
+            {
+                var result = test.Rotate(lease, request);
+                Assert.That(request.RetainHistoryEvidence, Is.True);
+                port.ReadOverride = file =>
+                {
+                    if (!file.Equals(StorageFileId.Current)) { return null; }
+                    currentReads++;
+                    if ((fault == "missing-record" && currentReads == 1) || (fault == "late-missing-record" && currentReads == 2))
+                    {
+                        port.PublicationEvidence.Clear();
+                    }
+                    if (currentReads == 1 && fault == "wrong-predecessor")
+                    {
+                        port.PublicationEvidence[0] = new StoragePublicationEvidence(request.Temporary, request.Temporary, request.PreviousNormal);
+                    }
+                    if (currentReads == 1 && fault == "duplicate-record")
+                    {
+                        port.PublicationEvidence.Add(port.PublicationEvidence[0]);
+                    }
+                    return null;
+                };
+                if (fault == "late-different-bytes")
+                {
+                    port.ReadHistoryOverride = entry => ++historyReads == 2
+                        ? StorageFileRead.Present(new byte[] { 7 }, entry.Candidate.Version) : port.Stored(StorageFileId.Current);
+                }
+                return result;
+            };
+
+            var outcome = test.Game.Save.PublishOfflineWrite(test.Staged);
+
+            Assert.That(outcome.Status, Is.EqualTo(PublicationStatus.OutcomeUnknown));
+            Assert.That(outcome.Diagnostic.Code, Is.EqualTo("StoragePublishedHistoryMismatch"));
+            Assert.That(outcome.Evidence, Is.EqualTo(EvidenceState.PublicationOutcomeUnknown));
+            Assert.That(outcome.ConfirmedReceipt, Is.Null);
+            Assert.That(port.CleanupCalls, Is.Zero);
+            CollectionAssert.AreEqual(test.Candidate.CopyBytes(), port.Stored(StorageFileId.Current).CopyBytes());
+            CollectionAssert.AreEqual(test.Original.CopyBytes(), port.Stored(StorageFileId.PreviousNormal).CopyBytes());
+        }
+
         [TestCase("stale", "StorageWriteTicketInactive", 0)]
         [TestCase("rejected", "InjectedPublicationRejection", 1)]
         [TestCase("capability-lost", "StorageCapabilityUnavailable", 0)]

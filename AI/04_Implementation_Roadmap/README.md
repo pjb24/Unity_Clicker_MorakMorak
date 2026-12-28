@@ -6,7 +6,7 @@ Implementation Roadmap 영역에 존재하는 문서의 역할과 책임을 정�
 
 # 개발 로드맵 목록
 
-전체 개발을 8개의 순차 단계로 진행한다. 각 문서는 해당 단계의 작업과 완료 조건만 관리하며, 이전 문서의 완료 조건을 충족한 뒤 다음 문서를 시작한다.
+전체 개발을 9개의 순차 단계로 진행한다. 각 문서는 해당 단계의 작업과 완료 조건만 관리하며, 이전 문서의 완료 조건을 충족한 뒤 다음 문서를 시작한다.
 
 | 순서 | 로드맵 |
 |---|---|
@@ -18,10 +18,11 @@ Implementation Roadmap 영역에 존재하는 문서의 역할과 책임을 정�
 | 6 | [탭 확장·부스트와 인벤토리](IMPLEMENTATION_ROADMAP_06.md) |
 | 7 | [통계·자동 구매와 환생](IMPLEMENTATION_ROADMAP_07.md) |
 | 8 | [파생 게임·가로 화면과 Android 통합 검증](IMPLEMENTATION_ROADMAP_08.md) |
+| 9 | [시스템 장애 예방·자동 복구·사용자 안내](IMPLEMENTATION_ROADMAP_09.md) |
 
-각 문서의 개발 단계는 Phase 1부터 시작하는 내부 작업 순서이다. 전체 단계 번호는 문서 번호 01~08을 따른다.
+각 문서의 개발 단계는 Phase 1부터 시작하는 내부 작업 순서이다. 전체 단계 번호는 문서 번호 01~09를 따른다.
 
-Roadmap01과 Roadmap02 Phase1~3을 완료했다. 최신 범위·검증 근거·후속 책임은 [Roadmap02 Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)를 따른다. Phase3의 35개 실행 단위/A-B는 합의된 범위에서 충족했으며 기존 GUID6건은 open으로 유지한다. Roadmap03 Phase1 [실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md)을 작성했고 실제18개 실행 단위는 대기다. 다음은 Step1이며 정책 결정/구현 완료를 뜻하지 않는다. 추가 수동 작업은 없다.
+Roadmap 01~03을 완료했다. 다음 순차 작업은 Roadmap 04 Phase 1이며 시스템 장애 예방·자동 복구·사용자 안내는 Roadmap 08 이후 Roadmap 09에서 진행한다. [Roadmap 03 완료](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/Completion.md) · [현재 작업과 검증 기록](../90_Tasks/README.md)
 
 개발 인원·투입 시간·목표 일정은 정해지지 않았으므로 날짜와 소요 기간을 확정하지 않는다.
 
@@ -237,4 +238,4 @@ Templates 영역은 문서 작성 형식을 관리한다.
 
 동일한 내용을 여러 영역에 중복 저장하지 않는다.
 
-현재 상세 상태와 후속 책임은 [Roadmap02 Phase3 완료·인계](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase03/Completion.md)를 따른다.
+현재 상세 상태와 후속 책임은 [Tasks](../90_Tasks/README.md)에서 확인한다.

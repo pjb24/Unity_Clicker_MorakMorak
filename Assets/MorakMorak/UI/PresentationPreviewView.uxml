@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="True">
+    <ui:VisualElement name="morak-preview" style="display: none; padding: 16px;">
+        <ui:Label name="morak-title" enable-rich-text="false" style="font-size: 24px;" />
+        <ui:Label name="morak-availability" enable-rich-text="false" style="white-space: normal;" />
+        <ui:Image name="morak-icon" scale-mode="ScaleToFit" style="width: 48px; height: 48px;" />
+        <ui:Button name="morak-action" enable-rich-text="false" />
+    </ui:VisualElement>
+</ui:UXML>

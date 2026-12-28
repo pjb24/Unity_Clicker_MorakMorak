@@ -163,7 +163,7 @@ ID(I)는 기존 식별자 정책의 content ID이며 resource/automation 종류�
 |부분 진행|0≤Progress<Period. 추가 구매는 기존 공유 진행 유지, 무소유에서 첫 구매는0. 부분 진행에 Quantity나 Production을 곱해 재화로 미리 지급하지 않음|
 |TapCount/TapAcquired|TapAcquired=TapCount×TapAmount|
 |TotalAcquired/Balance|TotalAcquired=TapAcquired+ProductionAcquired, funded=InitialAmount+TotalAcquired≥PurchaseSpent, Balance=funded−PurchaseSpent|
-|종류별/전체 소비|ΣSpent=PurchaseSpent. Purchases=0인 것과 Spent=0인 것은 동치. 잔액으로 소비 이력 역산 금지|
+|종류별/전체 소비|ΣSpent=PurchaseSpent. Purchases=0이면 Spent=0이다. 정수로 버린 구매가가 0이면 구매 이력이 있어도 Spent=0일 수 있다. 기존 소수 구매 소비는 기록된 정확한 값으로 보존한다. 잔액으로 소비 이력을 역산하지 않는다.|
 |종류별/전체 생산|기본 Running만 있는 경우 Produced=CompletedUnitCycles×정책 Production. 승인 Offline이 포함된 경우 아래 기계 형식의 영수증으로 Running 회차와 실제 Offline 지급을 대조한다. ΣProduced=ProductionAcquired. 각 정산의 단위 회차 증가량은 완료 시간 회차×그 당시 Quantity다.|
 
 현재 validator는 InitialAmount=0/TapAmount=1인 프로토타입만 허용한다. InitialCount는0으로 고정하지 않는다. 위 식의 일반 기호는 기존 검산식을 표현하며 새 초기 지급·판매·환급·프레스티지·생산 배율 기능을 허용하는 확장이 아니다. 가격 총합을 현재 가격표로 재생산하는 검사는 현재 CheckPair에 없다. Spent는 실제 누적 사실로 보존하되 이 검사만으로 전체 구매 이력의 진위를 입증하지 않는다. 미래 효과/정의 변경은 명시 버전·이전/호환 규칙이 필요하다.

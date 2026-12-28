@@ -15,27 +15,39 @@ namespace MorakMorak.Tests.EditMode
 {
     public sealed class PrototypeProductRestartTests
     {
-        private const string PrimaryGame = "game-0003";
-        private const string PrimarySlot = "slot-0001";
-        private const string CurrentFile = "progress.json";
-        private const string BackupFile = "progress.last-good.json";
+        internal const string PrimaryGame = "game-0003";
+        internal const string PrimarySlot = "slot-0001";
+        internal const string CurrentFile = "progress.json";
+        internal const string BackupFile = "progress.last-good.json";
         private const long ElapsedMilliseconds = 1500;
         private const long SavedUtc = 1000000000 + ElapsedMilliseconds * TimeSpan.TicksPerMillisecond;
-        private const long SettlementUtc = SavedUtc + 4 * TimeSpan.TicksPerSecond;
+        internal const long SettlementUtc = SavedUtc + 4 * TimeSpan.TicksPerSecond;
         private string _root;
+        private IContextualProgressSaveFilePublication _publication;
 
         [SetUp]
-        public void SetUp()
+        public void SetUp() => SetUpStorage(null);
+
+        internal void SetUpStorage(IContextualProgressSaveFilePublication publication)
         {
             _root = Path.Combine(Path.GetTempPath(), "MorakMorak-Restart-" + Guid.NewGuid().ToString("N"));
-            var store = new ProgressSaveFileStore(_root);
+            _publication = publication;
+            var store = CreateStorage();
             var owner = Valid(ProgressSaveKey.Create(PrimaryGame, PrimarySlot));
             const StorageGuarantees required = StorageGuarantees.AtomicCreate | StorageGuarantees.AtomicReplaceWithBackup;
-            if ((store.GetCapabilities(owner) & required) != required)
+            var available = store.GetCapabilities(owner) & required;
+            if (_publication != null)
+            {
+                Assert.That(available, Is.EqualTo(required));
+            }
+            else if (available != required)
             {
                 Assert.Ignore("Product save publication requires a local NTFS directory on Windows.");
             }
         }
+
+        private ProgressSaveFileStore CreateStorage() => _publication == null ? new ProgressSaveFileStore(_root)
+            : ProgressSaveFileStore.CreateWithPublicationContext(_root, _publication);
 
         [TearDown]
         public void TearDown()
@@ -197,20 +209,9 @@ namespace MorakMorak.Tests.EditMode
             string settledGeneration = written.Payload.Ledger.GenerationId;
             for (int rotation = 0; rotation < rotations; rotation++)
             {
-                var data = NewProduct(PrimaryGame, PrimarySlot, "rotate-" + rotation);
-                data.Clock.Utc = SettlementUtc;
-                using (data.Controller)
-                {
-                    var product = Valid(Inspect(data));
-                    var binding = product.Binding;
-                    Success(binding.Tick());
-                    for (int tick = 0; tick < 3 && !binding.CaptureInput().IsValid; tick++) { Success(binding.Tick()); }
-                    Success(ProductCompositionTestData.Tap(product, 0));
-                    Success(binding.Close());
-                    var next = ConfirmedSave(binding);
-                    Assert.That(next.Payload.Ledger.GenerationSequence, Is.GreaterThan(written.Payload.Ledger.GenerationSequence));
-                    written = next;
-                }
+                var next = RotatePaidProgress(rotation);
+                Assert.That(next.Payload.Ledger.GenerationSequence, Is.GreaterThan(written.Payload.Ledger.GenerationSequence));
+                written = next;
             }
 
             var restart = NewProduct(PrimaryGame, PrimarySlot, "cold-verified");
@@ -291,8 +292,24 @@ namespace MorakMorak.Tests.EditMode
             }
         }
 
-        private IEnumerable<string> EvidenceFiles(ProgressSaveKey owner) =>
+        internal IEnumerable<string> EvidenceFiles(ProgressSaveKey owner) =>
             Directory.EnumerateFiles(Path.GetDirectoryName(FilePath(owner, CurrentFile)), "publication-v1.*");
+
+        internal ProgressSaveEnvelope RotatePaidProgress(int rotation)
+        {
+            var data = NewProduct(PrimaryGame, PrimarySlot, "rotate-" + rotation);
+            data.Clock.Utc = SettlementUtc;
+            using (data.Controller)
+            {
+                var product = Valid(Inspect(data));
+                var binding = product.Binding;
+                Success(binding.Tick());
+                for (int tick = 0; tick < 3 && !binding.CaptureInput().IsValid; tick++) { Success(binding.Tick()); }
+                Success(ProductCompositionTestData.Tap(product, 0));
+                Success(binding.Close());
+                return ConfirmedSave(binding);
+            }
+        }
 
         [TestCase(false)]
         [TestCase(true)]
@@ -365,7 +382,7 @@ namespace MorakMorak.Tests.EditMode
             }
         }
 
-        private ProgressSaveRecovery.Result SaveAndSettlePrimaryProgress()
+        internal ProgressSaveRecovery.Result SaveAndSettlePrimaryProgress()
         {
             var opening = SavePrimaryProgress(out _);
             var data = NewProduct(PrimaryGame, PrimarySlot, "settlement-restart");
@@ -439,9 +456,9 @@ namespace MorakMorak.Tests.EditMode
             }
         }
 
-        private ProductCompositionTestData NewProduct(string game, string slot, string clockEpoch)
+        internal ProductCompositionTestData NewProduct(string game, string slot, string clockEpoch)
         {
-            var data = new ProductCompositionTestData { SlotId = slot, ProgressStorage = new ProgressSaveFileStore(_root) };
+            var data = new ProductCompositionTestData { SlotId = slot, ProgressStorage = CreateStorage() };
             data.Clock.Epoch = clockEpoch;
             data.Clock.Utc = SavedUtc;
             if (game != PrimaryGame)
@@ -452,7 +469,7 @@ namespace MorakMorak.Tests.EditMode
             return data;
         }
 
-        private static FeatureValidationResult<PrototypeProductComposition> Inspect(ProductCompositionTestData data)
+        internal static FeatureValidationResult<PrototypeProductComposition> Inspect(ProductCompositionTestData data)
         {
             return data.Controller.InspectStartup(data.Profile, data.Graph, data.Registry, data.Configuration, data.Policy,
                 CreateClock(data), data.ProgressPolicies, data.SlotId, data.ProgressStorage);
@@ -493,7 +510,7 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(snapshot.Simulation, Is.EqualTo(ExactValue.Create(3, 2)));
         }
 
-        private string FilePath(ProgressSaveKey owner, string file) =>
+        internal string FilePath(ProgressSaveKey owner, string file) =>
             Path.Combine(_root, "saves", owner.GameId, owner.SlotId, file);
     }
 }

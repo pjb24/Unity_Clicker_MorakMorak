@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Threading;
 using MorakMorak.Contracts;
 
@@ -96,8 +95,13 @@ namespace MorakMorak.Application
         private StagingResult StageUnderLease(Prepared prepared, StorageFileId file)
         {
             var operation = prepared.Lease.Operation;
-            var diagnostic = CheckPublicationHold(operation.Owner) ?? CheckTicket(operation, prepared.IsActiveTicket)
-                ?? operation.Budget.CheckRemaining(0, 0, prepared.StagingTransferBytes);
+            var diagnostic = CheckPublicationHold(operation.Owner) ?? CheckTicket(operation, prepared.IsActiveTicket);
+            if (diagnostic == null && prepared.Publication.Mode == StoragePublishMode.Repair)
+            {
+                diagnostic = _storage.CheckLease(prepared.Lease)
+                    ?? prepared.Observation.Observer.ConfirmUnderLease(prepared.Observation, _storage, prepared.Lease);
+            }
+            diagnostic = diagnostic ?? operation.Budget.CheckRemaining(0, 0, prepared.StagingTransferBytes);
             if (diagnostic != null)
             {
                 return new StagingResult(file, diagnostic);
@@ -109,14 +113,15 @@ namespace MorakMorak.Application
             }
 
             var quarantine = StorageFileId.Quarantine(operation.OperationId);
-            var write = WriteQuarantine(prepared);
+            var write = WriteStagedFile(() => _storage.CreateQuarantine(prepared.Lease, prepared.DamagedCurrent.CopyBytes()),
+                "StorageQuarantineWriteFailed", QuarantineField);
             var read = ReadVerificationEvidence(() => _storage.Read(operation, quarantine), QuarantineField);
             diagnostic = write.Diagnostic;
             if (write.Status == StorageMutationStatus.Applied)
             {
                 diagnostic = (write.ObservedGuarantees & StorageGuarantees.FileFlush) == 0
                     ? new FeatureDiagnostic("StorageQuarantineFlushUnverified", QuarantineField)
-                    : VerifyQuarantine(prepared, read) ?? CheckTicket(operation, prepared.IsActiveTicket);
+                    : VerifyQuarantine(prepared, read) ?? CheckTicket(operation, prepared.IsActiveTicket) ?? _storage.CheckLease(prepared.Lease);
             }
 
             var temporary = diagnostic == null ? StageTemporary(prepared, file) : new StagingResult(file, diagnostic);
@@ -124,31 +129,30 @@ namespace MorakMorak.Application
                 quarantineWrite: write, quarantineRead: read);
         }
 
-        private StorageMutationResult WriteQuarantine(Prepared prepared)
+        private static StorageMutationResult WriteStagedFile(Func<StorageMutationResult> write, string code, string field)
         {
             try
             {
-                return _storage.CreateQuarantine(prepared.Lease, prepared.DamagedCurrent.CopyBytes())
-                    ?? StorageMutationResult.OutcomeUnknown(new FeatureDiagnostic("StorageQuarantineWriteFailed", QuarantineField, details: "MissingPortResult"));
+                return write() ?? StorageMutationResult.OutcomeUnknown(new FeatureDiagnostic(code, field, details: "MissingPortResult"));
             }
             catch (Exception error)
             {
-                return StorageMutationResult.OutcomeUnknown(new FeatureDiagnostic("StorageQuarantineWriteFailed", QuarantineField,
-                    details: error.GetType().Name));
+                return StorageMutationResult.OutcomeUnknown(new FeatureDiagnostic(code, field, details: error.GetType().Name));
             }
         }
 
         private StagingResult StageTemporary(Prepared prepared, StorageFileId file)
         {
             var operation = prepared.Lease.Operation;
-            var write = _storage.CreateTemporary(prepared.Lease, prepared.CopyBytes());
+            var write = WriteStagedFile(() => _storage.CreateTemporary(prepared.Lease, prepared.CopyBytes()),
+                "StorageTemporaryWriteFailed", TemporaryField);
             if (write.Status == StorageMutationStatus.NotApplied && write.Diagnostic.Code != "StorageTemporaryExists")
             {
                 return new StagingResult(file, write.Diagnostic, write);
             }
 
             // An interrupted write may leave useful evidence. Observe it without validating it for publication.
-            var observed = _storage.Read(operation, file);
+            var observed = ReadVerificationEvidence(() => _storage.Read(operation, file), TemporaryField);
             if (write.Status != StorageMutationStatus.Applied)
             {
                 return new StagingResult(file, write.Diagnostic, write, observed);
@@ -227,7 +231,7 @@ namespace MorakMorak.Application
 
             var actual = observed.Value;
             return actual.State.Exists && actual.State.Version == prepared.Publication.Quarantine.Version
-                && actual.CopyBytes().SequenceEqual(prepared.DamagedCurrent.CopyBytes())
+                && actual.HasSameBytes(prepared.DamagedCurrent)
                 ? null : new FeatureDiagnostic("StorageQuarantineMismatch", QuarantineField);
         }
     }

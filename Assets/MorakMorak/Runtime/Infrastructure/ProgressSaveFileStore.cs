@@ -8,7 +8,7 @@ using MorakMorak.Contracts;
 
 namespace MorakMorak.Infrastructure
 {
-    public sealed partial class ProgressSaveFileStore : IStoragePort, IProgressSavePublicationEvidence
+    public sealed partial class ProgressSaveFileStore : IStoragePort, IProgressSavePublicationEvidence, IProgressSaveRepairCapabilities
     {
         private const string DirectoryField = "storage.directory";
         private const string CurrentName = "progress.json";
@@ -16,9 +16,11 @@ namespace MorakMorak.Infrastructure
         private const string ProgressPrefix = "progress.";
         private const string TemporarySuffix = ".tmp";
         private const string QuarantineSuffix = ".quarantine";
+        private const string RotationCopySuffix = ".rotation-copy";
         private readonly string _root;
         private readonly Func<FileStream, Stream> _wrapTemporary;
         private readonly IProgressSaveFilePublication _publication;
+        private readonly IContextualProgressSaveFilePublication _contextualPublication;
 
         public ProgressSaveFileStore(string root) : this(root, stream => stream, new WindowsProgressSavePublication()) { }
 
@@ -28,7 +30,22 @@ namespace MorakMorak.Infrastructure
         public ProgressSaveFileStore(string root, IProgressSaveFilePublication publication)
             : this(root, stream => stream, publication) { }
 
-        private ProgressSaveFileStore(string root, Func<FileStream, Stream> wrapTemporary, IProgressSaveFilePublication publication)
+        public static ProgressSaveFileStore CreateWithPublicationContext(string root, IContextualProgressSaveFilePublication publication) =>
+            CreateWithPublicationContext(root, publication, stream => stream);
+
+        internal static ProgressSaveFileStore CreateWithPublicationContext(string root, IContextualProgressSaveFilePublication publication,
+            Func<FileStream, Stream> wrapTemporary)
+        {
+            if (publication == null)
+            {
+                throw new ArgumentNullException(nameof(publication));
+            }
+
+            return new ProgressSaveFileStore(root, wrapTemporary, publication: null, contextualPublication: publication);
+        }
+
+        private ProgressSaveFileStore(string root, Func<FileStream, Stream> wrapTemporary, IProgressSaveFilePublication publication,
+            IContextualProgressSaveFilePublication contextualPublication = null)
         {
             if (string.IsNullOrWhiteSpace(root))
             {
@@ -36,13 +53,34 @@ namespace MorakMorak.Infrastructure
             }
 
             string fullPath = Path.GetFullPath(root);
-            _root = fullPath == Path.GetPathRoot(fullPath) ? fullPath
+            string pathRoot = Path.GetPathRoot(fullPath);
+            if (contextualPublication != null)
+            {
+                string suppliedPath = root.Replace(Path.AltDirectorySeparatorChar, Path.DirectorySeparatorChar);
+                if (!Path.IsPathRooted(suppliedPath) || !string.Equals(Path.GetPathRoot(suppliedPath), pathRoot,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new ArgumentException("A fully qualified storage root is required.", nameof(root));
+                }
+            }
+
+            _root = fullPath == pathRoot ? fullPath
                 : fullPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
             _wrapTemporary = wrapTemporary ?? throw new ArgumentNullException(nameof(wrapTemporary));
-            _publication = publication ?? throw new ArgumentNullException(nameof(publication));
+            if (publication == null && contextualPublication == null)
+            {
+                throw new ArgumentNullException(nameof(publication));
+            }
+
+            _publication = publication;
+            _contextualPublication = contextualPublication;
         }
 
-        public StorageGuarantees GetCapabilities(ProgressSaveKey owner)
+        public StorageGuarantees GetCapabilities(ProgressSaveKey owner) => GetCapabilities(owner, repairHasCurrent: null);
+
+        public StorageGuarantees GetRepairCapabilities(ProgressSaveKey owner, bool hasCurrent) => GetCapabilities(owner, hasCurrent);
+
+        private StorageGuarantees GetCapabilities(ProgressSaveKey owner, bool? repairHasCurrent)
         {
             if (owner == null)
             {
@@ -52,12 +90,31 @@ namespace MorakMorak.Infrastructure
             const StorageGuarantees staging = StorageGuarantees.CooperativeLease | StorageGuarantees.FileFlush;
             try
             {
-                return staging | _publication.GetCapabilities(Path.Combine(_root, "saves", owner.GameId, owner.SlotId));
+                string ownerDirectory = Path.Combine(_root, "saves", owner.GameId, owner.SlotId);
+                if (_contextualPublication != null)
+                {
+                    // Check the existing path components without creating the slot for a capability query.
+                    ownerDirectory = FindOwnerDirectory(owner) ?? ownerDirectory;
+                }
+
+                return staging | GetPublicationCapabilities(ownerDirectory, repairHasCurrent);
+            }
+            catch (ObservationFailure) when (_contextualPublication != null)
+            {
+                return StorageGuarantees.None;
             }
             catch (Exception error) when (IsStorageError(error))
             {
-                return staging;
+                return _contextualPublication == null ? staging : StorageGuarantees.None;
             }
+        }
+
+        private StorageGuarantees GetPublicationCapabilities(string ownerDirectory, bool? repairHasCurrent)
+        {
+            if (_contextualPublication == null) { return _publication.GetCapabilities(ownerDirectory); }
+            if (!repairHasCurrent.HasValue) { return _contextualPublication.GetCapabilities(_root, ownerDirectory); }
+            return _contextualPublication is IContextualProgressSaveRepairCapabilities repair
+                ? repair.GetRepairCapabilities(_root, ownerDirectory, repairHasCurrent.Value) : StorageGuarantees.None;
         }
 
         public FeatureValidationResult<StorageDirectoryContents> Observe(StorageOperation operation)
@@ -107,14 +164,14 @@ namespace MorakMorak.Infrastructure
                     }
                 }
 
-                if (publications.Count > 3)
+                if (publications.Count > MaxPublicationRecords)
                 {
                     throw new ObservationFailure(new FeatureDiagnostic("SaveHistoryBudgetExceeded", PublicationEvidenceField));
                 }
 
                 if (publications.Select(row => row.Candidate.Version).Distinct(StringComparer.Ordinal).Count() != publications.Count)
                 {
-                    throw EvidenceFailure("CompatibilityReviewRequired");
+                    throw EvidenceFailure("CompatibilityReviewRequired", "DuplicatePublicationCandidate");
                 }
 
                 bool hasProgress = files.Contains(StorageFileId.Current) || files.Contains(StorageFileId.PreviousNormal);
@@ -263,6 +320,7 @@ namespace MorakMorak.Infrastructure
                 case StorageFileRole.PreviousNormal: return PreviousName;
                 case StorageFileRole.Temporary: return ProgressPrefix + file.OperationId.ToString("N") + TemporarySuffix;
                 case StorageFileRole.Quarantine: return ProgressPrefix + file.OperationId.ToString("N") + QuarantineSuffix;
+                case StorageFileRole.RotationCopy: return ProgressPrefix + file.OperationId.ToString("N") + RotationCopySuffix;
                 default: throw new ArgumentOutOfRangeException(nameof(file));
             }
         }
@@ -293,7 +351,13 @@ namespace MorakMorak.Infrastructure
             }
 
             var quarantine = StorageFileId.Quarantine(ticket);
-            return name == FileName(quarantine) ? quarantine : null;
+            if (name == FileName(quarantine))
+            {
+                return quarantine;
+            }
+
+            var rotationCopy = StorageFileId.RotationCopy(ticket);
+            return name == FileName(rotationCopy) ? rotationCopy : null;
         }
 
         private static FeatureValidationResult<T> ObserveFiles<T>(Func<T> observe, string code, string field) where T : class

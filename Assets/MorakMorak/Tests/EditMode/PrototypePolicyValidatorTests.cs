@@ -201,7 +201,7 @@ namespace MorakMorak.Tests.EditMode
             row["basePrice"] = "999";
             ((object[])input["automations"])[0] = null;
             PrototypePolicyTestData.Object(input, "input")["maximumMovement"] = "1";
-            Assert.That(PrototypePolicyMath.Price(value.Automations["automation-0001"], 2, new NumericBudget()).ToString(), Is.EqualTo("225/4"));
+            Assert.That(PrototypePolicyMath.Price(value.Automations["automation-0001"], 2, new NumericBudget()).ToString(), Is.EqualTo("56/1"));
             Assert.That(PrototypePolicyMath.Production(value.Automations["automation-0001"], ExactValue.Zero, ExactValue.One, 2, new NumericBudget()).Production.ToString(), Is.EqualTo("6/7"));
             Assert.That(value.Input["maximumMovement"].ToString(), Is.EqualTo("12/1"));
             Assert.Throws<NotSupportedException>(() => ((IDictionary<string, ExactValue>)value.Layout).Add("new", ExactValue.One));

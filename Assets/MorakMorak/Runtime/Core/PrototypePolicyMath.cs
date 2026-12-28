@@ -27,7 +27,14 @@ namespace MorakMorak.Core
             }
 
             ExactValue power = numbers.Power(automation.GrowthRatio, purchaseIndex.ToString(CultureInfo.InvariantCulture));
-            return numbers.Multiply(automation.BasePrice, power);
+            ExactValue price = numbers.Multiply(automation.BasePrice, power);
+            if (price.Denominator.IsOne)
+            {
+                return price;
+            }
+
+            budget.Consume();
+            return ExactValue.Create(price.Numerator / price.Denominator, BigInteger.One);
         }
 
         public static PrototypeProductionProjection Production(PrototypePolicySnapshot.Automation automation, ExactValue progress,

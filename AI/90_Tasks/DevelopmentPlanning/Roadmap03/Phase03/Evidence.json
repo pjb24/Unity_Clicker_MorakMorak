@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "roadmap": 3,
+  "phase": 3,
+  "status": "Complete",
+  "completedDate": "2026-12-28",
+  "completedUpperSteps": 24,
+  "totalUpperSteps": 24,
+  "plan": "20261220_01_Roadmap03Phase03Plan.md",
+  "completionDocument": "Completion.md",
+  "nextExecutionUnit": null,
+  "step24_2": {
+    "date": "2026-12-28",
+    "status": "Complete",
+    "manualWorkRequired": false
+  },
+  "step24_3": {
+    "date": "2026-12-28",
+    "status": "Complete",
+    "manualWorkRequired": false,
+    "reference": "20261220_01_Roadmap03Phase03Plan.md#step-24-3-로드맵과-tasks-완료-상태-반영-2026-12-28"
+  },
+  "completionCriteria": {
+    "policyRestoreAndExceptions": "Met",
+    "futureDataAndTimedEffectVerificationBasis": "Met",
+    "reference": "20261220_01_Roadmap03Phase03Plan.md#step-24-1-phase-3-완료-조건-판정-2026-12-28"
+  },
+  "baseline": {
+    "baseCommit": "94ead924c4696672e046047184e79e2451bf4505",
+    "sourceAndSettings": {
+      "files": 635,
+      "sha256": "6db506c9fc19b2714c2fd06fa9a255ea761d3f8e3d9fc3e5ed1b0af44de006da"
+    },
+    "configurationAndAssets": {
+      "files": 25,
+      "sha256": "549fc6ca8ecb68e66d15804e6112c6b9dc8c0100f65bbddb80b5d4c7c4729b35"
+    },
+    "reference": "20261220_01_Roadmap03Phase03Plan.md#step-23-1-최종-소스와-기존-검증-기준-2026-12-27"
+  },
+  "android": {
+    "unityVersion": "6000.3.5f2",
+    "appId": "com.morakmorak.prototype.game0003",
+    "backend": "IL2CPP",
+    "abi": "arm64-v8a",
+    "minimumApi": 25,
+    "targetApi": 36,
+    "observedAvdApi": 37,
+    "finalAvd": "Medium_Phone_Step_23_7",
+    "rebootObservedFilesystem": "ext4 /data",
+    "releaseSlot": "game-0003 / slot-0001",
+    "verificationSlot": "game-0003 / slot-0002",
+    "artifacts": [
+      {
+        "step": "11-4",
+        "path": "Builds/Android/Roadmap03-Phase03-Step11-4/MorakMorak-SaveVerification.apk",
+        "sha256": "ce34747057bd3be38749d8104e5223f460f6631013ffff69d29ed2203ff77807",
+        "scope": "초기 검증 APK의 정적 기준",
+        "reference": "20261220_01_Roadmap03Phase03Plan.md#step-11-4-결과-2026-12-24"
+      },
+      {
+        "step": "12",
+        "path": "Builds/Android/Roadmap03-Phase03-Step12/MorakMorak.apk",
+        "sha256": "ea3006da1b76bcca18bd983d29abfb14782f53c52999a9d10f4d7ff5324bbf32",
+        "scope": "일반 슬롯의 최종 정상 재실행과 Step 13 초기 기준",
+        "reference": "20261220_01_Roadmap03Phase03Plan.md#step-12-5-정상-재실행-결과와-인계-2026-12-25"
+      },
+      {
+        "step": "13",
+        "path": "Builds/Android/Roadmap03-Phase03-Step13/MorakMorak.apk",
+        "sha256": "626bd26f96b674c699131e80510122c5e91b6350713d4075f2c5f91d9c508378",
+        "scope": "같은 프로세스의 복귀와 새 프로세스의 영수증·소비 위치 복원",
+        "reference": "20261220_01_Roadmap03Phase03Plan.md#step-13-6-완료-판정과-인계-2026-12-25"
+      },
+      {
+        "step": "14",
+        "path": "Builds/Android/Roadmap03-Phase03-Step14/MorakMorak-BlockedProductionVerification.apk",
+        "sha256": "6ab0228300d4684a38dbf321d3ad01710cf45a8c03210660ee85e871b1d2ccad",
+        "scope": "자동 생산 차단",
+        "reference": "20261220_01_Roadmap03Phase03Plan.md#step-14-4-완료-판정-2026-12-25"
+      },
+      {
+        "step": "15",
+        "path": "Builds/Android/Roadmap03-Phase03-Step15/MorakMorak-BlockedLocalSaveVerification.apk",
+        "sha256": "689e08e240671d8cbfd72fcf442e853d99f9fadf0b391107c41cc140a0d39f8a",
+        "scope": "로컬 저장 차단 및 안내 수정 후 설치본",
+        "reference": "20261220_01_Roadmap03Phase03Plan.md#step-15-4-완료-판정-2026-12-26"
+      },
+      {
+        "step": "16",
+        "path": "Builds/Android/Roadmap03-Phase03-Step16/MorakMorak-SaveVerification.apk",
+        "sha256": "a92daf487f74162b52d68ca68ec009e6bfbf4ff77584670a97b5b8d9bc83ae7a",
+        "scope": "정상 검증 APK. 게시 전·W5/W6, 슬롯 예외·복원·수리·OS 재부팅",
+        "reference": "20261220_01_Roadmap03Phase03Plan.md#step-23-5-게시복원수리와-저장-포트-보장-대조-2026-12-27"
+      },
+      {
+        "step": "23",
+        "path": "Builds/Android/Roadmap03-Phase03-Step23/MorakMorak.apk",
+        "sha256": "99dd146890c23cb29e9edf9d253206baa5638d2b80c6fa65eb797c8a33320e05",
+        "scope": "최종 일반 APK. 새 게임, 자동화 구매·복귀·재실행",
+        "reference": "20261220_01_Roadmap03Phase03Plan.md#step-23-8-최종-unity-실행과-일반-apk-시작-확인-2026-12-28"
+      }
+    ]
+  },
+  "validation": {
+    "unityExecution": {
+      "compiled": true,
+      "unexpectedErrorsOrWarnings": false,
+      "discovered": 4031,
+      "executed": 4031,
+      "passed": 4031,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0,
+      "roadmap3Phase3Passed": 413,
+      "storageRootSelectionPassed": 6,
+      "xmlSha256": "8fba26253fe876e5a47701ef8404e44202a2cda2872d563847e9fbe8329a45bd",
+      "reference": "20261220_01_Roadmap03Phase03Plan.md#step-23-8-최종-unity-실행과-일반-apk-시작-확인-2026-12-28"
+    },
+    "staticRegistration": {
+      "planned": 4031,
+      "roadmap3Phase3Planned": 413,
+      "methods": 1495,
+      "methodCountDifferencesFromXml": 0,
+      "errors": 0,
+      "reference": "20261220_01_Roadmap03Phase03Plan.md#step-23-2-정적-검사와-unity-실행-범위-대조-2026-12-27"
+    },
+    "hostFixtures": {
+      "time": 89,
+      "offlinePolicy": 55,
+      "saveStructure": 64,
+      "saveCrossChecks": 56,
+      "offlineLedger": 53,
+      "reference": "20261220_01_Roadmap03Phase03Plan.md#step-23-6-수명시간정산-및-후속-데이터-대조-2026-12-27"
+    },
+    "openFindings": {
+      "renderer2DUnresolvedGuids": 6,
+      "androidStaticCS0649WarningsPerProfile": 2,
+      "reference": "20261220_01_Roadmap03Phase03Plan.md#step-23-2-정적-검사와-unity-실행-범위-대조-2026-12-27"
+    }
+  },
+  "followups": [
+    {
+      "scope": "물리 전원 중단 및 다른 기기·파일시스템·슬롯 경로",
+      "status": "NotDemonstrated",
+      "resumeWhen": "전원 중단 시점과 저장장치 재기동을 제어·기록하거나 새 경로에서 게시 보장과 파일 관측을 확보할 때.",
+      "reference": "20261220_01_Roadmap03Phase03Plan.md#step-23-5-게시복원수리와-저장-포트-보장-대조-2026-12-27"
+    },
+    {
+      "scope": "Android UTC 동일·역행·미측정·정확한 상한 경계, 최종 APK 종료 전후 자원 잔액",
+      "status": "NotDemonstrated",
+      "resumeWhen": "격리 실행에서 입력 경계, 잔액 또는 승인·소비 결과를 측정할 수 있을 때.",
+      "reference": "20261220_01_Roadmap03Phase03Plan.md#step-24-1-phase-3-완료-조건-판정-2026-12-28"
+    },
+    {
+      "scope": "Android 콘텐츠 ID 이전 적용·게시, 다른 과거 정책 정산, 기간제 효과 저장·복원·정산",
+      "status": "NotDemonstrated",
+      "resumeWhen": "제품 경로를 연결하고 검증된 원본·대상 정의, 과거 정책 또는 효과 입력을 확보할 때.",
+      "reference": "20261220_01_Roadmap03Phase03Plan.md#step-22-7-확인표-완료-판정과-step-23-인계-2026-12-27"
+    }
+  ],
+  "references": {
+    "inputs": "20261220_01_Roadmap03Phase03Plan.md#step-23-1-최종-소스와-기존-검증-기준-2026-12-27",
+    "staticChecks": "20261220_01_Roadmap03Phase03Plan.md#step-23-2-정적-검사와-unity-실행-범위-대조-2026-12-27",
+    "builds": "20261220_01_Roadmap03Phase03Plan.md#step-23-3-apk와-시나리오-구성-대조-2026-12-27",
+    "startupAndBlocks": "20261220_01_Roadmap03Phase03Plan.md#step-23-4-시작과-기능-차단-시나리오-대조-2026-12-27",
+    "publicationAndRecovery": "20261220_01_Roadmap03Phase03Plan.md#step-23-5-게시복원수리와-저장-포트-보장-대조-2026-12-27",
+    "timeAndSettlement": "20261220_01_Roadmap03Phase03Plan.md#step-23-6-수명시간정산-및-후속-데이터-대조-2026-12-27",
+    "finalRun": "20261220_01_Roadmap03Phase03Plan.md#step-23-8-최종-unity-실행과-일반-apk-시작-확인-2026-12-28",
+    "scenarioDecisions": "20261220_01_Roadmap03Phase03Plan.md#step-23-9-필수-시나리오-판정과-step-24-인계-2026-12-28",
+    "criteria": "20261220_01_Roadmap03Phase03Plan.md#step-24-1-phase-3-완료-조건-판정-2026-12-28",
+    "extensionChecklist": "20261220_01_Roadmap03Phase03Plan.md#step-22-7-확인표-완료-판정과-step-23-인계-2026-12-27",
+    "knownFindings": "../../../../../Tools/Validation/KnownFindings.json"
+  }
+}

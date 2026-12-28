@@ -203,7 +203,7 @@ namespace MorakMorak.Tests.EditMode
             var budget = _operation.Budget;
             if (limitEntries)
             {
-                // W5 examines the marker and T. Four entries then remain for the five expected by W6.
+                // W5 examines the marker and T. Four entries then remain for W6.
                 int beforePublish = StorageIoBudget.MaximumDirectoryEntries - 6;
                 while (budget.DirectoryEntriesExamined < beforePublish)
                 {
@@ -223,6 +223,81 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(backend.Calls, Is.Zero);
             Assert.That(File.Exists(SlotPath(Current)), Is.False);
             CollectionAssert.AreEqual(Candidate, File.ReadAllBytes(SlotPath(TemporaryName)));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void RotationBudgetRequiresSpaceForTheSecondReadbackBeforeCallingTheBackend(bool limitEntries)
+        {
+            var backend = new PublicationDouble(AllPublication);
+            Start(new ProgressSaveFileStore(_root, backend));
+            Put(Current, Original);
+            Put(Backup, Previous);
+            var request = Prepare(StoragePublishMode.Rotate);
+            var budget = _operation.Budget;
+            if (limitEntries)
+            {
+                // W5 checks the marker and three files. The seven remaining entries fit only the first W6 pass.
+                int beforePublish = StorageIoBudget.MaximumDirectoryEntries - 11;
+                while (budget.DirectoryEntriesExamined < beforePublish)
+                {
+                    Assert.That(budget.ExamineDirectoryEntry(), Is.Null);
+                }
+            }
+            else
+            {
+                long firstPass = Candidate.Length + Original.Length;
+                long publication = firstPass + Previous.Length;
+                Assert.That(budget.RecordTransfer(StorageIoBudget.MaximumReadWriteBytes - budget.ReadWriteBytes - publication - firstPass),
+                    Is.Null);
+            }
+
+            var result = _store.Publish(_lease, request);
+
+            AssertFailure(result, StorageMutationStatus.NotApplied, "SaveIoBudgetExceeded");
+            Assert.That(result.Diagnostic.Details, Is.EqualTo(limitEntries ? "maxDirectoryEntriesExamined" : "maxReadWriteBytes"));
+            Assert.That(backend.Calls, Is.Zero);
+            CollectionAssert.AreEqual(Original, File.ReadAllBytes(SlotPath(Current)));
+            CollectionAssert.AreEqual(Previous, File.ReadAllBytes(SlotPath(Backup)));
+            CollectionAssert.AreEqual(Candidate, File.ReadAllBytes(SlotPath(TemporaryName)));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void RepairBudgetReservesBothPreservedHistoryReadbacksBeforePublishing(bool damaged)
+        {
+            var backend = new PublicationDouble(AllPublication);
+            Start(new ProgressSaveFileStore(_root, backend));
+            if (damaged) { Put(Current, Original); }
+            Put(Backup, Previous);
+            var staged = Prepare(StoragePublishMode.Repair, expectQuarantine: damaged);
+            var record = new StoragePublicationEvidence(staged.PreviousNormal, staged.PreviousNormal, StorageFileState.Absent);
+            string token = staged.PreviousNormal.Version.TrimEnd('=').Replace('+', '-').Replace('/', '_');
+            string history = "publication-v1." + token + "." + token + ".none";
+            Put(history, Previous);
+            var request = new StoragePublishRequest(_operation, StoragePublishMode.Repair, staged.Current,
+                staged.PreviousNormal, staged.Temporary, staged.Quarantine, expectedRepairHistory: new[] { record });
+            var budget = _operation.Budget;
+            int quarantineLength = damaged ? Original.Length : 0;
+            long onePass = Candidate.Length + Previous.Length + quarantineLength;
+            long publication = onePass + quarantineLength + Previous.Length;
+            long remaining = publication + 2 * onePass + Previous.Length;
+            Assert.That(budget.RecordTransfer(StorageIoBudget.MaximumReadWriteBytes - budget.ReadWriteBytes - remaining), Is.Null);
+
+            var result = _store.Publish(_lease, request);
+
+            AssertFailure(result, StorageMutationStatus.NotApplied, "SaveIoBudgetExceeded");
+            Assert.That(result.Diagnostic.Details, Is.EqualTo("maxReadWriteBytes"));
+            Assert.That(backend.Calls, Is.Zero);
+            Assert.That(File.Exists(SlotPath(Current)), Is.EqualTo(damaged));
+            if (damaged)
+            {
+                CollectionAssert.AreEqual(Original, File.ReadAllBytes(SlotPath(Current)));
+                CollectionAssert.AreEqual(Original, File.ReadAllBytes(SlotPath(QuarantineName)));
+            }
+            CollectionAssert.AreEqual(Previous, File.ReadAllBytes(SlotPath(Backup)));
+            CollectionAssert.AreEqual(Candidate, File.ReadAllBytes(SlotPath(TemporaryName)));
+            CollectionAssert.AreEqual(Previous, File.ReadAllBytes(SlotPath(history)));
         }
 
         private StoragePublishRequest Prepare(StoragePublishMode mode, bool expectQuarantine = false)

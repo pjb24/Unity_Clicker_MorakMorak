@@ -21,7 +21,8 @@ namespace MorakMorak.Application
             private int _verificationStarted;
 
             internal PublicationResult(ReadyToPublish request, PublicationStatus status, FeatureDiagnostic diagnostic,
-                StorageMutationResult portResult = null, FeatureDiagnostic releaseDiagnostic = null, StorageMutationResult cleanup = null)
+                StorageMutationResult portResult = null, FeatureDiagnostic releaseDiagnostic = null, StorageMutationResult cleanup = null,
+                bool requiresDirectorySync = false)
             {
                 Request = request;
                 Status = status;
@@ -29,6 +30,7 @@ namespace MorakMorak.Application
                 PortResult = portResult;
                 ReleaseDiagnostic = releaseDiagnostic;
                 Cleanup = cleanup;
+                RequiresDirectorySync = requiresDirectorySync;
             }
 
             public ReadyToPublish Request { get; }
@@ -37,6 +39,7 @@ namespace MorakMorak.Application
             public StorageMutationResult PortResult { get; }
             public FeatureDiagnostic ReleaseDiagnostic { get; }
             public StorageMutationResult Cleanup { get; }
+            internal bool RequiresDirectorySync { get; }
             internal object FinalizationGate { get; } = new object();
             internal FinalizationResult Finalization { get; set; }
             internal bool TryBeginVerification() => Interlocked.Exchange(ref _verificationStarted, 1) == 0;
@@ -71,13 +74,22 @@ namespace MorakMorak.Application
             FeatureDiagnostic release = null;
             StorageMutationResult portResult = null;
             StorageMutationResult cleanup = null;
+            var required = ready.Publication.RequiredPublicationGuarantee;
+            bool requiresDirectorySync = prepared.RequiresDirectorySync;
+            if (requiresDirectorySync)
+            {
+                required |= StorageGuarantees.DirectorySync;
+            }
             try
             {
                 diagnostic = CheckCurrentContext(prepared, ready.GetCurrentContext);
                 if (diagnostic == null)
                 {
-                    diagnostic = CheckPublicationCapabilities(_storage, operation.Owner, ready.Publication.RequiredPublicationGuarantee)
+                    bool? repairHasCurrent = ready.Publication.Mode == StoragePublishMode.Repair ? (bool?)ready.Publication.Current.Exists : null;
+                    diagnostic = CheckPublicationCapabilities(_storage, operation.Owner, required, out var available, repairHasCurrent)
                         ?? CheckCurrentContext(prepared, ready.GetCurrentContext);
+                    requiresDirectorySync |= ready.Publication.Mode != StoragePublishMode.Create
+                        && (available & StorageGuarantees.DirectorySync) != 0;
                 }
                 bool ownsHold = _publicationHolds.TryAdd(key, ready);
                 if (!ownsHold)
@@ -88,7 +100,7 @@ namespace MorakMorak.Application
                 if (diagnostic == null)
                 {
                     portResult = CallPublicationPort(ready);
-                    status = ClassifyPublication(ready.Publication, portResult);
+                    status = ClassifyPublication(required | (requiresDirectorySync ? StorageGuarantees.DirectorySync : StorageGuarantees.None), portResult);
                     diagnostic = portResult.Diagnostic;
                     if (status == PublicationStatus.OutcomeUnknown && diagnostic == null)
                     {
@@ -113,7 +125,7 @@ namespace MorakMorak.Application
                 }
             }
 
-            return new PublicationResult(ready, status, diagnostic, portResult, release, cleanup);
+            return new PublicationResult(ready, status, diagnostic, portResult, release, cleanup, requiresDirectorySync);
         }
 
         private StorageMutationResult CallPublicationPort(ReadyToPublish ready)
@@ -132,14 +144,13 @@ namespace MorakMorak.Application
             }
         }
 
-        private static PublicationStatus ClassifyPublication(StoragePublishRequest request, StorageMutationResult result)
+        private static PublicationStatus ClassifyPublication(StorageGuarantees required, StorageMutationResult result)
         {
             if (result.Status == StorageMutationStatus.NotApplied)
             {
                 return PublicationStatus.NotApplied;
             }
 
-            var required = request.RequiredPublicationGuarantee;
             return result.Status == StorageMutationStatus.Applied && (result.ObservedGuarantees & required) == required
                 ? PublicationStatus.AwaitingVerification : PublicationStatus.OutcomeUnknown;
         }

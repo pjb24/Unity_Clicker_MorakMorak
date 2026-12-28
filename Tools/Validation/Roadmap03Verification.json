@@ -448,6 +448,223 @@
       "phase": 2,
       "step": 5,
       "contract": "Exact original-interval cap allocation, ordered exclusions and holds, item-specific targets, and preservation of recorded consumption on retry"
+    },
+    {
+      "file": "ContextualProgressSavePublicationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 4,
+      "contract": "Contextual publication lease, operation, file roles, rejected cleanup, uncertain outcomes and legacy Windows dispatch"
+    },
+    {
+      "file": "AndroidProgressSavePublicationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 4,
+      "contract": "Android SDK and symbol gates, filesystem and mount support, native mutation outcomes and observed synchronization guarantees"
+    },
+    {
+      "file": "AndroidSaveCreateAdmissionTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 5,
+      "contract": "Final empty-slot create admission under the active lease, including late file and evidence changes, owner path and open directory identity"
+    },
+    {
+      "file": "AndroidSaveCreateRenameTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 5,
+      "contract": "Production Android create via no-replace rename, gating, conflict preservation, final sync, and uncertain outcomes"
+    },
+    {
+      "file": "AndroidSaveCreateHardLinkTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 5,
+      "contract": "Production Android hard-link fallback after confirmed rename unavailability, owned temporary identity, sync order and stop on failure"
+    },
+    {
+      "file": "AndroidSaveCreateVerificationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 5,
+      "contract": "Android create rename and hard-link W6/W7 verification, late evidence, separate lease release, and preservation of unknown mutations"
+    },
+    {
+      "file": "AndroidSaveRotationAdmissionTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 6,
+      "contract": "Rotation admission binds the lease, expected current and backup, sealed candidate and distinct operation-scoped rotation copy"
+    },
+    {
+      "file": "AndroidSaveRotationCopyTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 6,
+      "contract": "Exact operation-owned rotation copy, exclusive creation, write and readback errors, I/O budget and directory sync before rotation"
+    },
+    {
+      "file": "AndroidSaveRotationCurrentTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 6,
+      "contract": "Android rotation current replacement and backup dispatch gate after successful sync and current readback"
+    },
+    {
+      "file": "AndroidSaveRotationBackupTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 6,
+      "contract": "Android rotation of an existing backup, copy identity and version readback, sync and preservation after uncertain replacement"
+    },
+    {
+      "file": "AndroidSaveRotationNewBackupTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 6,
+      "contract": "Android rotation with an absent backup, no-replace rename and hard-link fallback, collision and sync outcome preservation"
+    },
+    {
+      "file": "AndroidSaveRotationVerificationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 6,
+      "contract": "Common W6/W7 readback, separate lease release, interruption evidence and ticket-bound reobservation for Android rotation with existing or absent backup"
+    },
+    {
+      "file": "AndroidSaveRotationCapabilityTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 6,
+      "contract": "Default Android rotation gate, same-path operation and directory sync checks, and loss of advertised support before file changes"
+    },
+    {
+      "file": "ProgressSaveRepairAdmissionTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 7,
+      "contract": "Explicit repair selection bound to a new owner-matched write ticket, pinned file states and required publication guarantee"
+    },
+    {
+      "file": "ProgressSaveRepairPreparationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 7,
+      "contract": "Repair quarantine and temporary staging, W4 byte and history checks, and W5 lease-bound file, ownership and budget checks"
+    },
+    {
+      "file": "AndroidSaveRepairMissingTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 7,
+      "contract": "Android repair of a missing current file, no-replace publication, backup preservation, sync ordering and uncertain outcome"
+    },
+    {
+      "file": "AndroidSaveRepairOccupiedTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 7,
+      "contract": "Android repair of a damaged current file, lease-bound identity checks, single replacement and backup/quarantine preservation"
+    },
+    {
+      "file": "AndroidSaveRepairVerificationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 7,
+      "contract": "Common W6/W7 for both Android repair branches, exact file and retained history readback, observed sync and separate lease release"
+    },
+    {
+      "file": "AndroidSaveRepairReconciliationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 7,
+      "contract": "Interrupted Android repair preserves quarantine, temporary and history evidence and keeps writes blocked after reobservation"
+    },
+    {
+      "file": "PrototypeProductRepairTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 7,
+      "contract": "Separate product repair approval after restore, fresh repair ticket, stale selection and separation of file confirmation from live write admission"
+    },
+    {
+      "file": "AndroidSaveRepairCapabilityTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 7,
+      "contract": "Default Android repair branch capability checks and re-probing immediately before publication"
+    },
+    {
+      "file": "OfflinePublicationEvidenceAdmissionTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 8,
+      "contract": "Sealed offline settlement and compaction candidates bind their publication evidence to the active rotation and its predecessor expectations"
+    },
+    {
+      "file": "AndroidSavePublicationEvidencePreparationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 8,
+      "contract": "Android rotation preserves verified publication evidence across the final slot sync before replacing current and stops on preparation failures"
+    },
+    {
+      "file": "OfflinePublicationEvidenceVerificationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 8,
+      "contract": "Offline rotation verifies publication evidence and late file state under lease before adoption and reports sync and release independently"
+    },
+    {
+      "file": "ProgressSavePublicationHistoryRetentionTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 8,
+      "contract": "Verified successor publication records preserve detailed receipts and compacted cursors when older records are retired"
+    },
+    {
+      "file": "PrototypeProductPublicationHistoryRestartTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 8,
+      "contract": "Cold product startup validates retained publication lineage and preserves the verified paid cursor across rotation and explicit repair"
+    },
+    {
+      "file": "OfflineSettlementInterruptionTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 8,
+      "contract": "File-confirmed settlement can survive interrupted adoption and preserves its paid cursor on cold startup without replay"
+    },
+    {
+      "file": "PrototypeProductSettlementPublicationIntegrationTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 8,
+      "contract": "Compare product settlement, successor rotations and cold startup using the Android publication double and Windows NTFS"
+    },
+    {
+      "file": "PrototypeProductStorageSelectionTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 9,
+      "contract": "Product storage selects the Android publication by runtime API, reports unsupported setups and preserves Editor storage selection"
+    },
+    {
+      "file": "PrototypeProductStartupCapabilityTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 9,
+      "contract": "Product startup binds explicit new-game approval and rechecks creation and rotation guarantees at their respective boundaries"
+    },
+    {
+      "file": "PrototypeBootstrapStartupResumeTests.cs",
+      "roadmap": 3,
+      "phase": 3,
+      "step": 9,
+      "contract": "Paused bootstrap resumes once, preserves explicit initial-save approval and rejects approval after the creation capability is lost"
     }
   ]
 }

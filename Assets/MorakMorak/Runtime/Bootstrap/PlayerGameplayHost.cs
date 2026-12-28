@@ -34,7 +34,11 @@ namespace MorakMorak.Bootstrap
         private PlayerGameplayController _controller;
         private PlayerGameplayView _view;
         private VisualElement _documentRoot;
+        private VisualElement _savePromptRoot;
+        private PlayerSavePrompt _savePrompt;
+        private bool _savePromptVisible;
         private bool _modalBlocked;
+        private bool InputModalBlocked => _modalBlocked || _savePromptVisible;
         private bool _applicationFocused = true, _applicationPaused;
         private Rect _physicalSafeArea;
         private Vector2Int _screenSize;
@@ -77,9 +81,11 @@ namespace MorakMorak.Bootstrap
         private void LateUpdate()
         {
             if (_bindingBusy) { return; }
-            if (_bootstrap == null || _document == null || !_document.isActiveAndEnabled || _document.rootVisualElement.panel == null) { Detach(); return; }
+            if (_bootstrap == null || _document == null || !_document.isActiveAndEnabled || _document.rootVisualElement.panel == null)
+            { DetachSavePrompt(); Detach(); return; }
             PrototypeProductComposition candidate = _bootstrap.Current;
             VisualElement root = _document.rootVisualElement;
+            UpdateSavePrompt(root);
             if (_sourceIsCurrent == null) { _sourceIsCurrent = IsCurrentSource; }
             AdvanceBinding(candidate, root, _document.visualTreeAsset, _sourceIsCurrent);
             if (_view != null) { UpdateSafeArea(root, Screen.safeArea, new Vector2Int(Screen.width, Screen.height), ScreenToPanel); }
@@ -155,7 +161,7 @@ namespace MorakMorak.Bootstrap
                         () => IsCurrentAttempt(attempt, candidate, root, sourceIsCurrent));
                     if (!prepared.IsValid) { throw new InvalidOperationException(prepared.Error.Code + " " + prepared.Error.Field + " " + prepared.Error.Details); }
                     presentation = prepared.Value;
-                    if (!presentation.TryPublish(_modalBlocked, _applicationFocused, _applicationPaused))
+                    if (!presentation.TryPublish(InputModalBlocked, _applicationFocused, _applicationPaused))
                     { throw new InvalidOperationException(presentation.LastError == null ? "PlayerPresentationPublicationFailed" : presentation.LastError.Code + " " + presentation.LastError.Details); }
                     if (!IsCurrentAttempt(attempt, candidate, root, sourceIsCurrent)) { return; }
                     _bound = candidate; _presentation = presentation; _view = presentation.View; _controller = presentation.Controller;
@@ -173,7 +179,29 @@ namespace MorakMorak.Bootstrap
             }
         }
         // Modal owners call this before covering the input host; decorative slots never own game commands.
-        public void SetModalBlocked(bool blocked) { _modalBlocked = blocked; if (_view != null) { _view.SetModalBlocked(blocked); } }
+        public void SetModalBlocked(bool blocked) { _modalBlocked = blocked; if (_view != null) { _view.SetModalBlocked(InputModalBlocked); } }
+
+        private void UpdateSavePrompt(VisualElement root)
+        {
+            if (!ReferenceEquals(root, _savePromptRoot))
+            {
+                DetachSavePrompt();
+                _savePromptRoot = root;
+                try { _savePrompt = new PlayerSavePrompt(root, _bootstrap); }
+                catch (InvalidOperationException error) { Debug.LogError("[PlayerGameplayHost] " + error.Message, this); }
+            }
+
+            _savePromptVisible = _savePrompt != null && _savePrompt.Refresh();
+            if (_view != null) { _view.SetModalBlocked(InputModalBlocked); }
+        }
+
+        private void DetachSavePrompt()
+        {
+            if (_savePrompt != null) { _savePrompt.Dispose(); }
+            _savePrompt = null;
+            _savePromptRoot = null;
+            _savePromptVisible = false;
+        }
         private void OnApplicationFocus(bool focused)
         {
             if (!focused && _observation != null) { _observation.Suspend(); }
@@ -186,8 +214,8 @@ namespace MorakMorak.Bootstrap
             _applicationPaused = paused; var controller = _controller; var view = _view;
             if (controller != null) { controller.SetApplicationPaused(paused); if (paused && view != null && ReferenceEquals(_view, view)) { view.CancelInput(); } }
         }
-        private void OnDisable() { Detach(); _failed = null; }
-        private void OnDestroy() { Detach(); if (_observation != null) { _observation.Dispose(); } _presentationPreparer.Dispose(); }
+        private void OnDisable() { DetachSavePrompt(); Detach(); _failed = null; }
+        private void OnDestroy() { DetachSavePrompt(); Detach(); if (_observation != null) { _observation.Dispose(); } _presentationPreparer.Dispose(); }
         public void RetryPresentationBinding() { _failed = null; _retryRequested = true; _bindingEpoch = new object(); }
         private bool IsCurrentAttempt(object attempt, PrototypeProductComposition candidate, VisualElement root,
             Func<PrototypeProductComposition, VisualElement, bool> sourceIsCurrent)

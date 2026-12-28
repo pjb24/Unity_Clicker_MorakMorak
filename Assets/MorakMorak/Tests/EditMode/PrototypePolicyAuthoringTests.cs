@@ -25,7 +25,7 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(editor.IsDirty, Is.True); Assert.That(store.Commits, Is.Zero);
             PrototypePolicySnapshot saved = GameplayModelTestData.Valid(editor.Save());
             Assert.That(editor.IsDirty, Is.False); Assert.That(store.Commits, Is.EqualTo(1));
-            Assert.That(PrototypePolicyMath.Price(saved.Automations["automation-0001"], 2, new NumericBudget()).ToString(), Is.EqualTo("225/4"));
+            Assert.That(PrototypePolicyMath.Price(saved.Automations["automation-0001"], 2, new NumericBudget()).ToString(), Is.EqualTo("56/1"));
             Assert.That(saved.Input["maximumMovement"].ToString(), Is.EqualTo("12/1"));
             Assert.That(saved.Layout["minimumHeight"].ToString(), Is.EqualTo("384/1"));
             PrototypePolicySnapshot reopened = GameplayModelTestData.Valid(Model(store).Open("policy.json"));

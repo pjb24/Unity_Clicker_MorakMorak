@@ -200,7 +200,7 @@ namespace MorakMorak.Core
                 GameplayModelRules.Amount(record.Spent, numbers, "facts.spent");
                 GameplayModelRules.Amount(record.Produced, numbers, "facts.produced");
                 VisitSaved(work, "#/payload/facts/automations", 5); // Spend, index, ownership and the two aggregate relationships.
-                GameplayModelRules.Require(record.Purchases.IsZero == record.Spent.Numerator.IsZero,
+                GameplayModelRules.Require(!record.Purchases.IsZero || record.Spent.Numerator.IsZero,
                     "InconsistentGameState", "facts.spent", row.ContentId);
                 GameplayModelRules.Require(row.PurchaseIndex == record.Purchases, "InconsistentGameState", "facts.purchases", row.ContentId);
                 GameplayModelRules.Require(row.Owned == GameplayModelRules.AddCounts(definition.InitialCount, record.Purchases, numbers),

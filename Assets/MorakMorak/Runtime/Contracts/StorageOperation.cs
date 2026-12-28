@@ -20,6 +20,9 @@ namespace MorakMorak.Contracts
         public ProgressSaveKey Owner { get; }
         public Guid OperationId { get; }
         public StorageIoBudget Budget { get; }
+#if UNITY_ANDROID && !UNITY_EDITOR && DEVELOPMENT_BUILD && MORAKMORAK_SAVE_VERIFICATION
+        internal bool IsVerificationSettlement { get; set; }
+#endif
     }
 
     // The owner serializes the steps of one operation. Repeated observation consumes entries/bytes

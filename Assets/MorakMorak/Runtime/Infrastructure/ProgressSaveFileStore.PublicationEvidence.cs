@@ -10,6 +10,7 @@ namespace MorakMorak.Infrastructure
     {
         private const string EvidencePrefix = "publication-v1.";
         private const string PublicationEvidenceField = "storage.publicationEvidence";
+        private const int MaxPublicationRecords = 3;
 
         public FeatureValidationResult<StorageFileRead> ReadPublicationEvidence(StorageOperation operation, StoragePublicationEvidence evidence)
         {
@@ -20,15 +21,23 @@ namespace MorakMorak.Infrastructure
             }, "StorageReadFailed", PublicationEvidenceField);
         }
 
-        private StoragePublicationEvidence RetainPublicationEvidence(StorageOperation operation, string directory, string temporary, StoragePublishRequest request)
+        private int RetainPublicationEvidence(FileLease lease, string directory, string temporary, StoragePublishRequest request,
+            StorageFileRead currentRead, StorageFileRead previousRead, StorageDirectoryContents observed)
         {
-            var budget = operation.Budget;
-            var observation = Observe(operation);
-            if (!observation.IsValid) { throw new ObservationFailure(observation.Error); }
-            var observed = observation.Value;
-            if (observed.HasUnclassifiedEntries) { throw EvidenceFailure("StorageUnclassifiedEntries"); }
-
+            var budget = lease.Operation.Budget;
             var publications = observed.PublicationEvidence;
+            var expectedHistory = request.ExpectedRotationHistory;
+            if (expectedHistory != null && !observed.MatchesPublicationEvidence(expectedHistory))
+            {
+                throw EvidenceFailure("StorageObservationChanged");
+            }
+            var candidate = request.ExpectedPublicationEvidence;
+            if (publications.Any(row => row.Candidate.Version == candidate.Candidate.Version))
+            {
+                lease.TemporaryVersion = null;
+                throw EvidenceFailure("StorageRecoveryEvidenceHeld");
+            }
+
             var current = publications.SingleOrDefault(row => row.Candidate.Version == request.Current.Version);
             var previous = publications.SingleOrDefault(row => row.Candidate.Version == request.PreviousNormal.Version);
             if (current != null && current.Current.Version != request.PreviousNormal.Version)
@@ -41,11 +50,17 @@ namespace MorakMorak.Infrastructure
             {
                 var read = ReadEvidence(directory, row, budget);
                 if (!read.State.Exists) { throw EvidenceFailure("StorageVersionChanged"); }
-                if (ReferenceEquals(row, current) || ReferenceEquals(row, previous)) { continue; }
+                if (ReferenceEquals(row, current) || ReferenceEquals(row, previous))
+                {
+                    var original = ReferenceEquals(row, current) ? currentRead : previousRead;
+                    if (!read.HasSameBytes(original)) { throw EvidenceFailure("CompatibilityReviewRequired"); }
+                    continue;
+                }
 
-                bool rotatedOut = previous != null && previous.Current.Version == row.Candidate.Version;
-                bool notApplied = row.Current.Version == request.Current.Version && row.Previous.Version == request.PreviousNormal.Version;
-                if (!rotatedOut && !notApplied) { throw EvidenceFailure("CompatibilityReviewRequired"); }
+                // Only retire an old record covered by the two verified successor publications.
+                bool superseded = expectedHistory != null && current != null && previous != null
+                    && previous.Current.Version == row.Candidate.Version;
+                if (!superseded) { throw EvidenceFailure("StorageRecoveryEvidenceHeld"); }
                 obsolete.Add(row);
             }
 
@@ -55,21 +70,32 @@ namespace MorakMorak.Infrastructure
                 throw EvidenceFailure("SaveHistoryBudgetExceeded");
             }
 
-            var candidate = new StoragePublicationEvidence(request.Temporary, request.Current, request.PreviousNormal);
-            // The writer already validated T. Its expected version binds this independent copy to those sealed bytes.
-            var source = ReadBytes(Path.Combine(directory, temporary), budget, PublicationEvidenceField);
-            if (source.State.Version != candidate.Candidate.Version) { throw EvidenceFailure("StorageVersionChanged"); }
+            // The writer already validated T. Read it from this lease's slot and bind the copy to those bytes.
+            var source = ReadExpectedFile(directory, temporary, candidate.Candidate, budget);
             string name = EvidenceName(candidate);
             RequireBudget(budget.ObserveFile(name));
-            RequireBudget(budget.CheckRemaining(0, 0, source.Length));
-            foreach (var row in obsolete) { File.Delete(Path.Combine(directory, EvidenceName(row))); }
-            using (var file = new FileStream(Path.Combine(directory, name), FileMode.CreateNew, FileAccess.Write, FileShare.None, 1))
+            RequireBudget(budget.CheckRemaining(1, 0, 2L * source.Length));
+            // Once record creation can leave evidence, keep the staged file for recovery as well.
+            lease.TemporaryVersion = null;
+            var written = WriteEvidenceFile(budget, Path.Combine(directory, name), source.CopyBytes(),
+                PublicationEvidenceField, "StoragePublicationEvidence");
+            if (written.Status != StorageMutationStatus.Applied)
             {
-                Transfer(budget, file, file, source.CopyBytes());
-                file.Flush(true);
+                throw new ObservationFailure(written.Diagnostic);
             }
 
-            return candidate;
+            CheckRetainedPublicationEvidence(directory, candidate, source, budget);
+            foreach (var row in obsolete) { File.Delete(Path.Combine(directory, EvidenceName(row))); }
+            return publications.Count - obsolete.Count + 1;
+        }
+
+        private static void CheckRetainedPublicationEvidence(string directory, StoragePublicationEvidence evidence,
+            StorageFileRead source, StorageIoBudget budget)
+        {
+            if (!ReadEvidence(directory, evidence, budget).HasSameBytes(source))
+            {
+                throw EvidenceFailure("StorageVersionChanged");
+            }
         }
 
         private static StorageFileRead ReadEvidence(string directory, StoragePublicationEvidence evidence, StorageIoBudget budget)
@@ -77,7 +103,10 @@ namespace MorakMorak.Infrastructure
             string path = FindExistingFile(directory, EvidenceName(evidence), budget, PublicationEvidenceField);
             if (path == null) { return StorageFileRead.Absent; }
             var read = ReadBytes(path, budget, PublicationEvidenceField);
-            if (read.State.Version != evidence.Candidate.Version) { throw EvidenceFailure("CompatibilityReviewRequired"); }
+            if (read.State.Version != evidence.Candidate.Version)
+            {
+                throw EvidenceFailure("CompatibilityReviewRequired", "PublishedSnapshotVersionMismatch");
+            }
             return read;
         }
 
@@ -106,8 +135,8 @@ namespace MorakMorak.Infrastructure
         private static StorageFileState ParseVersion(string text) => text == "none" ? StorageFileState.Absent
             : StorageFileState.Present(text.Replace('-', '+').Replace('_', '/') + "=");
 
-        private static ObservationFailure EvidenceFailure(string code) =>
+        private static ObservationFailure EvidenceFailure(string code, string details = null) =>
             new ObservationFailure(new FeatureDiagnostic(code,
-                code == "CompatibilityReviewRequired" ? "#/payload/ledger" : PublicationEvidenceField));
+                code == "CompatibilityReviewRequired" ? "#/payload/ledger" : PublicationEvidenceField, details: details));
     }
 }

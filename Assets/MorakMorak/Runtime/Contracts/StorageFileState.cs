@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace MorakMorak.Contracts
 {
@@ -8,7 +9,8 @@ namespace MorakMorak.Contracts
         Current,
         PreviousNormal,
         Temporary,
-        Quarantine
+        Quarantine,
+        RotationCopy
     }
 
     // Identifies a role relative to the operation's validated game/slot owner.
@@ -27,6 +29,7 @@ namespace MorakMorak.Contracts
 
         public static StorageFileId Temporary(Guid operationId) => Evidence(StorageFileRole.Temporary, operationId);
         public static StorageFileId Quarantine(Guid operationId) => Evidence(StorageFileRole.Quarantine, operationId);
+        public static StorageFileId RotationCopy(Guid operationId) => Evidence(StorageFileRole.RotationCopy, operationId);
 
         private static StorageFileId Evidence(StorageFileRole role, Guid operationId)
         {
@@ -80,6 +83,15 @@ namespace MorakMorak.Contracts
         public IReadOnlyList<StorageFileId> Files { get; }
         public bool HasUnclassifiedEntries { get; }
         public IReadOnlyList<StoragePublicationEvidence> PublicationEvidence { get; }
+
+        public bool MatchesPublicationEvidence(IReadOnlyList<StoragePublicationEvidence> expected)
+        {
+            var candidates = new HashSet<string>(StringComparer.Ordinal);
+            return PublicationEvidence.Count == expected.Count && PublicationEvidence.All(row =>
+                candidates.Add(row.Candidate.Version) && expected.Any(other =>
+                    row.Candidate.Version == other.Candidate.Version && row.Current.Version == other.Current.Version
+                    && row.Previous.Version == other.Previous.Version));
+        }
     }
 
     // These versions bind a sealed envelope to the expected file pair before rotation.
@@ -154,5 +166,8 @@ namespace MorakMorak.Contracts
         }
 
         public byte[] CopyBytes() => _bytes == null ? null : (byte[])_bytes.Clone();
+
+        public bool HasSameBytes(StorageFileRead other) => other != null && State.Exists == other.State.Exists
+            && _bytes.AsSpan().SequenceEqual(other._bytes.AsSpan());
     }
 }

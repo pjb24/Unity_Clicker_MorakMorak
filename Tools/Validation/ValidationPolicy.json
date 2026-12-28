@@ -120,7 +120,7 @@
                          , {
   "path": "Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs",
   "code": "DirectClockAccess",
-  "line": 61,
+  "line": 65,
   "token": "Time.realtimeSinceStartupAsDouble",
   "reason": "Roadmap02 Phase03 Step5-2/5-4: explicitly enabled diagnostic-only unscaled scheduler port at the Bootstrap composition boundary. Never used by game IClockSource, UTC, Tick, commands or numeric calculations; disabled/quota/suspended paths do not invoke it. Exact token/path/line only, not a rule-wide exemption."
 }

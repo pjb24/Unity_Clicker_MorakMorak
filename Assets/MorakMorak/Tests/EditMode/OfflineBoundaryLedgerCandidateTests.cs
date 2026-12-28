@@ -52,22 +52,25 @@ namespace MorakMorak.Tests.EditMode
             CollectionAssert.AreEqual(original, test.Port.Stored(StorageFileId.Current).CopyBytes());
         }
 
-        [TestCase("forward")]
-        [TestCase("equal")]
-        [TestCase("unmeasured")]
-        public void RestartClosesTheOriginalRegistrationAndPreservesMeasurementSemantics(string mode)
+        [TestCase("forward", 0L, 3 * TimeSpan.TicksPerSecond, null)]
+        [TestCase("equal", 0L, 0L, null)]
+        [TestCase("rollback", 1L, 0L, "ClockRollback")]
+        [TestCase("unmeasured", 0L, 0L, "RestartUtcUnavailable")]
+        public void RestartClosesTheOriginalRegistrationAndPreservesMeasurementSemantics(
+            string mode, long startUtcTicks, long endUtcTicks, string expectedDiagnostic)
         {
             var source = Source();
             var test = new Scenario(source);
-            test.Clock.UtcTicks = mode == "forward" ? 3 * TimeSpan.TicksPerSecond : 0;
+            test.Clock.UtcTicks = endUtcTicks;
             if (mode == "unmeasured")
             {
-                test.Clock.UtcFailure = new FeatureDiagnostic("RestartUtcUnavailable", "clock");
+                test.Clock.UtcFailure = new FeatureDiagnostic(expectedDiagnostic, "clock");
             }
-            var basis = SessionOfflineQueueTests.Restore(test, source, test.Open(source));
+            var basis = SessionOfflineQueueTests.Restore(test, source, test.Open(source, startUtcTicks));
             var original = test.Port.Stored(StorageFileId.Current).CopyBytes();
             var old = basis.File.Original.Payload.Ledger.Intervals.Single();
             var absence = test.Session.Absence;
+            var live = test.Session.Current;
             var closed = Valid(test.Save.PrepareOfflineBoundaryClose(test.Binding, basis, absence, test.Policy));
             var retry = Valid(test.Save.PrepareOfflineBoundaryClose(test.Binding, basis, absence, test.Policy));
 
@@ -80,13 +83,15 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(closed.Interval.End.BoundaryId, Is.EqualTo(retry.Interval.End.BoundaryId));
             Assert.That(closed.Interval.End.ObservationRevision, Is.Zero);
             Assert.That(old.Start.ObservationRevision, Is.EqualTo(2));
-            Assert.That(closed.Interval.End.UtcTicks, Is.EqualTo(absence.End.UtcTicks));
-            Assert.That(closed.Interval.Diagnostic, Is.EqualTo(mode == "unmeasured" ? "RestartUtcUnavailable" : null));
+            Assert.That(closed.Interval.Start.UtcTicks, Is.EqualTo(startUtcTicks));
+            Assert.That(closed.Interval.End.UtcTicks, Is.EqualTo(mode == "unmeasured" ? (long?)null : endUtcTicks));
+            Assert.That(closed.Interval.Diagnostic, Is.EqualTo(expectedDiagnostic));
             Assert.That(closed.Interval.RawDuration, Is.EqualTo(mode == "unmeasured" ? null : N(mode == "forward" ? "3" : "0")));
             Assert.That(closed.RequiresAllocation, Is.EqualTo(mode == "forward"));
             Assert.That(closed.Interval.Consumed, Is.EqualTo(ExactValue.Zero));
             Assert.That(closed.Interval.Spans, Is.Empty);
             Assert.That(old.End, Is.Null);
+            Assert.That(test.Session.Current, Is.SameAs(live));
             CollectionAssert.AreEqual(original, test.Port.Stored(StorageFileId.Current).CopyBytes());
 
             if (!closed.RequiresAllocation)
@@ -96,7 +101,9 @@ namespace MorakMorak.Tests.EditMode
                 var archived = WithLedger(prior, new ProgressSaveLedger(closed.LineageId, closed.Successor.GenerationId, closed.Successor.Sequence,
                     closed.Successor.ParentGenerationId, closed.NextIntervalOrdinal, ledger.Checkpoint, closed.PriorGenerations, closed.Intervals, ledger.Receipts));
                 var read = new Scenario(source).Observe(source, archived);
-                Assert.That(read.File.Original.Payload.Ledger.Intervals.Single().End.ObservationRevision, Is.Zero);
+                var restoredLedger = read.File.Original.Payload.Ledger;
+                Assert.That(restoredLedger.Intervals.Single().End.ObservationRevision, Is.Zero);
+                Assert.That(restoredLedger.Receipts, Is.Empty);
             }
         }
 

@@ -82,6 +82,39 @@ namespace MorakMorak.Tests.EditMode
             test.AssertNoPublicationOrCleanup();
         }
 
+        [TestCase("missing", "StoragePublishedHistoryMismatch")]
+        [TestCase("different-bytes", "CompatibilityReviewRequired")]
+        [TestCase("unchanged-with-history", "StorageRecoveryEvidenceHeld")]
+        public void ReobservationRequiresExactPublicationHistory(string fault, string code)
+        {
+            bool published = fault != "unchanged-with-history";
+            var test = new Fixture(published);
+            var game = test.Game;
+            var port = game.Port;
+            if (fault == "missing") { port.PublicationEvidence.Clear(); }
+            if (fault == "different-bytes")
+            {
+                port.ReadHistoryOverride = record => StorageFileRead.Present(new byte[] { 7 }, record.Candidate.Version);
+            }
+            if (!published)
+            {
+                var candidate = port.Stored(test.Unknown.TemporaryFile);
+                port.PublicationEvidence.Add(new StoragePublicationEvidence(candidate.State, test.InitialCurrent.State, test.InitialPrevious.State));
+                port.ReadHistoryOverride = _ => candidate;
+                port.Remove(test.Unknown.TemporaryFile);
+            }
+
+            var resolved = game.Save.ReconcileOfflineWrite(game.Binding, test.Unknown);
+
+            Assert.That(resolved.Status, Is.EqualTo(PublicationStatus.OutcomeUnknown));
+            Assert.That(resolved.Recovery.Status, Is.EqualTo(Decision.Held));
+            Assert.That(resolved.Diagnostic.Code, Is.EqualTo(code));
+            Assert.That(resolved.Confirmed, Is.Null);
+            Assert.That(port.PublicationEvidence.Count, Is.EqualTo(fault == "missing" ? 0 : 1));
+            test.AssertLiveUnchanged();
+            test.AssertNoPublicationOrCleanup();
+        }
+
         [Test]
         public void OldFileSetOnlyReopensAdmissionAfterResidualEvidenceIsResolved()
         {

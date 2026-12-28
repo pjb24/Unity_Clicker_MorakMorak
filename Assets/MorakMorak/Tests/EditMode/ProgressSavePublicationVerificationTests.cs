@@ -85,9 +85,9 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(result.Current, Is.Not.Null);
             Assert.That(result.Previous, Is.Not.Null);
             Assert.That(result.Directory, Is.Not.Null);
+            Assert.That(result.VerifiedCurrent, Is.Null);
             if (fault.StartsWith("backup-", StringComparison.Ordinal) || fault == "unexpected-backup" || fault == "response-lost")
             {
-                Assert.That(result.VerifiedCurrent, Is.Not.Null);
                 Assert.That(result.Current.Value, Is.SameAs(current));
             }
 

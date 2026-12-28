@@ -58,6 +58,8 @@ namespace MorakMorak.Application
             public ProgressSaveEnvelope Candidate { get; }
             internal byte[] SealedBytes { get; }
             internal Func<byte[], ProgressSaveValidationWork, FeatureValidationResult<ProgressSaveEnvelope>> ValidateSealedBytes { get; }
+            internal bool RequiresPublicationHistory => Mode == StoragePublishMode.Rotate
+                && ProgressSaveRestoreValidator.RequiresStartupHistory(Candidate.Payload.Ledger);
         }
 
         public sealed class Prepared
@@ -66,11 +68,12 @@ namespace MorakMorak.Application
             private int _stagingStarted;
 
             internal Prepared(ProgressSaveWritePreparation writer, StorageLease lease, Request request, byte[] bytes,
-                Func<StorageOperation, bool> isActiveTicket, ProgressSaveValidationWork work)
+                Func<StorageOperation, bool> isActiveTicket, ProgressSaveValidationWork work, bool requiresDirectorySync)
             {
                 Writer = writer;
                 IsActiveTicket = isActiveTicket;
                 Work = work;
+                RequiresDirectorySync = requiresDirectorySync;
                 Lease = lease;
                 SessionIdentity = request.SessionIdentity;
                 Observation = request.Recovery.Observation;
@@ -86,9 +89,11 @@ namespace MorakMorak.Application
                 using (var hash = SHA256.Create())
                 {
                     var version = StorageFileState.Present(Convert.ToBase64String(hash.ComputeHash(_bytes)));
-                    Publication = new StoragePublishRequest(request.Mode, request.ExpectedCurrent, request.ExpectedPrevious, version,
+                    Publication = new StoragePublishRequest(request.Operation, request.Mode, request.ExpectedCurrent, request.ExpectedPrevious, version,
                         DamagedCurrent == null ? null : DamagedCurrent.State,
-                        ProgressSaveRestoreValidator.RequiresStartupHistory(Candidate.Payload.Ledger));
+                        request.RequiresPublicationHistory,
+                        expectedRepairHistory: repair ? Observation.Directory.PublicationEvidence : null,
+                        expectedRotationHistory: request.RequiresPublicationHistory ? Observation.Directory.PublicationEvidence : null);
                 }
             }
 
@@ -96,6 +101,7 @@ namespace MorakMorak.Application
             internal object SessionIdentity { get; }
             internal Func<StorageOperation, bool> IsActiveTicket { get; }
             internal ProgressSaveValidationWork Work { get; }
+            internal bool RequiresDirectorySync { get; }
             public StorageLease Lease { get; }
             public Observation Observation { get; }
             public ObservedFile OriginalCurrent { get; }
@@ -156,7 +162,8 @@ namespace MorakMorak.Application
             var publicationGuarantee = !request.ExpectedCurrent.Exists ? StorageGuarantees.AtomicCreate
                 : request.Mode == StoragePublishMode.Repair ? StorageGuarantees.AtomicRepairPreservingBackup
                 : StorageGuarantees.AtomicReplaceWithBackup;
-            diagnostic = CheckPublicationCapabilities(_storage, operation.Owner, publicationGuarantee);
+            bool? repairHasCurrent = request.Mode == StoragePublishMode.Repair ? (bool?)request.ExpectedCurrent.Exists : null;
+            diagnostic = CheckPublicationCapabilities(_storage, operation.Owner, publicationGuarantee, out var available, repairHasCurrent);
             if (diagnostic != null)
             {
                 return new Result(null, diagnostic);
@@ -172,7 +179,9 @@ namespace MorakMorak.Application
             FeatureDiagnostic release = null;
             try
             {
-                attempted = PrepareUnderLease(lease.Value, request, currentTarget, isActiveTicket, work ?? new ProgressSaveValidationWork());
+                bool requiresDirectorySync = request.Mode != StoragePublishMode.Create && (available & StorageGuarantees.DirectorySync) != 0;
+                attempted = PrepareUnderLease(lease.Value, request, currentTarget, isActiveTicket,
+                    work ?? new ProgressSaveValidationWork(), requiresDirectorySync);
             }
             finally
             {
@@ -185,12 +194,27 @@ namespace MorakMorak.Application
             return new Result(attempted.Value, attempted.Error, release);
         }
 
-        public static FeatureDiagnostic CheckPublicationCapabilities(IStoragePort storage, ProgressSaveKey owner, StorageGuarantees publication)
+        public static FeatureDiagnostic CheckPublicationCapabilities(IStoragePort storage, ProgressSaveKey owner, StorageGuarantees publication) =>
+            CheckPublicationCapabilities(storage, owner, publication, out _);
+
+        private static FeatureDiagnostic CheckPublicationCapabilities(IStoragePort storage, ProgressSaveKey owner,
+            StorageGuarantees publication, out StorageGuarantees available, bool? repairHasCurrent = null)
         {
             var required = StorageGuarantees.CooperativeLease | StorageGuarantees.FileFlush | publication;
+            available = StorageGuarantees.None;
             try
             {
-                var available = storage == null ? StorageGuarantees.None : storage.GetCapabilities(owner);
+                if (repairHasCurrent.HasValue)
+                {
+                    if (storage is IProgressSaveRepairCapabilities repair)
+                    {
+                        available = repair.GetRepairCapabilities(owner, repairHasCurrent.Value);
+                    }
+                }
+                else if (storage != null)
+                {
+                    available = storage.GetCapabilities(owner);
+                }
                 return (available & required) == required ? null
                     : new FeatureDiagnostic("StorageCapabilityUnavailable", "storage", details: required.ToString());
             }
@@ -201,7 +225,7 @@ namespace MorakMorak.Application
         }
 
         private FeatureValidationResult<Prepared> PrepareUnderLease(StorageLease lease, Request request, ProgressSaveSource target,
-            Func<StorageOperation, bool> isActiveTicket, ProgressSaveValidationWork work)
+            Func<StorageOperation, bool> isActiveTicket, ProgressSaveValidationWork work, bool requiresDirectorySync)
         {
             var observation = request.Recovery.Observation;
             if (!ReferenceEquals(lease.Operation, request.Operation))
@@ -259,7 +283,13 @@ namespace MorakMorak.Application
                 return FeatureValidationResult<Prepared>.Failure(new FeatureDiagnostic("InvalidSaveByteLength", "storage.temporary"));
             }
 
-            var prepared = new Prepared(this, lease, request, bytes, isActiveTicket, work);
+            if (request.RequiresPublicationHistory && !(_storage is IProgressSavePublicationEvidence))
+            {
+                return FeatureValidationResult<Prepared>.Failure(
+                    new FeatureDiagnostic("StorageCapabilityUnavailable", "storage.publicationEvidence"));
+            }
+
+            var prepared = new Prepared(this, lease, request, bytes, isActiveTicket, work, requiresDirectorySync);
             diagnostic = request.Operation.Budget.CheckRemaining(0, 0, prepared.StagingTransferBytes);
             if (diagnostic != null)
             {
@@ -295,6 +325,15 @@ namespace MorakMorak.Application
                 return new FeatureDiagnostic("StorageWriteIntentMismatch", "storage.publish");
             }
 
+            if (repair)
+            {
+                var admission = CheckRepairSelection(request);
+                if (admission != null)
+                {
+                    return admission;
+                }
+            }
+
             foreach (var file in recovery.Observation.Files)
             {
                 StorageFileState expected;
@@ -318,6 +357,30 @@ namespace MorakMorak.Application
             }
 
             return null;
+        }
+
+        private static FeatureDiagnostic CheckRepairSelection(Request request)
+        {
+            var recovery = request.Recovery;
+            if (request.Operation.OperationId == recovery.Observation.Operation.OperationId)
+            {
+                return new FeatureDiagnostic("StorageRepairRequiresNewOperation", "storage.ticket");
+            }
+
+            var backup = recovery.RepairBackup;
+            if (backup == null || !backup.File.Equals(StorageFileId.PreviousNormal)
+                || backup.Status != FileStatus.Valid || backup.VerifiedRestore == null
+                || !recovery.Observation.Files.Contains(backup))
+            {
+                return new FeatureDiagnostic("StorageWriteIntentMismatch", "storage.previousNormal");
+            }
+
+            var selected = recovery.File;
+            bool verifiedSelection = recovery.Status == ProgressSaveRecovery.Decision.BackupReady
+                ? ReferenceEquals(selected, backup)
+                : selected.File.Equals(StorageFileId.Current) && selected.Status == FileStatus.Valid && selected.VerifiedRestore != null
+                    && ProgressSaveRecovery.IsImmediateSuccessor(selected, backup);
+            return verifiedSelection ? null : new FeatureDiagnostic("StorageWriteIntentMismatch", "storage.publish");
         }
 
         private static FeatureDiagnostic CheckTicket(StorageOperation operation, Func<StorageOperation, bool> isActiveTicket)

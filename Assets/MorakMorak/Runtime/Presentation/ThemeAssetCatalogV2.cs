@@ -38,6 +38,16 @@ namespace MorakMorak.Presentation
             return true;
         }
 #if UNITY_EDITOR
+        [SerializeField] private bool _editorValidationInputsInitialized = false;
+        [SerializeField] private TextAsset _editorValidationTheme = null;
+        [SerializeField] private Shader _editorValidationHostShader = null;
+        [SerializeField] private Shader _editorValidationEffectShader = null;
+
+        public bool EditorValidationInputsInitialized => _editorValidationInputsInitialized;
+        public TextAsset EditorValidationTheme => _editorValidationTheme;
+        public Shader EditorValidationHostShader => _editorValidationHostShader;
+        public Shader EditorValidationEffectShader => _editorValidationEffectShader;
+
         // Editor owns Undo/dirty/save. Never mutates a live catalogue or a shared original.
         public void Configure(TextAsset descriptor, Binding[] bindings)
         {

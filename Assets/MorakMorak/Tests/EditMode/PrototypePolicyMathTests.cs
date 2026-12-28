@@ -10,9 +10,9 @@ namespace MorakMorak.Tests.EditMode
     {
         [TestCase(0, "10/1")]
         [TestCase(1, "12/1")]
-        [TestCase(2, "72/5")]
-        [TestCase(3, "432/25")]
-        public void DefaultPrice_MatchesIndependentFixedFractions(int index, string expected)
+        [TestCase(2, "14/1")]
+        [TestCase(3, "17/1")]
+        public void DefaultPrice_MatchesIndependentWholePrices(int index, string expected)
         {
             PrototypePolicySnapshot.Automation row = PrototypePolicyTestData.Valid().Automations["automation-0001"];
             Assert.That(PrototypePolicyMath.Price(row, index, new NumericBudget()).ToString(), Is.EqualTo(expected));
@@ -27,7 +27,7 @@ namespace MorakMorak.Tests.EditMode
             PrototypePolicyTestData.Automation(input)["growthRatio"] = "5/4";
             PrototypePolicyTestData.Automation(input)["initialCount"] = "99";
             PrototypePolicySnapshot policy = PrototypePolicyTestData.Valid(input);
-            Assert.That(PrototypePolicyMath.Price(policy.Automations["automation-0001"], 2, new NumericBudget()).ToString(), Is.EqualTo("75/32"));
+            Assert.That(PrototypePolicyMath.Price(policy.Automations["automation-0001"], 2, new NumericBudget()).ToString(), Is.EqualTo("2/1"));
             Assert.That(PrototypePolicyMath.Price(policy.Automations["automation-0002"], 0, new NumericBudget()).ToString(), Is.EqualTo("100/1"));
         }
 
@@ -44,8 +44,8 @@ namespace MorakMorak.Tests.EditMode
         {
             PrototypePolicySnapshot.Automation row = PrototypePolicyTestData.Valid().Automations["automation-0001"];
             ExactValue edge = PrototypePolicyMath.Price(row, 5263, new NumericBudget());
-            Assert.That(edge.Numerator.ToString().Length, Is.EqualTo(4096));
-            Assert.That(edge.Denominator.ToString().Length, Is.EqualTo(3678));
+            Assert.That(edge.Numerator, Is.EqualTo(10 * BigInteger.Pow(6, 5263) / BigInteger.Pow(5, 5263)));
+            Assert.That(edge.Denominator, Is.EqualTo(BigInteger.One));
             Assert.That(Assert.Throws<PolicyException>(() => PrototypePolicyMath.Price(row, 5264, new NumericBudget())).Code, Is.EqualTo("NumericLimitExceeded"));
             Assert.That(row.BasePrice.ToString(), Is.EqualTo("10/1"));
         }
@@ -68,19 +68,15 @@ namespace MorakMorak.Tests.EditMode
         }
 
         [Test]
-        public void SameTruncatedPriceAndBalance_StillRejectExactInsufficientBalance()
+        public void WholePriceDisplay_TruncatesAbbreviatedNumbers()
         {
             var input = PrototypePolicyTestData.Input();
-            PrototypePolicyTestData.Automation(input)["basePrice"] = "4/5";
+            PrototypePolicyTestData.Automation(input)["basePrice"] = "1250.75";
             PrototypePolicySnapshot.Automation row = PrototypePolicyTestData.Valid(input).Automations["automation-0001"];
-            ExactValue price = PrototypePolicyMath.Price(row, 2, new NumericBudget());
-            ExactValue balance = PrototypePolicyTestData.Number("23/20");
-            NumericPolicy numbers = new NumericPolicy(new NumericBudget());
-            Assert.That(numbers.Compare(balance, price), Is.LessThan(0));
-            Assert.That(numbers.Subtract(price, balance).ToString(), Is.EqualTo("1/500"));
-            Assert.That(price.ToString(), Is.EqualTo("144/125"));
-            Assert.That(NumberFormatter.Format(price, new NumericBudget()), Is.EqualTo("1.15"));
-            Assert.That(NumberFormatter.Format(balance, new NumericBudget()), Is.EqualTo("1.15"));
+            ExactValue price = PrototypePolicyMath.Price(row, 0, new NumericBudget());
+            Assert.That(price.ToString(), Is.EqualTo("1250/1"));
+            Assert.That(NumberFormatter.Format(price, new NumericBudget(), wholeOnly: true), Is.EqualTo("1 K"));
+            Assert.That(NumberFormatter.Format(price, new NumericBudget()), Is.EqualTo("1.25 K"));
         }
 
         [TestCase("0", "0", "0/1", "0/1")]

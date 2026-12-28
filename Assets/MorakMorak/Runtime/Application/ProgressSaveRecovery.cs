@@ -127,7 +127,9 @@ namespace MorakMorak.Application
 
             if (current.Status == FileStatus.Absent && backup.Status == FileStatus.Absent && temporaries.Count == 0)
             {
-                return Confirm(new Result(Decision.NoData, observation));
+                return observation.Directory.PublicationEvidence.Count == 0
+                    ? Confirm(new Result(Decision.NoData, observation))
+                    : Held(observation, new FeatureDiagnostic("StorageRecoveryEvidenceHeld", "storage.directory"));
             }
 
             return Held(observation, current.Diagnostic ?? backup.Diagnostic
@@ -229,10 +231,13 @@ namespace MorakMorak.Application
                 && left.GenerationId == right.GenerationId && left.GenerationSequence == right.GenerationSequence;
         }
 
-        internal static bool IsImmediateSuccessor(ObservedFile next, ObservedFile previous)
+        internal static bool IsImmediateSuccessor(ObservedFile next, ObservedFile previous) =>
+            IsImmediateSuccessor(next.Original, previous.Original);
+
+        internal static bool IsImmediateSuccessor(ProgressSaveEnvelope next, ProgressSaveEnvelope previous)
         {
-            var current = next.Original.Payload.Ledger;
-            var parent = previous.Original.Payload.Ledger;
+            var current = next.Payload.Ledger;
+            var parent = previous.Payload.Ledger;
             if (current.LineageId != parent.LineageId || current.ParentGenerationId != parent.GenerationId
                 || current.GenerationSequence - 1 != parent.GenerationSequence)
             {
@@ -245,7 +250,7 @@ namespace MorakMorak.Application
             };
             foreach (var link in RetainedLinks(parent))
             {
-                prior.Add(link.Sequence, link);
+                if (!prior.TryAdd(link.Sequence, link)) { return false; }
             }
 
             foreach (var link in RetainedLinks(current))

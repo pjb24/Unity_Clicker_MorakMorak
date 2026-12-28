@@ -10,7 +10,7 @@
 
 ## 목표
 
-전체 8단계 중 8단계: 테마와 기능 조합을 바꿔 실제로 재사용 가능한 모바일 기반 템플릿으로 검증한다.
+테마와 기능 조합을 바꿔 실제로 재사용 가능한 모바일 기반 템플릿으로 검증한다.
 
 ## 선행 조건
 
@@ -124,3 +124,4 @@
 - [프로젝트 개요](../00_Project/PROJECT_OVERVIEW.md)
 - [프로젝트 설계](../00_Project/ARCHITECTURE.md)
 - [이전 로드맵](IMPLEMENTATION_ROADMAP_07.md)
+- [다음 로드맵](IMPLEMENTATION_ROADMAP_09.md)

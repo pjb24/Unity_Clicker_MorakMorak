@@ -7,7 +7,7 @@ namespace MorakMorak.Presentation
 {
     public static class NumberFormatter
     {
-        public static string Format(ExactValue value, NumericBudget budget)
+        public static string Format(ExactValue value, NumericBudget budget, bool wholeOnly = false)
         {
             if (value == null || budget == null)
             {
@@ -25,7 +25,7 @@ namespace MorakMorak.Presentation
                 return "0";
             }
 
-            if (value.Numerator * 100 < value.Denominator)
+            if (!wholeOnly && value.Numerator * 100 < value.Denominator)
             {
                 return "<.01";
             }
@@ -34,7 +34,7 @@ namespace MorakMorak.Presentation
             int group = integer.IsZero ? 0 : (ExactValue.Digits(integer) - 1) / 3;
             BigInteger divisor = value.Denominator * BigInteger.Pow(10, 3 * group);
             BigInteger whole = value.Numerator / divisor;
-            int places = whole < 10 ? 2 : whole < 100 ? 1 : 0;
+            int places = wholeOnly ? 0 : whole < 10 ? 2 : whole < 100 ? 1 : 0;
             BigInteger scaled = value.Numerator * BigInteger.Pow(10, places) / divisor;
             string number = scaled.ToString(CultureInfo.InvariantCulture).PadLeft(places + 1, '0');
             if (places > 0)

@@ -14,11 +14,13 @@ Roadmap02 Phase3 등록은 기존 `Roadmap02Verification.json`의 `suites`에 �
 |---|---|
 | `file` | 실제 테스트 파일의 경로를 제외한 `.cs` 파일명. 기존 Roadmap manifest에 같은 이름이 등록되어 있는지 확인한다. |
 | `roadmap` | 정수 `3` |
-| `phase` | 정수 `1` 또는 `2` |
+| `phase` | 정수 `1`, `2`, `3` 중 하나 |
 | `step` | 양의 정수 상위 Step 번호. 실행 단위 `2-1`은 `step`에 `2`로 등록하고 계획과 Evidence에 `2-1`로 연결한다. |
 | `contract` | suite가 검증하는 계약을 설명하는 비어 있지 않은 문자열 |
 
-통합 실행의 `Phase02Contracts`는 manifest와 Roslyn AST를 대조한다. `Roadmap3ManifestSuiteCount`는 전체 등록 파일 수다. `Roadmap3Phase1PlannedCases`와 `Roadmap3Phase2PlannedCases`는 각 Phase의 예정 사례 수이며 둘 다 `TotalPlannedCases`에 포함한다. 사례 공급자는 검토된 AST 패턴으로 집계한다. 호스트 보고서에서 `ActualDiscovered`와 `ActualExecuted`는 `null`이고 `NUnitExecuted`는 `false`다. 등록과 정적 검증 결과는 각 Phase의 검증 또는 완료 기록에 남긴다. [Phase 1](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/Evidence.json) · [Phase 2](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase02/Completion.md#최종-검증)
+통합 실행의 `Phase02Contracts`는 manifest와 Roslyn AST를 대조한다. `Roadmap3ManifestSuiteCount`는 전체 등록 파일 수다. `Roadmap3Phase1PlannedCases`, `Roadmap3Phase2PlannedCases`, `Roadmap3Phase3PlannedCases`는 각 Phase의 예정 사례 수이며 모두 `TotalPlannedCases`에 포함한다. Phase 3에 등록된 suite가 없으면 `Roadmap3Phase3PlannedCases`는 0이다. 사례 공급자는 검토된 AST 패턴으로 집계한다. 호스트 보고서에서 `ActualDiscovered`와 `ActualExecuted`는 `null`이고 `NUnitExecuted`는 `false`다. 등록과 정적 검증 결과는 각 Phase의 검증 또는 완료 기록에 남긴다. [Phase 1](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/Evidence.json) · [Phase 2](../../AI/90_Tasks/DevelopmentPlanning/Roadmap03/Phase02/Completion.md#최종-검증)
+
+Roadmap 03 Phase 3 구현에서 새 Edit Mode suite를 작성하면 같은 매니페스트에 `roadmap: 3`, `phase: 3`과 실제 상위 Step 번호를 등록한다. 예를 들어 Step 4에서 작성한 suite는 `step: 4`를 사용한다. 추가한 파일과 `Methods`의 메서드별 `PlannedCases`를 대조해 Phase 3 예정 수와 전체 예정 수의 증가를 확인한다. 한 파일의 메서드는 모두 그 suite의 Phase와 Step으로 집계되므로, Phase 3에 집계할 새 계약은 별도 suite 파일로 등록한다. 격리 도구의 임시 입력은 실제 등록 목록이나 사용자 Edit Mode 실행 결과에 합산하지 않는다. [등록 검사](Test-Phase02Contracts.ps1) · [격리 도구 회귀](Test-Roadmap02InventoryTools.ps1)
 
 ## 통합 실행
 

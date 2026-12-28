@@ -11,7 +11,7 @@ namespace MorakMorak.Tests.EditMode
 {
     public sealed class SessionLifecycleHostTests
     {
-        private sealed class HostFrame : IDisposable
+        internal sealed class HostFrame : IDisposable
         {
             private readonly GameObject _object = new GameObject("test-session-lifecycle-host");
             internal readonly SessionLifecycleHost Host;

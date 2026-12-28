@@ -78,22 +78,30 @@ Phase1 상위 Step1(1-1~1-4)의 조사·검증 재사용/영향 파일 종합을
 
 ### 완료 조건
 
-- [ ] 정책에 따른 복원·예외 처리를 확인했다.
-- [ ] 후속 기능의 저장 데이터 확장과 시간 효과 연계 검증을 이어갈 기준이 준비되어 있다.
+- [x] 정책에 따른 복원·예외 처리를 확인했다.
+- [x] 후속 기능의 저장 데이터 확장과 시간 효과 연계 검증을 이어갈 기준이 준비되어 있다.
 
 ### 상태
 
-실행 계획 작성 완료, Step 1 대기. Android 저장 게시 어댑터를 연결한 뒤 기기에서 저장·복원과 내구성을 검증한다. [Phase 3 실행 계획](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md) · [Phase 2 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase02/Completion.md#phase-3-android-인계)
+완료 (2026-12-28). 상위 Step 24개를 모두 완료했다. 최종 일반 APK의 복귀·재실행, 검증 APK의 중단·복구 및 Edit Mode 4,031건 통과를 근거로 두 완료 조건을 충족했다. 물리 전원 중단, 미실증 Android 시간 경계 및 후속 데이터·효과의 검증 조건을 인계했다. [완료와 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/Completion.md) · [누적 근거](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/Evidence.json)
+
+#### Phase 3 검증 이력
+
+Step 1~5 완료 (2026-12-21). Phase 2 기준선과 기존 Renderer2D 지적 6건을 인계하고 Android의 신규 생성·정상 회전·명시 수리, 중단 시 판정과 차단 조건을 설계했다. Phase 3 테스트 등록·집계 도구, Android 게시 경계 및 빈 슬롯 신규 생성 구현을 완료했다. [Step 1 검증과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-1-5-결과-2026-12-21) · [Step 2 설계와 구현 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-2-8-결과-2026-12-21) · [Step 3 최종 대조와 등록 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-3-5-결과-2026-12-21) · [Step 4 검증과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-4-8-결과-2026-12-21) · [Step 5 통합 검증과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-5-5-결과-2026-12-21)
+
+Step 4에서 Android 게시 경계의 예정 사례 50건을 정적으로 확인했고 Step 5에서 빈 슬롯 신규 생성의 통합 회귀 예정 사례 50건을 대조했다. Step 6에서 정상 회전의 예정 사례 100건을 정적으로 대조했다. Step 7에서 기본 Android 어댑터에 현재본 부재 수리와 손상 현재본 교체를 연결하고, 분기별 보장과 제품의 별도 수리 승인을 포함한 예정 사례 130건을 정적으로 대조했다. Step 8에서 정산 게시 근거의 동기화·검증·보존과 재시작·재지급 방지를 연결하고 예정 사례 56건을 정적으로 대조했다. Step 9에서 Android 저장소 조립, 새 게임 승인과 게시 보장, 일시정지와 복귀의 예정 사례 20건을 정적으로 대조했다. Step 10-1에서 기기 검증용 격리 환경과 초기 저장 상태를 정했다. Step 10-2에서 중단 전후의 파일 수집과 대조 절차를 정했다. Step 10-3에서 실패 주입의 중단 위치와 관측 신호를 정했다. Step 10-4에서 검증 APK의 중단 지점을 연결하고 배포 조건의 코드 제외를 확인했다. Step 10-5에서 기기 실증 절차와 결과 양식을 통합해 Step 10을 완료했다. Step 11은 최종 정적 검사, Editor 컴파일, Edit Mode XML, Android 검증 APK, Step 12 인계로 나눴다. Step 11-1에서 정적 검사와 예정 사례 기준선을 기록했다. Step 11-2에서 사용자 컴파일 성공과 임포트를 확인했다. Step 11-3에서 전체 Edit Mode 4,018건과 Roadmap 03 Phase 3 407건의 성공을 XML로 확인했다. Step 11-4에서 검증 APK의 생성과 패키지 정보, 검증 기호를 확인했다. Step 11-5에서 정적 검사, Editor 컴파일, Edit Mode XML과 검증 APK를 대조해 Step 11을 완료했다. Step 12는 일반 APK 확보부터 빈 슬롯 시작·저장·정상 재실행까지 5개 실행 단위로 나눴다. Step 12-1에서 일반 APK를 확보하고 패키지 설정을 대조했다. Step 12-2에서 수정 APK의 AVD 설치와 빈 슬롯 안내를 확인했다. Step 12-3에서 새 게임 승인, 초기 세션 진입과 새 프로세스의 자원 복원을 확인했다. Step 12-4에서 자동화 구매와 생산을 확인하고 세대 5·6의 정상 저장 회전을 대조했다. Step 12-5에서 정상 종료 후 기존 슬롯 복원, 오프라인 생산 지급과 후속 자동 저장을 확인해 Step 12를 완료했다. 이전 설치의 오프라인 정산 보류는 미확인 사안으로 Step 13에 넘겼다. [Step 7 실행 결과](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-7-8-결과-2026-12-22) · [Step 8 통합 검증과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-8-7-결과-2026-12-23) · [Step 9 통합 검증과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-9-4-결과-2026-12-24) · [격리 환경과 초기 상태](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-10-1-결과-2026-12-24) · [파일 수집과 대조 기준](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-10-2-결과-2026-12-24) · [중단 위치와 판정 기준](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-10-3-결과-2026-12-24) · [검증 전용 주입점](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-10-4-결과-2026-12-24) · [통합 절차와 기기 검증 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-10-5-결과-2026-12-24) · [Step 11 실행 단위](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-11-실행-단위) · [Step 11-1 검사 결과](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-11-1-결과-2026-12-24) · [Edit Mode 최종 실행 결과](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-11-3-최종-실행-결과-2026-12-24) · [검증 APK 결과](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-11-4-결과-2026-12-24) · [Step 12 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-11-5-결과-2026-12-24) · [Step 12 실행 단위](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-12-실행-단위) · [일반 APK 결과](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-12-1-결과-2026-12-24)
+
+Phase 3의 Step 1~22를 완료했다. Android 정상 복귀·재실행에서 영수증 복원과 중복 지급 방지를 확인했다. 자동 생산 차단 시 오프라인 지급과 승인 소비가 0이었고, 로컬 저장 차단 시에는 시작이 거절됐다. 게시 전 중단에서 현재본·백업본 보존과 임시 후보 미지급을 확인했다. W5 중단에서는 결과 불명 상태의 복원·쓰기·지급 보류를, W6 파일 확정 후 중단에서는 확정 영수증 복원과 중복 지급 방지를 확인했다. 빈 슬롯, 부분 임시본만 있는 슬롯, 정상 현재본과 부분 임시본이 함께 있는 슬롯에서 각각 명시 새 게임, 시작 보류, 복원 후 쓰기 보류를 확인했다. 손상된 현재본에서 유효한 백업을 세션에 복원한 뒤 별도 승인을 받아 현재본을 수리했고, 손상 원본이 격리본에 보존됐다. 수리 후 재실행과 계보·정책 지문 불일치, 게시 근거 누락 사례에서는 입장 보류와 파일 보존을 확인했다. 고정 입력에서 UTC 네 상태와 24시간 상한 경계, 승인 범위의 정확 생산·지급을 검증했다. Android 정상 복귀·재실행의 UTC 경과와 영수증 소비 위치를 대조했고 다른 UTC 상태와 정확한 상한 경계는 기기 미실증으로 기록했다. W6 확정 및 W5 부분 변경 파일이 Android OS 재부팅을 거쳐 보존됐다. 첫 실행에서 W6 영수증의 복원과 중복 지급 부재, W5의 복원·쓰기·지급 보류를 확인했다. 물리 전원 중단은 미실증으로 기록했다. 저장 스키마·이전·정책 출처·기간제 효과 정산 확인표를 작성했다. 콘텐츠 ID 이전 적용, 과거 정책 보관본을 사용하는 정산, 효과가 포함된 저장·복원은 Android 미실증으로 기록했다. [Step 13 완료 판정과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-13-6-완료-판정과-인계-2026-12-25) · [Step 14 완료 판정](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-14-4-완료-판정-2026-12-25) · [Step 15 완료 판정](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-15-4-완료-판정-2026-12-26) · [Step 16 완료 판정과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-16-5-완료-판정과-인계-2026-12-26) · [Step 17 완료 판정과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-17-8-완료-판정과-인계-2026-12-26) · [Step 18 완료 판정과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-18-5-완료-판정과-인계-2026-12-26) · [Step 19 완료 판정과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-19-9-완료-판정과-인계-2026-12-27) · [Step 20 완료 판정과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-20-6-완료-판정과-인계-2026-12-27) · [Step 21 보장 판정과 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-21-9-보장-판정과-인계-2026-12-27) · [Step 22 최종 확인표와 인계](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#step-22-7-확인표-완료-판정과-step-23-인계-2026-12-27)
 
 # 현재 개발 진행 상태
 
 ## 진행 중인 작업
 
-Phase 3 Android 구현 및 기기 실증 대기.
+Roadmap03의 Phase 1~3을 모두 완료했다.
 
 ## 다음 작업
 
-Step 1에서 Phase 2 근거와 현재 소스, Android 준비 환경을 대조한다. 이후 게시 보장 설계·구현, Unit Test·정적 검사, 사용자 기기 실증을 순서대로 수행한다. [Phase 3 실행 순서](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md#실행-순서)
+[Roadmap04 Phase 1 강화와 구매 정책 구체화](IMPLEMENTATION_ROADMAP_04.md#phase-1-강화와-구매-정책-구체화).
 
 ## 보류된 작업
 
@@ -104,6 +112,8 @@ Step 1에서 Phase 2 근거와 현재 소스, Android 준비 환경을 대조한
 Phase1 저장과 시간 정책 결정 (2026-12-13). [완료 근거](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase01/Completion.md)
 
 Phase 2 저장·복원과 오프라인 구현 (2026-12-20). [완료 근거](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase02/Completion.md)
+
+Phase 3 종료와 복귀 검증 (2026-12-28). [완료 근거](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/Completion.md)
 
 # 구현 우선순위
 

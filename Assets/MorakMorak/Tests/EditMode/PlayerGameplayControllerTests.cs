@@ -325,11 +325,10 @@ namespace MorakMorak.Tests.EditMode
                 using (var ui = AttachToUnityTree(run, view))
                 {
                     var button = UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Button>(view.Root, "buy-automation-0001");
-                    Assert.That(button.enabledSelf, Is.False); // Display truncates 10.01 to 10, but exact balance 10 is insufficient.
+                    Assert.That(button.enabledSelf, Is.True);
                     ui.Refresh(); Assert.That(run.Current, Is.SameAs(before));
-                    GameSessionTestData.Success(Gesture(ui)); Assert.That(button.enabledSelf, Is.True);
                     GameSessionTestData.Success(Gesture(ui, "automation-0001"));
-                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("99/100"));
+                    Assert.That(run.Current.Gameplay.State.Balance, Is.EqualTo(ExactValue.Zero));
                     Assert.That(button.enabledSelf, Is.False);
                 }
             }
@@ -364,14 +363,14 @@ namespace MorakMorak.Tests.EditMode
                     foreach (long time in new long[] { 100, 300, 600 }) { run.Inputs.Clock.Counter = time; buy("automation-0001"); }
                     Assert.That(run.Current.Gameplay.State.Automations[0].Groups.Count, Is.EqualTo(1));
                     Assert.That(run.Current.Gameplay.State.Automations[0].Groups[0].Progress.ToString(), Is.EqualTo("1/2"));
-                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("133/5")); // User's reported 26.6.
+                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("27/1"));
                     run.Inputs.Clock.Counter = 800; buy("automation-0001");
-                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("233/25")); // 26.6 - 17.28.
+                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("10/1"));
                     GameSessionTestData.Success(run.TickAt(300800)); // One kind cycle, four units, 300 cycles: +1200.
                     Assert.That(run.Current.Gameplay.Facts.ProductionAcquired.ToString(), Is.EqualTo("1200/1"));
                     run.Inputs.Clock.Counter = 300900; buy("automation-0002");
                     run.Inputs.Clock.Counter = 301000; buy("automation-0003");
-                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("2733/25"));
+                    Assert.That(run.Current.Gameplay.State.Balance.ToString(), Is.EqualTo("110/1"));
                     Assert.That(run.Current.Gameplay.State.Automations[0].PurchaseIndex.ToString(), Is.EqualTo("4"));
                     Assert.That(run.Current.Gameplay.State.Automations[1].Owned.ToString(), Is.EqualTo("1"));
                     Assert.That(run.Current.Gameplay.State.Automations[2].Owned.ToString(), Is.EqualTo("1"));

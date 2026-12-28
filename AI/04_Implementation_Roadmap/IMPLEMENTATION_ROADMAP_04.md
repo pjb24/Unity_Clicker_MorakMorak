@@ -93,7 +93,7 @@
 
 ## 다음 작업
 
-이전 단계 완료 후 이 문서의 Phase 1 시작.
+Phase 1의 기준선 대조와 정책 결정 목록부터 시작한다. [Phase 1 실행 계획](../90_Tasks/DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md)
 
 ## 보류된 작업
 

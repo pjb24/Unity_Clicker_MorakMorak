@@ -40,7 +40,7 @@ namespace MorakMorak.Tests.EditMode
             var definition = GameplayModelTestData.Valid(data.Validator.Bind(new ConfigurationJsonCodec().Parse(PrototypeSupplyTestData.ConfigurationText(2)).Value,
                 data.Document(text), ImplementedFeatureRegistry.CreateProductSupport()));
             var row = definition.Policy.Automations["automation-0001"];
-            Assert.That(PrototypePolicyMath.Price(row, 2, new NumericBudget()).ToString(), Is.EqualTo("225/4"));
+            Assert.That(PrototypePolicyMath.Price(row, 2, new NumericBudget()).ToString(), Is.EqualTo("56/1"));
             Assert.That(PrototypePolicyMath.Production(row, ExactValue.Zero, GameplayModelTestData.N("3"), 2, new NumericBudget()).Production.ToString(), Is.EqualTo("8/3"));
             Assert.That(definition.Policy.Automations["automation-0002"].BasePrice.ToString(), Is.EqualTo("100/1"));
         }

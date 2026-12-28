@@ -43,7 +43,7 @@ namespace MorakMorak.Infrastructure
                     // Leave the marker intact. Possession is proved by the exclusive handle.
                     var handle = new FileStream(marker, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
                     acquired = true;
-                    return new FileLease(this, operation, marker, handle);
+                    return new FileLease(this, operation, directory, marker, handle);
                 }
                 finally
                 {
@@ -67,6 +67,11 @@ namespace MorakMorak.Infrastructure
                 if (owned.Released)
                 {
                     return InvalidLease();
+                }
+
+                if (owned.PublicationInProgress)
+                {
+                    return PublicationInProgress();
                 }
 
                 owned.Usable = false;
@@ -120,6 +125,11 @@ namespace MorakMorak.Infrastructure
                 int evidenceCount = observed.Value.PublicationEvidence.Count;
                 foreach (var file in observed.Value.Files)
                 {
+                    if (file.Role == StorageFileRole.RotationCopy)
+                    {
+                        return StorageMutationResult.NotApplied(new FeatureDiagnostic("StorageRecoveryEvidenceHeld", DirectoryField));
+                    }
+
                     if (file.Equals(destination))
                     {
                         return StorageMutationResult.NotApplied(new FeatureDiagnostic(namePrefix + "Exists", field));
@@ -205,6 +215,22 @@ namespace MorakMorak.Infrastructure
 
         private StorageMutationResult WriteEvidence(FileLease owned, string path, byte[] bytes, bool quarantine, string field, string namePrefix)
         {
+            var result = WriteEvidenceFile(owned.Operation.Budget, path, bytes, field, namePrefix);
+            if (result.Status == StorageMutationStatus.Applied)
+            {
+                using (var hash = SHA256.Create())
+                {
+                    string version = Convert.ToBase64String(hash.ComputeHash(bytes));
+                    if (quarantine) { owned.QuarantineVersion = version; }
+                    else { owned.TemporaryVersion = version; }
+                }
+            }
+
+            return result;
+        }
+
+        private StorageMutationResult WriteEvidenceFile(StorageIoBudget budget, string path, byte[] bytes, string field, string namePrefix)
+        {
             bool created = false;
             bool flushed = false;
             string phase = "create";
@@ -217,7 +243,7 @@ namespace MorakMorak.Infrastructure
                     var writer = _wrapTemporary(file);
                     try
                     {
-                        Transfer(owned.Operation.Budget, file, writer, bytes);
+                        Transfer(budget, file, writer, bytes);
                         phase = "flush";
                         if (!ReferenceEquals(writer, file))
                         {
@@ -235,13 +261,6 @@ namespace MorakMorak.Infrastructure
                             writer.Dispose();
                         }
                     }
-                }
-
-                using (var hash = SHA256.Create())
-                {
-                    string version = Convert.ToBase64String(hash.ComputeHash(bytes));
-                    if (quarantine) { owned.QuarantineVersion = version; }
-                    else { owned.TemporaryVersion = version; }
                 }
 
                 return StorageMutationResult.Applied(StorageGuarantees.FileFlush);
@@ -283,7 +302,8 @@ namespace MorakMorak.Infrastructure
             }
         }
 
-        private StorageMutationResult WithActiveLease(StorageLease lease, Func<FileLease, StorageMutationResult> action, string field = TemporaryField)
+        private StorageMutationResult WithActiveLease(StorageLease lease, Func<FileLease, StorageMutationResult> action,
+            string field = TemporaryField, bool publishing = false)
         {
             if (!IsOwned(lease, out FileLease owned))
             {
@@ -297,6 +317,14 @@ namespace MorakMorak.Infrastructure
                     return InvalidLease();
                 }
 
+                // The monitor also allows reentry on the same thread. Keep the in-flight
+                // contextual publication's lease and staging state intact during callbacks.
+                if (owned.PublicationInProgress)
+                {
+                    return PublicationInProgress();
+                }
+
+                owned.PublicationInProgress = publishing;
                 try
                 {
                     return action(owned);
@@ -308,6 +336,10 @@ namespace MorakMorak.Infrastructure
                 catch (Exception error) when (IsStorageError(error))
                 {
                     return StorageMutationResult.NotApplied(Diagnostic("StoragePreparationFailed", field, error));
+                }
+                finally
+                {
+                    owned.PublicationInProgress = false;
                 }
             }
         }
@@ -321,7 +353,7 @@ namespace MorakMorak.Infrastructure
         private string ActiveDirectory(FileLease lease)
         {
             string directory = FindOwnerDirectory(lease.Operation.Owner);
-            if (directory == null)
+            if (directory == null || !string.Equals(directory, lease.OwnerDirectory, StringComparison.Ordinal))
             {
                 throw new ObservationFailure(new FeatureDiagnostic("StorageLeaseUnavailable", LeaseField));
             }
@@ -340,6 +372,9 @@ namespace MorakMorak.Infrastructure
             return StorageMutationResult.NotApplied(new FeatureDiagnostic("StorageLeaseNotOwned", LeaseField));
         }
 
+        private static StorageMutationResult PublicationInProgress() =>
+            StorageMutationResult.NotApplied(new FeatureDiagnostic("StorageLeaseUnavailable", LeaseField, details: "PublicationInProgress"));
+
         private static FeatureDiagnostic Diagnostic(string code, string field, Exception error)
         {
             return new FeatureDiagnostic(code, field, details: error.GetType().Name);
@@ -347,18 +382,22 @@ namespace MorakMorak.Infrastructure
 
         private sealed class FileLease : StorageLease
         {
-            internal FileLease(ProgressSaveFileStore store, StorageOperation operation, string marker, FileStream handle) : base(operation)
+            internal FileLease(ProgressSaveFileStore store, StorageOperation operation, string ownerDirectory, string marker, FileStream handle)
+                : base(operation)
             {
                 Store = store;
+                OwnerDirectory = ownerDirectory;
                 Marker = marker;
                 Handle = handle;
             }
 
             internal readonly ProgressSaveFileStore Store;
+            internal readonly string OwnerDirectory;
             internal readonly string Marker;
             internal readonly FileStream Handle;
             internal bool Usable = true;
             internal bool Released;
+            internal bool PublicationInProgress;
             internal bool TemporaryAttempted;
             internal string TemporaryVersion;
             internal bool QuarantineAttempted;

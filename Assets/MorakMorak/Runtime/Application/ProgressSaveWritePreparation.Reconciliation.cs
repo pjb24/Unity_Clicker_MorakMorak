@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using MorakMorak.Contracts;
+using MorakMorak.Core;
 using static MorakMorak.Application.ProgressSaveRecovery;
 using static MorakMorak.Application.ProgressSaveStorageObserver;
 
@@ -33,7 +34,7 @@ namespace MorakMorak.Application
         }
 
         internal ReconciliationResult InspectPublication(FinalizationResult original, Observation observation,
-            ProgressSaveSource currentTarget, bool localSaveServiceAvailable, bool adoptionReleaseFailed = false)
+            ProgressSaveSource currentTarget, bool localSaveServiceAvailable, bool confirmationReleased = false)
         {
             if (original == null)
             {
@@ -45,9 +46,10 @@ namespace MorakMorak.Application
                 throw new ArgumentNullException(nameof(observation));
             }
 
-            var ready = original.Verification.Publication.Request;
+            var publication = original.Verification.Publication;
+            var ready = publication.Request;
             bool ownsHold = _publicationHolds.TryGetValue(original.Owner.LogicalPath, out var held) && ReferenceEquals(held, ready);
-            bool hadConfirmedRelease = adoptionReleaseFailed && original.Status != PublicationStatus.NotApplied && held == null;
+            bool hadConfirmedRelease = confirmationReleased && original.Status != PublicationStatus.NotApplied && held == null;
             if (!observation.Observer.UsesStorage(_storage) || !ReferenceEquals(ready.Staged.Prepared.Writer._storage, _storage)
                 || observation.Operation.OperationId == original.Ticket || original.Owner.CheckOwner(observation.Operation.Owner) != null
                 || (!hadConfirmedRelease && (original.EvidenceState == EvidenceState.Clear || !ownsHold)))
@@ -60,6 +62,10 @@ namespace MorakMorak.Application
             {
                 return ReconciliationHeld(original, observation, diagnostic);
             }
+            if (ready.Publication.Mode == StoragePublishMode.Create && observation.Directory.PublicationEvidence.Count != 0)
+            {
+                return ReconciliationHeld(original, observation, new FeatureDiagnostic("StorageRecoveryEvidenceHeld", DirectoryField));
+            }
 
             var prepared = ready.Staged.Prepared;
             var current = observation.Files.SingleOrDefault(file => file.File.Equals(StorageFileId.Current));
@@ -69,12 +75,20 @@ namespace MorakMorak.Application
                 return ReconciliationHeld(original, observation, new FeatureDiagnostic("StorageRecoveryEvidenceHeld", DirectoryField));
             }
 
+            bool repair = ready.Publication.Mode == StoragePublishMode.Repair;
+            if (repair && ready.Publication.Quarantine != null)
+            {
+                return ReconciliationHeld(original, observation, new FeatureDiagnostic("StorageQuarantineMismatch", QuarantineField));
+            }
+            if (repair && !observation.Directory.MatchesPublicationEvidence(ready.Publication.ExpectedRepairHistory))
+            {
+                return ReconciliationHeld(original, observation, new FeatureDiagnostic("StoragePublishedHistoryMismatch", "storage.publicationEvidence"));
+            }
+
             bool published = original.Status != PublicationStatus.NotApplied
-                && ready.Publication.Quarantine == null
                 && MatchesState(current, ready.Publication.Temporary) && prepared.MatchesBytes(current.Read.CopyBytes())
-                && MatchesOriginal(backup, prepared.Observation, ready.Publication.Mode == StoragePublishMode.Repair
-                    ? StorageFileId.PreviousNormal : StorageFileId.Current);
-            bool unchanged = original.Status != PublicationStatus.WriteConfirmed && !adoptionReleaseFailed
+                && MatchesOriginal(backup, prepared.Observation, repair ? StorageFileId.PreviousNormal : StorageFileId.Current);
+            bool unchanged = original.Status != PublicationStatus.WriteConfirmed && !confirmationReleased
                 && MatchesOriginal(current, prepared.Observation, StorageFileId.Current)
                 && MatchesOriginal(backup, prepared.Observation, StorageFileId.PreviousNormal);
             if (!published && !unchanged)
@@ -82,13 +96,26 @@ namespace MorakMorak.Application
                 return ReconciliationHeld(original, observation, new FeatureDiagnostic("StoragePublicationEvidenceMismatch", PublicationField));
             }
 
-            if (published && ready.Publication.RetainHistoryEvidence && _storage is IProgressSavePublicationEvidence
-                && FindPublishedHistory(ready.Publication, observation.Directory) == null)
+            if (published && publication.RequiresDirectorySync
+                && (publication.PortResult.ObservedGuarantees & StorageGuarantees.DirectorySync) == 0)
+            {
+                return ReconciliationHeld(original, observation, new FeatureDiagnostic("StoragePublicationGuaranteeUnverified", PublicationField));
+            }
+
+            if (published && ready.Publication.RetainHistoryEvidence
+                && (!(_storage is IProgressSavePublicationEvidence) || FindPublishedHistory(ready.Publication, observation.Directory) == null
+                    || !HasRetainedRotationHistory(ready.Publication, observation.Directory)))
             {
                 return ReconciliationHeld(original, observation, new FeatureDiagnostic("StoragePublishedHistoryMismatch", "storage.publicationEvidence"));
             }
 
-            // Decide rechecks the physical file set and versions under an observation lease before accepting the candidate.
+            if (ready.Publication.Mode == StoragePublishMode.Rotate && (!published || !ready.Publication.RetainHistoryEvidence)
+                && !SamePublicationEvidence(prepared.Observation.Directory, observation.Directory))
+            {
+                return ReconciliationHeld(original, observation, new FeatureDiagnostic("StorageRecoveryEvidenceHeld", "storage.publicationEvidence"));
+            }
+
+            // Decide rechecks the file set, bytes and history under an observation lease before accepting the candidate.
             var recovery = new ProgressSaveRecovery().Decide(observation, currentTarget, localSaveServiceAvailable, EvidenceState.Clear);
             bool empty = unchanged && ready.Publication.Mode == StoragePublishMode.Create;
             if (recovery.Status != (empty ? Decision.NoData : Decision.ReadReady) || recovery.WriteBlock != null)
@@ -96,11 +123,18 @@ namespace MorakMorak.Application
                 return ReconciliationHeld(original, observation, recovery.WriteBlock ?? new FeatureDiagnostic("StorageRecoveryEvidenceHeld", DirectoryField));
             }
 
+            if (repair && published && ProgressSaveRestoreValidator.RequiresStartupHistory(prepared.Candidate.Payload.Ledger)
+                && !ready.Publication.ExpectedRepairHistory.Any(entry => entry.Candidate.Version == ready.Publication.Temporary.Version
+                    && entry.Current.Version == ready.Publication.PreviousNormal.Version))
+            {
+                return ReconciliationHeld(original, observation, new FeatureDiagnostic("StoragePublishedHistoryMismatch", "storage.publicationEvidence"));
+            }
+
             return new ReconciliationResult(original, recovery, published ? PublicationStatus.WriteConfirmed : PublicationStatus.NotApplied);
         }
 
-        internal bool ReleaseReconciledPublication(FinalizationResult original, bool adoptionReleaseFailed = false) =>
-            adoptionReleaseFailed ? !_publicationHolds.ContainsKey(original.Owner.LogicalPath)
+        internal bool ReleaseReconciledPublication(FinalizationResult original, bool confirmationReleased = false) =>
+            confirmationReleased ? !_publicationHolds.ContainsKey(original.Owner.LogicalPath)
                 : RemovePublicationHold(original.Verification.Publication.Request);
 
         private static bool MatchesOriginal(ObservedFile observed, Observation original, StorageFileId originalRole)
@@ -112,7 +146,7 @@ namespace MorakMorak.Application
             }
 
             var expected = originalFile.Read;
-            return MatchesState(observed, expected.State) && (!expected.State.Exists || observed.Read.CopyBytes().SequenceEqual(expected.CopyBytes()));
+            return MatchesState(observed, expected.State) && observed.Read.HasSameBytes(expected);
         }
 
         private static bool MatchesState(ObservedFile observed, StorageFileState expected)

@@ -124,25 +124,49 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(result.Value, Is.Null);
         }
 
-        [Test]
-        public void VerifiedIntervalUsesItsOriginalPolicyAndActualEligibleItems()
+        [TestCase(-1L, -1L, 0L)]
+        [TestCase(0L, 0L, 0L)]
+        [TestCase(1L, 0L, 1L)]
+        [TestCase(TimeSpan.TicksPerSecond, 0L, TimeSpan.TicksPerSecond)]
+        public void VerifiedIntervalUsesItsOriginalPolicyAndActualEligibleItems(
+            long elapsedOffsetTicks, long approvedOffsetTicks, long excludedTicks)
         {
+            const long capTicks = 86400L * TimeSpan.TicksPerSecond;
+            long elapsedTicks = capTicks + elapsedOffsetTicks;
+            var elapsed = ExactValue.Create(elapsedTicks, TimeSpan.TicksPerSecond);
+            var approved = ExactValue.Create(capTicks + approvedOffsetTicks, TimeSpan.TicksPerSecond);
             var definition = Source();
             var test = new Scenario(definition);
             var history = test.Observe(definition, test.Open(definition));
             var eligibility = test.Evaluate(history);
             var end = new OfflineUtcInterval.EndEvidence(history.Observation.Operation, eligibility.Interval.Start.BoundaryId, "entry",
-                BoundaryRole.Restart, new ProgressSaveObservation(0, Measurement.Measured, 86401L * TimeSpan.TicksPerSecond, null));
+                BoundaryRole.Restart, new ProgressSaveObservation(0, Measurement.Measured, elapsedTicks, null));
             var timing = OfflineUtcInterval.Measure(eligibility, end);
             var result = Valid(OfflineIntervalAllocation.Prepare(timing));
 
+            Assert.That(timing.Status, Is.EqualTo(OfflineUtcStatus.Forward));
+            Assert.That(result.RawDuration, Is.EqualTo(elapsed));
             Assert.That(result.Policy, Is.SameAs(test.Policy));
             Assert.That(result.Evidence, Is.SameAs(eligibility));
-            Assert.That(result.Approved, Is.EqualTo(Seconds(86400)));
-            Assert.That(result.Excluded, Is.EqualTo(ExactValue.One));
+            Assert.That(result.Approved, Is.EqualTo(approved));
+            Assert.That(result.Excluded, Is.EqualTo(ExactValue.Create(excludedTicks, TimeSpan.TicksPerSecond)));
             Assert.That(result.Consumed, Is.EqualTo(ExactValue.Zero));
-            CollectionAssert.AreEqual(new[] { "automation-0001" }, result.Spans[0].ProductionIds);
-            Assert.That(result.Spans[1].Reason, Is.EqualTo("CapExceeded"));
+            Assert.That(result.RemainingApproved, Is.EqualTo(approved));
+            Assert.That(result.Spans.Count, Is.EqualTo(excludedTicks == 0 ? 1 : 2));
+            var approvedSpan = result.Spans[0];
+            Assert.That(approvedSpan.RawFrom, Is.EqualTo(ExactValue.Zero));
+            Assert.That(approvedSpan.RawTo, Is.EqualTo(approved));
+            Assert.That(approvedSpan.Disposition, Is.EqualTo(DispositionKind.Approved));
+            CollectionAssert.AreEqual(new[] { "automation-0001" }, approvedSpan.ProductionIds);
+            if (excludedTicks != 0)
+            {
+                var tail = result.Spans[1];
+                Assert.That(tail.RawFrom, Is.EqualTo(approved));
+                Assert.That(tail.RawTo, Is.EqualTo(elapsed));
+                Assert.That(tail.Disposition, Is.EqualTo(DispositionKind.Excluded));
+                Assert.That(tail.Reason, Is.EqualTo("CapExceeded"));
+                Assert.That(tail.ProductionIds, Is.Empty);
+            }
         }
 
         [TestCase(4, false)]

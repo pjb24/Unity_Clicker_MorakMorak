@@ -68,6 +68,13 @@ namespace MorakMorak.Application
                     new FeatureDiagnostic("StoragePublicationVerificationAlreadyAttempted", PublicationField));
             }
 
+#if UNITY_ANDROID && !UNITY_EDITOR && DEVELOPMENT_BUILD && MORAKMORAK_SAVE_VERIFICATION
+            if (AndroidSaveVerification.IsSelected(request.Publication, AndroidSaveVerification.BeforeW6))
+            {
+                AndroidSaveVerification.StopAt(request.Publication, AndroidSaveVerification.BeforeW6,
+                    $"result={publication.PortResult.Status} observedGuarantees={publication.PortResult.ObservedGuarantees} w6=not-entered");
+            }
+#endif
             VerificationResult result = null;
             FeatureDiagnostic release = null;
             try
@@ -103,25 +110,79 @@ namespace MorakMorak.Application
                 : ReadVerificationEvidence(() => _storage.Read(operation, quarantineFile), QuarantineField);
             var directory = ReadVerificationEvidence(() => _storage.Observe(operation), DirectoryField);
             var prepared = request.Staged.Prepared;
+            var mode = request.Publication.Mode;
             var verifiedCurrent = ReadVerificationEvidence(() => VerifyCurrent(prepared, current), CurrentField);
             diagnostic = verifiedCurrent.Error ?? VerifyPrevious(prepared, previous)
                 ?? (quarantine == null ? null : VerifyQuarantine(prepared, quarantine))
-                ?? VerifyPublishedDirectory(request.Publication.Mode, directory, quarantineFile)
-                ?? VerifyPublishedHistory(prepared, directory.Value) ?? VerifyPublicationLease(request);
+                ?? VerifyPublishedDirectory(mode, directory, quarantineFile)
+                ?? VerifyPublishedHistory(prepared, directory.Value);
+            if (diagnostic == null)
+            {
+                var initial = directory.Value;
+                if (mode == StoragePublishMode.Rotate)
+                {
+                    // Check the retained bytes before the last file reads and inventory check.
+                    diagnostic = VerifyPublishedHistory(prepared, initial);
+                }
+
+                // Candidate validation can take time. Recheck the published files and directory before confirming.
+                if (diagnostic == null)
+                {
+                    current = ReadVerificationEvidence(() => _storage.Read(operation, StorageFileId.Current), CurrentField);
+                    diagnostic = CheckPublishedCurrent(prepared, current, out _);
+                }
+                if (diagnostic == null && mode != StoragePublishMode.Create)
+                {
+                    previous = ReadVerificationEvidence(() => _storage.Read(operation, StorageFileId.PreviousNormal), PreviousField);
+                    diagnostic = VerifyPrevious(prepared, previous);
+                }
+                if (diagnostic == null && quarantineFile != null)
+                {
+                    quarantine = ReadVerificationEvidence(() => _storage.Read(operation, quarantineFile), QuarantineField);
+                    diagnostic = VerifyQuarantine(prepared, quarantine);
+                }
+                if (diagnostic == null && mode == StoragePublishMode.Repair)
+                {
+                    // Check retained bytes before the final enumeration so late residual files remain visible.
+                    diagnostic = VerifyPublishedHistory(prepared, initial);
+                }
+                if (diagnostic == null)
+                {
+                    directory = ReadVerificationEvidence(() => _storage.Observe(operation), DirectoryField);
+                    diagnostic = VerifyPublishedDirectory(mode, directory, quarantineFile);
+                    if (diagnostic == null && !SamePublicationEvidence(initial, directory.Value))
+                    {
+                        diagnostic = new FeatureDiagnostic("StoragePublishedHistoryMismatch", "storage.publicationEvidence");
+                    }
+                }
+            }
+
+            diagnostic = diagnostic ?? VerifyPublicationLease(request);
             return new VerificationResult(publication,
                 diagnostic == null ? PublicationStatus.WriteConfirmed : PublicationStatus.OutcomeUnknown,
-                diagnostic, current, previous, directory, verifiedCurrent.Value, quarantine: quarantine);
+                diagnostic, current, previous, directory, diagnostic == null ? verifiedCurrent.Value : null, quarantine: quarantine);
         }
 
         private FeatureDiagnostic VerifyPublishedHistory(Prepared prepared, StorageDirectoryContents directory)
         {
-            if (!prepared.Publication.RetainHistoryEvidence || !(_storage is IProgressSavePublicationEvidence history))
+            if (prepared.Publication.Mode == StoragePublishMode.Repair)
+            {
+                return VerifyRetainedRepairHistory(prepared, directory);
+            }
+
+            if (!prepared.Publication.RetainHistoryEvidence)
             {
                 return null;
             }
 
-            var entry = FindPublishedHistory(prepared.Publication, directory);
-            if (entry != null)
+            var publication = prepared.Publication;
+            if (!HasRetainedRotationHistory(publication, directory))
+            {
+                return new FeatureDiagnostic("StoragePublishedHistoryMismatch", "storage.publicationEvidence");
+            }
+
+            var entry = FindPublishedHistory(publication, directory);
+            if (entry != null && _storage is IProgressSavePublicationEvidence history)
             {
                 var read = ReadVerificationEvidence(() => history.ReadPublicationEvidence(prepared.Lease.Operation, entry), "storage.publicationEvidence");
                 if (!read.IsValid) { return read.Error; }
@@ -132,9 +193,47 @@ namespace MorakMorak.Application
             return new FeatureDiagnostic("StoragePublishedHistoryMismatch", "storage.publicationEvidence");
         }
 
-        private static StoragePublicationEvidence FindPublishedHistory(StoragePublishRequest request, StorageDirectoryContents directory) =>
-            directory.PublicationEvidence.SingleOrDefault(entry => entry.Candidate.Version == request.Temporary.Version
-                && entry.Current.Version == request.Current.Version && entry.Previous.Version == request.PreviousNormal.Version);
+        private static bool HasRetainedRotationHistory(StoragePublishRequest request, StorageDirectoryContents directory)
+        {
+            var expected = request.ExpectedRotationHistory;
+            return expected == null || expected.Where(record => record.Candidate.Version == request.Current.Version
+                || record.Candidate.Version == request.PreviousNormal.Version).All(record => directory.PublicationEvidence.Any(published =>
+                    published.Candidate.Version == record.Candidate.Version && published.Current.Version == record.Current.Version
+                    && published.Previous.Version == record.Previous.Version));
+        }
+
+        private FeatureDiagnostic VerifyRetainedRepairHistory(Prepared prepared, StorageDirectoryContents directory)
+        {
+            const string Field = "storage.publicationEvidence";
+            var mismatch = new FeatureDiagnostic("StoragePublishedHistoryMismatch", Field);
+            var expected = prepared.Publication.ExpectedRepairHistory;
+            if (!directory.MatchesPublicationEvidence(expected)) { return mismatch; }
+            if (expected.Count == 0) { return null; }
+            if (!(_storage is IProgressSavePublicationEvidence history)) { return mismatch; }
+
+            foreach (var entry in expected)
+            {
+                var observed = ReadVerificationEvidence(() => history.ReadPublicationEvidence(prepared.Lease.Operation, entry), Field);
+                if (!observed.IsValid) { return observed.Error; }
+                var read = observed.Value;
+                if (!read.State.Exists || read.State.Version != entry.Candidate.Version) { return mismatch; }
+                if ((read.State.Version == prepared.Publication.PreviousNormal.Version && !read.HasSameBytes(prepared.RecoveryBackup.Read))
+                    || (read.State.Version == prepared.Publication.Temporary.Version && !prepared.MatchesBytes(read.CopyBytes())))
+                {
+                    return mismatch;
+                }
+            }
+
+            return null;
+        }
+
+        private static StoragePublicationEvidence FindPublishedHistory(StoragePublishRequest request, StorageDirectoryContents directory)
+        {
+            var expected = request.ExpectedPublicationEvidence;
+            var candidates = directory.PublicationEvidence.Where(entry => entry.Candidate.Version == expected.Candidate.Version).Take(2).ToArray();
+            return candidates.Length == 1 && candidates[0].Current.Version == expected.Current.Version
+                && candidates[0].Previous.Version == expected.Previous.Version ? candidates[0] : null;
+        }
 
         private FeatureDiagnostic VerifyPublicationLease(ReadyToPublish request)
         {
@@ -169,18 +268,26 @@ namespace MorakMorak.Application
 
         private FeatureValidationResult<ProgressSaveEnvelope> VerifyCurrent(Prepared prepared, FeatureValidationResult<StorageFileRead> current)
         {
+            var diagnostic = CheckPublishedCurrent(prepared, current, out byte[] bytes);
+            return diagnostic == null ? ValidateRereadCandidate(prepared, bytes, "StoragePublishedCandidateMismatch", CurrentField)
+                : FeatureValidationResult<ProgressSaveEnvelope>.Failure(diagnostic);
+        }
+
+        private static FeatureDiagnostic CheckPublishedCurrent(Prepared prepared, FeatureValidationResult<StorageFileRead> current, out byte[] bytes)
+        {
+            bytes = null;
             if (!current.IsValid)
             {
-                return FeatureValidationResult<ProgressSaveEnvelope>.Failure(current.Error);
+                return current.Error;
             }
 
-            byte[] bytes = current.Value.CopyBytes();
+            bytes = current.Value.CopyBytes();
             if (!current.Value.State.Exists || current.Value.State.Version != prepared.Publication.Temporary.Version || !prepared.MatchesBytes(bytes))
             {
-                return FeatureValidationResult<ProgressSaveEnvelope>.Failure(new FeatureDiagnostic("StoragePublishedCurrentMismatch", CurrentField));
+                return new FeatureDiagnostic("StoragePublishedCurrentMismatch", CurrentField);
             }
 
-            return ValidateRereadCandidate(prepared, bytes, "StoragePublishedCandidateMismatch", CurrentField);
+            return null;
         }
 
         private static FeatureDiagnostic VerifyPrevious(Prepared prepared, FeatureValidationResult<StorageFileRead> previous)
@@ -207,7 +314,7 @@ namespace MorakMorak.Application
 
             return actual.State.Exists && actual.State.Version == expected.Version
                 && actual.State.Version == original.Read.State.Version
-                && actual.CopyBytes().SequenceEqual(original.Read.CopyBytes()) ? null : new FeatureDiagnostic("StoragePublishedBackupMismatch", PreviousField);
+                && actual.HasSameBytes(original.Read) ? null : new FeatureDiagnostic("StoragePublishedBackupMismatch", PreviousField);
         }
 
         private static FeatureDiagnostic VerifyPublishedDirectory(StoragePublishMode mode, FeatureValidationResult<StorageDirectoryContents> directory,
@@ -223,7 +330,8 @@ namespace MorakMorak.Application
             int expectedCount = 1 + (hasBackup ? 1 : 0) + (quarantine == null ? 0 : 1);
             bool matches = !actual.HasUnclassifiedEntries && actual.Files.Count == expectedCount
                 && actual.Files.Contains(StorageFileId.Current) && (!hasBackup || actual.Files.Contains(StorageFileId.PreviousNormal))
-                && (quarantine == null || actual.Files.Contains(quarantine));
+                && (quarantine == null || actual.Files.Contains(quarantine))
+                && (mode != StoragePublishMode.Create || actual.PublicationEvidence.Count == 0);
             return matches ? null : new FeatureDiagnostic("StoragePublishedDirectoryMismatch", DirectoryField);
         }
     }

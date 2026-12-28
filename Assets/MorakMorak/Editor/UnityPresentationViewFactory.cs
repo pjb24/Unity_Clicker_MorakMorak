@@ -1,6 +1,7 @@
 using System;
 using MorakMorak.Application;
 using MorakMorak.Contracts;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -10,6 +11,7 @@ namespace MorakMorak.Presentation
     // Publish changes display styles/token only; hierarchy changes and input refresh happen outside it.
     public sealed class UnityPresentationViewFactory : IPresentationViewFactory, IDisposable
     {
+        private const string TemplatePath = "Assets/MorakMorak/UI/PresentationPreviewView.uxml";
         private readonly VisualElement _host;
         private readonly Func<DerivedPresentationSnapshot, FeatureAvailabilitySnapshot, bool> _canRequest;
         private readonly Func<DerivedPresentationSnapshot, FeatureAvailabilitySnapshot, FeatureValidationResult<FeatureExecutionReceipt>> _request;
@@ -90,6 +92,14 @@ namespace MorakMorak.Presentation
                 }
             }
 
+            var template = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(TemplatePath);
+            var root = template == null ? null : template.Instantiate().Q<VisualElement>("morak-preview");
+            if (root == null || root.Q<Label>("morak-title") == null || root.Q<Label>("morak-availability") == null
+                || root.Q<Image>("morak-icon") == null || root.Q<Button>("morak-action") == null)
+            {
+                return Fail("InvalidPresentationPreviewTemplate", "view.template");
+            }
+
             IUnityPresentationFeedback feedback = null;
             View view = null;
             try
@@ -128,7 +138,7 @@ namespace MorakMorak.Presentation
                     }
                 }
 
-                view = new View(this, display, assets, availability, icon, sound, feedback);
+                view = new View(this, root, display, assets, availability, icon, sound, feedback);
                 feedback = null; // Lease now belongs to the view, even if staging fails.
                 _views.Add(view);
                 _host.Add(view.Root);
@@ -273,7 +283,7 @@ namespace MorakMorak.Presentation
                 }
             }
 
-            internal View(UnityPresentationViewFactory owner, PresentationDisplayPlan display, IPreparedThemeAssets assets, FeatureAvailabilitySnapshot availability, Sprite icon, AudioClip sound, IUnityPresentationFeedback feedback)
+            internal View(UnityPresentationViewFactory owner, VisualElement root, PresentationDisplayPlan display, IPreparedThemeAssets assets, FeatureAvailabilitySnapshot availability, Sprite icon, AudioClip sound, IUnityPresentationFeedback feedback)
             {
                 _owner = owner;
                 Display = display;
@@ -284,46 +294,34 @@ namespace MorakMorak.Presentation
                 _hasIcon = icon != null;
                 _hasSound = sound != null;
                 Feedback = feedback;
-                Root = new VisualElement{name = "morak-preview"};
+                Root = root;
                 Root.style.display = DisplayStyle.None;
                 Root.style.backgroundColor = Color(display.Background);
                 Root.style.color = Color(display.Foreground);
-                Root.style.paddingLeft = 16;
-                Root.style.paddingRight = 16;
-                Root.style.paddingTop = 16;
-                Root.style.paddingBottom = 16;
-                Label title = new Label(display.Title)
-                {name = "morak-title", enableRichText = false};
-                title.style.fontSize = 24;
+                Label title = Root.Q<Label>("morak-title");
+                title.text = display.Title;
                 title.style.color = Color(display.Foreground);
-                Root.Add(title);
+                Label state = Root.Q<Label>("morak-availability");
                 FeatureAvailabilityState actionState;
                 if (availability.Features.TryGetValue(PresentationPreviewController.ActionFeatureId, out actionState))
                 {
-                    Label state = new Label("요청: " + (actionState.Requested ? "On" : "Off") + " | 구현: " + (actionState.IsImplementationSupported ? "지원" : "미구현") + " | 판정: " + (actionState.IsAvailable ? "가용" : "차단"))
-                    {name = "morak-availability", enableRichText = false};
-                    state.style.whiteSpace = WhiteSpace.Normal;
+                    state.text = "요청: " + (actionState.Requested ? "On" : "Off") + " | 구현: " + (actionState.IsImplementationSupported ? "지원" : "미구현") + " | 판정: " + (actionState.IsAvailable ? "가용" : "차단");
                     state.style.color = Color(display.Foreground);
-                    Root.Add(state);
                 }
-
-                if (icon != null)
+                else
                 {
-                    Root.Add(new Image{name = "morak-icon", sprite = icon, scaleMode = ScaleMode.ScaleToFit});
+                    state.style.display = DisplayStyle.None;
                 }
 
-                VisualElement image = Root.Q<VisualElement>("morak-icon");
-                if (image != null)
-                {
-                    image.style.width = 48;
-                    image.style.height = 48;
-                }
+                Image image = Root.Q<Image>("morak-icon");
+                image.sprite = icon;
+                image.style.display = icon == null ? DisplayStyle.None : DisplayStyle.Flex;
 
-                Action = new Button{name = "morak-action", text = display.ActionLabel, enableRichText = false};
+                Action = Root.Q<Button>("morak-action");
+                Action.text = display.ActionLabel;
                 Action.style.color = Color(display.Foreground);
                 Action.style.backgroundColor = Color(display.Accent);
                 Action.SetEnabled(false);
-                Root.Add(Action);
                 Action.clicked += OnActionClicked;
             }
 

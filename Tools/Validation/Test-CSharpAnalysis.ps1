@@ -4,7 +4,9 @@ param(
     [string]$VectorsAssemblyPath = 'C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/FSharp/Tools/System.Numerics.Vectors.dll',
     [string]$Mutation = 'None',
     [string]$Phase2ManifestPath,
-    [string]$Phase3ManifestPath
+    [string]$Phase3ManifestPath,
+    [ValidateSet('Default','AndroidRelease','AndroidDevelopment','AndroidReleaseWithVerificationSymbol','AndroidVerification','EditorWithVerificationSymbol')]
+    [string]$SaveVerificationProfile = 'Default'
 )
 
 # Static syntax/type binding only. Never calls Emit, compiler executables, Unity or tests.
@@ -26,7 +28,15 @@ $resolver = [ResolveEventHandler]{ param($sender,$event)
 }
 [AppDomain]::CurrentDomain.add_AssemblyResolve($resolver)
 $parseOptions = [Microsoft.CodeAnalysis.CSharp.CSharpParseOptions]::Default.WithLanguageVersion([Microsoft.CodeAnalysis.CSharp.LanguageVersion]::CSharp9)
-$parseOptions = $parseOptions.WithPreprocessorSymbols([string[]]@('UNITY_EDITOR','UNITY_INCLUDE_TESTS'))
+$symbols = switch ($SaveVerificationProfile) {
+    'Default' { 'UNITY_EDITOR'; 'UNITY_INCLUDE_TESTS' }
+    'AndroidRelease' { 'UNITY_ANDROID' }
+    'AndroidDevelopment' { 'UNITY_ANDROID'; 'DEVELOPMENT_BUILD' }
+    'AndroidReleaseWithVerificationSymbol' { 'UNITY_ANDROID'; 'MORAKMORAK_SAVE_VERIFICATION' }
+    'AndroidVerification' { 'UNITY_ANDROID'; 'DEVELOPMENT_BUILD'; 'MORAKMORAK_SAVE_VERIFICATION' }
+    'EditorWithVerificationSymbol' { 'UNITY_EDITOR'; 'UNITY_INCLUDE_TESTS'; 'UNITY_ANDROID'; 'DEVELOPMENT_BUILD'; 'MORAKMORAK_SAVE_VERIFICATION' }
+}
+$parseOptions = $parseOptions.WithPreprocessorSymbols([string[]]$symbols)
 $options = [Microsoft.CodeAnalysis.CSharp.CSharpCompilationOptions]::new([Microsoft.CodeAnalysis.OutputKind]::DynamicallyLinkedLibrary)
 $options = $options.WithConcurrentBuild($false)
 $references = [Collections.Generic.List[Microsoft.CodeAnalysis.MetadataReference]]::new()
@@ -50,6 +60,10 @@ $testRunnerPath = Join-Path $ProjectRoot 'Library/ScriptAssemblies/UnityEngine.T
 $testRunnerReference = $null
 if (Test-Path -LiteralPath $testRunnerPath) { $testRunnerReference = [Microsoft.CodeAnalysis.MetadataReference]::CreateFromFile($testRunnerPath) }
 $codeRoot = Join-Path $ProjectRoot 'Assets/MorakMorak'
+if ($symbols -notcontains 'UNITY_EDITOR') {
+    # Player profiles bind runtime assemblies only. Editor and Edit Mode code depend on Editor-only APIs.
+    $codeRoot = Join-Path $codeRoot 'Runtime'
+}
 $entries = @{}
 foreach ($file in Get-ChildItem -LiteralPath $codeRoot -Recurse -File -Filter '*.asmdef') {
     $definition = [IO.File]::ReadAllText($file.FullName) | ConvertFrom-Json
@@ -60,6 +74,17 @@ $warnings = [Collections.Generic.List[string]]::new()
 $sourceCount = 0
 $mutationApplied = $false
 $testMethods = [Collections.Generic.List[object]]::new()
+$verificationTokens = @{
+    'AndroidSaveVerification.cs' = 'AndroidSaveVerification'
+    'PrototypeGameBootstrap.cs' = 'ConfigureAndroidSaveVerification'
+    'StorageOperation.cs' = 'IsVerificationSettlement'
+    'SessionProgressSave.OfflineStaging.cs' = 'IsVerificationSettlement'
+    'ProgressSaveWritePreparation.Prepublication.cs' = 'BeforeW4'
+    'ProgressSaveWritePreparation.Verification.cs' = 'BeforeW6'
+    'AndroidSavePublicationExecution.cs' = 'ObserveNameChange'
+    'SessionSavePump.Offline.cs' = 'AfterW6'
+}
+$checkedVerificationSources = 0
 . (Join-Path $PSScriptRoot 'FeatureMutation.Manifest.ps1')
 $featureMutations = @(Get-FeatureMutationEntries $ProjectRoot $PSScriptRoot $Phase2ManifestPath $Phase3ManifestPath)
 if ($Mutation -notin @('None','DropSmallAddition','LateExpiry','SharedGameKey') -and @($featureMutations | Where-Object {$_.id -ceq $Mutation}).Count -ne 1) {throw 'Unknown metadata mutation'}
@@ -101,6 +126,14 @@ while ($remaining.Count -gt 0) {
             }
             $tree = [Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree]::ParseText($text,$parseOptions,$file.FullName,[Text.Encoding]::UTF8,[Threading.CancellationToken]::None)
             $trees.Add($tree)
+            if ($SaveVerificationProfile -ne 'Default' -and $verificationTokens.ContainsKey($file.Name)) {
+                $token = $verificationTokens[$file.Name]
+                $active = @($tree.GetRoot().DescendantTokens() | Where-Object { $_.ValueText -ceq $token }).Count -gt 0
+                if ($active -ne ($SaveVerificationProfile -eq 'AndroidVerification')) {
+                    $errors.Add("Unexpected verification branch for $SaveVerificationProfile in $($file.Name): $token")
+                }
+                $checkedVerificationSources++
+            }
             foreach ($method in $tree.GetRoot().DescendantNodes() | Where-Object {$_ -is [Microsoft.CodeAnalysis.CSharp.Syntax.MethodDeclarationSyntax]}) {
                 $attributes=@($method.AttributeLists | ForEach-Object {$_.Attributes} | Where-Object {$_.Name.ToString() -in @('Test','TestCase','TestCaseSource')})
                 if ($attributes.Count -gt 0) {
@@ -132,10 +165,14 @@ while ($remaining.Count -gt 0) {
     if (-not $progress) { throw 'Cannot bind cyclic analysis assembly dependencies' }
 }
 if ($Mutation -ne 'None' -and -not $mutationApplied) { throw 'Requested mutation was not applied' }
+if ($SaveVerificationProfile -ne 'Default' -and $checkedVerificationSources -ne $verificationTokens.Count) {
+    $errors.Add("Expected $($verificationTokens.Count) verification sources but checked $checkedVerificationSources")
+}
 [PSCustomObject]@{
     Assemblies=$entries.Count; Sources=$sourceCount; Errors=@($errors.ToArray()); Warnings=@($warnings.ToArray())
     Language='CSharp9'; ReferenceProfile='Installed Unity .NET 4.8 API, installed NUnit and available cached Unity TestRunner metadata'
     Mutation=$Mutation; MutationAppliedInMemory=$mutationApplied; NUnitExecuted=$false; TestMethods=@($testMethods.ToArray())
+    SaveVerificationProfile=$SaveVerificationProfile; VerificationSourcesChecked=$checkedVerificationSources
     Scope='Static syntax/type diagnostics only. No Emit, generated DLL, compiler executable, Unity, build or NUnit execution.'
 } | ConvertTo-Json -Depth 5
 if ($errors.Count -gt 0) { exit 1 }

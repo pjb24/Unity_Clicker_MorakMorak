@@ -86,6 +86,38 @@ namespace MorakMorak.Tests.EditMode
         }
 
         [Test]
+        public void ReobservingASyncedSuccessorRepairWithoutItsPublicationRecordKeepsWritesHeld()
+        {
+            var test = new Fixture(damaged: false);
+            var selection = Valid(test.Restore.SelectOfflineSuccessor(test.SelectBackup(), test.Confirmed));
+            Assert.That(test.Restore.Cancel(test.Preparation), Is.Null);
+            var live = test.Fresh.Session.Current;
+            var final = test.Repair(selection, loseResponseAfterSync: true);
+            Assert.That(final.Status, Is.EqualTo(Writer.PublicationStatus.OutcomeUnknown));
+
+            var operation = new StorageOperation(test.Fresh.Binding.Owner, Guid.NewGuid());
+            var source = test.Fresh.Binding.Source;
+            var backup = selection.Observation.Files.Single(file => file.File.Equals(StorageFileId.PreviousNormal));
+            var observed = new ProgressSaveStorageObserver(test.Port, test.Codec).Observe(operation, source, true,
+                (file, _, _) => FeatureValidationResult<ProgressSaveStorageObserver.Evidence>.Success(
+                    new ProgressSaveStorageObserver.Evidence(source, file.Equals(StorageFileId.Current) ? selection.Candidate : backup.Original)));
+            Assert.That(observed.IsStable, Is.True);
+
+            var writer = new Writer(test.Port, test.Codec);
+            var recovered = writer.ReconcilePublication(final, observed, source, true);
+
+            Assert.That(recovered.Status, Is.EqualTo(Writer.PublicationStatus.OutcomeUnknown));
+            Assert.That(recovered.Recovery.Status, Is.EqualTo(Decision.Held));
+            Assert.That(recovered.Recovery.WriteBlock.Code, Is.EqualTo("StoragePublishedHistoryMismatch"));
+            Assert.That(recovered.Recovery.Candidate, Is.Null);
+            Assert.That(test.Fresh.Session.Current, Is.SameAs(live));
+            Assert.That(test.PublishCalls, Is.EqualTo(2));
+            Assert.That(test.Port.CleanupCalls, Is.Zero);
+            CollectionAssert.AreEqual(test.Write.CopyBytes(), test.Port.Stored(StorageFileId.Current).CopyBytes());
+            CollectionAssert.AreEqual(test.BackupBytes, test.Port.Stored(StorageFileId.PreviousNormal).CopyBytes());
+        }
+
+        [Test]
         public void CopyingAnOlderBackupToMissingCurrentDoesNotAuthorizeSettlementOrNormalWrite()
         {
             var test = new Fixture(damaged: false);
@@ -116,6 +148,7 @@ namespace MorakMorak.Tests.EditMode
             {
                 var calculation = new SessionOfflineProductionCalculationTests.Fixture("2", "3");
                 _original = calculation.Game;
+                Port.AcceptFreshOperation = true;
                 Write = OfflineSettlementWriteTests.Prepare(calculation);
                 ConfigureStaging(_original);
                 Port.PublishOverride = (lease, request) => { PublishCalls++; return Rotate(_original, lease, request); };
@@ -124,6 +157,8 @@ namespace MorakMorak.Tests.EditMode
                 var parent = Write.Queue.Boundary.Basis.File.Original;
                 _backup = fork ? ProgressSaveRecoveryTests.Successor(parent, '9') : parent;
                 BackupBytes = Valid(Codec.Encode(_backup));
+                // Model the older on-disk snapshot while retaining the confirmed successor in memory.
+                Port.PublicationEvidence.Clear();
                 Port.Put(StorageFileId.PreviousNormal, BackupBytes);
                 if (damaged) { Port.Put(StorageFileId.Current, new byte[] { (byte)'{' }); }
                 else { Port.Remove(StorageFileId.Current); }
@@ -156,10 +191,11 @@ namespace MorakMorak.Tests.EditMode
                 return Preparation;
             }
 
-            internal Writer.FinalizationResult Repair(Result selection)
+            internal Writer.FinalizationResult Repair(Result selection, bool loseResponseAfterSync = false)
             {
                 var operation = new StorageOperation(Fresh.Binding.Owner, Guid.NewGuid());
                 Port.Capabilities |= StorageGuarantees.AtomicRepairPreservingBackup | StorageGuarantees.AtomicCreate;
+                if (loseResponseAfterSync) { Port.Capabilities |= StorageGuarantees.DirectorySync; }
                 Port.StageQuarantine = (lease, bytes) =>
                 {
                     Port.Put(StorageFileId.Quarantine(lease.Operation.OperationId), bytes);
@@ -172,7 +208,9 @@ namespace MorakMorak.Tests.EditMode
                     var temp = StorageFileId.Temporary(lease.Operation.OperationId);
                     Port.Put(StorageFileId.Current, Port.Stored(temp).CopyBytes());
                     Port.Remove(temp);
-                    return StorageMutationResult.Applied(request.RequiredPublicationGuarantee);
+                    return loseResponseAfterSync
+                        ? StorageMutationResult.OutcomeUnknown(new FeatureDiagnostic("StoragePublicationCloseFailed", "storage.publish"), StorageGuarantees.DirectorySync)
+                        : StorageMutationResult.Applied(request.RequiredPublicationGuarantee);
                 };
                 var writer = new Writer(Port, Codec);
                 var request = new Writer.Request(operation, this, StoragePublishMode.Repair, selection,

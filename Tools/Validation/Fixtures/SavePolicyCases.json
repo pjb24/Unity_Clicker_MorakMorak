@@ -242,6 +242,7 @@
     { "id": "S09-collection-shape", "operation": "set", "field": "#/payload/time/pending", "value": {}, "code": "InvalidShape", "exit": 1 },
     { "id": "S09-count-range", "operation": "set", "field": "#/payload/time/lastCompletedReceipt", "value": "9223372036854775808", "code": "InvalidCount", "exit": 1 },
     { "id": "S09-unknown", "operation": "set", "field": "#/payload/state/future~1field", "value": null, "code": "UnknownField", "exit": 1 },
+    { "id": "S09-unknown-effect-block", "usePending": true, "operation": "set", "field": "#/payload/effects", "value": [{"id":"unknown"}], "code": "UnknownField", "exit": 1 },
     { "id": "S11-structural-only", "operation": "set", "field": "#/payload/capture/observationRevision", "value": "1", "exit": 0 },
     { "id": "S12-pending", "usePending": true, "exit": 0 },
     { "id": "S12-pending-route", "usePending": true, "operation": "set", "field": "#/payload/time/pending/0/route", "value": "running", "code": "InvalidShape", "exit": 1 },

@@ -269,7 +269,7 @@ namespace MorakMorak.Tests.EditMode
             }
         }
 
-        private sealed class Fixture
+        internal sealed class Fixture
         {
             internal readonly ProductCompositionTestData Data = new ProductCompositionTestData();
             internal readonly ProgressSaveStorageObservationTests.PortDouble Port;

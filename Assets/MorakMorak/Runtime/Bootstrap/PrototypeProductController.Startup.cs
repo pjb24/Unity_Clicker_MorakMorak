@@ -21,9 +21,23 @@ namespace MorakMorak.Bootstrap
             public string ReadVersion { get; }
         }
 
+        public sealed class RepairChoice
+        {
+            internal RepairChoice(PrototypeProductComposition product)
+            {
+                Product = product;
+                ReadVersion = product.StartupProgress.Basis.ReadVersion;
+            }
+
+            internal PrototypeProductComposition Product { get; }
+            public ProgressSaveKey Owner => Product.ProgressOwner;
+            public string ReadVersion { get; }
+        }
+
         private PrototypeProductComposition _pending;
         private SessionProgressRestore.Preparation _preparation;
         public StartupChoice PendingStartup { get; private set; }
+        public RepairChoice PendingRepair { get; private set; }
 
         public FeatureValidationResult<PrototypeProductComposition> InspectStartup(string profile, string graph, string registry,
             string configuration, IPrototypePolicySource policy, IClockSource clock, PrototypeProductPolicies.Inputs progressPolicies,
@@ -51,7 +65,11 @@ namespace MorakMorak.Bootstrap
             if (read.Value.Status == ProgressSaveRecovery.Decision.NoData)
             {
                 var capability = candidate.CheckProgressPublication(StorageGuarantees.AtomicCreate);
-                if (capability != null) { return Failure(capability); }
+                if (capability != null)
+                {
+                    progress.Restore.Cancel(begun.Value);
+                    return Failure(capability);
+                }
             }
 
             _pending = candidate;
@@ -80,13 +98,38 @@ namespace MorakMorak.Bootstrap
                     return PublishApplied(candidate, restore.StartNewGame(preparation, choice.Owner));
                 }
                 var selected = restore.SelectBackup(preparation, choice.ReadVersion);
-                return selected.IsValid ? PublishApplied(candidate, restore.Apply(preparation)) : Failure(selected.Error);
+                if (!selected.IsValid) { return Failure(selected.Error); }
+                var restored = PublishApplied(candidate, restore.Apply(preparation));
+                if (restored.IsValid) { PendingRepair = new RepairChoice(candidate); }
+                return restored;
             }
             finally
             {
                 try { DisposeUnpublished(candidate); }
                 finally { _busy = false; }
             }
+        }
+
+        public FeatureValidationResult<ProgressSaveWritePreparation.FinalizationResult> ConfirmRepair(RepairChoice choice)
+        {
+            if (_disposed || _busy || choice == null || !ReferenceEquals(choice, PendingRepair)
+                || !ReferenceEquals(choice.Product, Current) || !Current.Binding.IsActive)
+            {
+                return FeatureValidationResult<ProgressSaveWritePreparation.FinalizationResult>.Failure(
+                    new FeatureDiagnostic("ProductRepairChoiceStale", "product.repair"));
+            }
+
+            PendingRepair = null;
+            _busy = true;
+            try { return Current.Progress.Save.RepairRestoredBackup(Current.Progress.Binding, Current.StartupProgress); }
+            finally { _busy = false; }
+        }
+
+        public bool CancelRepair(RepairChoice choice)
+        {
+            if (_busy || choice == null || !ReferenceEquals(choice, PendingRepair)) { return false; }
+            PendingRepair = null;
+            return true;
         }
 
         public bool CancelStartup(StartupChoice choice)

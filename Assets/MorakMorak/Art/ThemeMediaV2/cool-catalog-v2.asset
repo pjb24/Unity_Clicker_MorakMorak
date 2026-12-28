@@ -62,3 +62,7 @@ MonoBehaviour:
   - 5bedc6d95aba4d98ab3250c77620c06a:2100000
   - ec5e026d80434b9b870263e60091ebc1:9197481963319205126
   - e81ffa441cb642b5a4f9b94dd65e3db7:7433441132597879392
+  _editorValidationInputsInitialized: 1
+  _editorValidationTheme: {fileID: 4900000, guid: eb83d8e7117e487d8b7317b72022e598, type: 3}
+  _editorValidationHostShader: {fileID: 4800000, guid: 13c02b14c4d048fa9653293d54f6e0e1, type: 3}
+  _editorValidationEffectShader: {fileID: 4800000, guid: 0406db5a14f94604a8c57ccfbc9f3b46, type: 3}

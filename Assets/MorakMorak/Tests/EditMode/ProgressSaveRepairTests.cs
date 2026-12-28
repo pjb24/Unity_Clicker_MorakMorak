@@ -132,7 +132,8 @@ namespace MorakMorak.Tests.EditMode
             {
                 Assert.That(recovery.Status, Is.EqualTo(Decision.BackupAvailable));
                 var selected = test.Test.Recovery.SelectBackup(recovery, recovery.ReadVersion, test.Test.Source, true, EvidenceState.Clear);
-                var retry = test.Prepare(selected, test.Test.Port.Stored(Current).State);
+                var retry = test.Prepare(selected, test.Test.Port.Stored(Current).State,
+                    operation: new StorageOperation(test.Test.Operation.Owner, Guid.NewGuid()));
                 Assert.That(retry.Candidate, Is.Not.Null);
                 Assert.That(test.Test.Port.ReleaseLease(retry.Candidate.Lease).Status, Is.EqualTo(StorageMutationStatus.Applied));
             }
@@ -288,13 +289,14 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(test.PublishCalls, Is.EqualTo(replacedBeforeResponse ? 1 : 0));
         }
 
-        private sealed class Fixture
+        internal sealed class Fixture
         {
             internal readonly Scenario Test = new Scenario();
             internal readonly Preparation Writer;
             internal readonly ProgressSaveRecovery.Result Offer;
             internal readonly ProgressSaveRecovery.Result Selection;
             internal readonly StorageFileState OriginalState;
+            internal readonly StorageOperation RepairOperation;
             internal readonly StorageFileId Temporary;
             internal readonly StorageFileId Quarantine;
             internal readonly byte[] OriginalBytes;
@@ -303,13 +305,19 @@ namespace MorakMorak.Tests.EditMode
             internal int QuarantineWrites;
             internal int PublishCalls;
 
-            internal Fixture(bool damaged)
+            internal Fixture(bool damaged, bool keepHistory = false)
             {
                 Test.Port.Capabilities |= StorageGuarantees.FileFlush | StorageGuarantees.AtomicCreate | StorageGuarantees.AtomicRepairPreservingBackup;
                 Candidate = Successor(Running(Test.Source), '3');
                 Test.Put(Backup, Candidate);
                 BackupBytes = new[] { (byte)' ' }.Concat(Test.Port.Stored(Backup).CopyBytes()).ToArray();
                 Test.Port.Put(Backup, BackupBytes);
+                if (keepHistory)
+                {
+                    var backup = Test.Port.Stored(Backup);
+                    Test.Port.PublicationEvidence.Add(new StoragePublicationEvidence(backup.State, backup.State, StorageFileState.Absent));
+                    Test.Port.ReadHistoryOverride = _ => backup;
+                }
                 if (damaged)
                 {
                     OriginalBytes = new[] { (byte)'{' };
@@ -320,8 +328,10 @@ namespace MorakMorak.Tests.EditMode
                 Offer = Test.Decide();
                 Selection = Test.Recovery.SelectBackup(Offer, Offer.ReadVersion, Test.Source, true, EvidenceState.Clear);
                 Assert.That(Selection.Status, Is.EqualTo(Decision.BackupReady));
-                Temporary = StorageFileId.Temporary(Test.Operation.OperationId);
-                Quarantine = StorageFileId.Quarantine(Test.Operation.OperationId);
+                Test.Port.AcceptFreshOperation = true;
+                RepairOperation = new StorageOperation(Test.Operation.Owner, Guid.NewGuid());
+                Temporary = StorageFileId.Temporary(RepairOperation.OperationId);
+                Quarantine = StorageFileId.Quarantine(RepairOperation.OperationId);
                 Writer = new Preparation(Test.Port, new ProgressSaveDocumentWriter());
                 Test.Port.StageQuarantine = (_, bytes) =>
                 {
@@ -346,10 +356,12 @@ namespace MorakMorak.Tests.EditMode
             }
 
             internal Preparation.Result Prepare(ProgressSaveRecovery.Result selection, StorageFileState expectedCurrent,
-                StorageFileState expectedBackup = null) =>
-                Writer.Prepare(new Preparation.Request(selection.Observation.Operation, Test, StoragePublishMode.Repair, selection, expectedCurrent,
-                    expectedBackup ?? selection.Observation.Files.Single(file => file.File.Equals(Backup)).Read.State,
-                    selection.Candidate ?? Candidate), Test.Source, true, _ => true, EvidenceState.Clear);
+                StorageFileState expectedBackup = null, StorageOperation operation = null, ProgressSaveEnvelope candidate = null,
+                Func<StorageOperation, bool> active = null) =>
+                Writer.Prepare(new Preparation.Request(operation ?? RepairOperation, Test, StoragePublishMode.Repair, selection,
+                    expectedCurrent, expectedBackup ?? selection.Observation.Files.Single(file => file.File.Equals(Backup)).Read.State,
+                    candidate ?? selection.Candidate ?? Candidate), Test.Source, true,
+                    active ?? (ticket => ReferenceEquals(ticket, operation ?? RepairOperation)), EvidenceState.Clear);
 
             internal ProgressSaveStorageObserver.Observation ObserveFresh()
             {

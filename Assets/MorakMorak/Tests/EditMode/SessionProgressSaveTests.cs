@@ -177,8 +177,13 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(outcome.Work.Ticket, Is.SameAs(ticket));
             Assert.That(outcome.Status, Is.EqualTo(Status.NotApplied));
             Assert.That(outcome.Evidence, Is.EqualTo(EvidenceState.UnresolvedEvidence));
-            Assert.That(outcome.Diagnostic.Code, Is.EqualTo("StorageSessionSaveInterrupted"));
-            Assert.That(test.Port.Stored(temporary).Length, Is.EqualTo(1));
+            Assert.That(outcome.Diagnostic.Code, Is.EqualTo("StorageTemporaryWriteFailed"));
+            Assert.That(outcome.Diagnostic.Details, Is.EqualTo(nameof(TimeoutException)));
+            Assert.That(outcome.Staging.Write.Status, Is.EqualTo(StorageMutationStatus.OutcomeUnknown));
+            Assert.That(outcome.Staging.Verified, Is.Null);
+            var residual = test.Port.Stored(temporary);
+            Assert.That(residual.Length, Is.EqualTo(1));
+            Assert.That(outcome.Staging.Observed.Value.HasSameBytes(residual), Is.True);
             Assert.That(test.PublishCalls, Is.Zero);
             Assert.That(test.Admission.IsActiveTicket(ticket.Operation), Is.False);
         }

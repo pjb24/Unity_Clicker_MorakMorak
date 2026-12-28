@@ -37,7 +37,8 @@ namespace MorakMorak.Application
             if (binding == null) { throw new ArgumentNullException(nameof(binding)); }
             if (original == null || original.Finalization == null
                 || !ReferenceEquals(original.Staging.Owner, this)
-                || (original.Status != PublicationStatus.OutcomeUnknown && !original.Staging.Ticket.OfflinePublicationHousekeeping))
+                || (original.Status != PublicationStatus.OutcomeUnknown && !original.Staging.Ticket.OfflineFileConfirmed
+                    && !original.Staging.Ticket.OfflinePublicationHousekeeping))
             {
                 return HoldOfflineReconciliation(original, new FeatureDiagnostic("StoragePublicationTicketMismatch", OfflineWriteField));
             }
@@ -56,9 +57,11 @@ namespace MorakMorak.Application
                 var observer = prepared.Observation.Observer;
                 var observation = observer.Observe(reader.Operation, binding.Source, true,
                     (file, state, _) => ResolveOfflinePublicationEvidence(original.Staging, prepared, file, state), work);
-                bool adoptionReleaseFailed = original.Staging.Ticket.OfflineAdopted
-                    && (original.Finalization.EvidenceState == EvidenceState.Clear || original.ReconciledBasis != null);
-                var reconciled = _writer.InspectPublication(original.Finalization, observation, binding.Source, true, adoptionReleaseFailed);
+                // W6 and a clean release, or an earlier reconciliation, may already have cleared the writer hold.
+                // The admission still owns the exact deferred ticket and the file state must be checked again.
+                bool confirmationReleased = original.ReconciledBasis != null
+                    || (original.Status == PublicationStatus.WriteConfirmed && original.Finalization.EvidenceState == EvidenceState.Clear);
+                var reconciled = _writer.InspectPublication(original.Finalization, observation, binding.Source, true, confirmationReleased);
                 if (reconciled.Recovery.Status == Decision.Held)
                 {
                     return HoldOfflineReconciliation(original, reconciled.Recovery.Diagnostic, reconciled.Recovery);
@@ -69,7 +72,7 @@ namespace MorakMorak.Application
                     && (original.Staging.Settlement == null ? binding.Session.MatchesOfflineHistoryReferences(original.Staging.History.Session)
                         : binding.Session.MatchesOfflineHead(original.Staging.Settlement.Queue.Settlement.Head));
                 var diagnostic = _admission.ResolveOfflineReconciliation(reader, originalTicket, reconciled.Recovery, published, matchesLive,
-                    prepared.Publication.Current.Version, () => _writer.ReleaseReconciledPublication(original.Finalization, adoptionReleaseFailed),
+                    prepared.Publication.Current.Version, () => _writer.ReleaseReconciledPublication(original.Finalization, confirmationReleased),
                     out bool adoption, out bool requiresRestore);
                 if (diagnostic != null)
                 {

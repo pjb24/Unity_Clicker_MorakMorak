@@ -279,7 +279,7 @@ namespace MorakMorak.Presentation
             _tap.SetEnabled(running && tapAvailable);
             foreach (var row in query.Automations)
             {
-                string price = row.Price.IsValid ? NumberFormatter.Format(row.Price.Value, budget) : row.Price.Error.Code;
+                string price = row.Price.IsValid ? NumberFormatter.Format(row.Price.Value, budget, wholeOnly: true) : row.Price.Error.Code;
                 _rows[row.ContentId].text = _policy.Automations[row.ContentId].DisplayName + "  보유 "
                     + NumberFormatter.Format(ExactValue.Create(row.Owned, 1), budget) + "\n가격 " + price;
                 ExactValue balance = query.Source.State.Balance;

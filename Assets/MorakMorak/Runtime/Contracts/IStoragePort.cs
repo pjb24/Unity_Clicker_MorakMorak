@@ -39,6 +39,12 @@ namespace MorakMorak.Contracts
         FeatureValidationResult<StorageFileRead> ReadPublicationEvidence(StorageOperation operation, StoragePublicationEvidence evidence);
     }
 
+    public interface IProgressSaveRepairCapabilities
+    {
+        // A missing-current repair preserves an existing backup even though its operation uses AtomicCreate.
+        StorageGuarantees GetRepairCapabilities(ProgressSaveKey owner, bool hasCurrent);
+    }
+
     [Flags]
     public enum StorageGuarantees
     {

@@ -6,7 +6,7 @@
                       {
                           "id":  "P3SafeAreaYOrigin",
                           "path":  "Assets/MorakMorak/Runtime/Bootstrap/PlayerGameplayHost.cs",
-                          "sourceSha256":  "8a10c13e5a2673f2b99d93a03b8aff6481cc7ac3c5a3cb37610ff34a0b7da072",
+                          "sourceSha256":  "fa76014c321cdef83f04f5402a95dee088ff822a5df571b046274329be1a3235",
                           "from":  "                Vector2 top = screenToPanel(root.panel, new Vector2(safe.xMin, size.y - safe.yMax));\n                Vector2 bottom = screenToPanel(root.panel, new Vector2(safe.xMax, size.y - safe.yMin));",
                           "to":  "                Vector2 top = screenToPanel(root.panel, new Vector2(safe.xMin, safe.yMin));\n                Vector2 bottom = screenToPanel(root.panel, new Vector2(safe.xMax, safe.yMax));",
                           "test":  "MorakMorak.Tests.EditMode.PlayerSafeAreaTests.HostFrame_FlipsPhysicalYThenProjectsOnceAndAppliesParentCoordinates",

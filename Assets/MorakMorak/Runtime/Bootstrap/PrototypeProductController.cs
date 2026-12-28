@@ -70,6 +70,7 @@ namespace MorakMorak.Bootstrap
                     candidate.ProgressPolicies.Offline, candidate.ProgressPolicies.FindOfflinePolicy);
                 if (saving != null) { return Failure(saving); }
             }
+            PendingRepair = null;
             Current = candidate;
             return FeatureValidationResult<PrototypeProductComposition>.Success(candidate);
         }
@@ -94,6 +95,7 @@ namespace MorakMorak.Bootstrap
             try
             {
                 ReleasePending();
+                PendingRepair = null;
                 if (Current != null) { Current.Dispose(); }
                 _disposed = true;
             }

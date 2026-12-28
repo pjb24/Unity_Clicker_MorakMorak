@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using MorakMorak.Contracts;
 using static MorakMorak.Application.ProgressSaveRecovery;
 
@@ -9,9 +10,12 @@ namespace MorakMorak.Application
     {
         public sealed class Applied
         {
-            internal Applied(Result basis, SessionReadSnapshot snapshot, SessionInputToken inputToken, FeatureDiagnostic releaseDiagnostic,
+            private int _repairStarted;
+
+            internal Applied(ProgressSaveAdmission.Binding binding, Result basis, SessionReadSnapshot snapshot, SessionInputToken inputToken, FeatureDiagnostic releaseDiagnostic,
                 IReadOnlyList<FeatureDiagnostic> notificationErrors, ProgressSaveAdmission.Intent initialSave, SessionAbsence absence)
             {
+                Binding = binding;
                 Basis = basis;
                 Snapshot = snapshot;
                 InputToken = inputToken;
@@ -28,6 +32,8 @@ namespace MorakMorak.Application
             public IReadOnlyList<FeatureDiagnostic> NotificationErrors { get; }
             public ProgressSaveAdmission.Intent InitialSave { get; }
             public SessionAbsence Absence { get; }
+            internal ProgressSaveAdmission.Binding Binding { get; }
+            internal bool TryBeginRepair() => Interlocked.Exchange(ref _repairStarted, 1) == 0;
         }
 
         public FeatureValidationResult<Applied> Apply(Preparation preparation, NumericBudget budget = null) =>
@@ -97,7 +103,10 @@ namespace MorakMorak.Application
 
                 try
                 {
-                    diagnostic = _observer.ConfirmUnderLease(basis.Observation, _storage, lease) ?? _storage.CheckLease(lease)
+                    diagnostic = _observer.ConfirmUnderLease(basis.Observation, _storage, lease)
+                        ?? (newGame ? ProgressSaveWritePreparation.CheckPublicationCapabilities(_storage,
+                            ticket.Binding.Owner, StorageGuarantees.AtomicCreate) : null)
+                        ?? _storage.CheckLease(lease)
                         ?? _admission.CommitRestore(ticket, prepared, basis, out initialSave);
                     if (diagnostic != null) { return FeatureValidationResult<Applied>.Failure(diagnostic); }
                 }
@@ -118,7 +127,7 @@ namespace MorakMorak.Application
                 End(preparation, evidence);
             }
 
-            return FeatureValidationResult<Applied>.Success(new Applied(basis, prepared.Root.Read, prepared.InputToken,
+            return FeatureValidationResult<Applied>.Success(new Applied(ticket.Binding, basis, prepared.Root.Read, prepared.InputToken,
                 releaseDiagnostic, session.NotifyRestore(prepared), initialSave, prepared.Absence));
         }
 

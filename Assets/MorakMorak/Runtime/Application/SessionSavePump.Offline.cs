@@ -144,7 +144,8 @@ namespace MorakMorak.Application
             }
             else
             {
-                var advanced = session.Advance();
+                // Drain foreground time in the same bounded batches as the gameplay tick.
+                var advanced = session.Advance(segmentCount: 1);
                 return advanced.IsSuccessful || HoldOffline(advanced.Error, session.HasQueuedOfflineTime);
             }
 
@@ -167,6 +168,19 @@ namespace MorakMorak.Application
                 _offlineRecoveryRequired = publication.Status == PublicationStatus.OutcomeUnknown || publication.Evidence != ProgressSaveRecovery.EvidenceState.Clear;
                 return HoldOffline(publication.Diagnostic, true);
             }
+#if UNITY_ANDROID && !UNITY_EDITOR && DEVELOPMENT_BUILD && MORAKMORAK_SAVE_VERIFICATION
+            var request = staged.Prepublication.Ready.Publication;
+            if (AndroidSaveVerification.IsSelected(request, AndroidSaveVerification.AfterW6))
+            {
+                var receipt = publication.ConfirmedReceipt;
+                var ledger = publication.ConfirmedEnvelope.Payload.Ledger;
+                var guarantees = publication.Finalization.Verification.Publication.PortResult.ObservedGuarantees;
+                AndroidSaveVerification.StopAt(request, AndroidSaveVerification.AfterW6,
+                    $"verified=write-confirmed observedGuarantees={guarantees} release={publication.ReleaseDiagnostic?.Code ?? "none"}"
+                    + $" generation={ledger.GenerationId} sequence={ledger.GenerationSequence} interval={receipt.Span.IntervalOrdinal}"
+                    + $" from={receipt.Span.From} to={receipt.Span.To} gameplayRevision={receipt.GameplayRevision}");
+            }
+#endif
             var applied = save.AdoptOfflineWrite(publication);
             if (!applied.IsValid)
             {
