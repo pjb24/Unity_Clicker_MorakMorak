@@ -49,7 +49,7 @@ GameSession·GameState·ConditionEvaluation·StatisticsQuery·GamePresentation�
 - 기능 ID의 등록, 정책 클래스, asmdef, 테스트 대역의 존재는 기능 실행 지원의 증거가 아니다. 실제 조립 지점이 기능별 실행 핸들러/필수 서비스와 실행 허용 검사 연결을 명시적으로 등록할 때만 `Implemented`로 공급한다. 일부 구현/필수 서비스 누락은 `NotImplemented`이다.
 - 지원 입력 자체 누락·중복·미등록 ID·잘못된 revision은 구성 오류이다. 유효한 지원 목록에서 빠진 등록 기능은 `NotImplemented`로 해석한다. 실제 제품 지원과 테스트 대역 지원은 다른 조립 문맥으로 격리하고 제작자 화면/제품 목록에 대역을 등록하지 않는다.
 - FeatureConfiguration은 실제 판정/검증/적용 경계가 구현됐을 때만 지원 등록한다. Conditions는 조건 판정 서비스 구현 전까지 미구현이다. 기능별 실제 핸들러와 실행 검사 연결을 근거로 등록한다.
-- 현재 `ImplementedFeatureRegistry.CreateProductSupport()`는 revision 2에 기본 제품 기능 5개를 등록한다. LocalSave와 OfflineProduction은 미등록이며, 검증된 구성에 요청 On이 있어도 실제 지원이 추가되지 않는다. `CreatePreviewSupport()`는 revision 1의 빈 목록이다. FeatureSupportInput은 조립자가 제공하는 featureId/implementationKey 등록과 제품/테스트 문맥을 보존한다. implementationKey는 구현 근거 표식이며 등록된 코드가 실제 연결됐는지 자동 증명하는 기능은 아니다. 실제 지원의 정확성은 신뢰된 조립 지점의 책임이고, 테스트 등록은 제품 목록으로 옮기지 않는다.
+- 현재 `ImplementedFeatureRegistry.CreateProductSupport()`는 revision 3에서 기본 제품 기능 5개와 OfflineProduction(`feature-0003`)·LocalSave(`feature-0030`)를 등록한다. 두 서비스는 적용 구성의 요청과 각 실행 입장을 검증한다. `CreatePreviewSupport()`는 revision 1의 빈 목록이다. `FeatureSupportInput`은 조립자가 제공하는 `featureId`·`implementationKey`와 제품/테스트 문맥을 보존하며, 실제 핸들러와 실행 검사의 연결은 제품 조립 지점이 확인한다. [지원 등록](../../Assets/MorakMorak/Runtime/Core/ImplementedFeatureRegistry.cs) · [Roadmap 03 완료](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/Completion.md)
 - 공통 조건 기반의 미구현은 조건을 사용하는 기능/항목을 차단하며 다른 독립 기능에 전파하지 않는다. 기반 요청 On 고정과 현재 구현 여부를 구분한다. 조건 소비 기능은 [Architecture](../00_Project/ARCHITECTURE.md)의 기반 의존성을 함께 검사한다.
 
 ## 결과와 진단 계약
@@ -117,6 +117,6 @@ Core의 순수 판정이다. 기능 의존 그래프와 어셈블리 참조 그�
 FeatureConfigurationWorkspace.CheckFeature/CheckItem은 기존 ExecuteFeature/ExecuteItem과 같은 내부 검사를 재사용하는 부작용 없는 admission이다. 실제 핸들러 실행/게임 게시 영수증으로 승격하지 않는다. GameSession은 입력 전 admission과 실제 도메인 진입의 최종 Execute를 구분하고 같은 private Applied를 유지한다. 순서/진단·실패 보존과 테스트는 [Step 6 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다.
 ## Step 8 제품 지원 revision 2
 
-ImplementedFeatureRegistry.CreateProductSupport는 FeatureConfiguration(0001)·Resource(0005)·TapResource(0006)·AutomaticProduction(0007)·AutomationPurchase(0008)의5개를 등록한다. 같은 제품 조립에서 private 구성 workspace·자원 조회·실제 Tap/Purchase/Tick과 실행 게이트를 연결한다. Conditions(0027)는 필수 Requested 기본값을 유지하지만 실제 공통 조건 서비스가 없어 NotImplemented로 남는다. 현재 네 기본 게임 기능의 정의된 의존성은 모두 지원하며, 미구현 Conditions 소비 기능은 활성화하지 않는다. 정의되지 않은 전역 차단이나 임의 AND/OR 조건 정책을 추가하지 않는다.
+Roadmap 02 당시 revision 2는 FeatureConfiguration(0001)·Resource(0005)·TapResource(0006)·AutomaticProduction(0007)·AutomationPurchase(0008)의 5개를 등록했다. 제품 조립에서 비공개 구성 workspace·자원 조회·Tap/Purchase/Tick과 실행 게이트를 연결했다. Conditions(0027)는 필수 Requested 기본값과 `NotImplemented` 판정을 유지했다. [현재 제품 지원](#실제-지원의-근거)
 
 CreatePreviewSupport는 revision1/빈 목록으로 고정하여 editor-demo package와 구성 제작자 미리보기에 제품 핸들러를 공급하지 않는다. 기존 미지원 테스트도 명시 preview 입력으로 격리했다. 제품 조립은 테스트 지원/등록 인수를 받지 않고 실제 제품 registry만 사용한다. [Step 8 기록](../90_Tasks/DevelopmentPlanning/Roadmap02/Phase02/Completion.md)을 따른다.

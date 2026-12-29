@@ -83,6 +83,33 @@ namespace MorakMorak.Tests.EditMode
         }
 
         [Test]
+        public void IntegerPurchasePrice_PreservesHistoricalFractionalSpend()
+        {
+            var data = new GameplayTransitionTestData(initialOwned: 2);
+            var historicalSpend = ExactValue.Create(45, 2);
+            var before = data.History(ExactValue.Create(39, 2), 42, firstN: 2,
+                firstSpent: historicalSpend, firstProgress: "1/4");
+            var handler = new AutomationPurchaseTransition(data.States);
+
+            var candidate = GameplayModelTestData.Valid(handler.CreateCandidate(before, data.Buy(before), new NumericBudget()));
+
+            Assert.That(candidate.Spent, Is.EqualTo(ExactValue.Create(14, 1)));
+            Assert.That(candidate.Snapshot.State.Balance, Is.EqualTo(ExactValue.Create(11, 2)));
+            var automation = candidate.Snapshot.State.Automations[0];
+            Assert.That(automation.Owned, Is.EqualTo(new BigInteger(5)));
+            Assert.That(automation.PurchaseIndex, Is.EqualTo(new BigInteger(3)));
+            Assert.That(automation.Groups[0].Progress, Is.EqualTo(ExactValue.Create(1, 4)));
+            var facts = candidate.Snapshot.Facts.Automations[0];
+            Assert.That(facts.Purchases, Is.EqualTo(new BigInteger(3)));
+            Assert.That(facts.Spent, Is.EqualTo(ExactValue.Create(73, 2)));
+            Assert.That(candidate.Snapshot.Facts.PurchaseSpent, Is.EqualTo(ExactValue.Create(73, 2)));
+            Assert.That(candidate.Delta.Entries.Count, Is.EqualTo(1));
+            Assert.That(candidate.Delta.Entries[0].Amount, Is.EqualTo(ExactValue.Create(14, 1)));
+            Assert.That(before.Facts.PurchaseSpent, Is.EqualTo(historicalSpend));
+            Assert.That(before.State.Balance, Is.EqualTo(ExactValue.Create(39, 2)));
+        }
+
+        [Test]
         public void Types_HaveIndependentPurchaseIndices()
         {
             var data = new GameplayTransitionTestData();

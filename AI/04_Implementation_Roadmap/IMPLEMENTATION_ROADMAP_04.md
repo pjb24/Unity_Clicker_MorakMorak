@@ -18,7 +18,7 @@
 
 # 개발 단계
 
-이 문서의 작업은 아직 시작하지 않았다. 아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
+아래 순서로 정책 결정, 구현과 검증을 진행한다. 세부 규칙은 관련 Project·Feature·Rules·System 문서에 반영한다.
 
 ## Phase 1: 강화와 구매 정책 구체화
 
@@ -35,11 +35,11 @@
 
 ### 완료 조건
 
-- [ ] 이 단계의 기능을 구현·검증할 정책이 관련 Feature 문서에 정의되어 있다.
+- [x] 이 단계의 기능을 구현·검증할 정책이 관련 Feature 문서에 정의되어 있다. [Phase 1 완료 근거](../90_Tasks/DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md#step-11-완료-판정과-구현-인계)
 
 ### 상태
 
-대기
+완료
 
 ## Phase 2: 강화와 구매 한도 구현
 
@@ -51,7 +51,7 @@
 
 - 탭당 획득량·자동 생산량·종류별 쿨타임 감소 구매를 구현한다.
 - 구매 대상별 최대 수량 설정과 남은 한도 판정을 구현한다.
-- 신규 강화·누적 구매 수량의 저장과 오프라인 생산 반영을 연계한다.
+- 신규 강화·누적 구매 수량의 저장과 오프라인 생산 반영을 연계한다. [Phase 2 구현 인계](../90_Tasks/DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md#phase-2와-phase-3-구현-인계)
 
 ### 완료 조건
 
@@ -72,7 +72,7 @@
 ### 구현 대상
 
 - 가격 상승과 남은 구매 한도를 함께 반영한 일괄 구매를 구현한다.
-- 다음 목표·부족 자원·산출 가능한 예상 시간을 표시한다.
+- 다음 목표·부족 자원·산출 가능한 예상 시간을 표시한다. [조회·표시 계약과 제품 검증 인계](../90_Tasks/DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md#후속-작업-인계)
 - 강화·일괄 구매 후 성장 속도와 정산 결과를 검증한다.
 
 ### 완료 조건
@@ -89,11 +89,11 @@
 
 ## 진행 중인 작업
 
-없음.
+Phase 2 착수 대기.
 
 ## 다음 작업
 
-Phase 1의 기준선 대조와 정책 결정 목록부터 시작한다. [Phase 1 실행 계획](../90_Tasks/DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md)
+Phase 2의 강화·구매 한도 구현과 저장 v2·오프라인 정산 연계를 시작한다. [Phase 2 실행 계획](../90_Tasks/DevelopmentPlanning/20261229_01_Roadmap04Phase02Plan.md#실행-순서) · [Phase 2·3 인계](../90_Tasks/DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md#phase-2와-phase-3-구현-인계)
 
 ## 보류된 작업
 
@@ -101,7 +101,7 @@ Phase 1의 기준선 대조와 정책 결정 목록부터 시작한다. [Phase 1
 
 ## 완료된 단계
 
-없음. 로드맵 문서 작성은 구현 단계 완료로 계산하지 않는다.
+Phase 1 강화와 구매 정책 구체화. [완료 판정과 구현 인계](../90_Tasks/DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md#step-11-완료-판정과-구현-인계)
 
 # 구현 우선순위
 

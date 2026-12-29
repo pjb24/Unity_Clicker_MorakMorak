@@ -18,6 +18,8 @@
 - 가격은 아래 단건 가격 정책을 사용하며 종류별 기본값/편집 경계는 [GameConfiguration](../02_Systems/GameConfiguration.md)이 소유한다.
 - [구매 한도 설정](PurchaseLimit.md)이 활성화된 경우 대상 종류의 남은 구매 가능 수량을 초과하여 구매하지 않는다.
 
+- [일괄 구매](BulkPurchase.md#구매-대상과-공유-순번)는 같은 자동화의 대상과 성공 구매 인덱스를 사용한다.
+
 ## 단건 가격과 인덱스
 
 ```text
@@ -47,8 +49,8 @@ price(i, n) = floor(basePrice(i) * growthRatio(i)^n)
 | 0 | 기존 재진입→Running→동일 Applied/Current→핸들러/기능→항목 검사 순서를 유지. AutomationPurchase의 contentId에 ExecuteItem 사용. Resource/AutomaticProduction 의존성은 동일 평가의 실제 가용성으로 확인 | 기존 ConfigurationRequestInProgress/ConfigurationNotRunning/StaleFeatureEvaluation/FeatureUnavailable/항목 진단 유지, 실제 콜백 0회 |
 | 1 | 예상 상태 revision과 현재 세션 root revision·구성/게임 소유 일치 | StaleSessionRevision 또는 소유/구성 진단. 잔액만 우연히 같아도 거부 |
 | 2 | 대상 automation·자원 참조 유효, 구매 수량 정확히 1, 보유/성공 카운터 비음수 정수 | InvalidPurchaseRequest/InvalidCount. 없는 대상·0/음수/분수/복수 수량을 단건 성공으로 변환하지 않음 |
-| 3 | 현재 정책 basePrice>0·growthRatio>1, n의 Power 범위 | 정책 오류 또는 InvalidPurchaseIndex. 손상 정의/상태를 기본값으로 대체하지 않음 |
-| 4 | 공유 예산에서 현재 정확 가격 계산 | 수치/예산 오류. 계산 실패를 자원 부족으로 숨기지 않음 |
+| 3 | [제작자 한도](PurchaseLimit.md#남은-한도와-구매-판정)가 적용되면 원래 구매 기능·자동화 ID와 현재 성공 구매량에 단건 수량 1을 대조 | 적용된 한도 초과는 PurchaseLimitReached이며 실행 차단·판정 오류는 원래 진단을 유지 |
+| 4 | 현재 정책 basePrice>0·growthRatio>1과 n의 Power 범위를 확인하고 공유 예산에서 현재 정확 가격 계산 | 정책 오류·InvalidPurchaseIndex·수치/예산 오류를 유지. 계산 실패를 자원 부족으로 숨기지 않음 |
 | 5 | 잔액>=정확 가격 | InsufficientResource, 부분 차감·수량/카운터/성공 사실 증가 없음 |
 | 6 | 잔액-가격·보유+1·n+1과 구매/소비 사실, Step 4 정책의 생산 진행 후보를 같은 입력 revision에서 생성 | 계산/수량/기록/시간/예산 실패 시 전체 후보 폐기 |
 | 7 | GameSession이 최신 revision 재검사 후 상태·사실·해당 시간 후보를 한 루트로 게시 | 게시 전 충돌/실패는 이전 root/미처리 시간 보존. 성공 때만 revision 증가·수량/카운터/사실 반영 |

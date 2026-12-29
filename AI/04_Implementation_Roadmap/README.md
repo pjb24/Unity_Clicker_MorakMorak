@@ -22,7 +22,7 @@ Implementation Roadmap 영역에 존재하는 문서의 역할과 책임을 정�
 
 각 문서의 개발 단계는 Phase 1부터 시작하는 내부 작업 순서이다. 전체 단계 번호는 문서 번호 01~09를 따른다.
 
-Roadmap 01~03을 완료했다. 다음 순차 작업은 Roadmap 04 Phase 1이며 시스템 장애 예방·자동 복구·사용자 안내는 Roadmap 08 이후 Roadmap 09에서 진행한다. [Roadmap 03 완료](../90_Tasks/DevelopmentPlanning/Roadmap03/Phase03/Completion.md) · [현재 작업과 검증 기록](../90_Tasks/README.md)
+Roadmap 01~03과 Roadmap 04 Phase 1을 완료했다. 다음 순차 작업은 Roadmap 04 Phase 2이며 시스템 장애 예방·자동 복구·사용자 안내는 Roadmap 08 이후 Roadmap 09에서 진행한다. [Roadmap 04 Phase 1 완료](../90_Tasks/DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md#step-11-완료-판정과-구현-인계) · [현재 작업과 검증 기록](../90_Tasks/README.md)
 
 개발 인원·투입 시간·목표 일정은 정해지지 않았으므로 날짜와 소요 기간을 확정하지 않는다.
 

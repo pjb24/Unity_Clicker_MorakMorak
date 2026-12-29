@@ -49,6 +49,44 @@ namespace MorakMorak.Tests.EditMode
             Assert.That(Validate(envelope, source).IsValid, Is.True); // Detached input also works in its original row order.
         }
 
+        [Test]
+        public void ValidateGameplay_V1RoundTripKeepsHistoricalFractionalPurchaseSpend()
+        {
+            var source = Source();
+            var template = Candidate(source);
+            var original = template.Payload;
+            var resource = original.State.ResourceId;
+            var definition = source.Definition.Policy.Automations[FirstId];
+            var legacySpend = ExactValue.Create(21, 2);
+            var acquired = ExactValue.Create(30, 1);
+            var balance = ExactValue.Create(39, 2);
+            var group = new ProductionGroup(FirstId, resource, source.Provenance.DefinitionIdentity,
+                3, definition.PeriodSeconds, definition.Production, ExactValue.Zero);
+            var state = new ProgressSaveState(resource, balance, original.State.Automations.Select(row => row.ContentId == FirstId
+                ? new AutomationState(FirstId, 3, 1, new[] { group }) : row));
+            var facts = new ProgressSaveFacts(resource, 30, acquired, ExactValue.Zero, acquired, legacySpend,
+                original.Facts.Automations.Select(row => row.ContentId == FirstId
+                    ? new AutomationFacts(FirstId, 1, legacySpend, ExactValue.Zero, 0) : row));
+            var envelope = new ProgressSaveEnvelope(template.Header, new ProgressSavePayload(original.Provenance, state, facts,
+                original.Time, original.Observation, original.Lifecycle, original.Capture, original.Ledger));
+            var bytes = GameplayModelTestData.Valid(new ProgressSaveDocumentWriter().Encode(envelope));
+            var originalBytes = (byte[])bytes.Clone();
+            var owner = envelope.Header.Owner;
+            var read = new ProgressSaveDocumentReader().ReadEnvelope(bytes, owner, owner);
+
+            var validated = GameplayModelTestData.Valid(Validate(GameplayModelTestData.Valid(read), source));
+
+            Assert.That(validated.Payload.State.Balance, Is.EqualTo(balance));
+            var savedAutomation = validated.Payload.State.Automations.Single(row => row.ContentId == FirstId);
+            Assert.That(savedAutomation.Owned, Is.EqualTo(new BigInteger(3)));
+            Assert.That(savedAutomation.PurchaseIndex, Is.EqualTo(BigInteger.One));
+            var savedFacts = validated.Payload.Facts.Automations.Single(row => row.ContentId == FirstId);
+            Assert.That(savedFacts.Purchases, Is.EqualTo(BigInteger.One));
+            Assert.That(savedFacts.Spent, Is.EqualTo(legacySpend));
+            Assert.That(validated.Payload.Facts.PurchaseSpent, Is.EqualTo(legacySpend));
+            CollectionAssert.AreEqual(originalBytes, bytes);
+        }
+
         [TestCase("state-missing", "InconsistentGameState", "state.automations")]
         [TestCase("facts-duplicate", "DuplicateGameplayContent", "facts.automations")]
         [TestCase("quantity", "InconsistentGameState", "state.groups.quantity")]

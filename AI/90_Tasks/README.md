@@ -2,7 +2,7 @@
 
 ## 현재 작업
 
-Roadmap01·02와 Roadmap03의 Phase 1~3을 완료했다. Roadmap03 Phase 3은 2026-12-28에 상위 Step 24개와 Edit Mode 4,031건 통과 기록을 확정했다. 다음 작업은 Roadmap04 Phase 1이다. [Phase 3 완료와 인계](DevelopmentPlanning/Roadmap03/Phase03/Completion.md) · [Roadmap04](../04_Implementation_Roadmap/IMPLEMENTATION_ROADMAP_04.md)
+Roadmap01~03과 Roadmap04 Phase 1을 완료했다. 다음 작업은 Roadmap04 Phase 2의 강화와 구매 한도 구현이다. [Phase 1 완료와 인계](DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md#step-11-완료-판정과-구현-인계) · [Roadmap04](../04_Implementation_Roadmap/IMPLEMENTATION_ROADMAP_04.md)
 
 | 단계 | 계획·현재 기록 |
 |---|---|
@@ -15,7 +15,8 @@ Roadmap01·02와 Roadmap03의 Phase 1~3을 완료했다. Roadmap03 Phase 3은 20
 |Roadmap03 Phase1|[실행 계획](DevelopmentPlanning/Roadmap03/Phase01/20261209_01_Roadmap03Phase01Plan.md) · 완료 (2026-12-13) · [완료와 인계](DevelopmentPlanning/Roadmap03/Phase01/Completion.md) · [누적 근거](DevelopmentPlanning/Roadmap03/Phase01/Evidence.json)|
 |Roadmap03 Phase2|[실행 계획](DevelopmentPlanning/Roadmap03/Phase02/20261213_01_Roadmap03Phase02Plan.md) · 완료 (2026-12-20) · [완료와 인계](DevelopmentPlanning/Roadmap03/Phase02/Completion.md)|
 |Roadmap03 Phase3|[실행 계획](DevelopmentPlanning/Roadmap03/Phase03/20261220_01_Roadmap03Phase03Plan.md) · 완료 (2026-12-28) · [완료와 인계](DevelopmentPlanning/Roadmap03/Phase03/Completion.md) · [누적 근거](DevelopmentPlanning/Roadmap03/Phase03/Evidence.json)|
-|Roadmap04 Phase1|대기 · [강화와 구매 정책 실행 계획](DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md)|
+|Roadmap04 Phase1|완료 · [강화와 구매 정책 실행 계획](DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md) · [완료와 구현 인계](DevelopmentPlanning/20261228_02_Roadmap04Phase01Plan.md#step-11-완료-판정과-구현-인계)|
+|Roadmap04 Phase2|대기 · [강화와 구매 한도 구현 실행 계획](DevelopmentPlanning/20261229_01_Roadmap04Phase02Plan.md)|
 |Roadmap09|Roadmap08 완료 후 착수 · [로드맵](../04_Implementation_Roadmap/IMPLEMENTATION_ROADMAP_09.md) · [Step별 실행 계획](DevelopmentPlanning/20261228_01_Roadmap09RecoveryPlan.md)|
 
 ## 기록·보관 원칙

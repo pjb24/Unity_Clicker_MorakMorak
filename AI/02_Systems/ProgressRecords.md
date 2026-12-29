@@ -66,6 +66,14 @@ Step 2의 `FactSnapshot`/`FactDelta`는 Contracts의 불변 값, 검증/집계 �
 - 기록 후보도 전이의 동일 NumericBudget을 사용한다. 누계 초과·알 수 없는 ID/원인·중복 delta·상태/기록 모순은 `InvalidFactDelta`/`InconsistentGameState` 또는 원래 수치 오류로 전체 후보를 거부한다. 라이브 게시와 알림은 GameSession 책임이다.
 - 이번 delta는 명령 결과/게시 알림에 한 번 제공한다. 늦은 구독자는 최신 누계를 조회하고 과거 효과/획득을 재생하지 않는다. 구독자가 로그를 보관할 수 있어도 제품 세션은 무제한 이벤트 이력을 갖지 않는다. GrowthStatistics Off와 필요한 기록의 수명은 독립이다.
 
+## Roadmap 04 강화 구매 사실
+
+강화 단건 성공 사실에는 상품 ID와 소유 강화 기능, 효과 대상 범위와 필요한 대상 ID, 결제 자원 ID, 구매 수량 1, 실제 정수 소비액, 단계와 누적 성공 구매량의 변경 전후 값, 같은 실행의 입력·출력 리비전을 담는다. 진행에 적용한 효과 정책은 게시된 구성 문맥과 연결한다. 사실은 기존 자동화 보유 구매·탭·생산 획득과 구별한다.
+
+상품별 성공 구매량 및 결제 자원별 실제 소비를 정확히 집계해 [구매 후보](GameState.md#roadmap-04-강화-구매-후보와-게시)의 잔액·단계·수량과 대조한다. 구매 사실은 게시된 성공에 한 번 반영된다. 통계 화면의 설정은 필수 기록 생성에 영향을 주지 않는다. 복원 검산에는 [강화 단계와 구매 저장 원본](../00_Project/SAVE_POLICY.md#roadmap-04-강화-단계와-구매-원본)의 대상별 누계를 사용한다.
+
+[구매 한도의 공유 집계](../03_Features/PurchaseLimit.md#성공-수량의-원본과-공유-집계)는 상태의 구매 순번과 같은 게시 리비전의 구매 사실 누계를 대조한다. 구매 방식별 별도 누계를 한도 입력으로 만들지 않는다. 한도 미적용 중 성공한 구매도 대상의 성공 수량과 실제 소비를 기록한다.
+
 ## Step 2 사실 후보 구현 범위
 
 Contracts의 GameplayFactKind/GameplayFact/FactDelta/AutomationFacts/FactSnapshot과 Core의 ProgressRecordModel을 작성했다. Apply는 같은 입력 문맥의 유효 상태/기록, 제안된 다음 상태와 타입별 사실 delta를 받아 새 정확 집계 후보를 만든다. Tap/단건 구매는 delta당 한 건, 생산은 receipt 순서의 여러 그룹 사실 또는 완료 없는 빈 시간 delta이다. 현재 섞인 명령 delta는 거부한다. receipt 범위는 기존 최대128개, delta 사실 항목 상한은1,024개로 GameplayStateLimits가 소유한다. 이 상한도 실제 요청의 1,024회 수치 예산을 늘리지 않는다.

@@ -123,6 +123,31 @@ Step 4에서 [AutomaticProduction](../03_Features/AutomaticProduction.md)의 개
 - 저장은 명시적 동작이며 JSON 전체 검증 후 같은 디렉터리의 임시 파일에 쓰고 다시 읽어 검증한 다음 원자 교체한다. 실패 시 이전 대상 파일을 유지하고 오류를 반환한다. 파일이 없으면 명시적 새 파일 생성만 허용하며 기존 파일 덮어쓰기를 생성 성공으로 대체하지 않는다. 외부 변경/쓰기 충돌도 거부한다. 이 동작은 제작자 구성 파일에 한정하며 기기의 진행 저장 내구성을 뜻하지 않는다.
 - 왕복 보존 대상은 필드 값·명시값/누락·ID·contents 참조이다. 공백·속성 순서 등 바이트 동일성을 요구하지 않는다. featureFlags/contents 정렬로 ID를 재발급하지 않는다. 항목별 기능 요구는 Phase 2에서 별도 타입 입력으로 검증하며 v1 contents에 미정 필드를 추가하지 않는다. 실제 콘텐츠 serializer 연결은 Phase 3 이후 해당 정의 schema 작업이다.
 
+### Roadmap 04 공통 강화 상품 정의
+
+강화 상품은 한 게임의 `upgrade` 콘텐츠다. 아래 표는 작성·검증·공급에 필요한 논리 입력을 정의한다. 파일 구조와 실제 작성 UI는 Phase 2에서 연결한다.
+
+|공통 입력|필수 값과 해석|
+|---|---|
+|상품 콘텐츠 ID `id`|해당 게임의 전체 콘텐츠 정의에서 유일하다. 등록된 강화 prefix와 고정 4자리 번호를 사용한다. 저장·조회·구매에서 같은 상품 ID로 식별하며, 목록 정렬이나 표시 이름 변경으로 ID를 바꾸지 않는다.|
+|소유 기능 `ownerFeatureId`|아래 표에서 해당 ID prefix와 일치하는 등록 기능을 명시한다. 기능 요청값과 제품 지원은 적용된 기능 구성에서 판정한다.|
+|효과 대상 범위 `targetScope`와 대상 `targetContentId`|범위와 대상 필드는 모두 명시한다. 특정 자원이나 종류를 지정하면 같은 게임 정의에 있는 해당 종류의 ID를 참조한다. 전체 자동화 범위에서는 대상 ID를 명시적으로 `null`로 둔다. 대상 ID 누락으로 전체 적용을 선택하지 않는다.|
+|결제 자원 `resourceId`|같은 게임 정의에 등록된 `resource` 콘텐츠를 명시한다. 현재 자원 1종 구성에서는 그 자원의 ID를 지정한다. 효과 대상과 결제 자원이 같은 ID를 가리킬 수 있으며 각 필드의 역할을 보존한다. 위치나 목록의 첫 항목으로 결제 자원을 추정하지 않는다.|
+|가격 설정과 효과 설정|공통 가격 입력은 정확한 양수 `basePrice`이며 순번 0의 버림 전 가격이다. 가격 매개변수는 [공통 강화 가격 계약](GameState.md#roadmap-04-강화-가격과-차감)을 따른다. 상품별 가격식·필수 추가 매개변수·효과·구체적인 작성 기본값은 Step 3~5에서 정한다. 정의 읽기에서 기존 자동화 구매 가격이나 임의의 효과값을 채우지 않는다.|
+
+|소유 기능|상품 ID prefix|대상 입력|
+|---|---|---|
+|[탭 강화](../03_Features/TapUpgrade.md) `feature-0009`|`upgrade-tap`|`Resource` 범위와 탭으로 획득하는 자원 ID를 명시한다.|
+|[생산량 강화](../03_Features/ProductionUpgrade.md) `feature-0010`|`upgrade-production`|`AutomationKind` 범위와 자동화 종류 ID를 명시한다. [종류별 상품 정의](../03_Features/ProductionUpgrade.md#대상과-단계별-회당-생산량)를 따른다.|
+|[종류별 쿨타임 강화](../03_Features/AutomationCooldownUpgrade.md) `feature-0011`|`upgrade-automation-cooldown`|`AutomationKind` 범위와 자동화 종류 ID를 명시한다. [대상과 단계별 목표 주기](../03_Features/AutomationCooldownUpgrade.md#대상과-단계별-목표-주기)를 따르며 해당 종류의 보유 여부는 구매 정책에서 판정한다.|
+
+- 게임에 정의된 강화 상품이 없으면 빈 상품 목록을 공급한다. 기존 게임 정의를 읽을 때 강화 상품을 자동 생성하지 않는다. 개별 상품을 작성했다면 필수 입력을 모두 제공한다. 제작 도구가 후속 정책의 작성 기본값을 사용하면 저장할 정의에 해당 값을 명시한다.
+- 기능의 체크값을 생략했을 때의 기본 Off와 출처는 [기능 구성](../03_Features/FeatureConfiguration.md)을 따른다. 상품 정의가 있어도 체크값이나 제품 지원이 추가되지 않는다. Off인 기능의 상품도 식별자와 참조를 검증한다.
+- 정의 전체에서 중복 ID는 `DuplicateContent`, 비정규 ID는 `InvalidIdentifier`, 미등록 소유 기능은 `UnknownFeature`, 등록 소유 기능과 상품 prefix의 불일치는 `UpgradeOwnerMismatch`로 진단한다. 같은 게임에 없는 대상·결제 자원은 `UnknownContentReference`, 존재하는 참조의 콘텐츠 종류가 다르면 `ReferenceKindMismatch`로 진단한다.
+- 필수 입력 누락은 `MissingField`, 필수 값의 잘못된 자료형이나 허용되지 않은 null은 `InvalidShape`, 소유 기능에서 허용하지 않는 범위 또는 범위와 대상 지정의 불일치는 `InvalidUpgradeTarget`이다. 진단에 필드 경로와 식별 가능한 상품·참조 ID를 포함한다. 하나의 상품이 잘못돼도 정의 후보 전체를 거절하고 원본과 이전 유효 구성을 보존한다. 기존 ID 문법과 참조 검사는 [식별자 정책](../00_Project/IDENTIFIER_POLICY.md)을 사용한다.
+
+- 강화 상품을 대상으로 한 제작자 한도의 참조는 해당 상품의 소유 기능 ID와 상품 ID를 사용한다. [한도의 대상 식별과 참조 검증](../03_Features/PurchaseLimit.md#적용-대상과-한도-식별-키)은 자동화 보유 구매의 대상과 강화 상품의 효과 대상을 구분한다. [모드와 기본값](../03_Features/PurchaseLimit.md#설정-모드와-작성-기본값)의 설정 출처는 기능 요청값과 별도로 유지한다.
+
 ## revision·후보 적용·호환 책임
 
 - `contentRevision`은 구성 revision으로 재사용한다. gameId별 1~2147483647 정수이며 요청값의 존재/값·콘텐츠 동작 정의가 변경되면 증가한다. 단순 읽기/동일 값 저장은 올리지 않는다. 같은 revision에 다른 정의를 적용하거나 낮은 revision으로 되돌리는 요청은 거부한다. 최댓값에서는 `ConfigurationRevisionExhausted`로 실패하며 순환하지 않는다.
